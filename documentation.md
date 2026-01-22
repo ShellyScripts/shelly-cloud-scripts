@@ -134,7 +134,7 @@ Select a room (“folder” that groups devices by their physical location)
 
 Details:
 
-![Scene details](scene-details.png)
+![Scene details](Images/scene-details.png)
 
 - `Scene name`
 - `Select picture` - from your device or a default picture
