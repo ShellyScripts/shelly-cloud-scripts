@@ -3,7 +3,7 @@
 The scene represents some action that the user sets.
 Scenes are used for home automation. We can create a scene in two ways:
 
-- `Script Scene` - using JavaScript code
+- `Template Scene` - using JavaScript code
 - `Manual Scene` - using the UI
 
 ## Creating
@@ -201,19 +201,48 @@ Why they matter:
 
 ## Creating a Script
 
-You can create a script in 3 different ways
+You can create a script in 3 different ways.
+For the first 2 ways - "Create with your own name" and "Use a template" you press the _JS button_ is the navigation menu.
+
+![Open script scene modal](Images/open-script-scene-modal.png)
 
 1. `Create with your own name`
 
-You start a blank script, name it, then write/paste your code. Best for custom logic and advanced automations.
+In the modal you enter a name for the script.
+
+![Create your own script modal](Images/create-own-script-modal.png)
+
+You start a blank script where you write/paste your code. Best for custom logic and advanced automations.
+
+![Create your own script](Images/create-own-script.png)
 
 2. `Use a template`
 
-Pick a ready-made example and adjust values. Fastest way to get a working baseline.
+In the modal you pick a ready-made example.
+
+![Create a script from a template](Images/create-script-from-template.png)
+
+After you picked a template, you need to choose a room and devices to use.
+
+![Description for the script template](Images/create-script-from-template-description.png)
+
+Then you choose a time interval where the script is active
+
+![Time interval for script template](Images/time-interval.png)
+
+Then your example is ready and you can adjust the values or keep it as it is. This is the fastest way to get a working baseline.
 
 3. `Convert a Scene to a script`
 
 The app generates a script from an existing scene, so you can extend it with more complex logic (variables, loops, extra conditions).
+
+First, you select the scene you want to convert. Second, on the right menu you press this button _<>_. A button for converting appears.
+
+![Convert a scene to a script](Images/convert-scene-to-script-button.png)
+
+When you press it an alert for confirmation is displayed at the top of the screen.
+
+![Confirm scene conversion](Images/confirm-scene-conversion.png)
 
 # Script Templates
 
@@ -225,6 +254,11 @@ Main benefits:
 - `Fewer mistakes` - structure, events, and timers are already correct.
 - `Best practices included` - common patterns (overheat protection, delays, retries).
 - `Easy to customize` - you usually only change a few values (device ID, temperature/power limits, timeouts).
+
+When you press the _JS_ button in the _All Scenes_ screen a modal pops up.
+
+![Open templates modal](Images/open-script-scene-modal.png)
+![Templates modal](Images/add-script-scene.png)
 
 ### Templates
 
