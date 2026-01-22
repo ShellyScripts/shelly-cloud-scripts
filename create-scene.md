@@ -10,7 +10,11 @@ Scenes are used for home automation. We can create a scene in two ways:
 
 ### Script Scene
 
+![Open script scene modal](Images/open-script-scene-modal.png)
+
 First we add a name for the scene. We can create out own name or use a template.
+
+![Add script scene modal](Images/add-script-scene.png)
 
 Examples:
 
@@ -25,6 +29,8 @@ Every template has a short description about the processes it executes.
 
 Scene parts:
 
+![Script scene parts](Images/script-scene-parts.png)
+
 | Part       | Description                                                         |
 | ---------- | ------------------------------------------------------------------- |
 | Rooms      | Organize your devices by phisical space                             |
@@ -32,6 +38,8 @@ Scene parts:
 | Parameters | Input values used to run with chosen settings (depends on template) |
 
 Scenes are allowed to be executed in specific intervals:
+
+![Time interval](Images/time-interval.png)
 
 - `Day(s) of the week` (Monday - Sunday)
 - `Time interval`
@@ -46,19 +54,19 @@ If all of the previos steps are completed, script is generated.
 
 ```js
 const params = {
-  ..
+  // add parameters here
 };
 
 function init() {
-  ..
+  // initialization
 }
 
 function when() {
-  ..
+  // check if parameters meet a condition
 }
 
 function doBlock() {
-  ..
+  // trigger action when a condition is met
 }
 ```
 
@@ -72,9 +80,13 @@ function doBlock() {
 
 ### Manual Scene
 
+![Open scene modal](Images/open-scene-modal.png)
+
 We start with adding a condition (rule that must be true to run an action)
 
 There are several conditions between which the user can choose:
+
+![Scene add condition](Images/scene-add-condition.png)
 
 | Condition              | Description                                                                                                            |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -86,16 +98,23 @@ There are several conditions between which the user can choose:
 
 We can add conditions and combine them with _AND_/_OR_.
 
+![Scene conditions](Images/scene-conditions.png)
+
 Then we add actions:
-| Action | Description |
-| ------ | ----------- |
+
+![Scene actions](Images/scene-actions.png)
+
+| Action | Description                                                |
+| ------ | ---------------------------------------------------------- |
 | Device | What the app should do to a device when the scene triggers |
-|Notify| Sends a notification when the scene triggers|
-|Group| When a scene triggers - turn on/off a group of devices |
-|Scene|Execute actions, enable or disable scene|
-|Alarm|Enables or disables an alarm|
+| Notify | Sends a notification when the scene triggers               |
+| Group  | When a scene triggers - turn on/off a group of devices     |
+| Scene  | Execute actions, enable or disable scene                   |
+| Alarm  | Enables or disables an alarm                               |
 
 Scenes are allowed to be executed in specific intervals:
+
+![Time interval](Images/time-interval.png)
 
 - `Day(s) of the week` (Monday - Sunday)
 - `Time interval`
@@ -114,6 +133,8 @@ More options:
 Select a room (“folder” that groups devices by their physical location)
 
 Details:
+
+![Scene details](scene-details.png)
 
 - `Scene name`
 - `Select picture` - from your device or a default picture
