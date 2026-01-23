@@ -8,13 +8,13 @@ Scenes are used for home automation. We can create a scene in two ways:
 
 ## Creating
 
-### Script Scene
+### Template Scene
 
-![Open script scene modal](Images/open-script-scene-modal.png)
+![Open template scene modal](Images/open-template-scene-modal.png)
 
 First we add a name for the scene. We can create out own name or use a template.
 
-![Add script scene modal](Images/add-script-scene.png)
+![Add template scene modal](Images/add-template-scene.png)
 
 Examples:
 
@@ -29,7 +29,7 @@ Every template has a short description about the processes it executes.
 
 Scene parts:
 
-![Script scene parts](Images/script-scene-parts.png)
+![Template scene parts](Images/template-scene-parts.png)
 
 | Part       | Description                                                         |
 | ---------- | ------------------------------------------------------------------- |
@@ -53,20 +53,38 @@ Scenes are allowed to be executed in specific intervals:
 If all of the previos steps are completed, script is generated.
 
 ```js
+// Generated Parameters
 const params = {
-  // add parameters here
+  maxTemp: 25,
+  minTemp: 22,
 };
 
+var ac = deviceFactory.getDevice("use_id_here"); // Air conditioner
+var tempSensor = deviceFactory.getDevice("use_id_here"); //Livingroom Temperature
+
 function init() {
-  // initialization
+  sceneUtils.setActiveTime({
+    start: "00:00",
+    duration: "1439",
+    days: [1, 2, 3, 4, 5, 6, 7],
+  });
+  tempSensor.setRepeatedTrigger("temperature < " + params.minTemp);
+  tempSensor.setRepeatedTrigger("temperature > " + params.maxTemp);
 }
 
 function when() {
-  // check if parameters meet a condition
+  return (
+    tempSensor.temperature < params.minTemp ||
+    tempSensor.temperature > params.maxTemp
+  );
 }
 
 function doBlock() {
-  // trigger action when a condition is met
+  if (tempSensor.temperature < params.minTemp) {
+    ac.on = true;
+  } else if (tempSensor.temperature > params.maxTemp) {
+    ac.on = false;
+  }
 }
 ```
 
@@ -143,7 +161,7 @@ Details:
 
 ## What is a script
 
-The script represents a _JavaScript_ program that runs on the Shelly device (or in your Shelly environment) to create custom automation.
+The script represents a _JavaScript_ program that runs on your Shelly environment to create custom automation.
 
 With scripts you can do things like:
 
@@ -204,7 +222,7 @@ Why they matter:
 You can create a script in 3 different ways.
 For the first 2 ways - "Create with your own name" and "Use a template" you press the _JS button_ is the navigation menu.
 
-![Open script scene modal](Images/open-script-scene-modal.png)
+![Open template scene modal](Images/open-template-scene-modal.png)
 
 1. `Create with your own name`
 
@@ -475,7 +493,7 @@ This event is added to the _init_ block with its parameters
 
 Here are some examples of scenes created using templates. Templates are easy to use and they give a working starting point.
 
-## First example
+## Тurn on the kitchen light and coffee machine
 
 Automatically turns on the kitchen light and coffee machine at 7:00 AM on weekdays.
 
@@ -483,8 +501,8 @@ Automatically turns on the kitchen light and coffee machine at 7:00 AM on weekda
 // Generated Parameters
 const params = {};
 
-var kitchenLight = deviceFactory.getDevice("use_id_here"); // Light
-var coffeeMachine = deviceFactory.getDevice("use_id_here"); // Coffee
+var kitchenLight = deviceFactory.getDevice("x"); // Light
+var coffeeMachine = deviceFactory.getDevice("y"); // Coffee
 
 function init() {
   sceneUtils.setActiveTime({
@@ -515,7 +533,7 @@ Every Monday–Friday at 07:00 AM, it turns Kitchen Light = ON and Coffee Machin
 - **when()** - returns _true_ when the schedule matches 07:00 AM on workdays (Monday-Friday).
 - **doBlock()** - runs if _when()_ is true; turns ON both devices.
 
-## Second example
+## Turn the light on when motion is detected
 
 Automatically turns the light on when motion is detected in low light conditions and turns it off when no motion is detected.
 
@@ -525,8 +543,8 @@ const params = {
   illuminanceValue: 50,
 };
 
-var light = deviceFactory.getDevice("use_id_here"); // Color Light
-var motionSensor = deviceFactory.getDevice("use_id_here"); // Motion Sensor
+var light = deviceFactory.getDevice("x"); // Color Light
+var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
 
 function init() {
   motionSensor.setTriggerOnAnyChange("motion");
@@ -568,7 +586,7 @@ The script is active between 18:00 and 06:00 (720 min), every day. If motion is 
   - motion == true AND illuminance < 50
 - **doBlock()** - turns ON if currently off; otherwise, if noMotion, turns OFF.
 
-## Third example
+## Turn off lights and AC when the door is closed
 
 Turns off house lights and AC automatically when the main door is closed.
 
@@ -576,9 +594,9 @@ Turns off house lights and AC automatically when the main door is closed.
 // Generated Parameters
 const params = {};
 
-var mainDoor = deviceFactory.getDevice("use_id_here"); // Stove
-var houseLights = deviceFactory.getDevice("use_id_here"); // Color Light
-var ac = deviceFactory.getDevice("use_id_here"); // Air conditioner
+var mainDoor = deviceFactory.getDevice("x"); // Stove
+var houseLights = deviceFactory.getDevice("y"); // Color Light
+var ac = deviceFactory.getDevice("z"); // Air conditioner
 
 function init() {
   mainDoor.setTriggerOnce("closed");
@@ -611,7 +629,7 @@ A trigger is set when the door is closed. This turns OFF the house lights and th
 - _when()_ - only proceeds if either lights or ac are currently ON (avoids pointless actions).
 - _doBlock()_ - forces both devices to OFF.
 
-## Fourth example
+## Turn on/off AC
 
 Automatically turns AC on/off based on room temperature.
 
