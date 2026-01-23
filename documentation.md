@@ -1,3 +1,29 @@
+# Introduction
+
+This documentation is here to guide you through the main parts of the Shelly Control scripts in a simple and approachable way.
+
+We will start by looking at the different ways scenes can be created, giving you a clear picture of the templates and deviced that are used.
+
+Then we will walk you through the scripts — how they’re structured, what they do, and how you can create your own.
+
+You will also find an overview of the devices used in the system and how each one fits into the bigger workflow. To make your work easier, we’ve included the templates that support the project and help keep everything consistent.
+
+Throughout the documentation, you will see screenshots that show how the features look in action, along with code examples that demonstrate how to use them in practice. The goal is to make everything as understandable as possible, so you can quickly get comfortable and start building your own scripts.
+
+## Short description of the main components
+
+### Scene
+
+A Scene in Shelly Smart Control is an automation that runs actions when a trigger happens and conditions are met.
+
+Scene parts:
+
+- `Trigger (WHEN)` - what starts it (time, motion, door open, power, temperature, etc.)
+- `Condition (IF)` - checks parameters (time window, light level, device state, weekdays, thresholds, etc.)
+- `Action (DO)` - something to be executed (turn on/off, set dim level, activate scene, run URL action/webhook, etc.)
+
+### Script
+
 # Create Scene
 
 The scene represents some action that the user sets.
@@ -262,6 +288,8 @@ When you press it an alert for confirmation is displayed at the top of the scree
 
 ![Confirm scene conversion](Images/confirm-scene-conversion.png)
 
+> ⚠️ Cannot be converted back to a scene
+
 # Script Templates
 
 We use templates to create a script because they give a working starting point
@@ -275,8 +303,8 @@ Main benefits:
 
 When you press the _JS_ button in the _All Scenes_ screen a modal pops up.
 
-![Open templates modal](Images/open-script-scene-modal.png)
-![Templates modal](Images/add-script-scene.png)
+![Open templates modal](Images/open-template-scene-modal.png)
+![Templates modal](Images/add-template-scene.png)
 
 ### Templates
 
@@ -533,6 +561,49 @@ Every Monday–Friday at 07:00 AM, it turns Kitchen Light = ON and Coffee Machin
 - **when()** - returns _true_ when the schedule matches 07:00 AM on workdays (Monday-Friday).
 - **doBlock()** - runs if _when()_ is true; turns ON both devices.
 
+## Turn off lights and AC when the door is closed
+
+Turns off house lights and AC automatically when the main door is closed.
+
+```js
+// Generated Parameters
+const params = {};
+
+var mainDoor = deviceFactory.getDevice("x"); // Stove
+var houseLights = deviceFactory.getDevice("y"); // Color Light
+var ac = deviceFactory.getDevice("z"); // Air conditioner
+
+function init() {
+  mainDoor.setTriggerOnce("closed");
+  sceneUtils.setActiveTime({
+    start: "00:00",
+    duration: "1439",
+    days: [1, 2, 3, 4, 5, 6, 7],
+  });
+}
+
+function when() {
+  return houseLights.on || ac.on;
+}
+
+function doBlock() {
+  houseLights.off = true;
+  ac.off = true;
+}
+```
+
+### Summary
+
+A trigger is set when the door is closed. This turns OFF the house lights and the ac. The script is active from 00:00 to 23:59, Monday-Sunday
+
+### How it works
+
+- **init()**:
+  - _setTriggerOnce("closed")_ - runs the automation once each time the door reports “closed”
+  - _setActiveTime_ - enables it 00:00–23:59 (1439 minutes), Monday-Sunday
+- _when()_ - only proceeds if either lights or ac are currently ON (avoids pointless actions).
+- _doBlock()_ - forces both devices to OFF.
+
 ## Turn the light on when motion is detected
 
 Automatically turns the light on when motion is detected in low light conditions and turns it off when no motion is detected.
@@ -585,49 +656,6 @@ The script is active between 18:00 and 06:00 (720 min), every day. If motion is 
 - **when()** - returns the result from:
   - motion == true AND illuminance < 50
 - **doBlock()** - turns ON if currently off; otherwise, if noMotion, turns OFF.
-
-## Turn off lights and AC when the door is closed
-
-Turns off house lights and AC automatically when the main door is closed.
-
-```js
-// Generated Parameters
-const params = {};
-
-var mainDoor = deviceFactory.getDevice("x"); // Stove
-var houseLights = deviceFactory.getDevice("y"); // Color Light
-var ac = deviceFactory.getDevice("z"); // Air conditioner
-
-function init() {
-  mainDoor.setTriggerOnce("closed");
-  sceneUtils.setActiveTime({
-    start: "00:00",
-    duration: "1439",
-    days: [1, 2, 3, 4, 5, 6, 7],
-  });
-}
-
-function when() {
-  return houseLights.on || ac.on;
-}
-
-function doBlock() {
-  houseLights.off = true;
-  ac.off = true;
-}
-```
-
-### Summary
-
-A trigger is set when the door is closed. This turns OFF the house lights and the ac. The script is active from 00:00 to 23:59, Monday-Sunday
-
-### How it works
-
-- **init()**:
-  - _setTriggerOnce("closed")_ - runs the automation once each time the door reports “closed”
-  - _setActiveTime_ - enables it 00:00–23:59 (1439 minutes), Monday-Sunday
-- _when()_ - only proceeds if either lights or ac are currently ON (avoids pointless actions).
-- _doBlock()_ - forces both devices to OFF.
 
 ## Turn on/off AC
 
