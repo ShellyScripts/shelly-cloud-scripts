@@ -16,20 +16,53 @@ Throughout the documentation, you will see screenshots that show how the feature
 
 A Scene in Shelly Smart Control is an automation that runs actions when a trigger happens and conditions are met.
 
-Scene parts:
+#### Scene parts
 
 - `Trigger (WHEN)` - what starts it (time, motion, door open, power, temperature, etc.)
 - `Condition (IF)` - checks parameters (time window, light level, device state, weekdays, thresholds, etc.)
 - `Action (DO)` - something to be executed (turn on/off, set dim level, activate scene, run URL action/webhook, etc.)
 
+To create a scene you have to use the buttons in the menu
+
+![Scenes menu](Images/scenes-menu.png)
+
+With the _JS_ button you create a **Template** and a **Custom** scene. With the _+_ button you create a **Manual** scene.
+
+You can create a scene in 3 ways:
+
+- `Template` - you can use a template with predefined functions
+- `Custom` - start with a blank editor and implement the functions
+- `Manual` - use the UI to create a scene with actions
+
 ### Script
+
+A script (Shelly Script) is a custom automation program that controls your devices based on logic you define.
+
+#### What it is used for
+
+Some actions cannot be achieved through a UI, so we use scripts.
+Scripts have more advanced rules than Scenes:
+
+- combined conditions
+- timers/delays
+- counters
+- “if/else” logic
+- custom triggers
+
+#### How it works
+
+- `variables/params` - store limits and device parameters (temp limits, device IDs)
+- `init()` - runs once on start; sets triggers and active time
+- `when()` - checks if the rule is true (returns true/false)
+- `doBlock()` - executes actions (turn on/off, set level)
 
 # Create Scene
 
 The scene represents some action that the user sets.
-Scenes are used for home automation. We can create a scene in two ways:
+Scenes are used for home automation. We can create a scene in 3 ways:
 
-- `Template Scene` - using JavaScript code
+- `Template Script Scene` - using a template
+- `Custom Script Scene` - using your own scene name and logic
 - `Manual Scene` - using the UI
 
 ## Creating
@@ -38,7 +71,7 @@ Scenes are used for home automation. We can create a scene in two ways:
 
 ![Open template scene modal](Images/open-template-scene-modal.png)
 
-First we add a name for the scene. We can create out own name or use a template.
+First, you choose a template and the which sets the name of the scene.
 
 ![Add template scene modal](Images/add-template-scene.png)
 
@@ -121,6 +154,18 @@ function doBlock() {
 `when()` - Defines the condition under which the automation should run.
 
 `doBlock()` - Triggers the action if `when()` is _true_.
+
+### Custom Script Scene
+
+![Open custom scene modal](Images/open-template-scene-modal.png)
+
+In the text input you write a name for the scene.
+
+![Custom scene modal](Images/custom-scene-modal.png)
+
+After you press the _Add_ button you are taken to the script editor page. The functions are empty and you have to implement your own logic.
+
+![Custom scene script editor](Images/custom-scene-script-editor.png)
 
 ### Manual Scene
 
@@ -520,6 +565,23 @@ This event is added to the _init_ block with its parameters
 # Scene examples
 
 Here are some examples of scenes created using templates. Templates are easy to use and they give a working starting point.
+
+## Test
+
+test
+
+```js
+var myTestScene = sceneFactory.getScene("x");
+var relay = deviceFactory.getDevice("y"); // Light
+
+function init() {
+  relay.setTriggerOnAnyChange("off");
+}
+
+function doBlock() {
+  relay.off = { value: false, delay: { wait: 5, unit: "seconds" } };
+}
+```
 
 ## Тurn on the kitchen light and coffee machine
 
