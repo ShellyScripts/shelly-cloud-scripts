@@ -566,17 +566,14 @@ This is a sun event-based trigger using your location.
 
 This event is added to the _init_ block with its parameters
 
-# Scene examples
+# Examples
 
 Here are some examples of scenes created using templates. Templates are easy to use and they give a working starting point.
 
-## Test
-
-test
+## Auto Re-Enable Light
 
 ```js
-var myTestScene = sceneFactory.getScene("x");
-var relay = deviceFactory.getDevice("y"); // Light
+var relay = deviceFactory.getDevice("x"); // Light
 
 function init() {
   relay.setTriggerOnAnyChange("off");
@@ -586,6 +583,16 @@ function doBlock() {
   relay.off = { value: false, delay: { wait: 5, unit: "seconds" } };
 }
 ```
+
+### Summary
+
+This script makes sure the “Light” relay can’t stay OFF. Whenever the relay is turned OFF, it automatically turns it back ON after 5 seconds.
+
+### How it works
+
+- **relay** - points the script to the relay/light device.
+- **init()** - setTriggerOnAnyChange("off") makes the script react whenever the relay’s OFF state changes (it gets switched off).
+- **doBlock()** - sets relay.off = false with a 5-second delay, which effectively means “turn it ON after 5 seconds”.
 
 ## Тurn on the kitchen light and coffee machine
 
