@@ -232,7 +232,7 @@ Details:
 - `Scene name`
 - `Select picture` - from your device or a default picture
 
-#### Converting to a script
+#### Convert to a script
 
 Scenes created through the UI can be converted to a script to add more complex logic (variables, loops, additional conditions).
 
@@ -376,28 +376,45 @@ rises above the ideal range.
 
 On this page you have 2 buttons:
 
+![Script page buttons](Images/script-page-buttons.png)
+
 - `Add` - creates a new script entry on the device, so you can name it and start editing/importing code
 - `Save` - saves the current script (or any edits you made) so it’s stored on the device/app
 
+When you press the _Add_ button, a drop-down menu with entries appears.
+
+![Script page drop-down menu](Images/script-page-drop-down.png)
+
 You can add one of the following entries:
 
-- `Device` - first select a room where you want the device to be and then select the device. The selection for both is made via a drop-down list.This creates a variable with an id that corresponds to the selected device.
-- `Nested scene` - this allows us to use scenes in the code. A variable for the scene is created.
+`Device`
+
+![Script page add device](Images/script-page-add-device.png)
+
+First, select a room where you want the device to be and then select the device. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
+
+```js
+var device = deviceFactory.getDevice("x"); // Coffee
+```
+
+`Nested scene`
+
+![Script page add nested scene](Images/script-page-add-nested-scene.png)
+
+This allows you to use scenes in the code. A variable for the scene is created.
+
+```js
+var doorSensorLightActivation = sceneFactory.getScene("x");
+```
+
 - `Alarm` - allows creating an alarm variable. To use an alarm, you must have created it.
+
 - `Group` - adds a group (multiple devices combined together) variable. The difference between the group variable and the other variables is that the _group id_ is an integer, while the others are a _string_.
 - `Condition` - the condition type accepts two values ​​- _device_ or _time_
 - `Action` - creates an automation action that runs when a condition is met
 - `Active time` - sets a _time window_ when an action is allowed to run. Outside the window, the action wont't execute
 - `Global variable` - creates a named value which is used to _store state_ or _reuse value_
 - `Solar condition` - adds a condition that can be used to decide when an action should run. Example - only when there is solar surplus / production is high (run boiler/heater only on surplus)
-
-### Device
-
-Devices are added as variables and can be used anywhere in the script
-
-### Nested scene
-
-Nested scenes are added as variables and can be used anywhere in the script
 
 ### Alarm
 
