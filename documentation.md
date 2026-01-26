@@ -407,26 +407,35 @@ This allows you to use scenes in the code. A variable for the scene is created.
 var doorSensorLightActivation = sceneFactory.getScene("x");
 ```
 
-- `Alarm` - allows creating an alarm variable. To use an alarm, you must have created it.
+`Alarm`
 
-- `Group` - adds a group (multiple devices combined together) variable. The difference between the group variable and the other variables is that the _group id_ is an integer, while the others are a _string_.
-- `Condition` - the condition type accepts two values ​​- _device_ or _time_
-- `Action` - creates an automation action that runs when a condition is met
-- `Active time` - sets a _time window_ when an action is allowed to run. Outside the window, the action wont't execute
-- `Global variable` - creates a named value which is used to _store state_ or _reuse value_
-- `Solar condition` - adds a condition that can be used to decide when an action should run. Example - only when there is solar surplus / production is high (run boiler/heater only on surplus)
+![Script page add alarm](Images/script-page-add-alarm.png)
 
-### Alarm
+Allows creating an alarm variable. To use an alarm, you must have created it.
 
-Alarms are added as variables and can be used anywhere in the script
+```js
+var alarm = sceneFactory.getAlarm("x");
+```
 
-### Group
+`Group`
 
-Groups are added as variables and can be used anywhere in the script
+![Script page add group](Images/script-page-add-group.png)
 
-### Condition
+Adds a group (multiple devices combined together) variable. The difference between the group variable and the other variables is that the _group id_ is an integer, while the others are a _string_.
 
-#### Device types
+```js
+var relays = deviceFactory.getGroup(1);
+```
+
+`Condition`
+
+The condition type accepts two values ​​- _device_ or _time_
+
+![Script page add device condition](Images/script-page-add-device-condition.png)
+
+#### Device condition
+
+First, you select a device. After that, a property. This table lists the main devices and their properties
 
 | Device | Properties                                                                                                                                                                                                                                                         |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -436,11 +445,11 @@ Groups are added as variables and can be used anywhere in the script
 | relay  | power, connected, off, on, , pressedLong, pressed once, pressed three times, pressed twice, temperature, add-on humidity, connected, consumed, consumption, toggle, illumination                                                                                   |
 | sensor | add-on temperature, battery, battery health, close, closed, connected, gas concentration, gas detected, humidity, illumination, motion detected, on/off, temperature, tilt, vibration detected, voltage value,                                                     |
 
-Then a comparator (comparison operator) is used to check whether the condition meets a specified _value (in %)_.
+Then a comparator (comparison operator) is used to check whether the condition meets a specified value in a certain format (in оur case is Celsius °C).
 
 The property is watched as a _trigger_ or a _condition_
 
-#### Property as a Trigger
+##### Property as a Trigger
 
 Trigger is the event that starts an automation running. You can choose one of the following trigger cases:
 
@@ -452,11 +461,71 @@ Trigger is the event that starts an automation running. You can choose one of th
 
 The trigger is initialized in the _init()_ function. _when()_ checks whether the condition is met and returns _true/false_
 
-#### Property as a Condition
+##### Property as a Condition
 
-Checks a specific device parameter and triggers an action only if it matches a rule
+Checks a specific device parameter and triggers an action only if it matches a rule.
 
-### Action
+##### Example with device condition
+
+```js
+var livingroomTemperature = deviceFactory.getDevice("XB137192906467085"); // Livingroom Temperature
+var motionSensor = deviceFactory.getDevice("XB269052614682956"); // Motion Sensor
+var device = deviceFactory.getDevice("e4b323384f6c"); // Coffee
+
+function init() {
+  motionSensor.setTriggerOnce("motion");
+  livingroomTemperature.setTriggerOnce("temperature == 25");
+}
+
+function when() {
+  return (
+    motionSensor.motion &&
+    motionSensor.illuminance < 5.0 &&
+    livingroomTemperature.temperature == 25
+  );
+}
+
+function doBlock() {
+  device.off = {
+    value: false,
+    delay: { wait: 1, unit: "seconds" },
+    timeout: { wait: 2, unit: "minutes" },
+  };
+}
+```
+
+##### Summary
+
+When motion is detected, and it is very dark (illuminance < 5), and the living room temperature is exactly 25°C, it turns the Coffee device ON after 1 second. It also sets a timeout of 2 minutes for that delayed command (if it can’t be applied in time, it is dropped).
+
+##### How it works
+
+- **init()** - sets one-time triggers for motion and for “temperature == 25”.
+- **when()** - requires all 3 conditions to be true at once.
+- **doBlock()** - uses device.off = false (so effectively ON) with delay/timeout.
+
+#### Time condition
+
+![Script page add time condition](Images/script-page-add-time-condition.png)
+
+A Time condition is a built-in check that becomes true only when the current date/time matches the rule you set (time, date, weekdays, etc.). Possible time conditions are:
+
+| Time condition                | Definition                                                                                                                                   |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Check DateTime (dateTime)     | Returns true when the current moment matches a date/time rule (can be a time window, weekdays, and can support advanced scheduling concepts) |
+| Check Schedule (time, days)   | Returns true when the current time matches the given HH:MM and today is in the selected days list (e.g., weekdays)                           |
+| Check SolarCondition (params) | Returns true when a configured solar/PV condition is met (used for PV surplus/self-consumption automations)                                  |
+| Check Timer (minutes)         | Returns true after the specified minutes have elapsed (useful for delays/cooldowns)                                                          |
+
+```js
+function when() {
+  return sceneUtils.checkDateTime(dateTime);
+}
+```
+
+`Action`
+
+Creates an automation action that runs when a condition is met.
 
 Has 3 condition types
 
@@ -468,7 +537,9 @@ Has 3 condition types
 
 Actions are added to the `doBlock()` function.
 
-Device actions set values to parameters:
+![Script page add device action](Images/script-add-device-action.png)
+
+Device actions set values to variables:
 
 ```js
 fridge.on = {
@@ -478,7 +549,7 @@ fridge.on = {
 };
 ```
 
-Only relays have timeout
+> 💡 Only relays have timeout
 
 While scene actions and notification actions call functions with 1 or more parameters passed to the function:
 
@@ -490,14 +561,18 @@ myTestScene.runDo();
 
 Notification action:
 
+![Script page add notification action](Images/script-page-add-notification-action.png)
+
 ```js
 sceneUtils.logActivity(message);
 ```
 
-### Active time
+`Active time`
+
+Sets a _time window_ when an action is allowed to run. Outside the window, the action wont't execute.
 
 You set an interval in which an action can be performed.
-First select a day(s) of the week using a checkbox.
+First, select a day(s) of the week using a checkbox.
 
 > ⚠️ At least 1 day must be selected.
 
@@ -509,7 +584,9 @@ Active time is initialized in the `init()` function.
 
 > ⚠️ If you do not specify a time interval, the default one is used, which is (00:00 - 23:59), (Monday - Sunday).
 
-### Global variable
+`Global variable`
+
+Creates a named value which is used to _store state_ or _reuse value_
 
 Global variables are persistent values that the script can save and reuse (even after reboot). These variables can have 1 of the 2 types:
 
@@ -537,7 +614,9 @@ Variables with type _Set_ can be used in:
 
 When a variable is first defined, by default it is initialized in the _init_ block
 
-### Solar condition
+`Solar condition`
+
+Adds a condition that can be used to decide when an action should run. Example - only when there is solar surplus / production is high (run boiler/heater only on surplus)
 
 This is a sun event-based trigger using your location.
 
