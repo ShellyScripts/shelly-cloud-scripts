@@ -555,6 +555,8 @@ While scene actions and notification actions call functions with 1 or more param
 
 Scene action:
 
+![Script page add scene action](Images/script-page-add-scene-action.png)
+
 ```js
 myTestScene.runDo();
 ```
