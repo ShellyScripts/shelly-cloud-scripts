@@ -8,9 +8,9 @@ This documentation is here to guide you through the main parts of the Shelly Con
 
 We will start by looking at the different ways scenes can be created, giving you a clear picture of the templates and deviced that are used.
 
-Then we will walk you through the scripts — how they’re structured, what they do, and how you can create your own.
+Then we will walk you through the scripts — how they are structured, what they do, and how you can create your own.
 
-You will also find an overview of the devices used in the system and how each one fits into the bigger workflow. To make your work easier, we’ve included the templates that support the project and help keep everything consistent.
+You will also find an overview of the devices used in the system and how each one fits into the bigger workflow. To make your work easier, we have included the templates that support the project and help keep everything consistent.
 
 Throughout the documentation, you will see screenshots that show how the features look in action, along with code examples that demonstrate how to use them in practice. The goal is to make everything as understandable as possible, so you can quickly get comfortable and start building your own scripts.
 
@@ -60,7 +60,7 @@ Scripts have more advanced rules than Scenes:
 - `when()` - checks if the rule is true (returns true/false)
 - `doBlock()` - executes actions (turn on/off, set level)
 
-# Create Scene
+# Create a Scene
 
 The scene represents some action that the user sets.
 Scenes are used for home automation. We can create a scene in 3 ways:
@@ -75,7 +75,7 @@ Scenes are used for home automation. We can create a scene in 3 ways:
 
 ![Open template scene modal](Images/open-template-scene-modal.png)
 
-First, you choose a template and the which sets the name of the scene.
+First, you choose a template which sets the name of the scene.
 
 ![Add template scene modal](Images/add-template-scene.png)
 
@@ -232,6 +232,22 @@ Details:
 - `Scene name`
 - `Select picture` - from your device or a default picture
 
+#### Converting to a script
+
+Scenes created through the UI can be converted to a script to add more complex logic (variables, loops, additional conditions).
+
+> ✏️ Only scenes created via the UI can be converted, the rest (via a template or empty script) are directly converted to a script.
+
+First, you select the scene you want to convert. Second, on the right menu you press this button _<>_. A button for converting appears.
+
+![Convert a scene to a script](Images/convert-scene-to-script-button.png)
+
+When you press it an alert for confirmation is displayed at the top of the screen.
+
+![Confirm scene conversion](Images/confirm-scene-conversion.png)
+
+> ⚠️ Cannot be converted back to a scene
+
 # Script Structure
 
 ## What is a script
@@ -272,7 +288,7 @@ _doBlock()_ triggers a defined action when the condition(s) is met.
 
 ### Parameters and variables
 
-You can have `params` block. This is where the scene/script stores user-editable settings in one place.
+You can have `params` block. This is where the scene/script stores user-editable settings in one place. You can change the values ​​of the parameters, both in the script editor and in the UI.
 
 ```js
 const params = {
@@ -292,53 +308,6 @@ Why they matter:
 - `State` - keep _memory_ (last temp, armed status, last run time)
 - `Flexibility` - change one variable and the whole logic updates.
 
-## Creating a Script
-
-You can create a script in 3 different ways.
-For the first 2 ways - "Create with your own name" and "Use a template" you press the _JS button_ is the navigation menu.
-
-![Open template scene modal](Images/open-template-scene-modal.png)
-
-1. `Create with your own name`
-
-In the modal you enter a name for the script.
-
-![Create your own script modal](Images/create-own-script-modal.png)
-
-You start a blank script where you write/paste your code. Best for custom logic and advanced automations.
-
-![Create your own script](Images/create-own-script.png)
-
-2. `Use a template`
-
-In the modal you pick a ready-made example.
-
-![Create a script from a template](Images/create-script-from-template.png)
-
-After you picked a template, you need to choose a room and devices to use.
-
-![Description for the script template](Images/create-script-from-template-description.png)
-
-Then you choose a time interval where the script is active
-
-![Time interval for script template](Images/time-interval.png)
-
-Then your example is ready and you can adjust the values or keep it as it is. This is the fastest way to get a working baseline.
-
-3. `Convert a Scene to a script`
-
-The app generates a script from an existing scene, so you can extend it with more complex logic (variables, loops, extra conditions).
-
-First, you select the scene you want to convert. Second, on the right menu you press this button _<>_. A button for converting appears.
-
-![Convert a scene to a script](Images/convert-scene-to-script-button.png)
-
-When you press it an alert for confirmation is displayed at the top of the screen.
-
-![Confirm scene conversion](Images/confirm-scene-conversion.png)
-
-> ⚠️ Cannot be converted back to a scene
-
 # Script Templates
 
 We use templates to create a script because they give a working starting point
@@ -349,11 +318,6 @@ Main benefits:
 - `Fewer mistakes` - structure, events, and timers are already correct.
 - `Best practices included` - common patterns (overheat protection, delays, retries).
 - `Easy to customize` - you usually only change a few values (device ID, temperature/power limits, timeouts).
-
-When you press the _JS_ button in the _All Scenes_ screen a modal pops up.
-
-![Open templates modal](Images/open-template-scene-modal.png)
-![Templates modal](Images/add-template-scene.png)
 
 ### Templates
 
@@ -479,11 +443,11 @@ Checks a specific device parameter and triggers an action only if it matches a r
 
 Has 3 condition types
 
-| Action type  | Contains                                                                                          |
-| ------------ | ------------------------------------------------------------------------------------------------- |
-| Device       | You choose a device and actions to apply to it (on, off)                                          |
-| Notification | Could be activity log or alexa notification                                                       |
-| Scene        | You choose a scene and apply scene actions - disable, enable, isFulfilled, runDo, toggle, trigger |
+| Action type  | Contains                                                                             |
+| ------------ | ------------------------------------------------------------------------------------ |
+| Device       | You choose a device and actions to apply to it (on, off)                             |
+| Notification | Could be activity log or alexa notification                                          |
+| Scene        | You choose a scene and apply scene actions - disable, enable, runDo, toggle, trigger |
 
 Actions are added to the `doBlock()` function.
 
@@ -522,9 +486,11 @@ First select a day(s) of the week using a checkbox.
 
 Then a start and end time interval is selected.
 
-> ⚠️ The interval must be at least 1 minute
+> ⚠️ The interval must be at least 1 minute.
 
-Active time is initialized in the `init()` function
+Active time is initialized in the `init()` function.
+
+> ⚠️ If you do not specify a time interval, the default one is used, which is (00:00 - 23:59), (Monday - Sunday).
 
 ### Global variable
 
