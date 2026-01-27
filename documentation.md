@@ -69,8 +69,6 @@ Scenes are used for home automation. We can create a scene in 3 ways:
 - `Custom Script Scene` - using your own scene name and logic
 - `Manual Scene` - using the UI
 
-## Creating
-
 ### Template Scene
 
 ![Open template scene modal](Images/open-template-scene-modal.png)
