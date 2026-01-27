@@ -14,7 +14,7 @@ You will also find an overview of the devices used in the system and how each on
 
 Throughout the documentation, you will see screenshots that show how the features look in action, along with code examples that demonstrate how to use them in practice. The goal is to make everything as understandable as possible, so you can quickly get comfortable and start building your own scripts.
 
-## Short description of the main components
+## Main components
 
 ### Scene
 
@@ -122,8 +122,8 @@ const params = {
   minTemp: 22,
 };
 
-var ac = deviceFactory.getDevice("use_id_here"); // Air conditioner
-var tempSensor = deviceFactory.getDevice("use_id_here"); //Livingroom Temperature
+var ac = deviceFactory.getDevice("x"); // Air conditioner
+var tempSensor = deviceFactory.getDevice("y"); //Livingroom Temperature
 
 function init() {
   sceneUtils.setActiveTime({
@@ -269,13 +269,16 @@ The program contains 3 functions:
 
 `init()`
 
-This is the script’s startup function.
-When the script is started, _init()_ is called first to:
+This is the script’s initialization/startup block. It runs once when the script is started or when you added new things to the code. Its purpose is to prepare the automation before any logic is evaluated.
 
-- Read your parameters/constants
-- Set initial state/variables
-- Register event handlers (button/input, power change, etc.)
-- Start timers/intervals (periodic checks)
+In _init()_ you typically:
+
+- Define/load parameters (thresholds, IDs, limits) and validate them;
+- Set initial state variables (flags, counters);
+- Register triggers/event listeners (motion, input change, power/temperature threshold, repeated triggers);
+- Set active time windows and scheduling behavior;
+- Start timers/intervals for periodic checks or cooldowns;
+- Do initial reads/sync (fetch current device states so the script starts consistently);
 
 `when()`
 
@@ -285,6 +288,64 @@ Returns _true_ when the parameters meet a given condition/event.
 
 Runs if the _when()_ block returned _true_.
 _doBlock()_ triggers a defined action when the condition(s) is met.
+
+### Relationship between init() and when()
+
+**init()** sets the script up (registers triggers, active time, timers). Those triggers decide when the script should re-evaluate. When an event happens, the script evaluates **when()**. If **when()** returns _true_, then **doBlock()** runs and performs the actual actions (turn on/off, set values, delayed actions, URL actions, etc.).
+
+### Difference between init() and when()
+
+**init()**: one-time initialization at script start/change. You configure “what to listen for” and prepare variables/state.
+**when()**: the rule/condition check. It runs whenever the script is triggered and returns true/false (“should I act now?”).
+
+### Script flow summary (init -> when -> doBlock)
+
+1. **init()** (runs once at start/restart)
+
+You “set the rules”: define parameters/variables, set Active time, and register triggers (motion, input change, temperature threshold, schedule, etc.).
+
+2. **when()** (runs on each trigger)
+
+The script checks your logic and returns true/false: “Are the conditions met right now?”.
+
+3. **doBlock()** (runs only if _when()_ is true)
+
+The script performs the actions: switch a relay, dim lights, start/stop AC, run a delayed command.
+
+### Detailed description of scene triggering
+
+Scenes are _event-driven_ — they execute when a trigger event happens, typically a state change (e.g., motion -> detected, door -> open/closed, relay -> on/off, temperature crosses a threshold).
+
+#### How to prevent repetitions?
+
+- The script does not loop and run the Scene constantly just because the condition remains true.
+- If your conditions are true but nothing changes (no new event), the Scene will not trigger again.
+
+#### Example
+
+You have a trigger for a motion detection. The trigger detects a motion and the Scene is executed. While the motion stays detected it will not re-trigger repeatedly unless motion changes again
+
+> 💡 If you want a Scene to run continuously, use a repeated trigger style automation.
+
+#### Common errors in the scripts
+
+- **Syntax/Parse errors** - missing brackets, commas, quotes -> script won’t start.
+- **Runtime errors** - code starts, then crashes (calling a function on undefined).
+- **Device/ID errors** - wrong device ID in deviceFactory.getDevice(...) -> device object missing.
+- **Logic errors** - script runs but behaves wrong (thresholds, comparisons, OR/AND).
+- **Timer/event issues** - too frequent triggers, loops, duplicated handlers.
+
+When an error occurs, the UI displays a pop-up window with the error.
+
+![Script page error window](Images/script-page-error-window.png)
+
+#### How to prevent script errors
+
+- **Validate IDs** - double-check each getDevice() ID exists and is online.
+- **Guard against undefined** - before using properties, check the object/value exists.
+- **Keep logic simple** - add clear min/max thresholds and avoid rapid toggling (use delays).
+- **Do not use too many events** - use reasonable intervals; avoid infinite loops in triggers.
+- **Test step-by-step** - start with logs, then add features gradually.
 
 ### Parameters and variables
 
@@ -468,9 +529,9 @@ Checks a specific device parameter and triggers an action only if it matches a r
 ##### Example with device condition
 
 ```js
-var livingroomTemperature = deviceFactory.getDevice("XB137192906467085"); // Livingroom Temperature
-var motionSensor = deviceFactory.getDevice("XB269052614682956"); // Motion Sensor
-var device = deviceFactory.getDevice("e4b323384f6c"); // Coffee
+var livingroomTemperature = deviceFactory.getDevice("x"); // Livingroom Temperature
+var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
+var device = deviceFactory.getDevice("z"); // Coffee
 
 function init() {
   motionSensor.setTriggerOnce("motion");
@@ -630,6 +691,48 @@ This is a sun event-based trigger using your location.
 
 This event is added to the _init_ block with its parameters
 
+# Trigger types
+
+#### setTriggerOnce
+
+- **How it works** - fires one time when the WHEN becomes true; optional “condition valid for X min” delays firing.
+
+- Reset: must go false and become true again.
+
+- Best for: door open → notify once.
+
+setTriggerOnAnyChange
+
+- How it works: fires whenever the watched value changes and still matches the rule.
+
+- Reset: none; each qualifying change can trigger.
+
+- Best for: temperature/power monitoring.
+
+setRepeatedTrigger
+
+- How it works: re-checks the WHEN every minute and triggers again while true.
+
+- Reset: stops when condition becomes false.
+
+- Best for: reminders/escalation while a problem persists.
+
+setTriggerWithHoldOff
+
+- How it works: triggers like normal, but suppresses repeats for a minimum seconds (“Repeat when” / hold-off).
+
+- Reset: after hold-off time passes.
+
+- Best for: prevent spam/rapid toggling.
+
+setCondition
+
+- How it works: defines the boolean rule (e.g., temp > 25) used by the trigger type.
+
+- Reset: depends on trigger type.
+
+- Best for: building clear IF logic for triggers.
+
 # Examples
 
 Here are some examples of scenes created using templates. Templates are easy to use and they give a working starting point.
@@ -781,7 +884,7 @@ function doBlock() {
 
 ### Summary
 
-The script is active between 18:00 and 06:00 (720 min), every day. If motion is detected and illuminance < 50 → turns the light ON. When the sensor reports noMotion → turns the light OFF.
+The script is active between 18:00 and 06:00 (720 min), every day. If motion is detected and illuminance < 50 -> turns the light ON. When the sensor reports noMotion -> turns the light OFF.
 
 ### How it works
 
@@ -805,8 +908,8 @@ const params = {
   minTemp: 22,
 };
 
-var ac = deviceFactory.getDevice("use_id_here"); // Air conditioner
-var tempSensor = deviceFactory.getDevice("use_id_here"); //Livingroom Temperature
+var ac = deviceFactory.getDevice("x"); // Air conditioner
+var tempSensor = deviceFactory.getDevice("y"); //Livingroom Temperature
 
 function init() {
   sceneUtils.setActiveTime({
@@ -838,8 +941,8 @@ function doBlock() {
 
 Works from 00:00 to 23:59, all days.
 
-- If room temperature < 22°C → sets AC ON.
-- If room temperature > 25°C → sets AC OFF.
+- If room temperature < 22°C -> sets AC ON.
+- If room temperature > 25°C -> sets AC OFF.
 
 ### How it works
 
