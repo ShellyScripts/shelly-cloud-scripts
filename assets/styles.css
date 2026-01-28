@@ -74,11 +74,16 @@ a:hover{ text-decoration: underline; }
   gap: 12px;
   min-width: 0;
 }
-.logo{
-  width: 34px; height: 34px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  box-shadow: var(--shadow);
+.logo {
+  width: 110px;
+  height: 30px;
+  border-radius: 0;
+
+  background-image: url("../logo.png");
+  background-size: contain;
+  background-position: left center;
+  background-repeat: no-repeat;
+
   flex: 0 0 auto;
 }
 .brand-text{ min-width:0; }
