@@ -68,6 +68,7 @@ Scenes are used for home automation. We can create a scene in 3 ways:
 - `Template Script Scene` - using a template
 - `Custom Script Scene` - using your own scene name and logic
 - `Manual Scene` - using the UI
+- `Manual Scene with AI` - using the AI assistant
 
 ### Template Scene
 
@@ -149,6 +150,14 @@ function doBlock() {
 }
 ```
 
+Scene
+
+- Trigger: time/schedule, sunrise/sunset, device state change (motion, door, power, temp).
+
+- Conditions: time window (Active time), weekdays, thresholds, device state.
+
+- Actions: turn ON/OFF, toggle, set dim level, run scene, URL/webhook (HTTP/HTTPS).
+
 #### Functions
 
 `init()` - Initialization of the scene. Happens once.
@@ -173,9 +182,14 @@ After you press the _Add_ button you are taken to the script editor page. The fu
 
 ![Open scene modal](Images/open-scene-modal.png)
 
-We start with adding a condition (rule that must be true to run an action)
+We start with adding a condition (rule that must be true to run an action).
+A Scene condition is the rule in the **when** part of a scene that decides if/when the scene should run
+It’s usually built from one or more checks, such as:
 
-There are several conditions between which the user can choose:
+- _Device-based_ - a device state/value (relay ON/OFF, temperature, humidity, motion, door open, power, etc.)
+- _Time-based_ - specific time, weekdays, or time window
+- _Solar_ - sunrise/sunset (based on location)
+  There are several conditions between which the user can choose:
 
 ![Scene add condition](Images/scene-add-condition.png){ width=50% }
 
@@ -242,7 +256,50 @@ When you press it an alert for confirmation is displayed at the top of the scree
 
 ![Confirm scene conversion](Images/confirm-scene-conversion.png)
 
-> ⚠️ Cannot be converted back to a scene
+> ⚠️ Cannot be converted back to a regular scene
+
+### Manual with AI
+
+![Open Scene assistant](Images/open-scene-ai-assistant.png)
+
+When you press the _AI_ button a chat opens.
+
+![Scene assistant](Images/scene-assistant.png)
+
+The Scene Assistant helps you build a scene by turning your idea into the same 3 blocks:
+
+- WHEN (conditions)
+- DO (actions)
+- You can make edits at any time
+
+#### How it works
+
+You have 3 options:
+
+- Create a new scene
+- Edit an existing scene
+- Direct command
+
+You describe the automation (When motion is detected, turn on hallway light for 2 min). It suggests the needed conditions (time/device/sensor state) and actions (turn on/off, set level, run sequence).
+
+For a faster work use the suggestions from the assistant. It gives you clear descriptions and asks you if you want to modify something.
+
+![Scene is ready](Images/scene-is-ready.png)
+
+Finally, it gives you the completed scene parts. In this case are
+
+- Room;
+- Name;
+- Active time;
+
+You can confirm or modify the generated automation.
+
+When you confirm a modal is showed that indicates that the scene is loading.
+![Scene is created](Images/scene-is-created.png)
+
+After than, the scene appears in your scenes collection and it looks and behaves like the others.
+
+![Scene AI parameters](Images/scene-ai-parameters.png)
 
 # Script Structure
 
@@ -252,7 +309,7 @@ The script represents a _JavaScript_ program that runs on your Shelly environmen
 
 With scripts you can do things like:
 
-- React to events (button press, power change, sensor value)
+- React to events (power change, sensor value)
 - Make logic like if/else, timers
 
 The program contains 3 functions:
@@ -458,7 +515,7 @@ You can add one of the following entries:
 
 ![Script page add device](Images/script-page-add-device.png){ width=50% }
 
-First, select a room where you want the device to be and then select the device. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
+You can filter your devices by room. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
 
 ```js
 var device = deviceFactory.getDevice("x"); // Coffee
@@ -695,6 +752,8 @@ When a variable is first defined, by default it is initialized in the _init_ blo
 Adds a condition that can be used to decide when an action should run. Example - only when there is solar surplus / production is high (run boiler/heater only on surplus)
 
 This is a sun event-based trigger using your location.
+
+> ⚠️ Solar condition is a premium feature
 
 #### Fields
 
