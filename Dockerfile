@@ -56,6 +56,7 @@ COPY --from=builder /app/site/ /usr/local/apache2/htdocs/
 
 COPY --from=builder /app/Images /usr/local/apache2/htdocs/Images
 COPY --from=builder /app/assets /usr/local/apache2/htdocs/assets
+COPY --from=builder /app/logo.png /usr/local/apache2/htdocs/logo.png
 
 RUN sed -i 's/^#LoadModule rewrite_module/LoadModule rewrite_module/' /usr/local/apache2/conf/httpd.conf \
  && printf "\nInclude conf/extra/docs-rewrite.conf\n" >> /usr/local/apache2/conf/httpd.conf
