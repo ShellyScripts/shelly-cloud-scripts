@@ -90,7 +90,7 @@ Every template has a short description about the processes it executes.
 
 Scene parts:
 
-![Template scene parts](Images/template-scene-parts.png) { width=50% }
+![Template scene parts](Images/template-scene-parts.png){ width=50% }
 
 | Part       | Description                                                         |
 | ---------- | ------------------------------------------------------------------- |
@@ -100,7 +100,7 @@ Scene parts:
 
 Scenes are allowed to be executed in specific intervals:
 
-![Time interval](Images/time-interval.png) { width=50% }
+![Time interval](Images/time-interval.png){ width=50% }
 
 - `Day(s) of the week` (Monday - Sunday)
 - `Time interval`
@@ -163,11 +163,11 @@ function doBlock() {
 
 In the text input you write a name for the scene.
 
-![Custom scene modal](Images/custom-scene-modal.png) { width=50% }
+![Custom scene modal](Images/custom-scene-modal.png){ width=50% }
 
 After you press the _Add_ button you are taken to the script editor page. The functions are empty and you have to implement your own logic.
 
-![Custom scene script editor](Images/custom-scene-script-editor.png) { width=50% }
+![Custom scene script editor](Images/custom-scene-script-editor.png){ width=50% }
 
 ### Manual Scene
 
@@ -177,7 +177,7 @@ We start with adding a condition (rule that must be true to run an action)
 
 There are several conditions between which the user can choose:
 
-![Scene add condition](Images/scene-add-condition.png) { width=50% }
+![Scene add condition](Images/scene-add-condition.png){ width=50% }
 
 | Condition              | Description                                                                                                            |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -189,11 +189,11 @@ There are several conditions between which the user can choose:
 
 We can add conditions and combine them with _AND_/_OR_.
 
-![Scene conditions](Images/scene-conditions.png) { width=50% }
+![Scene conditions](Images/scene-conditions.png){ width=50% }
 
 Then we add actions:
 
-![Scene actions](Images/scene-actions.png) { width=50% }
+![Scene actions](Images/scene-actions.png){ width=50% }
 
 | Action | Description                                                |
 | ------ | ---------------------------------------------------------- |
@@ -223,7 +223,7 @@ Select a room (“folder” that groups devices by their physical location)
 
 Details:
 
-![Scene details](Images/scene-details.png) { width=50% }
+![Scene details](Images/scene-details.png){ width=50% }
 
 - `Scene name`
 - `Select picture` - from your device or a default picture
@@ -236,7 +236,7 @@ Scenes created through the UI can be converted to a script to add more complex l
 
 First, you select the scene you want to convert. Second, on the right menu you press this button _<>_. A button for converting appears.
 
-![Convert a scene to a script](Images/convert-scene-to-script-button.png) { width=50% }
+![Convert a scene to a script](Images/convert-scene-to-script-button.png){ width=50% }
 
 When you press it an alert for confirmation is displayed at the top of the screen.
 
@@ -347,7 +347,7 @@ When an error occurs, the UI displays a pop-up window with the error.
 
 You can have `params` block. This is where the scene/script stores user-editable settings in one place. You can change the values ​​of the parameters, both in the script editor and in the UI.
 
-![Template scene - change parameters in UI](Images/template-scene-parameters.png) { width=50% }
+![Template scene - change parameters in UI](Images/template-scene-parameters.png){ width=50% }
 
 When you create a **Template Scene** from the UI, the app generates a params object in the script editor:
 
@@ -443,7 +443,7 @@ rises above the ideal range.
 
 On this page you have 2 buttons:
 
-![Script page buttons](Images/script-page-buttons.png) { width=50% }
+![Script page buttons](Images/script-page-buttons.png){ width=50% }
 
 - `Add` - creates a new script entry on the device, so you can name it and start editing/importing code
 - `Save` - saves the current script (or any edits you made) so it’s stored on the device/app
@@ -456,7 +456,7 @@ You can add one of the following entries:
 
 ### Device
 
-![Script page add device](Images/script-page-add-device.png) { width=50% }
+![Script page add device](Images/script-page-add-device.png){ width=50% }
 
 First, select a room where you want the device to be and then select the device. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
 
@@ -466,7 +466,7 @@ var device = deviceFactory.getDevice("x"); // Coffee
 
 ### Nested scene
 
-![Script page add nested scene](Images/script-page-add-nested-scene.png) { width=50% }
+![Script page add nested scene](Images/script-page-add-nested-scene.png){ width=50% }
 
 This allows you to use scenes in the code. A variable for the scene is created.
 
@@ -476,7 +476,7 @@ var doorSensorLightActivation = sceneFactory.getScene("x");
 
 ### Alarm
 
-![Script page add alarm](Images/script-page-add-alarm.png) { width=50% }
+![Script page add alarm](Images/script-page-add-alarm.png){ width=50% }
 
 Allows creating an alarm variable. To use an alarm, you must have created it.
 
@@ -486,7 +486,7 @@ var alarm = sceneFactory.getAlarm("x");
 
 ### Group
 
-![Script page add group](Images/script-page-add-group.png) { width=50% }
+![Script page add group](Images/script-page-add-group.png){ width=50% }
 
 Adds a group (multiple devices combined together) variable.
 Groups let you control multiple devices as one unit (all relays in “Living room lights”). In scripts, you create a group variable by referencing its _Group ID_:
@@ -505,7 +505,7 @@ var relays = deviceFactory.getGroup(1);
 
 The condition type accepts two values ​​- _device_ or _time_
 
-![Script page add device condition](Images/script-page-add-device-condition.png) { width=50% }
+![Script page add device condition](Images/script-page-add-device-condition.png){ width=50% }
 
 #### Device condition
 
@@ -580,7 +580,7 @@ When motion is detected, and it is very dark (illuminance < 5), and the living r
 
 #### Time condition
 
-![Script page add time condition](Images/script-page-add-time-condition.png) { width=50% }
+![Script page add time condition](Images/script-page-add-time-condition.png){ width=50% }
 
 A Time condition is a built-in check that becomes true only when the current date/time matches the rule you set (time, date, weekdays, etc.). Possible time conditions are:
 
@@ -611,7 +611,7 @@ Has 3 condition types
 
 Actions are added to the `doBlock()` function.
 
-![Script page add device action](Images/script-add-device-action.png) { width=50% }
+![Script page add device action](Images/script-add-device-action.png){ width=50% }
 
 Device actions set values to variables:
 
@@ -629,7 +629,7 @@ While scene actions and notification actions call functions with 1 or more param
 
 Scene action:
 
-![Script page add scene action](Images/script-page-add-scene-action.png) { width=50% }
+![Script page add scene action](Images/script-page-add-scene-action.png){ width=50% }
 
 ```js
 myTestScene.runDo();
@@ -637,7 +637,7 @@ myTestScene.runDo();
 
 Notification action:
 
-![Script page add notification action](Images/script-page-add-notification-action.png) { width=50% }
+![Script page add notification action](Images/script-page-add-notification-action.png){ width=50% }
 
 ```js
 sceneUtils.logActivity(message);
