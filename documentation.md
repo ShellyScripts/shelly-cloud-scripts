@@ -347,6 +347,10 @@ When an error occurs, the UI displays a pop-up window with the error.
 
 You can have `params` block. This is where the scene/script stores user-editable settings in one place. You can change the values ​​of the parameters, both in the script editor and in the UI.
 
+![Template scene - change parameters in UI](Images/template-scene-parameters.png) { width=50% }
+
+When you create a **Template Scene** from the UI, the app generates a params object in the script editor:
+
 ```js
 const params = {
   maxTemp: 25,
@@ -354,11 +358,17 @@ const params = {
 };
 ```
 
+- **minTemp** and **maxTemp** are just named settings (labels) created by the template.
+- You can reuse these same names anywhere in the script as params.minTemp and params.maxTemp instead of hard-coding numbers.
+
+#### Why it helps
+
+Change the value once in params, and the whole script updates automatically.
 The script then reads these values in `when()` and `doBlock()`.
 
 `Variables` are used to store and reuse values.
 
-Why they matter:
+#### Why they matter:
 
 - `Readability` - meaningful names make code easier to understand
 - `Reuse` - avoid repeating the same value/device ID many times
@@ -478,11 +488,18 @@ var alarm = sceneFactory.getAlarm("x");
 
 ![Script page add group](Images/script-page-add-group.png) { width=50% }
 
-Adds a group (multiple devices combined together) variable. The difference between the group variable and the other variables is that the _group id_ is an integer, while the others are a _string_.
+Adds a group (multiple devices combined together) variable.
+Groups let you control multiple devices as one unit (all relays in “Living room lights”). In scripts, you create a group variable by referencing its _Group ID_:
 
 ```js
 var relays = deviceFactory.getGroup(1);
 ```
+
+#### Key points
+
+- The group ID is an integer (1,2,3,...), unlike device IDs which are usually strings.
+- A group contains devices of the same type (switches/relays), so one command (ON/OFF) applies consistently to all members.
+- Use groups to avoid repeating the same action across many devices and keep scripts simpler.
 
 ### Condition
 
