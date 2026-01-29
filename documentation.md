@@ -32,11 +32,12 @@ To create a scene you have to use the buttons in the menu
 
 With the _JS_ button you create a **Template** and a **Custom** scene. With the _+_ button you create a **Manual** scene.
 
-You can create a scene in 3 ways:
+You can create a scene in 4 ways:
 
 - `Template` - you can use a template with predefined functions
 - `Custom` - start with a blank editor and implement the functions
 - `Manual` - use the UI to create a scene with actions
+- `Manual Scene with AI` - use the AI assistant
 
 ### Script
 
@@ -63,12 +64,7 @@ Scripts have more advanced rules than Scenes:
 # Create a Scene
 
 The scene represents some action that the user sets.
-Scenes are used for home automation. We can create a scene in 3 ways:
-
-- `Template Script Scene` - using a template
-- `Custom Script Scene` - using your own scene name and logic
-- `Manual Scene` - using the UI
-- `Manual Scene with AI` - using the AI assistant
+Scenes are used for home automation. Here are the 4 ways to create a scene:
 
 ### Template Scene
 
