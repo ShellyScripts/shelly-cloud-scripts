@@ -37,7 +37,7 @@ You can create a scene in 4 ways:
 - `Template` - you can use a template with predefined functions
 - `Custom` - start with a blank editor and implement the functions
 - `Manual` - use the UI to create a scene with actions
-- `Manual Scene with AI` - use the AI assistant
+- `Manual Scene with AI` - use the AI assistant to gain a descriptive understanding of the use of scenes
 
 ### Script
 
@@ -148,11 +148,9 @@ function doBlock() {
 
 Scene
 
-- Trigger: time/schedule, sunrise/sunset, device state change (motion, door, power, temp).
-
-- Conditions: time window (Active time), weekdays, thresholds, device state.
-
-- Actions: turn ON/OFF, toggle, set dim level, run scene, URL/webhook (HTTP/HTTPS).
+- **Trigger** - time/schedule, sunrise/sunset, device state change (motion, door, power, temp).
+- **Conditions** - time window (Active time), weekdays, thresholds, device state.
+- **Actions** - turn ON/OFF, toggle, set dim level, run scene.
 
 #### Functions
 
@@ -229,7 +227,7 @@ More options:
 - `Enable scene` - if a scene is disabled it can be enabled only manually
 - `Execute the scene on save or edit` - used for testing
 
-Select a room (“folder” that groups devices by their physical location)
+Select a room (folder that groups devices by their physical location)
 
 Details:
 
@@ -272,9 +270,33 @@ The Scene Assistant helps you build a scene by turning your idea into the same 3
 
 You have 3 options:
 
-- Create a new scene
-- Edit an existing scene
-- Direct command
+- `Create a new scene` - the AI helps you create a fully working scene while giving you detailed explanations of each step of the creation process.
+- `Edit an existing scene` - you provide the name of the scene you want to edit, and the AI will help you with that.
+- `Direct command`
+
+#### Create a new scene
+
+#### Edit an existing scene
+
+![Edit scene with AI](Images/edit-scene-ai-1.png)
+
+After providing the scene name, the chatbot infers what the scene is used for.
+
+**Example scene** - Weekday TV and AC Schedule
+**Summary**
+
+When
+
+- Every weekday at 6:00 am (activates scene) OR Every weekday at 3:30 pm (activates scene)
+
+Do
+
+- Turn TV on
+- Turn Air conditioner on
+
+Then the AI asks you what you want to change in the scene.
+
+![Edit scene with AI](Images/edit-scene-ai-2.png)
 
 You describe the automation (When motion is detected, turn on hallway light for 2 min). It suggests the needed conditions (time/device/sensor state) and actions (turn on/off, set level, run sequence).
 
