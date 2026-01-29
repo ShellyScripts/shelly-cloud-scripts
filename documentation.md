@@ -258,7 +258,7 @@ When you press it an alert for confirmation is displayed at the top of the scree
 
 When you press the _AI_ button a chat opens.
 
-![Scene assistant](Images/scene-assistant.png)
+![Scene assistant](Images/scene-assistant.png){ width:50% }
 
 The Scene Assistant helps you build a scene by turning your idea into the same 3 blocks:
 
@@ -276,9 +276,30 @@ You have 3 options:
 
 #### Create a new scene
 
+You describe the automation (When motion is detected, turn on hallway light for 2 min). It suggests the needed conditions (time/device/sensor state) and actions (turn on/off, set level, run sequence).
+
+For a faster work use the suggestions from the assistant. It gives you clear descriptions and asks you if you want to modify something.
+
+![Scene is ready](Images/scene-is-ready.png){ width: 50% }
+
+Finally, it gives you the completed scene parts. In this case are
+
+- Room;
+- Name;
+- Active time;
+
+You can confirm or modify the generated automation.
+
+When you confirm a modal is showed that indicates that the scene is loading.
+![Scene is created](Images/scene-is-created.png)
+
+After than, the scene appears in your scenes collection and it looks and behaves like the others.
+
+![Scene AI parameters](Images/scene-ai-parameters.png){ width: 50% }
+
 #### Edit an existing scene
 
-![Edit scene with AI](Images/edit-scene-ai-1.png)
+![Edit scene with AI](Images/edit-scene-ai-1.png){ width: 50% }
 
 After providing the scene name, the chatbot infers what the scene is used for.
 
@@ -296,28 +317,32 @@ Do
 
 Then the AI asks you what you want to change in the scene.
 
-![Edit scene with AI](Images/edit-scene-ai-2.png)
+![Edit scene with AI](Images/edit-scene-ai-2.png){ width: 50% }
+![Edit scene with AI](Images/edit-scene-ai-3.png){ width: 50% }
+![Edit scene with AI](Images/edit-scene-ai-4.png){ width: 50% }
 
-You describe the automation (When motion is detected, turn on hallway light for 2 min). It suggests the needed conditions (time/device/sensor state) and actions (turn on/off, set level, run sequence).
+After you have made your edits, he summarizes the action in the scene and asks you if you are happy with the change.
 
-For a faster work use the suggestions from the assistant. It gives you clear descriptions and asks you if you want to modify something.
+The difference in the scene is that instead of activating at 6:00 am, it happens at 7:00 am. In addition, his TV was set to stay on for 5 minutes.
 
-![Scene is ready](Images/scene-is-ready.png)
+![Edit scene with AI](Images/edit-scene-ai-5.png){ width: 50% }
 
-Finally, it gives you the completed scene parts. In this case are
+AI asks you if you want to change the given scene settings or keep them as they are.
+When you press _Confirm_, the changes are applied and the scene behaves differently from its initial state.
+If you press _Modify_, you tell the AI what you would like to change. After you have made your changes, you will be asked again if you want to save them or continue editing.
 
-- Room;
-- Name;
-- Active time;
+#### Direct command
 
-You can confirm or modify the generated automation.
+A Direct command lets you control a device immediately from the chat, without creating or editing a Scene. It is meant for quick, one-time actions. You select a device (or group), pick the action and confirm.
 
-When you confirm a modal is showed that indicates that the scene is loading.
-![Scene is created](Images/scene-is-created.png)
+Typical actions
 
-After than, the scene appears in your scenes collection and it looks and behaves like the others.
+- On / Off, Toggle
+- Set level (dimmers / RGB lights)
 
-![Scene AI parameters](Images/scene-ai-parameters.png)
+> ⚠️ To be controlled, the device must be online.
+> ⭐ Key difference vs Scene: no trigger/conditions; it runs now.
+> ✏️ When you tap **New Chat**, the current chat is cleared and a blank screen for a new chat is displayed.
 
 # Script Structure
 
