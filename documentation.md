@@ -1091,3 +1091,44 @@ Works from 00:00 to 23:59, all days.
 - **init()** - enables _Active time_ and sets repeated triggers whenever temperature goes below/above the limits, so the automation re-evaluates automatically.
 - **when()** - returns true if temp is outside the limits (below min OR above max).
 - **doBlock()** - applies the action depending on which limit was crossed.
+
+# Troubleshooting
+
+This page helps you quickly diagnose and fix common issues with your scripts. It covers the most frequent errors so you can restore normal operation fast and keep automations reliable.
+
+INVALID_SCRIPT("The script you provided is invalid.") - Script can’t be parsed/compiled (syntax/structure error). It won’t start.
+
+MISSING_DEVICE("A required device with id '${deviceId}' is missing.") - A referenced deviceId isn’t found/paired/accessible; automation can’t bind to it.
+
+INVALID_DEVICE_COMMAND("Device command '${deviceName}.${field}' is invalid.") - You tried to write a non-existent/unsupported field (e.g., deviceName.field).
+
+INVALID_DEVICE_CHECK("Device check '${deviceName}.${field}' is invalid.") - You tried to read/check a non-existent/unsupported field in when().
+
+READ_ONLY_FIELD_COMMAND("Field '${deviceName}.${field}' is read-only and cannot be used in a command.") - Field is status-only; can’t be assigned (command).
+
+WRITE_ONLY_FIELD_CHECK("Field '${deviceName}.${field}' is write-only and cannot be used in a check.") - Field can be set but not read back; can’t be used in conditions.
+
+COMMAND_TYPE_MISMATCH("Type mismatch for assignment '${deviceName}.${field}': expected ${expectedType} but got ${actualType}.") - Wrong data type assigned (e.g., string instead of boolean/number).
+
+INVALID_UTILITY_COMMAND("Utility command '${method}' does not exist.") - Wrong data type assigned (e.g., string instead of boolean/number).
+
+INVALID_UTILITY_CHECK("Utility command '${method}' does not exist.") - Utility method name doesn’t exist (typo/unsupported).
+
+INVALID_TRIGGER_DECLARATION("DeviceTrigger declaration '${deviceName}.${method}' does not exist.") - Trigger references an invalid field for that trigger type.
+
+- INVALID_TRIGGER_CHECK("Invalid check '${field}' in trigger declaration '${deviceName}.${method}'.")
+- TOO_MANY_COMMANDS("Scene device commands exceed the max limit: ${commands}/${limit}")
+- JS_RUN_FAILED("Error during js run: ")
+- FAILED_TO_CONVERT_SCENE("Failed to convert scene")
+- TRIGGER_MISMATCH("DeviceTrigger set in init is different from when block")
+- SOLAR_TRIGGER_PREMIUM_FEATURE("Sunrise and sunset conditions are available only with a premium subscription. Please upgrade your account to use them.");
+
+#
+
+#
+
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
+![alt text](image-4.png)
