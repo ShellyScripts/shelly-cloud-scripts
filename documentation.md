@@ -388,6 +388,34 @@ Returns _true_ when the parameters meet a given condition/event.
 Runs if the _when()_ block returned _true_.
 _doBlock()_ triggers a defined action when the condition(s) is met.
 
+### Properties of devices
+
+#### Sensor
+
+- .temperature – current temperature reading (read-only).
+- .humidity – current humidity % (read-only).
+- .lux/.illuminance – light level (read-only, if supported).
+- .motion/.contact – motion detected / door open (read-only, model-dependent).
+
+#### Light
+
+- .on – light ON/OFF (read + write).
+- .brightness/.level – dim level 0–100 (read + write, dimmers only).
+- .color/.rgb/.temperature – color / white temp (read + write, bulbs only).
+
+#### Relay
+
+- .on – relay output state (read + write).
+- .power – watts (read-only, if power metering).
+- .energy/.kwh – accumulated energy (read-only, metering).
+
+#### eMeter
+
+- .power – instantaneous power (W) (read-only).
+- .voltage – measured voltage (V) (read-only).
+- .current – measured current (A) (read-only).
+- .energy/.kwh – total energy (read-only).
+
 ### Relationship between init() and when()
 
 **init()** sets the script up (registers triggers, active time, timers). Those triggers decide when the script should re-evaluate. When an event happens, the script evaluates **when()**. If **when()** returns _true_, then **doBlock()** runs and performs the actual actions (turn on/off, set values, delayed actions, URL actions, etc.).
@@ -477,6 +505,50 @@ The script then reads these values in `when()` and `doBlock()`.
 - `Reuse` - avoid repeating the same value/device ID many times
 - `State` - keep _memory_ (last temp, armed status, last run time)
 - `Flexibility` - change one variable and the whole logic updates.
+
+### Simple triggers
+
+Simple Trigger = a script where you don’t declare any DeviceTrigger in init(). The engine evaluates only the when() condition, and when it becomes true (based on the chosen condition type), it runs doBlock().
+
+Best for: straightforward rules (time-based, basic device state/threshold) without advanced trigger behavior (repeat/hold-off).
+
+#### Example (Simple Trigger)
+
+```javascript
+// Turn AC OFF when room gets hot
+
+const params = {
+  maxTemp: 25,
+};
+
+var ac = deviceFactory.getDevice("x");
+var temp = deviceFactory.getDevice("y");
+
+function init() {
+  sceneUtils.setActiveTime({
+    start: "00:00",
+    duration: "1439",
+    days: [1, 2, 3, 4, 5, 6, 7],
+  });
+}
+
+function when() {
+  return temp.temperature > params.maxTemp;
+}
+
+function doBlock() {
+  ac.on = false;
+}
+```
+
+#### Summary
+
+This script is a Simple Trigger automation that turns the AC OFF when the room gets too hot.
+
+- params.maxTemp sets the threshold (25°C).
+- In init(), the scene is set to be active all day, every day (00:00 for 1439 minutes, days 1–7). No device triggers are declared here.
+- when() is continuously evaluated; it becomes true when temp.temperature > 25.
+- When true, doBlock() runs and executes ac.on = false.
 
 # Script Templates
 
@@ -808,6 +880,80 @@ This is a sun event-based trigger using your location.
 - `Time` - an offset from the event
 
 This event is added to the _init_ block with its parameters
+
+### Retrieving the IDs manually
+
+#### Device ID
+
+To interact with a specific device, you must first obtain its unique identifier, known as the **Device ID**. This ID is required for all device-specific operations.
+
+![Retrieve Device ID](Images/get-device-id.png)
+
+**Accessing the Device ID**
+The Device ID can be retrieved through the Shelly Control web interface or in the script.
+
+##### Via Web Interface
+
+- Navigate to the **All Devices** tab in the Shelly Control dashboard.
+- Select the desired device from the list.
+- In the device detail panel (on the right side), locate the field labeled Device ID.
+- Copy the value displayed. This is the unique identifier.
+-
+
+##### Usage Notes
+
+- The Device ID is globally unique within your account.
+- It remains constant unless the device is removed and re-added.
+- Device IDs are case-sensitive and must be used exactly as returned.
+
+#### Device ID from a Group
+
+In Shelly Control, devices can be organized into logical groups to simplify management and access. To retrieve the unique identifier (Device ID) of a specific device within a group, follow the structured navigation flow described below.
+
+![Retrieve Device ID from a Group](Images/get-device-id-group.png)
+![Retrieve Device ID from a Group](Images/get-device-id-group-2.png)
+
+##### Step-by-Step Access Flow
+
+**1. Select a Group**
+Navigate to the All Groups section in the Shelly Control interface. From the list of available groups, select the group that contains the target device. Each group represents a collection of devices logically grouped by location, function, or user-defined criteria.
+
+**2. View Devices in the Group**
+Once a group is selected, the interface displays all devices assigned to that group. Each device is represented by a card showing its name, status, and basic controls.
+
+**3. Select a Device**
+Click on the desired device within the group to open its detailed view. This action brings up the device-specific configuration panel, displayed on the right side of the interface.
+
+**4. Access Device Settings**
+Within the device detail panel, locate and open the Settings section. This area provides access to advanced configuration options, firmware details, network parameters, and system metadata.
+
+**5. Locate the Device ID**
+In the settings panel, locate the field labeled Device ID. This field contains the globally unique identifier for the selected device. The Device ID is required for all operations targeting this device.
+
+##### Usage Notes
+
+- Device IDs are case-sensitive and must be used exactly as displayed.
+- The Device ID remains constant unless the device is removed and re-added to the system.
+- Devices may also display additional identifiers such as MAC address, IP address, and model number, which can be useful for diagnostics.
+
+#### Scene ID
+
+To perform operations on a specific scene you must first obtain its unique identifier, referred to as the Scene ID. This identifier is required for all scene-related interactions.
+
+![Retrieve Scene ID](Images/get-scene-id.png)
+
+**Accessing the Scene ID**
+Via Web Interface
+
+- Navigate to the All Scenes tab in the Shelly Control dashboard.
+- Locate and select the desired scene from the list of available scenes.
+- In the scene detail panel (displayed on the right side), locate the field labeled Scene ID.
+- Copy the value shown. This is the unique identifier.
+
+**Usage Notes**
+
+- The Scene ID is unique within your account and remains constant unless the scene is deleted and recreated.
+- Scene IDs are case-sensitive and must be used exactly as returned.
 
 # Triggers and conditions
 
