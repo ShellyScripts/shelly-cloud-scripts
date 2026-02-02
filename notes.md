@@ -1,4 +1,4 @@
-### Manual with AI
+# Manual with AI
 
 ![Open Scene assistant](Images/open-scene-ai-assistant.png)
 
@@ -92,35 +92,3 @@ Typical actions
 > ⚠️ To be controlled, the device must be online.
 > ⭐ Key difference vs Scene: no trigger/conditions; it runs now.
 > ✏️ When you tap **New Chat**, the current chat is cleared and a blank screen for a new chat is displayed.
-
---------- GLOBAL VARIABLES ----------
-
-### Global variable
-
-Creates a named value which is used to _store state_ or _reuse value_
-
-Global variables are persistent values that the script can save and reuse (even after reboot). These variables can have 1 of the 2 types:
-
-| Type | Description                                             |
-| ---- | ------------------------------------------------------- |
-| Get  | Reads the saved value (loads it into your script logic) |
-| Set  | Writes/Updates the value                                |
-
-The variable has a name and is added to a block.
-
-If the type is _Get_ it can be used in:
-
-- When
-- Do
-- Else
-
-If the type is _Set_ you add a value to the variable. If no value is entered, the variable is _undefined_
-
-Variables with type _Set_ can be used in:
-
-- Init
-- When
-- Do
-- Else
-
-When a variable is first defined, by default it is initialized in the _init_ block
