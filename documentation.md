@@ -24,7 +24,7 @@ A Scene in Shelly Smart Control is an automation that runs actions when a trigge
 
 - `Trigger (WHEN)` - what starts it (time, motion, door open, power, temperature, etc.)
 - `Condition (IF)` - checks parameters (time window, light level, device state, weekdays, thresholds, etc.)
-- `Action (DO)` - something to be executed (turn on/off, set dim level, activate scene, run URL action/webhook, etc.)
+- `Action (DO)` - something to be executed (turn on/off, set dim level, activate scene, etc.)
 
 To create a scene you have to use the buttons in the menu
 
@@ -61,7 +61,7 @@ Scripts have more advanced rules than Scenes:
 - `when()` - checks if the rule is true (returns true/false)
 - `doBlock()` - executes actions (turn on/off, set level)
 
-# Create a Scene
+# Create a Script
 
 The scene represents some action that the user sets.
 Scenes are used for home automation. Here are the 4 ways to create a scene:
@@ -89,11 +89,11 @@ Scene parts:
 
 ![Template scene parts](Images/template-scene-parts.png){ width=50% }
 
-| Part       | Description                                                         |
-| ---------- | ------------------------------------------------------------------- |
-| Rooms      | Organize your devices by phisical space                             |
-| Devices    | All your added Shelly products                                      |
-| Parameters | Input values used to run with chosen settings (depends on template) |
+| Part       | Description                                                            |
+| ---------- | ---------------------------------------------------------------------- |
+| Rooms      | Organize your scripts                                                  |
+| Devices    | Any of your Shelly products that can be used for that particular scene |
+| Parameters | Input values used to run with chosen settings (depends on template)    |
 
 Scenes are allowed to be executed in specific intervals:
 
@@ -197,46 +197,7 @@ It’s usually built from one or more checks, such as:
 
 We can add conditions and combine them with _AND_/_OR_.
 
-![Scene conditions](Images/scene-conditions.png){ width=50% }
-
-Then we add actions:
-
-![Scene actions](Images/scene-actions.png){ width=50% }
-
-| Action | Description                                                |
-| ------ | ---------------------------------------------------------- |
-| Device | What the app should do to a device when the scene triggers |
-| Notify | Sends a notification when the scene triggers               |
-| Group  | When a scene triggers - turn on/off a group of devices     |
-| Scene  | Execute actions, enable or disable scene                   |
-| Alarm  | Enables or disables an alarm                               |
-
-Scenes are allowed to be executed in specific intervals:
-
-- `Day(s) of the week` (Monday - Sunday)
-- `Time interval`
-  - Start time - (00:00 - 23:59)
-  - End time - (00:00 - 23:59)
-
-> ⚠️ CAUTION
-> At least 1 day must be selected.
-> Time interval must be at least 1 minute long.
-
-More options:
-
-- `Enable scene` - if a scene is disabled it can be enabled only manually
-- `Execute the scene on save or edit` - used for testing
-
-Select a room (folder that groups devices by their physical location)
-
-Details:
-
-![Scene details](Images/scene-details.png){ width=50% }
-
-- `Scene name`
-- `Select picture` - from your device or a default picture
-
-#### Convert to a script
+### Convert to a script
 
 Scenes created through the UI can be converted to a script to add more complex logic (variables, loops, additional conditions).
 
@@ -323,7 +284,7 @@ _doBlock()_ triggers a defined action when the condition(s) is met.
 
 ### Relationship between init() and when()
 
-**init()** sets the script up (registers triggers, active time, timers). Those triggers decide when the script should re-evaluate. When an event happens, the script evaluates **when()**. If **when()** returns _true_, then **doBlock()** runs and performs the actual actions (turn on/off, set values, delayed actions, URL actions, etc.).
+**init()** sets the script up (registers triggers, active time, timers). Those triggers decide when the script should re-evaluate. When an event happens, the script evaluates **when()**. If **when()** returns _true_, then **doBlock()** runs and performs the actual actions (turn on/off, set values, delayed actions, etc.).
 
 ### Difference between init() and when()
 

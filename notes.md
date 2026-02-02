@@ -92,3 +92,73 @@ Typical actions
 > ⚠️ To be controlled, the device must be online.
 > ⭐ Key difference vs Scene: no trigger/conditions; it runs now.
 > ✏️ When you tap **New Chat**, the current chat is cleared and a blank screen for a new chat is displayed.
+
+# Manual Scene
+
+![Open scene modal](Images/open-scene-modal.png)
+
+We start with adding a condition (rule that must be true to run an action).
+A Scene condition is the rule in the **when** part of a scene that decides if/when the scene should run
+It’s usually built from one or more checks, such as:
+
+- _Device-based_ - a device state/value (relay ON/OFF, temperature, humidity, motion, door open, power, etc.)
+- _Time-based_ - specific time, weekdays, or time window
+- _Solar_ - sunrise/sunset (based on location)
+  There are several conditions between which the user can choose:
+
+![Scene add condition](Images/scene-add-condition.png){ width=50% }
+
+| Condition              | Description                                                                                                            |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Device based           | Scene runs only when a specific Shelly device state/value matches a rule                                               |
+| Time based             | Scene runs only when the current time/date matches rules                                                               |
+| Alarm based            | Scene runs with an alarm set                                                                                           |
+| Weather forecast based | Scene can trigger based on the forecasted weather for your location (not a local sensor).                              |
+| Sunrise/Sunset based   | Scene that triggers actions according to the sunrise or sunset time for your location (automatically adapts by season) |
+
+We can add conditions and combine them with _AND_/_OR_.
+
+![Scene conditions](Images/scene-conditions.png){ width=50% }
+
+Then we add actions:
+
+![Scene actions](Images/scene-actions.png){ width=50% }
+
+| Action | Description                                                |
+| ------ | ---------------------------------------------------------- |
+| Device | What the app should do to a device when the scene triggers |
+| Notify | Sends a notification when the scene triggers               |
+| Group  | When a scene triggers - turn on/off a group of devices     |
+| Scene  | Execute actions, enable or disable scene                   |
+| Alarm  | Enables or disables an alarm                               |
+
+Scenes are allowed to be executed in specific intervals:
+
+- `Day(s) of the week` (Monday - Sunday)
+- `Time interval`
+  - Start time - (00:00 - 23:59)
+  - End time - (00:00 - 23:59)
+
+> ⚠️ CAUTION
+> At least 1 day must be selected.
+> Time interval must be at least 1 minute long.
+
+More options:
+
+- `Enable scene` - if a scene is disabled it can be enabled only manually
+- `Execute the scene on save or edit` - used for testing
+
+Select a room (folder that groups devices by their physical location)
+
+Details:
+
+![Scene details](Images/scene-details.png){ width=50% }
+
+- `Scene name`
+- `Select picture` - from your device or a default picture
+
+#
+
+#
+
+#
