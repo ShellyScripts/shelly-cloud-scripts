@@ -860,6 +860,96 @@ Via Web Interface
 - The Scene ID is unique within your account and remains constant unless the scene is deleted and recreated.
 - Scene IDs are case-sensitive and must be used exactly as returned.
 
+# Global Variables
+
+A Global variable is a named, persistent value that a script can use to store state and reuse information. Global variables allow your automation logic to _remember data_ even after the system restarts (e.g., power loss or reboot).
+
+They are essential for maintaining context, tracking history, and implementing logic that depends on previous states.
+
+## Purpose
+
+Global variables are useful for a wide range of automation scenarios, including:
+
+**State / memory tracking**
+Examples:
+
+- armed/unarmed mode
+- last motion timestamp
+- already executed today flag
+- last known temperature
+
+**Counters and statistics**
+Examples:
+
+- number of activations
+- retry attempts
+- daily usage counters
+
+**Configuration values**
+Examples:
+
+- thresholds
+- delays
+
+**Debounce / cooldown logic**
+Prevent repeated or rapid actions, such as ensuring an AC unit cannot be toggled again for 10 minutes.
+
+## Usage
+
+Global variables have two ways of working. You can read data or write data.
+
+| Type of usage | Description                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| Get           | Reads the saved value and loads it into your script logic                                   |
+| Set           | Writes or updates the stored value. If no value is provided, the variable becomes undefined |
+
+![Global variable - GET](Images/global-variable-get.png)
+
+When you want to use a global variable to retrieve data, you call it in the following blocks:
+
+- `When`
+- `Do`
+- `Else`
+
+![Global variable - SET](Images/global-variable-set.png)
+
+When you want to use a global variable to write/update data, you call it in the following blocks:
+
+- `Init`
+- `When`
+- `Do`
+- `Else`
+
+```javascript
+function when() {
+    return global.getTest &&
+    global.setTest = 3;
+}
+```
+
+> ⭐ Global variables are used to initialize values or update state as events occur.
+
+### Initialization Behavior
+
+When a global variable is first created, it is typically initialized in the init() block. This ensures the script starts with a predictable and safe default state.
+
+A common best practice is:
+If the variable is undefined, assign a default value in init():
+
+- armed = false
+- lastRun = 0
+
+This prevents unexpected behavior caused by empty or uninitialized values and ensures consistent logic execution.
+
+## Summary
+
+A Global variable:
+
+- Stores persistent state across script runs and device restarts
+- Can be read or updated
+- Works across all major script blocks (Init, When, Do, Else)
+- Helps build reliable, stateful automations
+
 # Triggers and conditions
 
 ### setTriggerOnce
