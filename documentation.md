@@ -8,7 +8,7 @@ This documentation is here to guide you through the main parts of the Shelly Con
 
 We will start by looking at the different ways scenes can be created, giving you a clear picture of the templates and deviced that are used.
 
-Then we will walk you through the scripts — how they are structured, what they do, and how you can create your own.
+Then we will walk you through the scripts - how they are structured, what they do, and how you can create your own.
 
 You will also find an overview of the devices used in the system and how each one fits into the bigger workflow. To make your work easier, we have included the templates that support the project and help keep everything consistent.
 
@@ -41,18 +41,37 @@ You can create a scene in 4 ways:
 
 ### Script
 
-A script (Shelly Script) is a custom automation program that controls your devices based on logic you define.
+A Script (Shelly Script) is a custom automation program that executes logic you define. Scripts allow you to build advanced, stateful, and highly flexible automations that go beyond what can be achieved through the standard UI or Scenes.
 
 #### What it is used for
 
-Some actions cannot be achieved through a UI, so we use scripts.
-Scripts have more advanced rules than Scenes:
+Some automation scenarios cannot be implemented using Scenes alone. Scripts provide a more powerful logic engine with capabilities such as:
 
-- combined conditions
-- timers/delays
-- counters
-- “if/else” logic
-- custom triggers
+**Combined conditions**
+Evaluate multiple conditions together, including complex logical expressions.
+
+**Timers and delays**
+Implement waiting periods, cooldowns, or scheduled logic inside the script.
+
+**Counters and state tracking**
+Keep track of how many times something has happened or maintain custom state.
+
+**If/else logic**
+Execute different actions depending on conditions - something Scenes cannot do directly.
+
+**Custom triggers**
+React to events or state changes that are not supported as triggers in Scenes.
+
+In addition to these capabilities, scripts are preferred over Scenes in several specific situations:
+
+- **When you need multiple Scenes to work together**
+  Instead of maintaining several separate Scenes that depend on each other, a single script can coordinate all logic in one place.
+
+- **When you need explicit behavior**
+  Scripts allow full logic, making it possible to define what should happen when a condition is not met.
+
+- **When an automation must run a specific number of times**
+  Scripts can count executions, limit how many times an action occurs, or stop after a defined number of repetitions.
 
 #### How it works
 
@@ -307,7 +326,7 @@ The script performs the actions: switch a relay, dim lights, start/stop AC, run 
 
 ### Detailed description of scene triggering
 
-Scenes are _event-driven_ — they execute when a trigger event happens, typically a state change (e.g., motion -> detected, door -> open/closed, relay -> on/off, temperature crosses a threshold).
+Scenes are _event-driven_ - they execute when a trigger event happens, typically a state change (e.g., motion -> detected, door -> open/closed, relay -> on/off, temperature crosses a threshold).
 
 #### How to prevent repetitions?
 
@@ -971,7 +990,7 @@ This refers to the logical requirement you've set (the "IF" statement).
 
 #### How it works
 
-It defines the logical rule (a boolean expression) that a trigger will evaluate, e.g. "temperature >25", "power >2000", "input == true". By itself it doesn’t schedule anything — it is the IF part. The chosen trigger type (Once, Repeatedly, On any change, Hold-off) decides when that condition causes actions to run.
+It defines the logical rule (a boolean expression) that a trigger will evaluate, e.g. "temperature >25", "power >2000", "input == true". By itself it doesn’t schedule anything - it is the IF part. The chosen trigger type (Once, Repeatedly, On any change, Hold-off) decides when that condition causes actions to run.
 
 #### Best for
 
@@ -1345,7 +1364,7 @@ The following limitations apply to all scripts:
 To maintain system stability and prevent mistreatment, the Sandbox continuously monitors script behavior. A script will be automatically terminated if it violates any of the enforced limits:
 
 - **Execution Time Limit**
-  If a script exceeds the maximum allowed execution time (100 ms) — for example, due to an infinite loop or excessively long computation — the Sandbox immediately stops its execution.
+  If a script exceeds the maximum allowed execution time (100 ms) - for example, due to an infinite loop or excessively long computation - the Sandbox immediately stops its execution.
 
 - **Memory Usage Limit**
   If a script allocates more memory than the permitted threshold, the Sandbox terminates it to prevent resource exhaustion.
