@@ -1285,7 +1285,9 @@ The following limitations apply to all scripts:
 - **Resource usage limits**
   The Sandbox enforces strict limits on CPU time, memory consumption, and execution behavior.
   These restrictions ensure that scripts remain deterministic, safe, and isolated from the system and external environment.
-  - без динамично зареждане на код
+
+- **No dynamic code loading**
+  Scripts cannot load, import, evaluate, or generate executable code at runtime. Features such as _import{}_ or any mechanism that introduces new code during execution are strictly prohibited to ensure secure behavior.
 
 ### Automatic Termination Conditions
 
