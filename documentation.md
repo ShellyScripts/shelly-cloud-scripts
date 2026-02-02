@@ -720,36 +720,6 @@ Active time is initialized in the `init()` function.
 
 > ⚠️ If you do not specify a time interval, the default one is used, which is (00:00 - 23:59), (Monday - Sunday).
 
-### Global variable
-
-Creates a named value which is used to _store state_ or _reuse value_
-
-Global variables are persistent values that the script can save and reuse (even after reboot). These variables can have 1 of the 2 types:
-
-| Type | Description                                             |
-| ---- | ------------------------------------------------------- |
-| Get  | Reads the saved value (loads it into your script logic) |
-| Set  | Writes/Updates the value                                |
-
-The variable has a name and is added to a block.
-
-If the type is _Get_ it can be used in:
-
-- When
-- Do
-- Else
-
-If the type is _Set_ you add a value to the variable. If no value is entered, the variable is _undefined_
-
-Variables with type _Set_ can be used in:
-
-- Init
-- When
-- Do
-- Else
-
-When a variable is first defined, by default it is initialized in the _init_ block
-
 ### Solar condition
 
 Adds a condition that can be used to decide when an action should run. Example - only when there is solar surplus / production is high (run boiler/heater only on surplus)
@@ -883,7 +853,7 @@ Global variables have two ways of working. You can read data or write data.
 | Get           | Reads the saved value and loads it into your script logic                                   |
 | Set           | Writes or updates the stored value. If no value is provided, the variable becomes undefined |
 
-![Global variable - GET](Images/global-variable-get.png)
+![Global variable - GET](Images/global-variable-get.png){ width = 50% }
 
 When you want to use a global variable to retrieve data, you call it in the following blocks:
 
@@ -891,7 +861,7 @@ When you want to use a global variable to retrieve data, you call it in the foll
 - `Do`
 - `Else`
 
-![Global variable - SET](Images/global-variable-set.png)
+![Global variable - SET](Images/global-variable-set.png){ width = 50% }
 
 When you want to use a global variable to write/update data, you call it in the following blocks:
 
