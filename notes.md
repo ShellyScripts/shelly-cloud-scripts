@@ -157,7 +157,46 @@ Details:
 - `Scene name`
 - `Select picture` - from your device or a default picture
 
-#
+# Script
+
+A Script (Shelly Script) is a custom automation program that executes logic you define. Scripts allow you to build advanced, stateful, and highly flexible automations that go beyond what can be achieved through the standard UI or Scenes.
+
+#### What it is used for
+
+Some automation scenarios cannot be implemented using Scenes alone. Scripts provide a more powerful logic engine with capabilities such as:
+
+**Combined conditions**
+Evaluate multiple conditions together, including complex logical expressions.
+
+**Timers and delays**
+Implement waiting periods, cooldowns, or scheduled logic inside the script.
+
+**Counters and state tracking**
+Keep track of how many times something has happened or maintain custom state.
+
+**If/else logic**
+Execute different actions depending on conditions - something Scenes cannot do directly.
+
+**Custom triggers**
+React to events or state changes that are not supported as triggers in Scenes.
+
+In addition to these capabilities, scripts are preferred over Scenes in several specific situations:
+
+**When you need multiple Scenes to work together**
+Instead of maintaining several separate Scenes that depend on each other, a single script can coordinate all logic in one place.
+
+**When you need explicit behavior**
+Scripts allow full logic, making it possible to define what should happen when a condition is not met.
+
+**When an automation must run a specific number of times**
+Scripts can count executions, limit how many times an action occurs, or stop after a defined number of repetitions.
+
+#### How it works
+
+- `variables/params` - store limits and device parameters (temp limits, device IDs)
+- `init()` - runs once on start; sets triggers and active time
+- `when()` - checks if the rule is true (returns true/false)
+- `doBlock()` - executes actions (turn on/off, set level)
 
 #
 

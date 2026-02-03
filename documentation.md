@@ -14,8 +14,6 @@ You will also find an overview of the devices used in the system and how each on
 
 Throughout the documentation, you will see screenshots that show how the features look in action, along with code examples that demonstrate how to use them in practice. The goal is to make everything as understandable as possible, so you can quickly get comfortable and start building your own scripts.
 
-## Main components
-
 ### Scene
 
 A Scene in Shelly Smart Control is an automation that runs actions when a trigger happens and conditions are met.
@@ -41,44 +39,102 @@ You can create a scene in 4 ways:
 
 ### Script
 
-A Script (Shelly Script) is a custom automation program that executes logic you define. Scripts allow you to build advanced, stateful, and highly flexible automations that go beyond what can be achieved through the standard UI or Scenes.
+A Script (Shelly Script) is a custom automation program that executes logic defined by the user. Scripts enable advanced, stateful, and highly flexible automations that go far beyond what can be achieved through the standard UI or Scenes. They allow you to implement complex logic, maintain internal state, and react to events in ways that Scenes alone cannot support.
 
-#### What it is used for
+Scene Scripts are a separate type of automation script that run in the cloud, not on a specific device. They provide a global automation layer across the entire user profile.
+Scene Scripts are designed for scenarios where automation must involve multiple devices, global data, or cloud‑based information.
 
-Some automation scenarios cannot be implemented using Scenes alone. Scripts provide a more powerful logic engine with capabilities such as:
+#### How Scene Scripts differ from Scenes
 
-**Combined conditions**
-Evaluate multiple conditions together, including complex logical expressions.
+#### 1. Execution environment
 
-**Timers and delays**
-Implement waiting periods, cooldowns, or scheduled logic inside the script.
+- Scene Scripts run in the cloud, not on a device
+- They do not consume device resources
+- They continue to operate even if individual devices reboot or temporarily disconnect
 
-**Counters and state tracking**
-Keep track of how many times something has happened or maintain custom state.
+#### 2. Access to all devices
 
-**If/else logic**
-Execute different actions depending on conditions - something Scenes cannot do directly.
+- They can react to events coming from any device in the user’s profile
+- They can read information from all devices (sensors, states, power readings, etc.)
+- They can send commands to any device, not only one
 
-**Custom triggers**
-React to events or state changes that are not supported as triggers in Scenes.
+#### 3. Group control
 
-In addition to these capabilities, scripts are preferred over Scenes in several specific situations:
+- Scene Scripts can send group commands
+- Useful for synchronized actions (e.g., turn off all lights in a group)
 
-**When you need multiple Scenes to work together**
-Instead of maintaining several separate Scenes that depend on each other, a single script can coordinate all logic in one place.
+#### 4. Global context awareness
 
-**When you need explicit behavior**
-Scripts allow full logic, making it possible to define what should happen when a condition is not met.
+Scene Scripts have access to cloud‑based contextual information, including:
+**Sunrise and sunset times** - Automatically adjusted for the user’s location
+**Weather information** - Temperature, humidity, conditions
+**User's profile data** - Device states, room assignments, groups, and more
 
-**When an automation must run a specific number of times**
-Scripts can count executions, limit how many times an action occurs, or stop after a defined number of repetitions.
+#### 5. Global variables
 
-#### How it works
+- Scene Scripts can share information between scripts
+- Global variables allow scripts to communicate, synchronize, or maintain shared state
+- Enables multi‑script automation ecosystems
 
-- `variables/params` - store limits and device parameters (temp limits, device IDs)
-- `init()` - runs once on start; sets triggers and active time
-- `when()` - checks if the rule is true (returns true/false)
-- `doBlock()` - executes actions (turn on/off, set level)
+#### 6. Cross‑device event handling
+
+Scene Scripts can react to:
+
+- Events from any device
+- Combined events from multiple devices
+- Complex multi‑device conditions. This makes them ideal for whole‑home logic.
+
+#### What Scene Scripts are used for
+
+- Automations that depend on multiple devices
+- Logic that requires global awareness (sunset, weather, location)
+- Coordinated actions across rooms or groups
+- Scenarios where device scripts are too limited or too isolated
+- Sharing data between automations
+- Cloud‑level logic that must run even when devices are offline or rebooting
+
+#### How Scene Scripts work
+
+Scene scripts follow a simple structure:
+
+**variables / params**
+Store configuration values such as:
+
+- Temperature limits
+- Device IDs
+- Thresholds
+- Custom state variables
+
+**init()**
+
+- Runs once when the script starts
+- Sets up triggers, timers, and active periods
+- Initializes variables
+
+**when()**
+
+- Evaluates whether the rule should run
+- Returns true or false
+- Used to check conditions continuously or on events
+
+**doBlock()**
+
+- Executes the actions if when() returns true
+- Examples: turn on/off, set brightness, change mode
+
+#### Comparison between Device Script and Scene Script
+
+| Feature            | Device Scripts              | Scene Scripts                   |
+| ------------------ | --------------------------- | ------------------------------- |
+| Execution location | On the device               | In the cloud                    |
+| Access to devices  | Only the local device       | All devices in the user profile |
+| Reaction to events | Local device events         | Events from any device          |
+| Commands           | Only to the local device    | To any device or group          |
+| Weather data       | Not available               | Available                       |
+| Sunrise/sunset     | Not available               | Available                       |
+| Global variables   | Not available               | Available                       |
+| Offline operation  | Works without internet      | Required cloud connectivity     |
+| Best for           | Fast, device-specific logic | Whole home, multi-device logic  |
 
 # Create a Script
 
