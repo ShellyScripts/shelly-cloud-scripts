@@ -64,14 +64,14 @@ React to events or state changes that are not supported as triggers in Scenes.
 
 In addition to these capabilities, scripts are preferred over Scenes in several specific situations:
 
-- **When you need multiple Scenes to work together**
-  Instead of maintaining several separate Scenes that depend on each other, a single script can coordinate all logic in one place.
+**When you need multiple Scenes to work together**
+Instead of maintaining several separate Scenes that depend on each other, a single script can coordinate all logic in one place.
 
-- **When you need explicit behavior**
-  Scripts allow full logic, making it possible to define what should happen when a condition is not met.
+**When you need explicit behavior**
+Scripts allow full logic, making it possible to define what should happen when a condition is not met.
 
-- **When an automation must run a specific number of times**
-  Scripts can count executions, limit how many times an action occurs, or stop after a defined number of repetitions.
+**When an automation must run a specific number of times**
+Scripts can count executions, limit how many times an action occurs, or stop after a defined number of repetitions.
 
 #### How it works
 
