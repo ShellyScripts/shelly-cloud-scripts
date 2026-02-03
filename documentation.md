@@ -1131,41 +1131,13 @@ Once virtual components have been created for a device, they can be organized in
 
 ![Groups of virtual compoents](Images/virtual-components-groups.png){ width:75% }
 
-In the Groups tab, the user sees a list of all existing groups associated with the selected device. Each group displays:
+In the Groups tab, you see a list of all existing groups associated with the selected device. Each group displays:
 
 - The group name
 - The virtual component assigned to that group
-- The current value or state of that component (if applicable)
-  This provides a clear, organized overview of all virtual components that are part of the device’s UI.
-  What the Screenshot Shows
-  The interface displays several example groups:
-- Home/Away
-  Contains a boolean virtual component representing the home/away state.
-  The current value is Away.
-  The group also offers an option to extract as device for easier access in the app.
-- my number group
-  Contains a number component (myNumber), currently set to 0.
-- Button
-  Contains a virtual button component (Test Virtual Button).
-- my enum group
-  Contains an enum component (myEnum), currently showing It's option 1!.
-- my text group
-  Contains a text component (myText), currently set to Hello.
-  Each group visually represents one virtual component, making it easy to monitor and interact with them directly from the device’s Groups page.
-  Creating a New Group
-  At the bottom of the Groups list, the user can select Create group.
-  This opens a dialog where the user can:
-- Name the new group
-- Choose which virtual components to include
-- Optionally enable extract as device
-  Once created, the group appears in the list and becomes part of the device’s home page layout.
-  Purpose of Groups in This Context
-  The Groups page allows the user to:
-- Organize virtual components into meaningful categories
-- Control how components appear on the device’s home screen
-- Keep related automation logic together (e.g., thermostat controls, security states, energy readings)
-- Optionally expose a group as a standalone device for simplified access
-  This structure ensures that even complex sets of virtual components remain intuitive and easy to manage.
+- The current value or state of that component
+
+This provides a clear, organized overview of all virtual components that are part of the device’s UI.
 
 # Triggers and conditions
 
