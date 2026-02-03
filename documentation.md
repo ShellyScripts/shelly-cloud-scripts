@@ -866,7 +866,6 @@ The Device ID can be retrieved through the Shelly Control web interface or in th
 - Select the desired device from the list.
 - In the device detail panel (on the right side), locate the field labeled Device ID.
 - Copy the value displayed. This is the unique identifier.
--
 
 ##### Usage Notes
 
@@ -1024,7 +1023,7 @@ A virtual device is a software-created device inside the Shelly Control. It has 
 
 ### Managing virtual devices
 
-![Virtual components](Images/virtual-components.png){ width:75% }
+![Virtual components](Images/virtual-components.png){ width=75% }
 
 The creation and configuration of virtual devices in Shelly Control is performed from the _All Devices_ page. This interface allows you to attach virtual components to any Shelly device that is currently online and connected to the cloud.
 
@@ -1071,7 +1070,7 @@ Virtual components created here become part of the device’s structure and beha
 
 #### Virtual component - creation menu
 
-![Creation menu - type](Images/creation-menu-types.png){ width:50% }
+![Creation menu - type](Images/creation-menu-types.png){ width=50% }
 
 When you press **Create virtual component** a creation dialog opens. The first step in this dialog is selecting the type of virtual component that will be added to the device.
 The interface presents a dropdown menu, where you can choose one of the supported component types:
@@ -1082,7 +1081,7 @@ The interface presents a dropdown menu, where you can choose one of the supporte
 **text** – a text field for storing or displaying string values
 **enum** – a predefined list of selectable options, useful for mode selection or multi‑state logic
 
-![Creation menu - settings](Images/creation-menu-settings.png){ width:50% }
+![Creation menu - settings](Images/creation-menu-settings.png){ width=50% }
 
 After selecting the component type, you proceed to the Settings tab. This section defines the component’s identity and behavior. The available fields depend on the chosen type, but the general structure is consistent across all virtual components.
 For a button virtual component, the following configuration options are available:
@@ -1129,7 +1128,7 @@ A Group of virtual components is a named container that bundles multiple virtual
 
 Once virtual components have been created for a device, they can be organized into Groups.
 
-![Groups of virtual compoents](Images/virtual-components-groups.png){ width:75% }
+![Groups of virtual compoents](Images/virtual-components-groups.png){ width=75% }
 
 In the Groups tab, you see a list of all existing groups associated with the selected device. Each group displays:
 
