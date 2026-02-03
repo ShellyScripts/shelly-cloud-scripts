@@ -66,8 +66,11 @@ Scene Scripts are designed for scenarios where automation must involve multiple 
 #### 4. Global context awareness
 
 Scene Scripts have access to cloud‑based contextual information, including:
+
 **Sunrise and sunset times** - Automatically adjusted for the user’s location
+
 **Weather information** - Temperature, humidity, conditions
+
 **User's profile data** - Device states, room assignments, groups, and more
 
 #### 5. Global variables
@@ -92,12 +95,16 @@ Scene Scripts can react to:
 - Scenarios where device scripts are too limited or too isolated
 - Sharing data between automations
 - Cloud‑level logic that must run even when devices are offline or rebooting
+- Automations that require mathematical expressions based on selected values or sensor readings
+
+Scene Scripts can evaluate complex mathematical formulas using values chosen by the user or retrieved from any device. This allows implementing advanced conditions such as calculated thresholds, dynamic limits, proportional logic, or multi‑sensor computations that are not possible with standard Scenes.
 
 #### How Scene Scripts work
 
 Scene scripts follow a simple structure:
 
 **variables / params**
+
 Store configuration values such as:
 
 - Temperature limits
@@ -121,6 +128,56 @@ Store configuration values such as:
 
 - Executes the actions if when() returns true
 - Examples: turn on/off, set brightness, change mode
+
+```javascript
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
+var button = deviceFactory.getDevice("z"); // Button
+
+function init() {
+  button.setTriggerOnce("o1PressedTwice");
+}
+
+function when() {
+  return (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
+}
+
+function doBlock() {
+  sceneUtils.sendPhoneStandardNotification("alert");
+}
+```
+
+#### Summary
+
+This script sends a phone alert notification when certain security-related events happen.
+
+#### How the code works
+
+**Devices**
+
+- dwSensor: door/window sensor (checks if it is open)
+- motionSensor: motion sensor (checks if there is motion)
+- button: a button device (detects o1PressedTwice)
+
+**init()**
+
+- button.setTriggerOnce("o1PressedTwice") - registers the trigger event. The script will be evaluated when the button is double-pressed.
+
+**when()**
+
+- Returns true if either:
+  1. Door is open AND motion is detected, OR
+  2. the button was double-pressed.
+
+**doBlock()**
+
+- Sends a standard phone notification with text/key: "alert".
+
+#### Functional Distinction between trigger and condition
+
+- Trigger (set in init()) is what wakes the automation up. It defines the event(s) that cause the system to re-check your logic. In this script, only the button double-press is registered as a trigger.
+
+- when() is the decision rule. It is evaluated when a trigger fires; only if it returns _true_ doBlock() will execute.
 
 #### Comparison between Device Script and Scene Script
 
@@ -253,7 +310,7 @@ After you press the _Add_ button you are taken to the script editor page. The fu
 
 We start with adding a condition (rule that must be true to run an action).
 A Scene condition is the rule in the **when** part of a scene that decides if/when the scene should run
-It’s usually built from one or more checks, such as:
+It is usually built from one or more checks, such as:
 
 - _Device-based_ - a device state/value (relay ON/OFF, temperature, humidity, motion, door open, power, etc.)
 - _Time-based_ - specific time, weekdays, or time window
@@ -562,7 +619,7 @@ On this page you have 2 buttons:
 ![Script page buttons](Images/script-page-buttons.png){ width=50% }
 
 - `Add` - creates a new script entry on the device, so you can name it and start editing/importing code
-- `Save` - saves the current script (or any edits you made) so it’s stored on the device/app
+- `Save` - saves the current script (or any edits you made) so it is stored on the device/app
 
 When you press the _Add_ button, a drop-down menu with entries appears.
 
@@ -1180,7 +1237,7 @@ The script is active between 18:00 and 06:00 (720 min), every day. If motion is 
 - **params.illuminanceValue** sets the darkness threshold (50).
 - **init()**:
   - _setTriggerOnAnyChange("motion")_ reacts to motion state changes
-  - _setRepeatedTrigger("illuminance < 50")_ keeps triggering while it’s dark
+  - _setRepeatedTrigger("illuminance < 50")_ keeps triggering while it is dark
   - _setActiveTime_ limits execution to 18:00–06:00 daily
 - **when()** - returns the result from:
   - motion == true AND illuminance < 50
