@@ -193,7 +193,7 @@ This script sends a phone alert notification when certain security-related event
 | Offline operation  | Works without internet      | Required cloud connectivity     |
 | Best for           | Fast, device-specific logic | Whole home, multi-device logic  |
 
-# Create a Script
+# Script creation
 
 The scene represents some action that the user sets.
 Scenes are used for home automation. Here are the 4 ways to create a scene:
@@ -923,7 +923,7 @@ Via Web Interface
 - The Scene ID is unique within your account and remains constant unless the scene is deleted and recreated.
 - Scene IDs are case-sensitive and must be used exactly as returned.
 
-# Global Variables
+# Global variables
 
 A Global variable is a named, persistent value that a script can use to store state and reuse information. Global variables allow your automation logic to _remember data_ even after the system restarts (e.g., power loss or reboot).
 
@@ -1012,6 +1012,160 @@ A Global variable:
 - Can be read or updated
 - Works across all major script blocks (Init, When, Do, Else)
 - Helps build reliable, stateful automations
+
+# Virtual devices
+
+A virtual device is a software-created device inside the Shelly Control. It has controls and states like a real device, but it’s used to represent and operate non-Shelly / 3rd‑party equipment from the same Shelly interface. This enables unified control of all your smart products, regardless of brand, in one app.
+
+### What virtual devices are used for
+
+- Add 3rd-party devices into Shelly Control as if they were native controls
+- Use them in Scenes, Groups, and dashboards for consistent automation and organization
+
+### Managing virtual devices
+
+![Virtual components](Images/virtual-components.png){ width:75% }
+
+The creation and configuration of virtual devices in Shelly Control is performed from the _All Devices_ page. This interface allows you to attach virtual components to any Shelly device that is currently online and connected to the cloud.
+
+#### Selecting a device
+
+You select a device from the all devices list that is online. Once a device is chosen, a configuration panel appears on the right side of the screen. This panel provides access to all available management options for that device.
+
+#### Opening the components section
+
+Inside the device panel, you navigate to the Components section.
+This section displays all existing components associated with the selected device.
+
+Each component can be:
+
+- Enabled or disabled
+- Edited (changing type‑specific settings)
+- Deleted if no longer needed
+
+#### Creating a new virtual component
+
+A Virtual component is a device component that has no physical representation on the Shelly device, but can be created in the device’s interface and then updated by a script running on that device.
+
+**What it is used for**
+
+- Store or transfer data between scripts or script runs (e.g., computed values, states)
+- Expose script logic as a usable control/state on the device’s home page/app (so automations can see it)
+
+**Types you can create**:
+
+- button
+- number
+- boolean
+- text
+- enum (depending on device).
+
+At the bottom of the Components section, you can press **Create virtual component**.
+Selecting this option opens a dedicated creation menu, where you choose the component type and configure its properties.
+Virtual components created here become part of the device’s structure and behave like real controls. They can be used in:
+
+- Scenes
+- Groups
+- Automations
+- Dashboards
+
+#### Virtual component - creation menu
+
+![Creation menu - type](Images/creation-menu-types.png){ width:50% }
+
+When you press **Create virtual component** a creation dialog opens. The first step in this dialog is selecting the type of virtual component that will be added to the device.
+The interface presents a dropdown menu, where you can choose one of the supported component types:
+
+**button** – a virtual push‑button that can be used to trigger actions or scenes
+**number** – a numeric input field for values such as levels, thresholds, or counters
+**boolean** – a true/false state, often used to represent toggles or binary conditions
+**text** – a text field for storing or displaying string values
+**enum** – a predefined list of selectable options, useful for mode selection or multi‑state logic
+
+![Creation menu - settings](Images/creation-menu-settings.png){ width:50% }
+
+After selecting the component type, you proceed to the Settings tab. This section defines the component’s identity and behavior. The available fields depend on the chosen type, but the general structure is consistent across all virtual components.
+For a button virtual component, the following configuration options are available:
+
+**Name**
+
+A text field that specifies the name of the component.
+
+**View**
+
+Determines how the component will appear in the UI.
+
+**Custom Icon URL**
+
+Allows you to assign a custom icon by providing a direct URL to an image.
+If set, the component will display the chosen icon instead of the default one, making it easier to visually identify in dashboards and device panels.
+
+**Enable Event Log**
+
+A toggle that controls whether interactions with this virtual component should be recorded in the event log.
+When enabled, every press or state change will appear in the device’s history, which is useful for debugging or tracking automation behavior.
+
+**Saving the Component**
+
+Once all settings are configured, you finalize the creation by selecting **Save**.
+The new virtual component is then added to the device’s Components list and becomes immediately available for use in:
+
+- `Scenes`
+- `Groups`
+- `Automations`
+- `Dashboards`
+
+#### Creating a new group
+
+A Group of virtual components is a named container that bundles multiple virtual components (button/number/boolean/text/enum) on the same Shelly device into one organized set.
+
+**What it is used for**
+
+- `Organization & UI` - only groups (and the components inside them) are shown on the device’s home page; components outside a group may not be visualized there.
+
+- `One place for related logic` - keep all script-driven values/controls for a feature together (e.g., “Thermostat”, “Security”, “Energy”).
+
+- `Optional “extract as device”` - you can expose the whole group as a device for easier control in the app.
+
+Once virtual components have been created for a device, they can be organized into Groups.
+
+![Groups of virtual compoents](Images/virtual-components-groups.png){ width:75% }
+
+In the Groups tab, the user sees a list of all existing groups associated with the selected device. Each group displays:
+
+- The group name
+- The virtual component assigned to that group
+- The current value or state of that component (if applicable)
+  This provides a clear, organized overview of all virtual components that are part of the device’s UI.
+  What the Screenshot Shows
+  The interface displays several example groups:
+- Home/Away
+  Contains a boolean virtual component representing the home/away state.
+  The current value is Away.
+  The group also offers an option to extract as device for easier access in the app.
+- my number group
+  Contains a number component (myNumber), currently set to 0.
+- Button
+  Contains a virtual button component (Test Virtual Button).
+- my enum group
+  Contains an enum component (myEnum), currently showing It's option 1!.
+- my text group
+  Contains a text component (myText), currently set to Hello.
+  Each group visually represents one virtual component, making it easy to monitor and interact with them directly from the device’s Groups page.
+  Creating a New Group
+  At the bottom of the Groups list, the user can select Create group.
+  This opens a dialog where the user can:
+- Name the new group
+- Choose which virtual components to include
+- Optionally enable extract as device
+  Once created, the group appears in the list and becomes part of the device’s home page layout.
+  Purpose of Groups in This Context
+  The Groups page allows the user to:
+- Organize virtual components into meaningful categories
+- Control how components appear on the device’s home screen
+- Keep related automation logic together (e.g., thermostat controls, security states, energy readings)
+- Optionally expose a group as a standalone device for simplified access
+  This structure ensures that even complex sets of virtual components remain intuitive and easy to manage.
 
 # Triggers and conditions
 
