@@ -1138,6 +1138,69 @@ In the Groups tab, you see a list of all existing groups associated with the sel
 
 This provides a clear, organized overview of all virtual components that are part of the device’s UI.
 
+#### Group - creation menu
+
+At the bottom of the Groups list, you can select **Create group**.
+
+![Creation menu - virtual group](Images/create-virtual-group.png){ width=75% }
+
+This opens a dialog where the you set the following values:
+
+**Group Name**
+
+At the top of the dialog, you specifie the group name.
+A default name (e.g., group:205) is generated automatically, but it can be replaced with a more descriptive label such as _Lighting Controls_, _Thermostat_, or _Security Panel_.
+
+**Selecting Virtual Components**
+
+Below the name field, the dialog displays a list of all available virtual components created for the device.
+Each component can be added to the group by selecting it from the list.
+Examples shown in the interface include:
+
+- Home/Away (location/boolean)
+- myEnum (enum)
+- myText (text)
+- Test Virtual Button (button)
+- myNumber (number)
+
+You may select one or multiple components depending on how you want the group to function. If a needed component is not yet created, the dialog provides a shortcut:
+
+**Create virtual component**
+
+This opens the component creation workflow without leaving the group dialog.
+
+**Extract Virtual Group as Device**
+
+When you enable this optional toggle, the entire group is exposed as a device in Shelly Control. This makes the group easier to access from dashboards, Scenes, and the device list, especially when the group represents a functional feature (e.g., a thermostat, a mode selector, or a custom control panel).
+
+**Saving the Group**
+
+After selecting the components and configuring the options, you complete the process by pressing **Save**.
+The new group is then added to the device’s Groups list and becomes visible on the device’s home page layout.
+
+#### Filter All devices list
+
+Once virtual devices have been created, they can be viewed directly from the All Devices page by applying the **Virtual Devices** filter. This allows you to quickly isolate and manage only the virtual devices.
+
+![Filter virtual devices](Images/filter-virtual-devices.png){ width=75% }
+
+**Applying the Virtual Devices Filter**
+
+- Open the filter menu by selecting the filter icon located next to the search bar.
+  The filter panel provides several filtering options for narrowing down the device list.
+- Enable the Virtual Devices filter. When this option is selected, the device list is restricted to show only items classified as _Virtual Device_.
+- The page updates automatically.
+  Only virtual devices appear in the grid, each labeled with its name, current state, and standard device controls.
+
+**Purpose of the Filter**
+
+This helps you with:
+
+- Quickly locate all virtual devices created through the Components and Groups workflows
+- Manage or edit virtual devices without navigating through physical device entries
+- Validate that newly created virtual groups or components have been successfully exposed as virtual devices
+- Maintain a clean and organized overview
+
 # Triggers and conditions
 
 ### setTriggerOnce

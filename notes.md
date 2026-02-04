@@ -198,6 +198,16 @@ Scripts can count executions, limit how many times an action occurs, or stop aft
 - `when()` - checks if the rule is true (returns true/false)
 - `doBlock()` - executes actions (turn on/off, set level)
 
-#
+# Groups of virtual components
+
+Once created, the group appears in the list and becomes part of the device’s home page layout.
+Purpose of Groups in This Context
+The Groups page allows the user to:
+
+- Organize virtual components into meaningful categories
+- Control how components appear on the device’s home screen
+- Keep related automation logic together (e.g., thermostat controls, security states, energy readings)
+- Optionally expose a group as a standalone device for simplified access
+  This structure ensures that even complex sets of virtual components remain intuitive and easy to manage.
 
 #
