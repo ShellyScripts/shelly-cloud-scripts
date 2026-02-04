@@ -1142,7 +1142,7 @@ This provides a clear, organized overview of all virtual components that are par
 
 At the bottom of the Groups list, you can select **Create group**.
 
-![Creation menu - virtual group](Images/create-virtual-group.png){ width=75% }
+![Creation menu - virtual group](Images/create-virtual-group.png){ width=50% }
 
 This opens a dialog where the you set the following values:
 
