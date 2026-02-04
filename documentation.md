@@ -770,52 +770,6 @@ function when() {
 }
 ```
 
-### Action
-
-Creates an automation action that runs when a condition is met.
-
-Has 3 condition types
-
-| Action type  | Contains                                                                             |
-| ------------ | ------------------------------------------------------------------------------------ |
-| Device       | You choose a device and actions to apply to it (on, off)                             |
-| Notification | Could be activity log or alexa notification                                          |
-| Scene        | You choose a scene and apply scene actions - disable, enable, runDo, toggle, trigger |
-
-Actions are added to the `doBlock()` function.
-
-![Script page add device action](Images/script-add-device-action.png){ width=50% }
-
-Device actions set values to variables:
-
-```js
-fridge.on = {
-  value: true,
-  timeout: { wait: 45, unit: "seconds" },
-  delay: { wait: 5, unit: "seconds" },
-};
-```
-
-> 💡 Only relays have timeout
-
-While scene actions and notification actions call functions with 1 or more parameters passed to the function:
-
-Scene action:
-
-![Script page add scene action](Images/script-page-add-scene-action.png){ width=50% }
-
-```js
-myTestScene.runDo();
-```
-
-Notification action:
-
-![Script page add notification action](Images/script-page-add-notification-action.png){ width=50% }
-
-```js
-sceneUtils.logActivity(message);
-```
-
 ### Active time
 
 Sets a _time window_ when an action is allowed to run. Outside the window, the action wont't execute.
@@ -1370,6 +1324,52 @@ If Home/Away is ON:
 
 - Too cold -> AC turns ON
 - Too warm -> AC turns OFF
+
+# Actions
+
+Creates an automation action that runs when a condition is met.
+
+Has 3 condition types
+
+| Action type  | Contains                                                                             |
+| ------------ | ------------------------------------------------------------------------------------ |
+| Device       | You choose a device and actions to apply to it (on, off)                             |
+| Notification | Could be activity log or alexa notification                                          |
+| Scene        | You choose a scene and apply scene actions - disable, enable, runDo, toggle, trigger |
+
+Actions are added to the `doBlock()` function.
+
+![Script page add device action](Images/script-add-device-action.png){ width=50% }
+
+Device actions set values to variables:
+
+```js
+fridge.on = {
+  value: true,
+  timeout: { wait: 45, unit: "seconds" },
+  delay: { wait: 5, unit: "seconds" },
+};
+```
+
+> 💡 Only relays have timeout
+
+While scene actions and notification actions call functions with 1 or more parameters passed to the function:
+
+Scene action:
+
+![Script page add scene action](Images/script-page-add-scene-action.png){ width=50% }
+
+```js
+myTestScene.runDo();
+```
+
+Notification action:
+
+![Script page add notification action](Images/script-page-add-notification-action.png){ width=50% }
+
+```js
+sceneUtils.logActivity(message);
+```
 
 # Triggers and conditions
 
