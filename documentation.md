@@ -1327,7 +1327,9 @@ If Home/Away is ON:
 
 # Actions
 
-Creates an automation action that runs when a condition is met.
+Actions are the **DO** part of an automation: they define what the system should execute after the conditions in when() are met. In the Script editor, actions are generated into the doBlock() function and are executed in the order you add them.
+
+Actions can either set device fields (device actions) or call helper methods (scene/notification actions)
 
 Has 3 condition types
 
@@ -1336,8 +1338,6 @@ Has 3 condition types
 | Device       | You choose a device and actions to apply to it (on, off)                             |
 | Notification | Could be activity log or alexa notification                                          |
 | Scene        | You choose a scene and apply scene actions - disable, enable, runDo, toggle, trigger |
-
-Actions are added to the `doBlock()` function.
 
 ![Script page add device action](Images/script-add-device-action.png){ width=50% }
 
