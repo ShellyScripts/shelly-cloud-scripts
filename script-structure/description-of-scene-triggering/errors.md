@@ -1,3 +1,7 @@
+---
+sidebar_position: 4
+---
+
 ### Common errors in the scripts
 
 - **Syntax/Parse errors** - missing brackets, commas, quotes -> script won’t start.

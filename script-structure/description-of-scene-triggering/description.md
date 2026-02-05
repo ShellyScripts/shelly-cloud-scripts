@@ -1,3 +1,7 @@
+---
+sidebar_position: 3
+---
+
 ## Detailed description of scene triggering
 
 Scenes are _event-driven_ - they execute when a trigger event happens, typically a state change (e.g., motion -> detected, door -> open/closed, relay -> on/off, temperature crosses a threshold).

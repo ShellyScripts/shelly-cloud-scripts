@@ -1,3 +1,7 @@
+---
+sidebar_position: 7
+---
+
 ## Simple triggers
 
 Simple Trigger = a script where you don’t declare any DeviceTrigger in init(). The engine evaluates only the when() condition, and when it becomes true (based on the chosen condition type), it runs doBlock().

@@ -1,3 +1,7 @@
+---
+sidebar_position: 1
+---
+
 # Script Structure
 
 The script represents a _JavaScript_ program that runs on your Shelly environment to create custom automation.

@@ -1,3 +1,7 @@
+---
+sidebar_position: 5
+---
+
 ## Parameters and variables
 
 You can have `params` block. This is where the scene/script stores user-editable settings in one place. You can change the values ​​of the parameters, both in the script editor and in the UI.
