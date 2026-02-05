@@ -1,0 +1,46 @@
+## Usage
+
+Global variables have two ways of working. You can read data or write data.
+
+| Type of usage | Description                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| Get           | Reads the saved value and loads it into your script logic                                   |
+| Set           | Writes or updates the stored value. If no value is provided, the variable becomes undefined |
+
+![Global variable - GET](images/global-variable-get.png)
+
+When you want to use a global variable to retrieve data, you call it in the following blocks:
+
+- `When`
+- `Do`
+- `Else`
+
+![Global variable - SET](images/global-variable-set.png)
+
+When you want to use a global variable to write/update data, you call it in the following blocks:
+
+- `Init`
+- `When`
+- `Do`
+- `Else`
+
+```javascript
+function when() {
+    return global.getTest &&
+    global.setTest = 3;
+}
+```
+
+> ⭐ Global variables are used to initialize values or update state as events occur.
+
+### Initialization Behavior
+
+When a global variable is first created, it is typically initialized in the init() block. This ensures the script starts with a predictable and safe default state.
+
+A common best practice is:
+If the variable is undefined, assign a default value in init():
+
+- armed = false
+- lastRun = 0
+
+This prevents unexpected behavior caused by empty or uninitialized values and ensures consistent logic execution.
