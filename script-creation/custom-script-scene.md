@@ -1,3 +1,7 @@
+---
+sidebar_position: 3
+---
+
 ## Custom Script Scene
 
 ![Open custom scene modal](images/open-template-scene-modal.png)

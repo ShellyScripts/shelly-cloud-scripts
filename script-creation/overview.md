@@ -1,3 +1,7 @@
+---
+sidebar_position: 1
+---
+
 # Script creation
 
 The scene represents some action that the user sets.

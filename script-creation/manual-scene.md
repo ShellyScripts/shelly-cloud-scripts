@@ -1,3 +1,7 @@
+---
+sidebar_position: 4
+---
+
 ## Manual Scene
 
 ![Open scene modal](images/open-scene-modal.png)

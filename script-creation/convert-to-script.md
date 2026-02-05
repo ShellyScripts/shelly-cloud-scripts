@@ -1,3 +1,7 @@
+---
+sidebar_position: 5
+---
+
 ## Convert to a script
 
 Scenes created through the UI can be converted to a script to add more complex logic (variables, loops, additional conditions).
