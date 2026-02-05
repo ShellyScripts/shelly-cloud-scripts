@@ -10,7 +10,7 @@ A Scene in Shelly Smart Control is an automation that runs actions when a trigge
 
 To create a scene you have to use the buttons in the menu
 
-![Scenes menu](Images/scenes-menu.png)
+![Scenes menu](images/scenes-menu.png)
 
 With the _JS_ button you create a **Template** and a **Custom** scene. With the _+_ button you create a **Manual** scene.
 
