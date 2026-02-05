@@ -1,3 +1,7 @@
+---
+sidebar_position: 1
+---
+
 # Script Editor
 
 On this page you have 2 buttons:
