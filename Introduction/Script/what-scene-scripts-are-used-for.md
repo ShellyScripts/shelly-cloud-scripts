@@ -1,3 +1,7 @@
+---
+sidebar_position: 4
+---
+
 ### What Scene Scripts are used for
 
 - Automations that depend on multiple devices

@@ -1,3 +1,7 @@
+---
+sidebar_position: 3
+---
+
 ### How Scene Scripts differ from Scenes
 
 #### 1. Execution environment

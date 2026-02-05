@@ -1,3 +1,7 @@
+---
+sidebar_position: 5
+---
+
 ### How Scene Scripts work
 
 Scene scripts follow a simple structure:

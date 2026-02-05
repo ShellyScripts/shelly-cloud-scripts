@@ -1,5 +1,6 @@
 ---
 title: "Shelly Scenes Scripting"
+sidebar_position: 1
 ---
 
 # Introduction
