@@ -1,0 +1,91 @@
+### How the script works
+
+1. Parameters
+
+```javascript
+const params = {
+  maxTemp: 25,
+  minTemp: 22,
+};
+```
+
+These define the allowed temperature range. The AC should maintain the room between 22°C and 25°C.
+
+2. Device References
+
+```javascript
+var ac = deviceFactory.getDevice("x");
+var tempSensor = deviceFactory.getDevice("y");
+var homeaway = deviceFactory.getDevice("z_200");
+```
+
+- **ac** – the device being controlled (AC)
+- **tempSensor** – the temperature sensor providing readings
+- **homeaway** – a virtual boolean variable representing Home/Away mode
+
+3. init() – Setting Triggers and Active Time
+
+```javascript
+sceneUtils.setActiveTime({
+  start: "00:00",
+  duration: "1439",
+  days: [1, 2, 3, 4, 5, 6, 7],
+});
+```
+
+The script runs 24/7.
+
+```javascript
+homeaway.setTriggerOnAnyChange("on");
+```
+
+The script reacts immediately when Home/Away changes.
+
+```javascript
+tempSensor.setRepeatedTrigger("temperature < minTemp");
+tempSensor.setRepeatedTrigger("temperature > maxTemp");
+```
+
+The script also triggers whenever the temperature goes outside the allowed range.
+
+4. when() – Deciding Whether the Script Should Run
+
+```javascript
+return (
+  !homeaway.on ||
+  (homeaway.on &&
+    (tempSensor.temperature < params.minTemp ||
+      tempSensor.temperature > params.maxTemp))
+);
+```
+
+The script runs in two situations:
+
+- Home/Away is OFF -> AC must be turned off
+- Home/Away is ON AND temperature is outside the allowed range -> AC must adjust
+
+If Home/Away is ON and the temperature is within the range, the script does nothing.
+
+5. doBlock() – Executing the Action
+
+```javascript
+if (!homeaway.on) {
+  ac.off = true;
+  return;
+}
+```
+
+If Home/Away is OFF -> AC is forced OFF.
+
+```javascript
+if (tempSensor.temperature < params.minTemp) {
+  ac.on = true;
+} else if (tempSensor.temperature > params.maxTemp) {
+  ac.on = false;
+}
+```
+
+If Home/Away is ON:
+
+- Too cold -> AC turns ON
+- Too warm -> AC turns OFF
