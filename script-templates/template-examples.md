@@ -1,3 +1,7 @@
+---
+sidebar_position: 2
+---
+
 ## Templates
 
 `Air condition heating` - turns AC on/off based on room temperature.
