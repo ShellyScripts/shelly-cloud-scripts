@@ -2,7 +2,7 @@
 sidebar_position: 7
 ---
 
-### Comparison between Device Script and Scene Script
+# Comparison between Device Script and Scene Script
 
 | Feature            | Device Scripts              | Scene Scripts                   |
 | ------------------ | --------------------------- | ------------------------------- |

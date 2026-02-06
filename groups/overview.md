@@ -1,3 +1,7 @@
+---
+sidebar_position: 1
+---
+
 # Groups
 
 Groups are a way to combine multiple devices of the same type into a single control, so you can manage them together as one unit.

@@ -1,4 +1,8 @@
-## Group creation - Type
+---
+sidebar_position: 2
+---
+
+# Group creation - Type
 
 ![Group creation - type](images/add-group-type.png)
 

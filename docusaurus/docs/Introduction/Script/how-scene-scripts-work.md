@@ -2,7 +2,7 @@
 sidebar_position: 5
 ---
 
-### How Scene Scripts work
+# How Scene Scripts work
 
 Scene scripts follow a simple structure:
 
@@ -50,11 +50,11 @@ function doBlock() {
 }
 ```
 
-#### Summary
+## Summary
 
 This script sends a phone alert notification when certain security-related events happen.
 
-#### How the code works
+## How the code works
 
 **Devices**
 

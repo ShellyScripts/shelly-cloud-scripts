@@ -1,11 +1,15 @@
-### Device ID from a Group
+---
+sidebar_position: 10
+---
+
+# Device ID from a Group
 
 In Shelly Control, devices can be organized into logical groups to simplify management and access. To retrieve the unique identifier (Device ID) of a specific device within a group, follow the structured navigation flow described below.
 
 ![Retrieve Device ID from a Group](images/get-device-id-group.png)
 ![Retrieve Device ID from a Group](images/get-device-id-group-2.png)
 
-#### Step-by-Step Access Flow
+## Step-by-Step Access Flow
 
 **1. Select a Group**
 Navigate to the All Groups section in the Shelly Control interface. From the list of available groups, select the group that contains the target device. Each group represents a collection of devices logically grouped by location, function, or user-defined criteria.
@@ -22,7 +26,7 @@ Within the device detail panel, locate and open the Settings section. This area 
 **5. Locate the Device ID**
 In the settings panel, locate the field labeled Device ID. This field contains the globally unique identifier for the selected device. The Device ID is required for all operations targeting this device.
 
-#### Usage Notes
+## Usage Notes
 
 - Device IDs are case-sensitive and must be used exactly as displayed.
 - The Device ID remains constant unless the device is removed and re-added to the system.

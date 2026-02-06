@@ -1,4 +1,8 @@
-## Retrieving the IDs manually
+---
+sidebar_position: 9
+---
+
+# Retrieving the IDs manually
 
 Sometimes you need IDs for scripts or advanced integrations. You can get them directly from the app/device screens without any tools.
 

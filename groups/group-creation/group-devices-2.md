@@ -1,4 +1,8 @@
-## Group creation - Devices
+---
+sidebar_position: 3
+---
+
+# Group creation - Devices
 
 ![Group creation - devices](images/add-group-devices.png)
 

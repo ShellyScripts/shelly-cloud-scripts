@@ -1,4 +1,8 @@
-## Device
+---
+sidebar_position: 1
+---
+
+# Device
 
 ![Script page add device](images/script-page-add-device.png)
 

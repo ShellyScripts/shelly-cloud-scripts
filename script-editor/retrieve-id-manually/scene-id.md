@@ -1,4 +1,8 @@
-### Scene ID
+---
+sidebar_position: 11
+---
+
+# Scene ID
 
 To perform operations on a specific scene you must first obtain its unique identifier, referred to as the Scene ID. This identifier is required for all scene-related interactions.
 

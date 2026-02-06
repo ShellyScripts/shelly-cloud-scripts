@@ -1,4 +1,8 @@
-### Time condition
+---
+sidebar_position: 6
+---
+
+# Time condition
 
 ![Script page add time condition](images/script-page-add-time-condition.png)
 
