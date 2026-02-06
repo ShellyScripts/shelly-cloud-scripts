@@ -1,0 +1,59 @@
+---
+sidebar_position: 5
+---
+
+# Turn on/off AC
+
+Automatically turns AC on/off based on room temperature.
+
+```js
+// Generated Parameters
+const params = {
+  maxTemp: 25,
+  minTemp: 22,
+};
+
+var ac = deviceFactory.getDevice("x"); // Air conditioner
+var tempSensor = deviceFactory.getDevice("y"); //Livingroom Temperature
+
+function init() {
+  sceneUtils.setActiveTime({
+    start: "00:00",
+    duration: "1439",
+    days: [1, 2, 3, 4, 5, 6, 7],
+  });
+  tempSensor.setRepeatedTrigger("temperature < " + params.minTemp);
+  tempSensor.setRepeatedTrigger("temperature > " + params.maxTemp);
+}
+
+function when() {
+  return (
+    tempSensor.temperature < params.minTemp ||
+    tempSensor.temperature > params.maxTemp
+  );
+}
+
+function doBlock() {
+  if (tempSensor.temperature < params.minTemp) {
+    ac.on = true;
+  } else if (tempSensor.temperature > params.maxTemp) {
+    ac.on = false;
+  }
+}
+```
+
+## Summary
+
+Works from 00:00 to 23:59, all days.
+
+- If room temperature < 22°C -> sets AC ON.
+- If room temperature > 25°C -> sets AC OFF.
+
+## How it works
+
+- **params** - defines thresholds:
+  - minTemp=22
+  - maxTemp=25
+- **init()** - enables _Active time_ and sets repeated triggers whenever temperature goes below/above the limits, so the automation re-evaluates automatically.
+- **when()** - returns true if temp is outside the limits (below min OR above max).
+- **doBlock()** - applies the action depending on which limit was crossed.
