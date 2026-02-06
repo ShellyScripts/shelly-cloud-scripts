@@ -1,4 +1,10 @@
-### Device condition
+---
+sidebar_position: 5
+---
+
+# Device condition
+
+![Script page add device condition](images/script-page-add-device-condition.png)
 
 First, you select a device. After that, a property. This table lists the main devices and their properties
 
@@ -14,7 +20,7 @@ Then a comparator (comparison operator) is used to check whether the condition m
 
 The property is watched as a _trigger_ or a _condition_
 
-#### Property as a Trigger
+## Property as a Trigger
 
 Trigger is the event that starts an automation running. You can choose one of the following trigger cases:
 
@@ -26,11 +32,11 @@ Trigger is the event that starts an automation running. You can choose one of th
 
 The trigger is initialized in the _init()_ function. _when()_ checks whether the condition is met and returns _true/false_
 
-#### Property as a Condition
+## Property as a Condition
 
 Checks a specific device parameter and triggers an action only if it matches a rule.
 
-#### Example
+## Example
 
 ```js
 var livingroomTemperature = deviceFactory.getDevice("x"); // Livingroom Temperature
@@ -59,12 +65,22 @@ function doBlock() {
 }
 ```
 
-#### Summary
+### Summary
 
 When motion is detected, and it is very dark (illuminance < 5), and the living room temperature is exactly 25°C, it turns the Coffee device ON after 1 second. It also sets a timeout of 2 minutes for that delayed command (if it can’t be applied in time, it is dropped).
 
-#### How it works
+### How it works
 
 - **init()** - sets one-time triggers for motion and for “temperature == 25”.
 - **when()** - requires all 3 conditions to be true at once.
 - **doBlock()** - uses device.off = false (so effectively ON) with delay/timeout.
+
+## Add device
+
+![Script page add device](images/script-page-add-device.png)
+
+You can filter your devices by room. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
+
+```js
+var device = deviceFactory.getDevice("x"); // Coffee
+```

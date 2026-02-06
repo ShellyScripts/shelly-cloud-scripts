@@ -1,4 +1,8 @@
-## Group
+---
+sidebar_position: 4
+---
+
+# Group
 
 ![Script page add group](images/script-page-add-group.png)
 

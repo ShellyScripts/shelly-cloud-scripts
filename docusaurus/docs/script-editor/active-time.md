@@ -1,4 +1,8 @@
-## Active time
+---
+sidebar_position: 7
+---
+
+# Active time
 
 Sets a _time window_ when an action is allowed to run. Outside the window, the action wont't execute.
 

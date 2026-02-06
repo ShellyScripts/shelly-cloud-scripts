@@ -1,3 +1,7 @@
+---
+sidebar_position: 2
+---
+
 ## Nested scene
 
 ![Script page add nested scene](images/script-page-add-nested-scene.png)

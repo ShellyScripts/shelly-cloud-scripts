@@ -1,4 +1,8 @@
-## Alarm
+---
+sidebar_position: 3
+---
+
+# Alarm
 
 ![Script page add alarm](images/script-page-add-alarm.png)
 
