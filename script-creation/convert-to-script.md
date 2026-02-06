@@ -2,13 +2,13 @@
 sidebar_position: 5
 ---
 
-## Convert to a script
+# Convert to a script
 
 Scenes created through the UI can be converted to a script to add more complex logic (variables, loops, additional conditions).
 
 > ✏️ Only scenes created via the UI can be converted, the rest (via a template or empty script) are directly converted to a script.
 
-First, you select the scene you want to convert. Second, on the right menu you press this button _<>_. A button for converting appears.
+First, you select the scene you want to convert. Second, on the right menu you press this button `<>`. A button for converting appears.
 
 ![Convert a scene to a script](images/convert-scene-to-script-button.png)
 

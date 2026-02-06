@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-## Template Scene
+# Template Scene
 
 ![Open template scene modal](images/open-template-scene-modal.png)
 
@@ -88,7 +88,7 @@ Scene
 - **Conditions** - time window (Active time), weekdays, thresholds, device state.
 - **Actions** - turn ON/OFF, toggle, set dim level, run scene.
 
-#### Functions
+## Functions
 
 `init()` - Initialization of the scene. Happens once.
 
