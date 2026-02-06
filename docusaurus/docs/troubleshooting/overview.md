@@ -15,59 +15,59 @@ if (temp > 25   // closing bracket is missing
 }
 ```
 
-("A required device with id '${deviceId}' is missing.") - A referenced deviceId isn’t found/paired/accessible; automation can’t bind to it.
+("A required device with id `'${deviceId}'` is missing.") - A referenced deviceId isn’t found/paired/accessible; automation can’t bind to it.
 
 ```javascript
 deviceFactory.getDevice("BAD_ID_123");
 ```
 
-("Device command '${deviceName}.${field}' is invalid.") - You tried to write a non-existent/unsupported field (e.g., deviceName.field).
+("Device command `'${deviceName}.${field}'` is invalid.") - You tried to write a non-existent/unsupported field (e.g., deviceName.field).
 
 ```javascript
 ac.power = 1; // trying to command a field that doesn’t exist
 ```
 
-("Device check '${deviceName}.${field}' is invalid.") - You tried to read/check a non-existent/unsupported field in when().
+("Device check `'${deviceName}.${field}'` is invalid.") - You tried to read/check a non-existent/unsupported field in when().
 
 ```javascript
 return tempSensor.tempC > 25; // field name wrong; should be temperature
 ```
 
-("Field '${deviceName}.${field}' is read-only and cannot be used in a command.") - Field is status-only; can’t be assigned (command).
+("Field `'${deviceName}.${field}'` is read-only and cannot be used in a command.") - Field is status-only; can’t be assigned (command).
 
 ```javascript
 ac.temperature = 23; // status field, not commandable
 ```
 
-("Field '${deviceName}.${field}' is write-only and cannot be used in a check.") - Field can be set but not read back; can’t be used in conditions.
+("Field `'${deviceName}.${field}'` is write-only and cannot be used in a check.") - Field can be set but not read back; can’t be used in conditions.
 
 _Checking a command field in when() instead of using a trigger/event._
 
-("Type mismatch for assignment '${deviceName}.${field}': expected ${expectedType} but got ${actualType}.") - Wrong data type assigned (e.g., string instead of boolean/number).
+("Type mismatch for assignment `'${deviceName}.${field}'`: expected `${expectedType}` but got `${actualType}`.") - Wrong data type assigned (e.g., string instead of boolean/number).
 
 ```javascript
 ac.on = "true"; // string - expected boolean
 ```
 
-("Utility command '${method}' does not exist.") - Utility method name doesn’t exist (typo/unsupported).
+("Utility command `'${method}'` does not exist.") - Utility method name doesn’t exist (typo/unsupported).
 
 ```javascript
 sceneUtils.setActiveTimes(...)  // typo; method name wrong; should be setActiveTime
 ```
 
-("DeviceTrigger declaration '${deviceName}.${method}' does not exist.") - Trigger method in init() is invalid/unknown.
+("DeviceTrigger declaration `'${deviceName}.${method}'` does not exist.") - Trigger method in init() is invalid/unknown.
 
 ```javascript
 tempSensor.setTriggerOnce("temperature > 25"); // method not supported on that object
 ```
 
-("Invalid check '${field}' in trigger declaration '${deviceName}.${method}'.") - Trigger references an invalid field for that trigger type.
+("Invalid check `'${field}'` in trigger declaration `'${deviceName}.${method}'`.") - Trigger references an invalid field for that trigger type.
 
 ```javascript
 tempSensor.setRepeatedTrigger("on == true"); // temp sensor has no “on”
 ```
 
-("Scene device commands exceed the max limit: ${commands}/${limit}") - You exceeded the max allowed device commands in one scene/script.
+("Scene device commands exceed the max limit: `${commands}/${limit}`") - You exceeded the max allowed device commands in one scene/script.
 
 _One scene sets On/Off/brightness for too many devices (e.g., 60+) in one run._
 
