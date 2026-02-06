@@ -1,6 +1,10 @@
-## Group creation - Type
+---
+sidebar_position: 2
+---
 
-![Group creation - type](Images/add-group-type.png)
+# Group creation - Type
+
+![Group creation - type](images/add-group-type.png)
 
 When you press the **+** button to create a new group, a dialog is opened. The first step in this process is _Group type_, where you define what kind of devices the group will contain.
 

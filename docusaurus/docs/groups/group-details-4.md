@@ -1,6 +1,10 @@
-## Group creation - Details
+---
+sidebar_position: 5
+---
 
-![Group creation - details](Images/add-group-details.png)
+# Group creation - Details
+
+![Group creation - details](images/add-group-details.png)
 
 The final step in the group‑creation process is _Details_, where you define the group’s name and visual appearance. This step finalizes how the group will be presented throughout Shelly Control.
 
