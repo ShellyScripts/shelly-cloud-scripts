@@ -17,8 +17,8 @@ const config = {
   onBrokenLinks: 'throw',
 
   i18n: {
-    defaultLocale: 'bg',
-    locales: ['bg'],
+    defaultLocale: 'en',
+    locales: ['en'],
   },
 
   presets: [
