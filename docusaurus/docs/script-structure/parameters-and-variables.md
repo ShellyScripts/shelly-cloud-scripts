@@ -1,8 +1,8 @@
 ---
-sidebar_position: 5
+sidebar_position: 3
 ---
 
-## Parameters and variables
+# Parameters and variables
 
 You can have `params` block. This is where the scene/script stores user-editable settings in one place. You can change the values ​​of the parameters, both in the script editor and in the UI.
 
@@ -20,7 +20,7 @@ const params = {
 - **minTemp** and **maxTemp** are just named settings (labels) created by the template.
 - You can reuse these same names anywhere in the script as params.minTemp and params.maxTemp instead of hard-coding numbers.
 
-### Why they matter
+## Why they matter
 
 Change the value once in params, and the whole script updates automatically.
 The script then reads these values in `when()` and `doBlock()`.

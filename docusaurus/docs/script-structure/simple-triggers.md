@@ -1,14 +1,14 @@
 ---
-sidebar_position: 7
+sidebar_position: 5
 ---
 
-## Simple triggers
+# Simple triggers
 
 Simple Trigger = a script where you don’t declare any DeviceTrigger in init(). The engine evaluates only the when() condition, and when it becomes true (based on the chosen condition type), it runs doBlock().
 
 Best for: straightforward rules (time-based, basic device state/threshold) without advanced trigger behavior (repeat/hold-off).
 
-### Example
+## Example
 
 ```javascript
 // Turn AC OFF when room gets hot
