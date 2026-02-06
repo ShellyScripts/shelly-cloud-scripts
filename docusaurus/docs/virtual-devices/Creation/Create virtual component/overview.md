@@ -1,4 +1,10 @@
-## Creating a new virtual component
+---
+sidebar_position: 3
+---
+
+# Creating a new virtual component
+
+![Virtual components](images/virtual-components.png)
 
 A Virtual component is a device component that has no physical representation on the Shelly device, but can be created in the device’s interface and then updated by a script running on that device.
 

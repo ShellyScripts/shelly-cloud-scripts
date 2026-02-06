@@ -1,4 +1,8 @@
-## Creating a new group
+---
+sidebar_position: 5
+---
+
+# Creating a new group
 
 A Group of virtual components is a named container that bundles multiple virtual components (button/number/boolean/text/enum) on the same Shelly device into one organized set.
 
