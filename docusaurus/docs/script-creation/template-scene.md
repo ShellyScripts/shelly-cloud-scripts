@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-## Template Scene
+# Template Scene
 
 ![Open template scene modal](images/open-template-scene-modal.png)
 
