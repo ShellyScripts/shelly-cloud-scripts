@@ -2,7 +2,7 @@
 sidebar_position: 4
 ---
 
-### What Scene Scripts are used for
+# What Scene Scripts are used for
 
 - Automations that depend on multiple devices
 - Logic that requires global awareness (sunset, weather, location)
