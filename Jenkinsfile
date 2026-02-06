@@ -8,7 +8,7 @@ pipeline{
     repoCredentials = credentials("InfinnoDockerRepo")
     registryHttp = "repo.infn.dev/"
 
-    dockerfilepath = "Dockerfile"
+    dockerfilepath = "Dockerfile-docusaurus"
 
     vm = 'ubuntu@shelly-infino1-eu.shelly.cloud'
     deployPath = '/home/ubuntu/api-docs'
