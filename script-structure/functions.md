@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-## Functions
+# Functions
 
 `init()`
 
@@ -26,16 +26,16 @@ Returns _true_ when the parameters meet a given condition/event.
 Runs if the _when()_ block returned _true_.
 _doBlock()_ triggers a defined action when the condition(s) is met.
 
-### Relationship between init() and when()
+## Relationship between init() and when()
 
 **init()** sets the script up (registers triggers, active time, timers). Those triggers decide when the script should re-evaluate. When an event happens, the script evaluates **when()**. If **when()** returns _true_, then **doBlock()** runs and performs the actual actions (turn on/off, set values, delayed actions, etc.).
 
-### Difference between init() and when()
+## Difference between init() and when()
 
 **init()**: one-time initialization at script start/change. You configure “what to listen for” and prepare variables/state.
 **when()**: the rule/condition check. It runs whenever the script is triggered and returns true/false (“should I act now?”).
 
-### Script flow summary (init -> when -> doBlock)
+## Script flow summary (init -> when -> doBlock)
 
 1. **init()** (runs once at start/restart)
 

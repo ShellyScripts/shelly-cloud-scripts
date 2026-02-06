@@ -2,7 +2,7 @@
 sidebar_position: 4
 ---
 
-### Common errors in the scripts
+# Common errors in the scripts
 
 - **Syntax/Parse errors** - missing brackets, commas, quotes -> script won’t start.
 - **Runtime errors** - code starts, then crashes (calling a function on undefined).
@@ -14,7 +14,7 @@ When an error occurs, the UI displays a pop-up window with the error.
 
 ![Script page error window](Images/script-page-error-window.png)
 
-#### How to prevent script errors
+## How to prevent script errors
 
 - **Validate IDs** - double-check each getDevice() ID exists and is online.
 - **Guard against undefined** - before using properties, check the object/value exists.
