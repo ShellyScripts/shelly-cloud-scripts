@@ -1,0 +1,69 @@
+---
+sidebar_position: 1
+---
+
+# Triggers and conditions
+
+## setTriggerOnce
+
+This is the most common setting. The action triggers only at the exact moment the condition is first met.
+
+### How it works
+
+If you set a trigger for "Power > 50W," the scene fires once when the power jumps from 40W to 60W. It will not fire again as long as the power stays above 50W.
+
+### Reset
+
+To trigger again, the value must first fall below the threshold and then cross it again.
+
+### Best for
+
+Notifications (e.g., "Washing machine finished") or turning on a light when you enter a room.
+
+## setTriggerOnAnyChange
+
+This triggers the action every single time the device sends a new data update, provided the value is within your specified range.
+
+### How it works
+
+If your trigger is "Temp > 25°C," and the sensor reports 25.1, then 25.2, then 25.3, the action will fire three times.
+
+### Best for
+
+Synchronizing devices (e.g., keeping a Dimmer at the same brightness level as another light) or logging data to an external service.
+
+## setRepeatedTrigger
+
+This is a timer-based check. Once the condition is met, Shelly will re-run the action every minute.
+
+### How it works
+
+If "Humidity > 70%" is met, it triggers the action now, then again in 60 seconds, then again in 120 seconds, as long as it stays above 70%.
+
+### Best for
+
+Safety backups or "persistent" states (e.g., sending a reminder every minute if the garage door is still open).
+
+## setTriggerWithHoldOff
+
+This adds a "verification period" to your trigger. It is usually found under the "Condition is valid" time setting.
+
+### How it works
+
+The condition must remain true for a specific amount of time (e.g., 30 seconds) before the action fires. If the value dips below the threshold for even a second during that window, the timer resets.
+
+### Best for
+
+Preventing "false starts" (e.g., don't turn on the AC just because the temperature spiked for 5 seconds due to a nearby oven).
+
+## setCondition
+
+This refers to the logical requirement you've set (the "IF" statement).
+
+### How it works
+
+It defines the logical rule (a boolean expression) that a trigger will evaluate, e.g. "temperature >25", "power >2000", "input == true". By itself it doesn’t schedule anything - it is the IF part. The chosen trigger type (Once, Repeatedly, On any change, Hold-off) decides when that condition causes actions to run.
+
+### Best for
+
+Creating clear automation rules, thresholds, and multi-part logic (AND/OR) that you can reuse with different trigger behaviors.
