@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-## Scene
+# Scene
 
 A Scene in Shelly Smart Control is an automation that runs actions when a trigger happens and conditions are met.
 
