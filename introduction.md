@@ -3,7 +3,7 @@ title: "Shelly Scenes Scripting"
 sidebar_position: 1
 ---
 
-# Introduction
+# Welcome
 
 This documentation is here to guide you through the main parts of the Shelly Control scripts in a simple and approachable way.
 
