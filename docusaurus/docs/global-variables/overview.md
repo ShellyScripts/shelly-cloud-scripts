@@ -36,8 +36,7 @@ When you want to use a global variable to write/update data, you call it in the 
 
 ```javascript
 function when() {
-    return global.getTest &&
-    global.setTest = 3;
+  return global.getTest && global.setTest == 3;
 }
 ```
 

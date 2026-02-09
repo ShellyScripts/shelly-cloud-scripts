@@ -18,7 +18,7 @@ Throughout the documentation, you will see screenshots that show how the feature
 
 ## Simple Example
 
-```javascript
+```c# // js formats the return in the wrong way
 // Automatically turns the light on when motion is detected in low light
 // conditions and turns it off when no motion is detected.
 
@@ -41,9 +41,7 @@ function init() {
 }
 
 function when() {
-  return (
-    motionSensor.motion && motionSensor.illuminance < params.illuminanceValue
-  );
+  return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
 }
 
 function doBlock() {
