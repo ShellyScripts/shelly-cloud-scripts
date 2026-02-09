@@ -60,7 +60,7 @@ const config = {
           {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
-            label: 'API Documentation',
+            label: 'Cloud Scripting',
             position: 'left',
           },
         ],
