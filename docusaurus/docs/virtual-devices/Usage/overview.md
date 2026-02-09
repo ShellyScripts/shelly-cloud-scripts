@@ -1,3 +1,7 @@
+---
+sidebar_position: 8
+---
+
 # Using Virtual Devices in the Editor
 
 Virtual devices allow you to create software‑only controls that behave like real devices inside the platform. They can be used in Scenes, Groups, and Scripts, making them extremely useful for automation logic, mode switching, and storing custom states.

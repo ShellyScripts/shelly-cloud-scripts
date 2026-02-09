@@ -2,7 +2,7 @@
 sidebar_position: 7
 ---
 
-# Automatically control AC
+# Example - Automatically control AC
 
 ```js
 // Automatically controls AC based on room temperature when Home/Away mode is active.
