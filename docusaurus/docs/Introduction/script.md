@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-# Overview
+# Script
 
 A Script (Shelly Script) is a custom automation program that executes logic defined by the user. Scripts enable advanced, stateful, and highly flexible automations that go far beyond what can be achieved through the standard UI or Scenes. They allow you to implement complex logic, maintain internal state, and react to events in ways that Scenes alone cannot support.
 
