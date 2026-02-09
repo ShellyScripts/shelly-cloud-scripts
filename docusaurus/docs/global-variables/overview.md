@@ -49,7 +49,7 @@ When a global variable is first created, it is typically initialized in the init
 A common best practice is:
 If the variable is undefined, assign a default value in init():
 
-- armed = false
-- lastRun = 0
+- global.armed = false
+- global.lastRun = 0
 
 This prevents unexpected behavior caused by empty or uninitialized values and ensures consistent logic execution.
