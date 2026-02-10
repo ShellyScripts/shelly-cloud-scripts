@@ -4,6 +4,31 @@ sidebar_position: 1
 
 # Triggers and conditions
 
+### What is the difference
+
+- `Trigger` is the event that starts the evaluation (WHEN something happens).
+
+**Examples:**
+
+- motion detected
+- door opened
+- relay turned on
+- temperature crosses a threshold
+- schedule time occurs.
+
+- `Condition` is the extra requirements that must be true before actions run (ONLY IF…).
+
+**Examples:**
+
+- only at night
+- only if illuminance < 50
+- only if Home mode is ON
+- only if power > 1000 W.
+
+#### How Triggers and Conditions Drive Automated Actions
+
+![How triggers and conditions work](images/triggers-and-conditions.png)
+
 ## setTriggerOnce
 
 This is the most common setting. The action triggers only at the exact moment the condition is first met.
