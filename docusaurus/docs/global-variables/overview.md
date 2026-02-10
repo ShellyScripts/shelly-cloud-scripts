@@ -53,3 +53,5 @@ If the variable is undefined, assign a default value in init():
 - global.lastRun = 0
 
 This prevents unexpected behavior caused by empty or uninitialized values and ensures consistent logic execution.
+
+> ⭐ Global variables are shared across all scripts, allowing them to access and modify the same state.
