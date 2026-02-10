@@ -4,7 +4,7 @@ Actions are the **DO** part of an automation: they define what the system should
 
 Actions can either set device fields (device actions) or call helper methods (scene/notification actions)
 
-Has 5 condition types
+**Actions have several condition types**
 
 | Action type  | Contains                                                                                                             |
 | ------------ | -------------------------------------------------------------------------------------------------------------------- |
@@ -16,7 +16,8 @@ Has 5 condition types
 
 ## Device actions set values to variables:
 
-![Script page add device action](images/script-add-device-action.png)
+<img src="images/script-add-device-action.png" alt="Script page add device action" width="600" />
+<!-- ![Script page add device action](images/script-add-device-action.png) -->
 
 ```js
 fridge.on = {
@@ -32,7 +33,8 @@ While scene actions and notification actions call functions with 1 or more param
 
 ## Notification action:
 
-![Script page add notification action](images/script-page-add-notification-action.png)
+<img src="images/script-page-add-notification-action.png" alt="Script page add notification action" width="600" />
+<!-- ![Script page add notification action](images/script-page-add-notification-action.png) -->
 
 ```js
 sceneUtils.logActivity(message);
@@ -40,7 +42,8 @@ sceneUtils.logActivity(message);
 
 ## Scene action:
 
-![Script page add scene action](images/script-page-add-scene-action.png)
+<img src="images/script-page-add-scene-action.png" alt="Script page add scene action" width="600" />
+<!-- ![Script page add scene action](images/script-page-add-scene-action.png) -->
 
 ```js
 myTestScene.runDo();
@@ -48,7 +51,8 @@ myTestScene.runDo();
 
 ## Group action:
 
-![Script page add group action](images/script-add-group-action.png)
+<img src="images/script-add-group-action.png" alt="Script page add group action" width="600" />
+<!-- ![Script page add group action](images/script-add-group-action.png) -->
 
 ```js
 var relays = deviceFactory.getGroup(1);
@@ -60,7 +64,8 @@ function doBlock() {
 
 ## Alarm action:
 
-![Script page add group action](images/script-add-group-action.png)
+<img src="images/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />
+<!-- ![Script page add alarm action](images/script-add-alarm-action.png) -->
 
 ```js
 var alarm = sceneFactory.getAlarm("x");
