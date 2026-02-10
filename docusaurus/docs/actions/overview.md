@@ -4,17 +4,19 @@ Actions are the **DO** part of an automation: they define what the system should
 
 Actions can either set device fields (device actions) or call helper methods (scene/notification actions)
 
-Has 3 condition types
+Has 5 condition types
 
-| Action type  | Contains                                                                             |
-| ------------ | ------------------------------------------------------------------------------------ |
-| Device       | You choose a device and actions to apply to it (on, off)                             |
-| Notification | Could be activity log or alexa notification                                          |
-| Scene        | You choose a scene and apply scene actions - disable, enable, runDo, toggle, trigger |
+| Action type  | Contains                                                                                                             |
+| ------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Device       | You choose a device and actions to apply to it (on, off)                                                             |
+| Notification | Could be activity log or alexa notification                                                                          |
+| Scene        | You choose a scene and apply scene actions - disable, enable, runDo, toggle, trigger                                 |
+| Group        | You use a group (multiple same-type devices combined) so one command is applied to all devices in that group at once |
+| Alarm        | You set an alarm when a trigger fires (i.e., when an armed zone detects an event like motion or door/window opened)  |
+
+## Device actions set values to variables:
 
 ![Script page add device action](images/script-add-device-action.png)
-
-Device actions set values to variables:
 
 ```js
 fridge.on = {
@@ -28,7 +30,15 @@ fridge.on = {
 
 While scene actions and notification actions call functions with 1 or more parameters passed to the function:
 
-Scene action:
+## Notification action:
+
+![Script page add notification action](images/script-page-add-notification-action.png)
+
+```js
+sceneUtils.logActivity(message);
+```
+
+## Scene action:
 
 ![Script page add scene action](images/script-page-add-scene-action.png)
 
@@ -36,10 +46,26 @@ Scene action:
 myTestScene.runDo();
 ```
 
-Notification action:
+## Group action:
 
-![Script page add notification action](images/script-page-add-notification-action.png)
+![Script page add group action](images/script-add-group-action.png)
 
 ```js
-sceneUtils.logActivity(message);
+var relays = deviceFactory.getGroup(1);
+
+function doBlock() {
+  relays.turnOn();
+}
+```
+
+## Alarm action:
+
+![Script page add group action](images/script-add-group-action.png)
+
+```js
+var alarm = sceneFactory.getAlarm("x");
+
+function doBlock() {
+  alarm.enable();
+}
 ```

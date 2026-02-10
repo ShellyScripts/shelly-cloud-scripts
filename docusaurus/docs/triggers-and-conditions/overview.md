@@ -7,6 +7,7 @@ sidebar_position: 1
 ### What is the difference
 
 - `Trigger` is the event that starts the evaluation (WHEN something happens).
+- `Condition` is the extra requirements that must be true before actions run (ONLY IF…).
 
 **Examples:**
 
@@ -15,8 +16,6 @@ sidebar_position: 1
 - relay turned on
 - temperature crosses a threshold
 - schedule time occurs.
-
-- `Condition` is the extra requirements that must be true before actions run (ONLY IF…).
 
 **Examples:**
 
