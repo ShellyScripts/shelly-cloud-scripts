@@ -16,7 +16,7 @@ Actions can either set device fields (device actions) or call helper methods (sc
 
 ## Device actions set values to variables:
 
-<img src="/assets/images/script-add-device-action.png" alt="Script page add device action" width="600" />
+<img src="../images/script-add-device-action.png" alt="Script page add device action" width="600" />
 <!-- ![Script page add device action](images/script-add-device-action.png) -->
 
 ```js
