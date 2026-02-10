@@ -1,7 +1,5 @@
 ---
-title: "Welcome"
 sidebar_position: 1
-slug: /
 ---
 
 # Welcome
@@ -41,7 +39,8 @@ function init() {
 }
 
 function when() {
-  return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
+  return motionSensor.motion &&
+         motionSensor.illuminance < params.illuminanceValue;
 }
 
 function doBlock() {
