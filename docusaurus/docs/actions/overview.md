@@ -16,7 +16,7 @@ Actions can either set device fields (device actions) or call helper methods (sc
 
 ## Device actions set values to variables:
 
-<img src="/img/script-add-device-action.png" alt="Script page add device action" width="600" />
+<img src="/my-website/docs/shelly-scenes-scripting-api-docs/docusaurus/static/img/actions/script-add-device-action.png" alt="Script page add device action" width="600" />
 <!-- ![Script page add device action](images/script-add-device-action.png) -->
 
 ```js
@@ -33,7 +33,7 @@ While scene actions and notification actions call functions with 1 or more param
 
 ## Notification action:
 
-<img src="../images/script-page-add-notification-action.png" alt="Script page add notification action" width="600" />
+<img src="/my-website/docs/shelly-scenes-scripting-api-docs/docusaurus/static/img/actions/script-page-add-notification-action.png" alt="Script page add notification action" width="600" />
 <!-- ![Script page add notification action](images/script-page-add-notification-action.png) -->
 
 ```js
@@ -42,7 +42,7 @@ sceneUtils.logActivity(message);
 
 ## Scene action:
 
-<img src="../images/script-page-add-scene-action.png" alt="Script page add scene action" width="600" />
+<img src="/my-website/docs/shelly-scenes-scripting-api-docs/docusaurus/static/img/actions/script-page-add-scene-action.png" alt="Script page add scene action" width="600" />
 <!-- ![Script page add scene action](images/script-page-add-scene-action.png) -->
 
 ```js
@@ -51,7 +51,7 @@ myTestScene.runDo();
 
 ## Group action:
 
-<img src="../images/script-add-group-action.png" alt="Script page add group action" width="600" />
+<img src="/my-website/docs/shelly-scenes-scripting-api-docs/docusaurus/static/img/actions/script-add-group-action.png" alt="Script page add group action" width="600" />
 <!-- ![Script page add group action](images/script-add-group-action.png) -->
 
 ```js
@@ -64,7 +64,7 @@ function doBlock() {
 
 ## Alarm action:
 
-<img src="../images/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />
+<img src="/my-website/docs/shelly-scenes-scripting-api-docs/docusaurus/static/img/actions/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />
 <!-- ![Script page add alarm action](images/script-add-alarm-action.png) -->
 
 ```js
