@@ -30,7 +30,9 @@ Navigate to the Script Editor and open the script where you want to use the virt
 
 Inside the left‑side panel of the Script Editor, locate the _Add_ button.
 
-![Script editor - Add](images/virtual-device-add-menu.png)
+<img src="/img/virtual-devices/virtual-device-add-menu.png" alt="Script editor - Add" width="600" />
+
+<!-- ![Script editor - Add](images/virtual-device-add-menu.png) -->
 
 This button is used to insert new elements into your script, such as:
 
@@ -50,7 +52,9 @@ This option allows you to insert a reference to any device available in your She
 
 **4. Choose the Virtual Device**
 
-![Add virtual device](images/add-virtual-device.png)
+<img src="/img/virtual-devices/add-virtual-device.png" alt="Add virtual device" width="600" />
+
+<!-- ![Add virtual device](images/add-virtual-device.png) -->
 
 A selection window will open, listing all devices associated with your account.
 Virtual devices appear in this list alongside physical devices.

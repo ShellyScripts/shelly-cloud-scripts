@@ -8,7 +8,9 @@ The creation and configuration of virtual devices in Shelly Control is performed
 
 ## Opening the components section
 
-![Virtual components](images/virtual-components.png)
+<img src="/img/virtual-devices/virtual-components-full-screen.png" alt="Virtual components" width="600" />
+
+<!-- ![Virtual components](images/virtual-components.png) -->
 
 Inside the device panel, you navigate to the Components section.
 This section displays all existing components associated with the selected device.

@@ -39,7 +39,9 @@ To add a device condition, you use the same Add menu used for inserting devices,
 
 **1. Click the Add Button**
 
-![Script editor - Add](images/virtual-device-add-menu-condition.png)
+<img src="/img/virtual-devices/virtual-device-add-menu-condition.png" alt="Script editor - Add" width="600" />
+
+<!-- ![Script editor - Add](images/virtual-device-add-menu-condition.png) -->
 
 This button opens a menu containing all elements you can insert into your automation logic.
 
@@ -61,7 +63,9 @@ Virtual devices can expose different types of properties depending on how they w
 
 **Selecting a Property**
 
-![Add condition - Properties](images/add-condition-properties.png)
+<img src="/img/virtual-devices/add-condition-properties.png" alt="Add condition - Properties" width="600" />
+
+<!-- ![Add condition - Properties](images/add-condition-properties.png) -->
 
 The Properties dropdown lists all available attributes of the selected device:
 
@@ -88,7 +92,9 @@ It tells Shelly Smart Control when to evaluate your logic.
 
 #### Trigger Types
 
-![Watch property as trigger](images/add-condition-trigger.png)
+<img src="/img/virtual-devices/add-condition-trigger.png" alt="Watch property as trigger" width="600" />
+
+<!-- ![Watch property as trigger](images/add-condition-trigger.png) -->
 
 These are the five trigger modes available for a device property:
 
@@ -120,14 +126,16 @@ function init() {
 
 ### What a Condition is
 
-![Watch property as trigger](images/add-condition-condition.png)
+<img src="/img/virtual-devices/add-condition-condition.png" alt="Watch property as trigger" width="600" />
 
-A Condition is a logical check (“only if…”) that must be true for an automation to run its actions.
+<!-- ![Watch property as trigger](images/add-condition-condition.png) -->
+
+A Condition is a logical check (only if…) that must be true for an automation to run its actions.
 
 Where Conditions Are Used:
 
 - Scenes - after the trigger fires, conditions decide whether the scene is allowed to execute (time window, device state, thresholds)
-- Scripts: conditions form the boolean logic inside when()
+- Scripts - conditions form the boolean logic inside when()
 
 ```javascript
 function init() {

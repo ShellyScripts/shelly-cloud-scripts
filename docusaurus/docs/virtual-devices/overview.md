@@ -15,7 +15,9 @@ You select a device from the all devices list that is online. Once a device is c
 
 Once virtual devices have been created, they can be viewed directly from the All Devices page by applying the **Virtual Devices** filter. This allows you to quickly isolate and manage only the virtual devices.
 
-![Filter virtual devices](images/filter-virtual-devices.png)
+<img src="/img/virtual-devices/filter-virtual-devices.png" alt="Filter virtual devices" width="600" />
+
+<!-- ![Filter virtual devices](images/filter-virtual-devices.png) -->
 
 **Applying the Virtual Devices Filter**
 

@@ -4,7 +4,9 @@ sidebar_position: 4
 
 # Creation menu
 
-![Creation menu - type](images/creation-menu-types.png)
+<img src="/img/virtual-devices/creation-menu-types.png" alt="Creation menu - type" width="600" />
+
+<!-- ![Creation menu - type](images/creation-menu-types.png) -->
 
 When you press **Create virtual component** a creation dialog opens. The first step in this dialog is selecting the type of virtual component that will be added to the device.
 The interface presents a dropdown menu, where you can choose one of the supported component types:
@@ -15,7 +17,9 @@ The interface presents a dropdown menu, where you can choose one of the supporte
 **text** – a text field for storing or displaying string values
 **enum** – a predefined list of selectable options, useful for mode selection or multi‑state logic
 
-![Creation menu - settings](images/creation-menu-settings.png)
+<img src="/img/virtual-devices/creation-menu-settings.png" alt="Creation menu - settings" width="600" />
+
+<!-- ![Creation menu - settings](images/creation-menu-settings.png) -->
 
 After selecting the component type, you proceed to the Settings tab. This section defines the component’s identity and behavior. The available fields depend on the chosen type, but the general structure is consistent across all virtual components.
 For a button virtual component, the following configuration options are available:

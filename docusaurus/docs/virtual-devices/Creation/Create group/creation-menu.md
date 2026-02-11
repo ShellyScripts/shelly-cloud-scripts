@@ -6,7 +6,9 @@ sidebar_position: 6
 
 At the bottom of the Groups list, you can select **Create group**.
 
-![Creation menu - virtual group](images/create-virtual-group.png)
+<img src="/img/virtual-devices/create-virtual-group.png" alt="Creation menu - virtual group" width="600" />
+
+<!-- ![Creation menu - virtual group](images/create-virtual-group.png) -->
 
 This opens a dialog where the you set the following values:
 
