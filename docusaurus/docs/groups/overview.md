@@ -18,7 +18,9 @@ What they’re used for
 deviceFactory.getGroup(1);
 ```
 
-![Groups page](images/groups-page.png)
+<img src="/img/groups/groups-page.png" alt="Groups page" width="600" />
+
+<!-- ![Groups page](images/groups-page.png) -->
 
 The Groups page provides a centralized interface for viewing, organizing, and controlling all device groups. A group represents a collection of related device components—typically relays, lights, or other controllable outputs—bundled together for easier management.
 

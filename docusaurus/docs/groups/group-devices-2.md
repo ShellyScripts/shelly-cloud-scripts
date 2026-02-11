@@ -4,7 +4,9 @@ sidebar_position: 3
 
 # Group creation - Devices
 
-![Group creation - devices](images/add-group-devices.png)
+<img src="/img/groups/add-group-devices.png" alt="Group creation - devices" width="600" />
+
+<!-- ![Group creation - devices](images/add-group-devices.png) -->
 
 In this step all devices that match the previously chosen type are displayed. You must choose which of these devices will be included in the new group.
 

@@ -4,7 +4,9 @@ sidebar_position: 4
 
 # Group creation - Room
 
-![Group creation - room](images/add-group-room.png)
+<img src="/img/groups/add-group-room.png" alt="Group creation - room" width="600" />
+
+<!-- ![Group creation - room](images/add-group-room.png) -->
 
 In the third step you select the room where the new group will belong. Assigning a room helps organize groups within the home layout and ensures they appear in the correct location throughout Shelly Control.
 
