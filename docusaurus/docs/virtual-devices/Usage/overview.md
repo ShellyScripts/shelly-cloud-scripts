@@ -30,7 +30,7 @@ Navigate to the Script Editor and open the script where you want to use the virt
 
 Inside the left‑side panel of the Script Editor, locate the _Add_ button.
 
-<img src="/img/virtual-devices/virtual-device-add-menu.png" alt="Script editor - Add" width="600" height="400"/>
+<img src="/img/virtual-devices/virtual-device-add-menu.png" alt="Script editor - Add" width="auto" height="500"/>
 
 <!-- ![Script editor - Add](images/virtual-device-add-menu.png) -->
 
