@@ -4,11 +4,15 @@ sidebar_position: 2
 
 # Template Scene
 
-![Open template scene modal](images/open-template-scene-modal.png)
+<img src="/img/script-creation/open-template-scene-modal.png" alt="Open template scene modal" width="600" />
+
+<!-- ![Open template scene modal](images/open-template-scene-modal.png) -->
 
 First, you choose a template which sets the name of the scene.
 
-![Add template scene modal](images/add-template-scene.png)
+<img src="/img/script-creation/add-template-scene.png" alt="Add template scene modal" width="600" />
+
+<!-- ![Add template scene modal](images/add-template-scene.png) -->
 
 Examples:
 
@@ -23,7 +27,9 @@ Every template has a short description about the processes it executes.
 
 Scene parts:
 
-![Template scene parts](images/template-scene-parts.png)
+<img src="/img/script-creation/template-scene-parts.png" alt="Template scene parts" width="600" />
+
+<!-- ![Template scene parts](images/template-scene-parts.png) -->
 
 | Part       | Description                                                            |
 | ---------- | ---------------------------------------------------------------------- |
@@ -33,7 +39,9 @@ Scene parts:
 
 Scenes are allowed to be executed in specific intervals:
 
-![Time interval](images/time-interval.png)
+<img src="/img/script-creation/time-interval.png" alt="Time interval" width="600" />
+
+<!-- ![Time interval](images/time-interval.png) -->
 
 - `Day(s) of the week` (Monday - Sunday)
 - `Time interval`

@@ -4,7 +4,9 @@ sidebar_position: 4
 
 # Manual Scene
 
-![Open scene modal](images/open-scene-modal.png)
+<img src="/img/script-creation/open-scene-modal.png" alt="Open scene modal" width="600" />
+
+<!-- ![Open scene modal](images/open-scene-modal.png) -->
 
 We start with adding a condition (rule that must be true to run an action).
 A Scene condition is the rule in the **when** part of a scene that decides if/when the scene should run
@@ -15,7 +17,9 @@ It is usually built from one or more checks, such as:
 - _Solar_ - sunrise/sunset (based on location)
   There are several conditions between which the user can choose:
 
-![Scene add condition](images/scene-add-condition.png)
+<img src="/img/script-creation/scene-add-condition.png" alt="Scene add condition" width="600" />
+
+<!-- ![Scene add condition](images/scene-add-condition.png) -->
 
 | Condition              | Description                                                                                                            |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
