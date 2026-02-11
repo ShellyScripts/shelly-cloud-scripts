@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # Creating a new virtual component
 
-<img src="/img/virtual-devices/virtual-components.png" alt="Virtual components" width="600" />
+<img src="/img/virtual-devices/virtual-components.png" alt="Virtual components" width="auto" height="500" />
 
 <!-- ![Virtual components](images/virtual-components.png) -->
 

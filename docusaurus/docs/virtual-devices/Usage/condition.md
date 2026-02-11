@@ -39,7 +39,7 @@ To add a device condition, you use the same Add menu used for inserting devices,
 
 **1. Click the Add Button**
 
-<img src="/img/virtual-devices/virtual-device-add-menu-condition.png" alt="Script editor - Add" width="600" />
+<img src="/img/virtual-devices/virtual-device-add-menu-condition.png" alt="Script editor - Add" width="auto" height="500" />
 
 <!-- ![Script editor - Add](images/virtual-device-add-menu-condition.png) -->
 
