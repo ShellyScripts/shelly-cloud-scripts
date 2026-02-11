@@ -26,7 +26,7 @@ sidebar_position: 1
 
 #### How Triggers and Conditions Drive Automated Actions
 
-<img src="/img/triggers-and-conditions/triggers-and-conditions.png" alt="How triggers and conditions work" width="600" />
+<img src="/img/triggers-and-conditions/trigger-and-condition.png" alt="How triggers and conditions work" width="600" />
 
 <!-- ![How triggers and conditions work](images/triggers-and-conditions.png) -->
 
