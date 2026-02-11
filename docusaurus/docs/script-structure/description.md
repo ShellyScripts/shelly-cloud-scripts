@@ -27,7 +27,9 @@ You have a trigger for a motion detection. The trigger detects a motion and the 
 
 When an error occurs, the UI displays a pop-up window with the error.
 
-![Script page error window](images/script-page-error-window.png)
+<img src="/img/script-creation/script-page-error-window.png" alt="Script page error window"/>
+
+<!-- ![Script page error window](images/script-page-error-window.png) -->
 
 ### How to prevent script errors
 
