@@ -6,7 +6,9 @@ sidebar_position: 8
 
 To interact with a specific device, you must first obtain its unique identifier, known as the **Device ID**. This ID is required for all device-specific operations.
 
-![Retrieve Device ID](images/get-device-id.png)
+<img src="/img/script-editor/get-device-id.png" alt="Retrieve Device ID" width="600" />
+
+<!-- ![Retrieve Device ID](images/get-device-id.png) -->
 
 **Accessing the Device ID**
 The Device ID can be retrieved through the Shelly Control web interface or in the script.
@@ -28,8 +30,13 @@ The Device ID can be retrieved through the Shelly Control web interface or in th
 
 In Shelly Control, devices can be organized into logical groups to simplify management and access. To retrieve the unique identifier (Device ID) of a specific device within a group, follow the structured navigation flow described below.
 
-![Retrieve Device ID from a Group](images/get-device-id-group.png)
-![Retrieve Device ID from a Group](images/get-device-id-group-2.png)
+<img src="/img/script-editor/get-device-id-group.png" alt="Retrieve Device ID from a Group" width="600" />
+
+<!-- ![Retrieve Device ID from a Group](images/get-device-id-group.png) -->
+
+<img src="/img/script-editor/get-device-id-group-2.png" alt="Retrieve Device ID from a Group" width="600" />
+
+<!-- ![Retrieve Device ID from a Group](images/get-device-id-group-2.png) -->
 
 ### Step-by-Step Access Flow
 

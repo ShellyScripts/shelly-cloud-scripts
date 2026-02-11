@@ -4,7 +4,9 @@ sidebar_position: 2
 
 # Device
 
-![Script page add nested scene](images/script-page-add-device.png)
+<img src="/img/script-editor/script-page-add-device.png" alt="Script page add nested scene" width="600" />
+
+<!-- ![Script page add nested scene](images/script-page-add-device.png) -->
 
 A device is a physical Shelly product that connects to your network and can be monitored and controlled through the editor. Devices provide controls (on/off, brightness, open/close), states (current status), and measurements (power, energy, temperature, humidity, etc., depending on the model).
 

@@ -6,7 +6,9 @@ sidebar_position: 9
 
 To perform operations on a specific scene you must first obtain its unique identifier, referred to as the Scene ID. This identifier is required for all scene-related interactions.
 
-![Retrieve Scene ID](images/get-scene-id.png)
+<img src="/img/script-editor/get-scene-id.png" alt="Retrieve Scene ID" width="600" />
+
+<!-- ![Retrieve Scene ID](images/get-scene-id.png) -->
 
 ### Access via Web Interface
 

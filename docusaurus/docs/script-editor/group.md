@@ -4,7 +4,9 @@ sidebar_position: 5
 
 # Group
 
-![Script page add group](images/script-page-add-group.png)
+<img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />
+
+<!-- ![Script page add group](images/script-page-add-group.png) -->
 
 Adds a group (multiple devices combined together) variable.
 Groups let you control multiple devices as one unit (all relays in “Living room lights”). In scripts, you create a group variable by referencing its _Group ID_:
