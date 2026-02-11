@@ -6,7 +6,7 @@ sidebar_position: 3
 
 You can have `params` block. This is where the scene/script stores user-editable settings in one place. You can change the values ​​of the parameters, both in the script editor and in the UI.
 
-<img src="/img/script-creation/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
+<img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
 
 <!-- ![Template scene - change parameters in UI](images/template-scene-parameters.png) -->
 
