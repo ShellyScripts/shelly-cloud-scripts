@@ -15,6 +15,6 @@ On this page you have 2 buttons:
 
 When you press the _Add_ button, a drop-down menu with entries appears.
 
-<img src="/img/script-editor/script-page-drop-down.png" alt="Script page drop-down menu" width="600" />
+<img src="/img/script-editor/script-page-drop-down.png" alt="Script page drop-down menu" width="600" height="400"/>
 
 <!-- ![Script page drop-down menu](images/script-page-drop-down.png) -->
