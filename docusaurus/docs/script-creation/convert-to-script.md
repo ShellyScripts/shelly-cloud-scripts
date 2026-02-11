@@ -15,7 +15,7 @@ First, you select the scene you want to convert. Second, on the right menu you p
 
 When you press it an alert for confirmation is displayed at the top of the screen.
 
-<img src="/img/script-creation/confirm-scene-conversion.png" alt="Convert a scene to a script" width="600" />
+<img src="/img/script-creation/confirm-scene-conversion.png" alt="Convert a scene to a script"/>
 <!-- ![Confirm scene conversion](images/confirm-scene-conversion.png) -->
 
 > ⚠️ Cannot be converted back to a regular scene
