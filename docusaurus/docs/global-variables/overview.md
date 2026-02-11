@@ -17,7 +17,9 @@ Global variables have two ways of working. You can read data or write data.
 | Get           | Reads the saved value and loads it into your script logic                                   |
 | Set           | Writes or updates the stored value. If no value is provided, the variable becomes undefined |
 
-![Global variable - GET](images/global-variable-get.png)
+<img src="/img/global-variables/global-variable-get.png" alt="Global variable - GET" width="600" />
+
+<!-- ![Global variable - GET](images/global-variable-get.png) -->
 
 When you want to use a global variable to retrieve data, you call it in the following blocks:
 
@@ -25,7 +27,9 @@ When you want to use a global variable to retrieve data, you call it in the foll
 - `Do`
 - `Else`
 
-![Global variable - SET](images/global-variable-set.png)
+<img src="/img/global-variables/global-variable-set.png" alt="Global variable - SET" width="600" />
+
+<!-- ![Global variable - SET](images/global-variable-set.png) -->
 
 When you want to use a global variable to write/update data, you call it in the following blocks:
 
