@@ -4,7 +4,9 @@ sidebar_position: 5
 
 # Device condition
 
-![Script page add device condition](images/script-page-add-device-condition.png)
+<img src="/img/conditions/script-page-add-device-condition.png" alt="Script page add device condition" width="600" />
+
+<!-- ![Script page add device condition](images/script-page-add-device-condition.png) -->
 
 First, you select a device. After that, a property. This table lists the main devices and their properties
 
@@ -77,7 +79,9 @@ When motion is detected, and it is very dark (illuminance < 5), and the living r
 
 ## Add device
 
-![Script page add device](images/script-page-add-device.png)
+<img src="/img/conditions/script-page-add-device.png" alt="Script page add device" width="600" />
+
+<!-- ![Script page add device](images/script-page-add-device.png) -->
 
 You can filter your devices by room. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
 

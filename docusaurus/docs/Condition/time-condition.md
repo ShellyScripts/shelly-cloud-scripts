@@ -4,7 +4,9 @@ sidebar_position: 6
 
 # Time condition
 
-![Script page add time condition](images/script-page-add-time-condition.png)
+<img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" />
+
+<!-- ![Script page add time condition](images/script-page-add-time-condition.png) -->
 
 A Time condition is a built-in check that becomes true only when the current date/time matches the rule you set (time, date, weekdays, etc.). Possible time conditions are:
 
