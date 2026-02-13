@@ -27,7 +27,7 @@ This script ensures that a color light (RGB light) **turns ON** only the first t
 
 ## How it works
 
-### 1. Initialization (init())
+### 1. Initialization
 
 ```js
 function init() {
@@ -48,7 +48,7 @@ device.setTriggerOnce("on");
 global.counter = 1;
 ```
 
-### 2. Condition Evaluation (when())
+### 2. Condition Evaluation
 
 - The script does not use a **when() function** because the trigger is registered directly inside **init()** using
 
@@ -61,7 +61,7 @@ device.setTriggerOnce("on");
 
 As a result, the code stays simpler: **init()** sets the trigger, and **doBlock()** executes when that trigger fires
 
-### 3. Action Execution (doBlock())
+### 3. Action Execution
 
 ```js
 function doBlock() {

@@ -39,7 +39,7 @@ A global variable called - **timer**, defines the timeout duration, allowing eas
 
 ## How it works
 
-### 1. Initialization (init())
+### 1. Initialization
 
 The initialization prepares the automation logic:
 
@@ -55,7 +55,7 @@ function init() {
 
 This ensures consistent behavior and centralizes the timeout configuration.
 
-### 2. Condition Evaluation (when())
+### 2. Condition Evaluation
 
 The **when()** function determines whether the action should run.
 It returns true only when both conditions are satisfied:
@@ -71,7 +71,7 @@ function when() {
 
 This prevents unnecessary activation during daylight or bright conditions.
 
-### 3. Action Execution (doBlock())
+### 3. Action Execution
 
 If the conditions evaluate to true, the script sends an ON command to the **Coffee device** with the following parameters:
 
