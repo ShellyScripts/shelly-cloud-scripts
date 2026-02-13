@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-# Sandbox Environment
+# Sandbox
 
 All scripts execute inside a strictly controlled Sandbox designed to ensure security, stability, and resource fairness. The Sandbox isolates scripts from the underlying system and enforces a set of restrictions that limit what a script can access or perform.
 
