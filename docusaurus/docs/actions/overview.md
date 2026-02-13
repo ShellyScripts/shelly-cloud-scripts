@@ -91,6 +91,44 @@ When creating a notification in the script editor, you can choose from several p
 
 Each notification type includes configurable parameters such as title and message text.
 
+```js
+function doBlock() {
+  sceneUtils.sendPhoneStandardNotification({
+    message: "My scene triggered!",
+    delay: 0,
+    unit: "seconds",
+  });
+  sceneUtils.sendPhoneStandardNotification({
+    message: "My scene triggered!",
+    delay: 5,
+    unit: "seconds",
+  });
+  sceneUtils.sendEmailNotification({
+    message: "My scene triggered!",
+    delay: 10,
+    unit: "minutes",
+  });
+  sceneUtils.logActivity({ delay: 0, unit: "seconds" });
+  sceneUtils.sendAlexaNotification({ delay: 0, unit: "seconds" });
+}
+```
+
+#### Summary
+
+This example demonstrates how to trigger every available notification type. All notifications are executed inside the **doBlock() function**:
+
+- phone notifications
+- email notifications
+- activity logs
+- Alexa notifications
+
+This shows how they can be combined in a single script. The script performs the following actions:
+
+- sends immediate and delayed phone notifications
+- schedules an email notification
+- logs the script activity
+- triggers an Alexa notification.
+
 ### Using Notifications in scripts
 
 In the script editor, you can add a notification as an action within your script logic. This allows your script to inform you when:
