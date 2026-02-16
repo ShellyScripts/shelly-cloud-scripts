@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# Script Templates
+# Script templates
 
 We use templates to create a script because they give a working starting point
 

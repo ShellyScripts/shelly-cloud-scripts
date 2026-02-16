@@ -70,17 +70,15 @@ If "Humidity > 70%" is met, it triggers the action now, then again in 60 seconds
 
 Safety backups or "persistent" states (e.g., sending a reminder every minute if the garage door is still open).
 
-## setTriggerWithHoldOff
-
-This adds a "verification period" to your trigger. It is usually found under the "Condition is valid" time setting.
+```js
+function init() {
+  device.setTriggerWithHoldOff("o1Off", 1);
+}
+```
 
 ### How it works
 
-The condition must remain true for a specific amount of time (e.g., 30 seconds) before the action fires. If the value dips below the threshold for even a second during that window, the timer resets.
-
-### Best for
-
-Preventing "false starts" (e.g., don't turn on the AC just because the temperature spiked for 5 seconds due to a nearby oven).
+This configures the script to react whenever the device reports the **o1Off** event, which indicates that Output 1 has turned **OFF**. When such an event occurs, the trigger fires and the script is executed. After firing, a hold‑off period of 1 time unit is applied, during which any additional o1Off events are ignored. This prevents rapid or repeated triggering and ensures the script runs no more than once within the defined hold‑off window.
 
 ## setCondition
 
@@ -88,7 +86,7 @@ This refers to the logical requirement you've set (the "IF" statement).
 
 ### How it works
 
-It defines the logical rule (a boolean expression) that a trigger will evaluate, e.g. "temperature >25", "power >2000", "input == true". By itself it doesn’t schedule anything - it is the IF part. The chosen trigger type (Once, Repeatedly, On any change, Hold-off) decides when that condition causes actions to run.
+It defines the logical rule (a boolean expression) that a trigger will evaluate, e.g. "temperature > 25", "power > 2000", "input == true". By itself it doesn’t schedule anything - it is the IF part. The chosen trigger type (Once, Repeatedly, On any change, Hold-off) decides when that condition causes actions to run.
 
 ### Best for
 
