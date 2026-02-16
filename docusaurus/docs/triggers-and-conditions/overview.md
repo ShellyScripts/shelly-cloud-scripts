@@ -30,21 +30,17 @@ sidebar_position: 1
 
 <!-- ![How triggers and conditions work](images/triggers-and-conditions.png) -->
 
-## setTriggerOnce
+```js
+var dwSensor = deviceFactory.getDevice("x"); // Pool door
 
-This is the most common setting. The action triggers only at the exact moment the condition is first met.
+function init() {
+  dwSensor.setTriggerOnce("open");
+}
+```
 
 ### How it works
 
-If you set a trigger for "Power > 50W," the scene fires once when the power jumps from 40W to 60W. It will not fire again as long as the power stays above 50W.
-
-### Reset
-
-To trigger again, the value must first fall below the threshold and then cross it again.
-
-### Best for
-
-Notifications (e.g., "Washing machine finished") or turning on a light when you enter a room.
+The script retrieves the Pool door sensor device using `deviceFactory.getDevice("x")` and stores it in `dwSensor`. When **init()** runs at startup, it calls `dwSensor.setTriggerOnce("open")`, which registers a one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
 
 ## setTriggerOnAnyChange
 
@@ -71,6 +67,8 @@ If "Humidity > 70%" is met, it triggers the action now, then again in 60 seconds
 Safety backups or "persistent" states (e.g., sending a reminder every minute if the garage door is still open).
 
 ```js
+var device = deviceFactory.getDevice("x"); // Pool Temperature
+
 function init() {
   device.setTriggerWithHoldOff("o1Off", 1);
 }
