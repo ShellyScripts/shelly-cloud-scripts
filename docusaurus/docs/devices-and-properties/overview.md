@@ -1,7 +1,3 @@
----
-sidebar_position: 1
----
-
 # Device properties
 
 Device properties are the fields/values a Shelly device exposes — they describe its current state and measurements.
@@ -21,11 +17,14 @@ Device properties are the fields/values a Shelly device exposes — they describ
 
 ```js
 function init() {
-  motionSensor.setCondition("motion");
-  colorLight.setTriggerOnAnyChange("brightness == 50");
-  airConditioner.setTriggerOnce("o1On");
-  powerMeter.setTriggerWithHoldOff("aPower == 30", holdOff);
-  livingroomTemperature.setRepeatedTrigger("temperature < 25");
+  function init() {
+    const holdOff = 60; // seconds
+    motionSensor.setCondition("motion == true");
+    colorLight.setTriggerOnAnyChange("brightness == 50");
+    airConditioner.setTriggerOnce("on == true");
+    powerMeter.setTriggerWithHoldOff("power >= 30", holdOff);
+    livingroomTemperature.setRepeatedTrigger("temperature < 25");
+  }
 }
 ```
 
