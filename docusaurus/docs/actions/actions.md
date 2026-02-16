@@ -1,3 +1,7 @@
+---
+sidebar_position: 1
+---
+
 # Actions
 
 Actions are the **DO** part of an automation: they define what the system should execute after the conditions in when() are met. In the Script editor, actions are generated into the doBlock() function and are executed in the order you add them.
