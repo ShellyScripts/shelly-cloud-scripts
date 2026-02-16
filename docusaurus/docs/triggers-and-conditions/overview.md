@@ -46,13 +46,13 @@ The script retrieves the Pool door sensor device using `deviceFactory.getDevice(
 var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
 
 function init() {
-  dwSensor.setTriggerOnAnyChange("illuminance");
+  dwSensor.setTriggerOnAnyChange("motion");
 }
 ```
 
 ### How it works
 
-If your trigger is "Temp > 25°C," and the sensor reports 25.1, then 25.2, then 25.3, the action will fire three times.
+The script retrieves the Door Sensor device using `deviceFactory.getDevice("x")` and assigns it to `dwSensor`. When **init()** runs at startup, it calls `dwSensor.setTriggerOnAnyChange("motion")`, which registers a trigger that fires whenever the sensor's motion property changes its value. Each change — whether motion becomes detected or stops being detected — causes the automation to be re‑evaluated. The same mechanism can be used for other properties such as open, temperature, or illuminance by passing the corresponding property name.
 
 ```js
 var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
@@ -76,16 +76,19 @@ function init() {
 
 ### How it works
 
-This configures the script to react whenever the device reports the **o1Off** event, which indicates that Output 1 has turned **OFF**. When such an event occurs, the trigger fires and the script is executed. After firing, a hold‑off period of 1 time unit is applied, during which any additional o1Off events are ignored. This prevents rapid or repeated triggering and ensures the script runs no more than once within the defined hold‑off window.
+The script configures the device to react whenever it reports the **o1Off** event, which indicates that Output 1 has turned **OFF**. When **init()** runs, it registers this trigger so that each time the o1Off event occurs, the script is executed. After the trigger fires, a hold‑off period of 1 time unit is applied, during which any additional o1Off events are ignored. This prevents rapid or repeated triggering and ensures the script is evaluated no more than once within the defined hold‑off window.
 
-## setCondition
+```js
+const params = {
+  limitW: 2000,
+};
+var powerMeter = deviceFactory.getDevice("x"); // Power meter
 
-This refers to the logical requirement you've set (the "IF" statement).
+function init() {
+  powerMeter.setCondition("power > " + params.limitW);
+}
+```
 
 ### How it works
 
-It defines the logical rule (a boolean expression) that a trigger will evaluate, e.g. "temperature > 25", "power > 2000", "input == true". By itself it doesn't schedule anything - it is the IF part. The chosen trigger type (Once, Repeatedly, On any change, Hold-off) decides when that condition causes actions to run.
-
-### Best for
-
-Creating clear automation rules, thresholds, and multi-part logic (AND/OR) that you can reuse with different trigger behaviors.
+The script defines a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `deviceFactory.getDevice("x")` and assigns it to powerMeter. When **init()** runs, it calls `powerMeter.setCondition("power > " + params.limitW)`, attempting to register a condition that becomes true when the meter reports power above 2000 W.
