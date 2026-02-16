@@ -42,29 +42,29 @@ function init() {
 
 The script retrieves the Pool door sensor device using `deviceFactory.getDevice("x")` and stores it in `dwSensor`. When **init()** runs at startup, it calls `dwSensor.setTriggerOnce("open")`, which registers a one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
 
-## setTriggerOnAnyChange
+```js
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
 
-This triggers the action every single time the device sends a new data update, provided the value is within your specified range.
+function init() {
+  dwSensor.setTriggerOnAnyChange("illuminance");
+}
+```
 
 ### How it works
 
 If your trigger is "Temp > 25°C," and the sensor reports 25.1, then 25.2, then 25.3, the action will fire three times.
 
-### Best for
+```js
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
 
-Synchronizing devices (e.g., keeping a Dimmer at the same brightness level as another light) or logging data to an external service.
-
-## setRepeatedTrigger
-
-This is a timer-based check. Once the condition is met, Shelly will re-run the action every minute.
+function init() {
+  dwSensor.setTriggerRepeatedTrigger("illuminance > 1.0");
+}
+```
 
 ### How it works
 
-If "Humidity > 70%" is met, it triggers the action now, then again in 60 seconds, then again in 120 seconds, as long as it stays above 70%.
-
-### Best for
-
-Safety backups or "persistent" states (e.g., sending a reminder every minute if the garage door is still open).
+The script obtains the Door Sensor device using `deviceFactory.getDevice("x")` and stores it in `dwSensor`. When **init()** executes at startup, it registers a repeated trigger with `dwSensor.setTriggerRepeatedTrigger("illuminance > 1.0")`. This instructs the system to continually re‑evaluate the script as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.
 
 ```js
 var device = deviceFactory.getDevice("x"); // Pool Temperature
@@ -84,7 +84,7 @@ This refers to the logical requirement you've set (the "IF" statement).
 
 ### How it works
 
-It defines the logical rule (a boolean expression) that a trigger will evaluate, e.g. "temperature > 25", "power > 2000", "input == true". By itself it doesn’t schedule anything - it is the IF part. The chosen trigger type (Once, Repeatedly, On any change, Hold-off) decides when that condition causes actions to run.
+It defines the logical rule (a boolean expression) that a trigger will evaluate, e.g. "temperature > 25", "power > 2000", "input == true". By itself it doesn't schedule anything - it is the IF part. The chosen trigger type (Once, Repeatedly, On any change, Hold-off) decides when that condition causes actions to run.
 
 ### Best for
 
