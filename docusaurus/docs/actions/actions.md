@@ -24,11 +24,24 @@ Actions can either set device fields (device actions) or call helper methods (sc
 <!-- ![Script page add device action](images/script-add-device-action.png) -->
 
 ```js
-fridge.on = {
-  value: true,
-  timeout: { wait: 45, unit: "seconds" },
-  delay: { wait: 5, unit: "seconds" },
-};
+function doBlock() {
+  fridge.on = true;
+  fridge.on = {
+    value: true,
+    timeout: { wait: 45, unit: "seconds" },
+    delay: { wait: 5, unit: "seconds" },
+  };
+}
+```
+
+```js
+function doBlock() {
+  rgbLight.on = true;
+  rgbLight.on = {
+    value: true,
+    delay: { wait: 10, unit: "minutes" },
+  };
+}
 ```
 
 > 💡 Only relays have timeout
