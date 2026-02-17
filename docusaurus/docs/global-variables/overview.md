@@ -38,9 +38,15 @@ When you want to use a global variable to write/update data, you call it in the 
 - `Do`
 - `Else`
 
-```javascript
+```js
+function init() {
+  global.test = 5; // set a value to test
+}
+```
+
+```js
 function when() {
-  return global.test == 3;
+  return global.test; // get the value of test
 }
 ```
 
