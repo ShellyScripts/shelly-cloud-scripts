@@ -27,10 +27,7 @@ function init() {
 }
 
 function when() {
-  return (
-    tempSensor.temperature < params.minTemp ||
-    tempSensor.temperature > params.maxTemp
-  );
+  return tempSensor.temperature < params.minTemp || btempSensor.temperature > params.maxTemp;
 }
 
 function doBlock() {

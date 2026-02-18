@@ -11,11 +11,41 @@ With scripts you can do things like:
 - React to events (power change, sensor value)
 - Make logic like if/else, timers
 
-The program contains 3 functions:
+The program contains 3 main functions:
 
 - `init()`
 - `when()`
 - `doBlock()`
+
+You can create whatever functions you want. A useful additional function is `elseBlock()`
+
+```js
+// init devices
+
+function init() {
+	
+}
+
+function when() {
+	
+}
+
+function doBlock() {
+	
+}
+
+function elseBlock() {
+	
+}
+
+// main 
+
+if (when()) {
+	doBlock();
+} else {
+	elseBlock()
+}
+```
 
 ## Functions
 
@@ -47,18 +77,18 @@ _doBlock()_ triggers a defined action when the condition(s) is met.
 
 ### Difference between init() and when()
 
-**init()**: one-time initialization at script start/change. You configure “what to listen for” and prepare variables/state.
-**when()**: the rule/condition check. It runs whenever the script is triggered and returns true/false (“should I act now?”).
+**init()**: one-time initialization at script edit. You configure "what to listen for" and prepare variables/state.
+**when()**: the rule/condition check. It runs whenever the script is triggered and returns true/false ("should I act now?").
 
 ### Script flow summary (init -> when -> doBlock)
 
 1. **init()** (runs once at start/restart)
 
-You “set the rules”: define parameters/variables, set Active time, and register triggers (motion, input change, temperature threshold, schedule, etc.).
+You "set the rules": define parameters/variables, set Active time, and register triggers (motion, input change, temperature threshold, schedule, etc.).
 
 2. **when()** (runs on each trigger)
 
-The script checks your logic and returns true/false: “Are the conditions met right now?”.
+The script checks your logic and returns true/false: "Are the conditions met right now?".
 
 3. **doBlock()** (runs only if _when()_ is true)
 

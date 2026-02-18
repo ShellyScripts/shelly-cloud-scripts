@@ -16,7 +16,7 @@ You will also find an overview of the devices used in the system and how each on
 
 Throughout the documentation, you will see screenshots that show how the features look in action, along with code examples that demonstrate how to use them in practice. The goal is to make everything as understandable as possible, so you can quickly get comfortable and start building your own scripts.
 
-## Auto Re-Enable Light
+## Example
 
 ```js
 var relay = deviceFactory.getDevice("x"); // Light
@@ -36,7 +36,7 @@ This script **turns OFF** the relay output (o1) with a 5‑second delay whenever
 
 ### How it works
 
-#### relay
+#### Device
 
 - References the light device obtained through
 
@@ -46,7 +46,7 @@ var relay = deviceFactory.getDevice("x");
 
 - It provides access to the device's output (o1On) and allows registering triggers for its events.
 
-#### init()
+#### Initialization
 
 - Registers a one‑time trigger for the event **o1On** using
 
@@ -59,7 +59,7 @@ function init() {
 - This means the script will run **doBlock()** the next time output o1 turns **ON**.
 - The trigger itself ensures the script runs only once per **ON event**.
 
-#### doBlock()
+#### Action execution
 
 - Executes when the relay's output o1 turns **ON**
 - Sets o1On to false with a delayed action:

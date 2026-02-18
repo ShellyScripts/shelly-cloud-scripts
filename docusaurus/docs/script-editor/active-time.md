@@ -4,6 +4,8 @@ sidebar_position: 6
 
 # Active time
 
+<img src="/img/script-editor/active-time.png" alt="Active time" width="600" />
+
 Sets a _time window_ when an action is allowed to run. Outside the window, the action wont't execute.
 
 You set an interval in which an action can be performed.
@@ -18,3 +20,50 @@ Then a start and end time interval is selected.
 Active time is initialized in the `init()` function.
 
 > ⚠️ If you do not specify a time interval, the default one is used, which is (00:00 - 23:59), (Monday - Sunday).
+
+### Example
+
+```js
+var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
+
+function init() {
+  motionSensor.setTriggerOnAnyChange("battery");
+  sceneUtils.setActiveTime({
+    start: "00:00",
+    duration: "1439",
+    days: [1, 2, 3, 4, 5, 6, 7],
+  });
+}
+
+function when() {
+  return motionSensor.battery < 20.0;
+}
+
+function doBlock() {
+  sceneUtils.sendEmailNotification({
+    message: "Low battery!",
+    delay: 0,
+    unit: "seconds",
+  });
+}
+```
+
+#### What it does
+
+This script is a low-battery email alert for your motion sensor.
+
+- Runs every day (active 00:00 – 23:59, all weekdays)
+- When the sensor's battery value changes, it checks if battery is < 20%
+- If yes, it sends an email notification: **"Low battery!"**
+
+#### How it works
+
+**init()**
+- `setTriggerOnAnyChange("battery")` makes the script re-evaluate whenever the battery property updates.
+- setActiveTime ensures it is allowed to run all day, every day.
+
+**when()** 
+- checks the condition (battery below 20%).
+
+**doBlock()**
+- sends the email only if **when()** returns true.

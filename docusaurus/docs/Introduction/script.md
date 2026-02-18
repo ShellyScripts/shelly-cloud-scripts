@@ -68,7 +68,7 @@ Scene Scripts can react to:
 
 Scene scripts follow a simple structure:
 
-**variables / params**
+### Variables / Params
 
 Store configuration values such as:
 
@@ -77,19 +77,19 @@ Store configuration values such as:
 - Thresholds
 - Custom state variables
 
-**init()**
+### Initialization
 
 - Runs once when the script starts
 - Sets up triggers, timers, and active periods
 - Initializes variables
 
-**when()**
+### Condition evaluation
 
 - Evaluates whether the rule should run
 - Returns true or false
 - Used to check conditions continuously or on events
 
-**doBlock()**
+### Action execution
 
 - Executes the actions if when() returns true
 - Examples: turn on/off, set brightness, change mode
@@ -139,8 +139,8 @@ This script sends a phone alert notification when certain security-related event
 **when()**
 
 - Returns true if either:
-  1. Door is open AND motion is detected, OR
-  2. the button was double-pressed.
+  - door is open AND motion is detected, OR
+  - the button was double-pressed.
 
 **doBlock()**
 

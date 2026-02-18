@@ -46,7 +46,7 @@ function init() {
 
 ```js
 function when() {
-  return global.test; // get the value of test
+  return global.test <= 5; // get the value of test
 }
 ```
 
