@@ -256,6 +256,14 @@ function doBlock() {
 }
 ```
 
+```js
+var relays = deviceFactory.getGroup(1);
+
+function doBlock() {
+  relays.turnOff();
+}
+```
+
 ## Alarm action:
 
 <img src="/img/actions/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />
