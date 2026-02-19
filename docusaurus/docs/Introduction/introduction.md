@@ -16,7 +16,7 @@ You will also find an overview of the devices used in the system and how each on
 
 Throughout the documentation, you will see screenshots that show how the features look in action, along with code examples that demonstrate how to use them in practice. The goal is to make everything as understandable as possible, so you can quickly get comfortable and start building your own scripts.
 
-## Example
+#### Example
 
 ```js
 var relay = deviceFactory.getDevice("x"); // Light
@@ -30,11 +30,11 @@ function doBlock() {
 }
 ```
 
-### Summary
+#### Summary
 
 This script **turns OFF** the relay output (o1) with a 5‑second delay whenever the output is switched **ON**. It uses a one‑time trigger bound to the o1On event, so the action executes automatically when the relay output becomes active.
 
-### How it works
+#### How it works
 
 #### Device
 
