@@ -80,7 +80,7 @@ button.pressedOnce;
 
 ```js
 function doBlock(){ 
-  global.counter++; 
+  global.counter++; // value is incremented
   if (global.counter == 2){ 
     coffee.on = true; 
   } 
@@ -110,4 +110,26 @@ Based on the counter value
 This creates a repeating cycle:
 **Press 1 -> Light ON -> Press 2 -> Coffee ON -> Press 3 -> Reset**
 
+> ✏️ We use **++** to increase the value of a variable by 1
+```js
+function init(){ 
+  global.counter = 0; // global variable 
+} 
 
+function doBlock(){
+    // ...
+    global.counter++; // 0 -> 1
+}
+```
+
+> ✏️ We use **--** to decrease the value of a variable by 1
+```js
+function init(){ 
+  global.counter = 3; // global variable 
+} 
+
+function doBlock(){
+    // ...
+    global.counter--; // 3 -> 2
+}
+```
