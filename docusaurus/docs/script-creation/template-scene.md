@@ -4,6 +4,15 @@ sidebar_position: 2
 
 # Template Scene
 
+A Template Scene is a pre-built automation script generated from a ready-made template, so you don't start from scratch:
+
+- You choose a template (e.g., Air condition heating, Motion light, Auto power saver)
+- The UI generates a script structure with **init()**, **when()**, and **doBlock()** already filled in.
+- It also generates a params section (e.g., minTemp, maxTemp, illuminanceValue) that you can easily adjust without deep JavaScript knowledge
+- You can add more devices in the script
+
+Template Scenes are useful because they provide fast setup, reduce mistakes, and give you a clear starting point that you can later extend with additional conditions such as **active time** or **notifications**.
+
 <img src="/img/script-creation/open-template-scene-modal.png" alt="Open template scene modal" width="600" />
 
 <!-- ![Open template scene modal](images/open-template-scene-modal.png) -->

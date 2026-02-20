@@ -1,4 +1,8 @@
 {
-  "label": "Script creation",
-  "position": 2
+  "label": "Script Creation",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "overview"
+  }
 }
