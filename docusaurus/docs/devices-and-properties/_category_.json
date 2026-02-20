@@ -1,4 +1,8 @@
 {
   "label": "Device properties",
-  "position": 7
+  "position": 7,
+  "link": {
+    "type": "doc",
+    "id": "overview"
+  }
 }

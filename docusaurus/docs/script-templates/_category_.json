@@ -1,4 +1,8 @@
 {
   "label": "Script templates",
-  "position": 18
+  "position": 18,
+  "link": {
+    "type": "doc",
+    "id": "script-templates"
+  }
 }

@@ -1,4 +1,8 @@
 {
   "label": "Triggers and Conditions",
-  "position": 14
+  "position": 14,
+  "link": {
+    "type": "doc",
+    "id": "overview"
+  }
 }

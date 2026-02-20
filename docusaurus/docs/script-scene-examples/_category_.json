@@ -1,4 +1,8 @@
 {
   "label": "Examples",
-  "position": 17
+  "position": 17,
+  "link": {
+    "type": "doc",
+    "id": "kitchen-light"
+  }
 }
