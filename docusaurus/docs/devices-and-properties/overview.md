@@ -35,14 +35,40 @@ function when() {
 
 ```js
 function init() {
-  powerMeter.setCondition("aPower");
+    powerMeter.setCondition("aPower");
 }
 
 function when() {
-  return powerMeter.aPower == 100;
+    return powerMeter.aPower == 100;
+}
+
+function doBlock() {
+  sceneUtils.sendPhoneStandardNotification({
+    message: "Coffee machine is ON. Current power: " + powerMeter.aPower + " W",
+    delay: 0,
+    unit: "seconds"
+  });
 }
 ```
 
+**Button**
+```js
+function init() {
+    powerMeter.setCondition("aPower");
+}
+
+function when() {
+    return powerMeter.aPower == 100;
+}
+
+function doBlock() {
+  sceneUtils.sendPhoneStandardNotification({
+    message: "Coffee machine is ON. Current power: " + powerMeter.aPower + " W",
+    delay: 0,
+    unit: "seconds"
+  });
+}
+```
 
 ## Common properties
 
