@@ -6,6 +6,8 @@ sidebar_position: 4
 
 Scene scripts follow a simple structure:
 
+<a href="scene">Сцена</a>
+
 ### Variables / Params
 
 Store configuration values such as:
