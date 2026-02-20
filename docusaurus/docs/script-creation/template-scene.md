@@ -57,9 +57,13 @@ Scenes are allowed to be executed in specific intervals:
   - Start time - (00:00 - 23:59)
   - End time - (00:00 - 23:59)
 
+<div style="margin-top: 20px;"></div>
+
 > ⚠️ CAUTION
 > At least 1 day must be selected.
 > Time interval must be at least 1 minute long.
+
+<div style="margin-bottom: 20px;"></div>
 
 If all of the previos steps are completed, script is generated.
 
