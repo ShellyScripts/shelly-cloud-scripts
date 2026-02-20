@@ -9,7 +9,12 @@ Device properties are the fields/values a Shelly device exposes — they describ
 | `light`        | brightness, off, on, color, temperature |
 | `relay`        | aPower, connected, i1Connected, i1NotConnected, o1Off, o1On, o1PowerConsumption, o1PressedLong, o1PressedOnce, o1PressedTwice o1PressedThreeTimes, off, on, powerConsumption, pressedLong, pressedOnce, pressedTwice, pressedThreeTimes |
 | `relayRoller`  | direction, position |
-| `sensor`       | battery, illuminance, motion, noMotion, open, closed, tilt , temperature, humidity |
+| `sensor`       | battery, illuminance, motion, noMotion, temperature, humidity |
+|`doorSensor`    | battery, open, closed, tilt|
+
+First, you select the **Snippets**. Then, condition. In the dialog you choose the device you want to use and one of its properties.
+
+<img src="/img/device-properties/add-condition.png" alt="Add condition" width="600" />
 
 ```js
 function init() {
@@ -54,8 +59,8 @@ function doBlock() {
 **Button**
 
 ```js
-var button = deviceFactory.getDevice("x"); // Light
-var relay = deviceFactory.getDevice("y"); // Light
+var button = deviceFactory.getDevice("x"); // Button
+var light = deviceFactory.getDevice("y"); // Light
 
 function init(){
 	button.setTriggerOnce("o1PressedOnce");
@@ -66,28 +71,8 @@ function when(){
 }
 
 function doBlock(){
-  relay.o1On = true;
-  sceneUtils.logActivity("Button pressed once -> light is ON");
-}
-```
-
-**Button**
-
-```js
-var button = deviceFactory.getDevice("x"); // Light
-var relay = deviceFactory.getDevice("y"); // Light
-
-function init(){
-	button.setTriggerOnce("o1PressedOnce");
-}
-
-function when(){ 
-  return button.o1PressedOnce;
-}
-
-function doBlock(){
-  relay.o1On = true;
-  sceneUtils.logActivity("Button pressed once -> light is ON");
+  light.off = true;
+  sceneUtils.logActivity("Button pressed once -> light is OFF");
 }
 ```
 
@@ -106,11 +91,49 @@ function when() {
 
 function doBlock() {
   if (light.on){
-        sceneUtils.logActivity("Light is ON"); 
+    sceneUtils.logActivity("Light is ON"); 
   }
   else {
-        sceneUtils.logActivity("Light is OFF"); 
+    sceneUtils.logActivity("Light is OFF"); 
   }
+}
+```
+
+**Light**
+
+```js
+var light = deviceFactory.getDevice("x");  // Light
+
+function init() {
+    colorLight.setRepeatedTrigger("brightness < 30");
+}
+
+function when() {
+    return colorLight.brightness < 30;
+}
+
+function doBlock(){
+  colorLight.brightness = 40;
+  sceneUtils.logActivity("Light brightness raised to 40%");
+}
+```
+
+**Motion sensor**
+
+```js
+var light = deviceFactory.getDevice("x");  // Light
+
+function init() {
+    colorLight.setRepeatedTrigger("brightness < 30");
+}
+
+function when() {
+    return colorLight.brightness < 30;
+}
+
+function doBlock(){
+  colorLight.brightness = 40;
+  sceneUtils.logActivity("Light brightness raised to 40%");
 }
 ```
 
@@ -131,7 +154,7 @@ function doBlock() {
 
 ### Relay
 
-- **on** – relay output state (read + write).
+- **on** – relay ON/OFF (read + write).
 - **power** – watts (read-only, if power metering).
 
 ### eMeter
@@ -143,6 +166,10 @@ function doBlock() {
 
 o1, o2, o3, o4 represent the output channels of a multi‑channel Shelly device.
 Each channel corresponds to a separate relay or logical output that can be controlled independently.
+
+
+**`✏️ Channels are specifically for relays and buttons`**
+
 
 ### Typical meaning
 
@@ -179,28 +206,27 @@ Where X = 1, 2, 3, 4
 
 **1. oXPressedOnce**
 Triggered when the button on channel X is pressed once quickly.
-Use case:
-- Toggle a light
-- Start a simple action
-- Increment a counter
 
 **2. oXPressedTwice**
 Triggered when the button is double‑clicked.
-Use case:
-- Trigger a different scene
-- Switch a device to a secondary mode
-- Start automation (e.g., "Goodnight" routine)
 
 **3. oXPressedThreeTimes**
 Triggered on triple‑click.
-Use case:
-- Emergency actions
-- Special scenes
-- Reset logic
 
 **4. oXPressedLong**
 Triggered when the button is held down for a configured duration.
-Use case:
+
+**Use cases:**
+
+- Toggle a light
+- Start a simple action
+- Increment a counter
+- Trigger a different scene
+- Switch a device to a secondary mode
+- Start automation (e.g., "Goodnight" routine)
+- Emergency actions
+- Special scenes
+- Reset logic
 - Dim lights
 - Start/stop a long‑running action
 - Toggle multiple devices at once
