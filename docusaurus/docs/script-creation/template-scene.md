@@ -59,7 +59,7 @@ Scenes are allowed to be executed in specific intervals:
 
 
 
-**`> ⚠️ At least 1 day must be selected. Time interval must be at least 1 minute long.`**
+**⚠️ At least 1 day must be selected. Time interval must be at least 1 minute long.**
 
 
 

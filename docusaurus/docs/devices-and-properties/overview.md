@@ -62,11 +62,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Coffee machine is ON. Current power: " + powerMeter.aPower + " W",
-    delay: 0,
-    unit: "seconds"
-  });
+
 }
 ```
 
