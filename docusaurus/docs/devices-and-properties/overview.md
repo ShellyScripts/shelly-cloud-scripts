@@ -200,6 +200,16 @@ function doBlock() {
 }
 ```
 
+```js
+function init() {
+    doorSensor.setCondition("tilt");
+}
+
+function when() {
+  return doorSensor.tilt != 60;
+}
+```
+
 ## Common properties
 
 ### Sensor
