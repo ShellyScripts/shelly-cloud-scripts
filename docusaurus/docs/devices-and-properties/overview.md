@@ -99,8 +99,6 @@ function doBlock() {
 }
 ```
 
-**Light**
-
 ```js
 var light = deviceFactory.getDevice("x");  // Light
 
@@ -121,19 +119,84 @@ function doBlock(){
 **Motion sensor**
 
 ```js
-var light = deviceFactory.getDevice("x");  // Light
+var motionSensor = deviceFactory.getDevice("x");  // Motion Sensor
 
 function init() {
-    colorLight.setRepeatedTrigger("brightness < 30");
+  motionSensor.setCondition("battery");
 }
 
 function when() {
-    return colorLight.brightness < 30;
+  return motionSensor.battery == 20;
 }
 
 function doBlock(){
-  colorLight.brightness = 40;
-  sceneUtils.logActivity("Light brightness raised to 40%");
+  sceneUtils.sendPhoneStandardNotification({
+    message: "Low battery: Motion Sensor is at " + motionSensor.battery + "%",
+    delay: 0,
+    unit: "seconds"
+  });
+}
+```
+
+```js
+var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
+
+function init() {
+  motionSensor.setCondition("illuminance");
+}
+
+function when() {
+  return motionSensor.illuminance < 50;
+}
+
+function doBlock() {
+  sceneUtils.sendPhoneStandardNotification({
+    message: "Low light detected: " + motionSensor.illuminance + " lx",
+    delay: 0,
+    unit: "seconds"
+  });
+}
+```
+
+```js
+var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
+
+function init() {
+  motionSensor.setCondition("motion");
+}
+
+function when() {
+  return motionSensor.motion;
+}
+
+function doBlock() {
+  sceneUtils.sendPhoneStandardNotification({
+    message: "Motion detected",
+    delay: 0,
+    unit: "seconds"
+  });
+}
+```
+
+**Door sensor**
+
+```js
+var doorSensor = deviceFactory.getDevice("x"); // Door Sensor
+
+function init() {
+  doorSensor.setTriggerOnAnyChange("open");
+}
+
+function when() {
+  return doorSensor.open == true;
+}
+
+function doBlock() {
+  sceneUtils.sendPhoneStandardNotification({
+    message: "Door opened!",
+    delay: 0,
+    unit: "seconds"
+  });
 }
 ```
 
