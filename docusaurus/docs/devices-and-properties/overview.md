@@ -31,6 +31,19 @@ function when() {
 }
 ```
 
+**Power meter**
+
+```js
+function init() {
+  powerMeter.setCondition("aPower");
+}
+
+function when() {
+  return powerMeter.aPower == 100;
+}
+```
+
+
 ## Common properties
 
 ### Sensor
