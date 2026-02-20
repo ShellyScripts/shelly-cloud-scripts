@@ -52,17 +52,65 @@ function doBlock() {
 ```
 
 **Button**
+
 ```js
+var button = deviceFactory.getDevice("x"); // Light
+var relay = deviceFactory.getDevice("y"); // Light
+
+function init(){
+	button.setTriggerOnce("o1PressedOnce");
+}
+
+function when(){ 
+  return button.o1PressedOnce;
+}
+
+function doBlock(){
+  relay.o1On = true;
+  sceneUtils.logActivity("Button pressed once -> light is ON");
+}
+```
+
+**Button**
+
+```js
+var button = deviceFactory.getDevice("x"); // Light
+var relay = deviceFactory.getDevice("y"); // Light
+
+function init(){
+	button.setTriggerOnce("o1PressedOnce");
+}
+
+function when(){ 
+  return button.o1PressedOnce;
+}
+
+function doBlock(){
+  relay.o1On = true;
+  sceneUtils.logActivity("Button pressed once -> light is ON");
+}
+```
+
+**Light**
+
+```js
+var light = deviceFactory.getDevice("x");  // Light
+
 function init() {
-    powerMeter.setCondition("aPower");
+  light.setTriggerOnAnyChange("on");
 }
 
 function when() {
-    return powerMeter.aPower == 100;
+  return light.on;
 }
 
 function doBlock() {
-
+  if (light.on){
+        sceneUtils.logActivity("Light is ON"); 
+  }
+  else {
+        sceneUtils.logActivity("Light is OFF"); 
+  }
 }
 ```
 
