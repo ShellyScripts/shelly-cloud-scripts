@@ -1,6 +1,6 @@
 {
-  "label": "Device properties",
-  "position": 7,
+  "label": "Action",
+  "position": 6,
   "link": {
     "type": "doc",
     "id": "overview"

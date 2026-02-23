@@ -1,6 +1,6 @@
 {
-  "label": "Retrieve IDs Manually",
-  "position": 5,
+  "label": "Retrieve IDs manually",
+  "position": 8,
   "link": {
     "type": "doc",
     "id": "overview"

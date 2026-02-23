@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 4
 ---
 
 # Group
@@ -31,20 +31,22 @@ var relays = deviceFactory.getGroup(1);
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
 
 function init() {
-    motionSensor.setTriggerOnAnyChange("motion");
-    motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
+  motionSensor.setTriggerOnAnyChange("motion");
+  motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
 }
 
 function when() {
-    return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
+  return (
+    motionSensor.motion && motionSensor.illuminance < params.illuminanceValue
+  );
 }
 
 function doBlock() {
-    if (relays.off) {
-        relays.on = true;
-    } else if (motionSensor.noMotion) {
-        relays.off = true;
-    }
+  if (relays.off) {
+    relays.on = true;
+  } else if (motionSensor.noMotion) {
+    relays.off = true;
+  }
 }
 ```
 

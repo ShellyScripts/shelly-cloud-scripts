@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 3
 ---
 
 # Alarm
@@ -11,7 +11,7 @@ An alarm is a security automation that monitors one or more sensors in an Alarm 
 - **Zone** - the set of sensors being monitored
 - **Armed/Disarmed** - whether monitoring is active
 - **Trigger event** - what activates the alarm (motion/open)
-- **Actions** - typically push notifications and activity log 
+- **Actions** - typically push notifications and activity log
 
 <img src="/img/script-editor/script-page-add-alarm.png" alt="Script page add alarm" width="600" />
 
@@ -22,7 +22,7 @@ To use an alarm in the editor, you must have created it.
 ```js
 var alarm = sceneFactory.getAlarm("x");
 
-function when(){
-    return alarm.armed;
+function when() {
+  return alarm.armed;
 }
 ```
