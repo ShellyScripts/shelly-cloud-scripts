@@ -4,6 +4,12 @@ sidebar_position: 4
 
 # Manual Scene
 
+A Manual (UI) Scene is the straightforward, no‑code way to build automations in Shelly Smart Control. It is designed for users who want logic without writing JavaScript, relying instead on guided dialogs that assemble the entire automation step by step.
+
+You choose what should trigger the scene, define how to interpreted the trigger, and then specify the actions that should run when the conditions are met. The interface walks you through each decision - selecting devices, choosing properties, setting thresholds, and finally adding the actions in the **doBlock** function - so the whole automation is created visually.
+
+This approach makes it easy to build reliable Scenes quickly, while still offering enough flexibility to cover most everyday automation needs.
+
 <img src="/img/script-creation/open-scene-modal.png" alt="Open scene modal" width="600" />
 
 <!-- ![Open scene modal](images/open-scene-modal.png) -->
