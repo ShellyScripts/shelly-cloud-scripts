@@ -23,10 +23,10 @@ Scene actions are added inside the **doBlock** function.
 This allows one Scene to manage another Scene’s behavior.
 
 ```js
-var doorSensorLightActivation = sceneFactory.getScene("x");
+var weekendCoffeeRoutine = sceneFactory.getScene("x");
 
 function doBlock() {
-  doorSensorLightActivation.enable();
+  weekendCoffeeRoutine.enable();
 }
 ```
 
