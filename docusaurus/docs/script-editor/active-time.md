@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 5
 ---
 
 # Active time
@@ -59,11 +59,14 @@ This script is a low-battery email alert for your motion sensor.
 #### How it works
 
 **init()**
+
 - `setTriggerOnAnyChange("battery")` makes the script re-evaluate whenever the battery property updates.
 - setActiveTime ensures it is allowed to run all day, every day.
 
-**when()** 
+**when()**
+
 - checks the condition (battery below 20%).
 
 **doBlock()**
+
 - sends the email only if **when()** returns true.
