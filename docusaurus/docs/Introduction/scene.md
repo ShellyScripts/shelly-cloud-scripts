@@ -7,7 +7,7 @@ sidebar_position: 2
 A Scene in Shelly Smart Control is an automation workflow that executes one or more actions when specific triggers occur and optional conditions are met. Scenes allow you to connect devices, sensors, schedules, and logic into a single automated behavior without writing code. They are ideal for creating smart routines, safety rules, and multi‑device interactions across your home or workspace.
 Scenes run in the Shelly ecosystem and can coordinate multiple devices, even across different rooms or locations, depending on your setup.
 
-## Scene parts
+## Scene components
 
 ### Trigger (WHEN)
 
@@ -26,7 +26,7 @@ A scene can have one or multiple triggers.
 
 ### Condition (IF)
 
-Conditions are optional filters that must be true for the scene to continue. Even if the trigger fires, the scene will not run unless all conditions are satisfied.
+Conditions are optional filters that must evaluate to true for the scene to execute. Even if the trigger is activated, the scene will run only if all defined conditions are met.
 Examples of conditions:
 
 - Time window (e.g., only between 18:00–23:00)
@@ -35,7 +35,7 @@ Examples of conditions:
 - Weekdays/weekends
 - Temperature or power thresholds
 - Phase voltage checks (aVoltage, bVoltage, cVoltage)
-  
+
 Conditions allow you to create precise automations.
 
 ### Action (DO)
@@ -60,30 +60,18 @@ There are several ways to create scenes, depending on your experience level and 
 
 <!-- ![Scenes menu](images/scenes-menu.png) -->
 
-With the _JS_ button you create a **Template** and a **Custom** scene. With the _+_ button you create a **Manual** scene.
+If you are comfortable with coding, you can use the **JS button** to create a new scene from a **Template** or a **Custom scene** from scratch.
 
-You can create a scene in 4 ways:
+- **Template** - predefined automation templates that cover common use cases. Ideal for beginners or quick setup.
+- **Custom** - a blank editor where you define your own triggers, conditions, and actions. Useful when templates don't match your scenario.
 
-- `Template` - predefined automation templates that cover common use cases.
-Ideal for beginners or quick setup.
-- `Custom` - a blank editor where you define your own triggers, conditions, and actions.
-Useful when templates don’t match your scenario.
-- `Manual` - a visual, step‑by‑step UI for building scenes without writing code.
-You select triggers, conditions, and actions through menus.
-- `Manual Scene with AI` - an AI‑assisted mode that helps you understand and build scenes by describing what you want in natural language. The structure is generated for you.
+If you prefer a visual, step‑by‑step UI for building scenes without writing code, use the **+ button** to create a **Manual scene**. You can select and set up triggers, conditions, and actions, all through the menus.
+Or you can explore the last option - **Manual Scene with AI** - an AI‑assisted mode that helps you understand and build scenes by describing what you want in natural language. The structure is generated for you.
 
 ## Scene management interface
 
-In the Scenes section, you can:
+The Scenes interface provides a clear and intuitive way to manage your smart home automations. It brings all your custom scenarios together in one place, allowing you to quickly review what is active, make adjustments, or create entirely new automations.
 
-- View all existing scenes
-- Enable or disable scenes
-- Edit scenes
-- Create new scenes 
+Each scene is presented with its name, an ON/OFF toggle, and visual indicators that show whether it is currently enabled or inactive. This organized layout helps you maintain full control over your environment and ensures that every automation works exactly the way you want it to.
 
-Each scene is displayed with:
-- Its name
-- An ON/OFF toggle
-- Status indicators showing whether the scene is active or disabled
-
-This interface makes it easy to organize and maintain your automations.
+<img src="/img/introduction/scenes-interface.png" alt="Scenes interface" width="600" />
