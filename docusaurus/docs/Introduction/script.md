@@ -21,19 +21,19 @@ Scene Scripts are designed for scenarios where automation must involve multiple 
 
 Scene Scripts can evaluate complex mathematical formulas using values chosen by the user or retrieved from any device. This allows implementing advanced conditions such as calculated thresholds, dynamic limits, proportional logic, or multi‑sensor computations that are not possible with standard Scenes.
 
-## How Scene Scripts differ from Scenes
+## Scene Scripts key features
 
 ### 1. Execution environment
 
-- Scene Scripts run in the cloud, not on a device
-- They do not consume device resources
-- They continue to operate even if individual devices reboot or temporarily disconnect
+- Scene Scripts run in the cloud.
+- They do not consume device resources.
+- They continue to operate only with the devices that are currently online.
 
 ### 2. Access to all devices
 
 - They can react to events coming from any device in the user’s profile
 - They can read information from all devices (sensors, states, power readings, etc.)
-- They can send commands to any device, not only one
+- They can send commands to any device, not only one.
 
 ### 3. Group control
 
@@ -63,4 +63,3 @@ Scene Scripts can react to:
 - Events from any device
 - Combined events from multiple devices
 - Complex multi‑device conditions. This makes them ideal for whole‑home logic.
-
