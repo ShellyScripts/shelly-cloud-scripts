@@ -1,8 +1,9 @@
 ---
 sidebar_position: 4
+id: manual-scene
+title: Manual Scene - using UI
+sidebar_label: Manual Scene
 ---
-
-# Manual Scene
 
 A Manual (UI) Scene is the straightforward, no‑code way to build automations in Shelly Smart Control. It is designed for users who want logic without writing JavaScript, relying instead on guided dialogs that assemble the entire automation step by step.
 
@@ -18,9 +19,9 @@ We start with adding a condition (rule that must be true to run an action).
 A Scene condition is the rule in the **when** part of a scene that decides if/when the scene should run
 It is usually built from one or more checks, such as:
 
-- _Device-based_ - a device state/value (relay ON/OFF, temperature, humidity, motion, door open, power, etc.)
-- _Time-based_ - specific time, weekdays, or time window
-- _Solar_ - sunrise/sunset (based on location)
+- _Device-based_ - a device state/value (relay ON/OFF, temperature, humidity, motion, door open, power, etc.).
+- _Time-based_ - specific time, weekdays, or time window.
+- _Solar_ - sunrise/sunset (based on location).
   There are several conditions between which the user can choose:
 
 <img src="/img/script-creation/scene-add-condition.png" alt="Scene add condition" width="600" />

@@ -1,49 +1,42 @@
 ---
 sidebar_position: 1
+id: overview
+title: How Scripts are structured?
+sidebar_label: Script Structure
 ---
-
-# Script Structure
 
 The script represents a _JavaScript_ program that runs on your Shelly environment to create custom automation.
 
 With scripts you can do things like:
 
-- React to events (power change, sensor value)
-- Make logic like if/else, timers
+- React to events (power change, sensor value).
+- Make logic like if/else, timers.
 
 The program contains 3 main functions:
 
-- `init()`
-- `when()`
-- `doBlock()`
+- `init()`.
+- `when()`.
+- `doBlock()`.
 
-You can create whatever functions you want. A useful additional function is `elseBlock()`
+You can create whatever functions you want. A useful additional function is `elseBlock()`.
 
 ```js
 // init devices
 
-function init() {
-	
-}
+function init() {}
 
-function when() {
-	
-}
+function when() {}
 
-function doBlock() {
-	
-}
+function doBlock() {}
 
-function elseBlock() {
-	
-}
+function elseBlock() {}
 
-// main 
+// main
 
 if (when()) {
-	doBlock();
+  doBlock();
 } else {
-	elseBlock()
+  elseBlock();
 }
 ```
 
@@ -55,12 +48,12 @@ This is the script’s initialization/startup block. It runs once when the scrip
 
 In _init()_ you typically:
 
-- Define/load parameters (thresholds, IDs, limits) and validate them;
-- Set initial state variables (flags, counters);
-- Register triggers/event listeners (motion, input change, power/temperature threshold, repeated triggers);
-- Set active time windows and scheduling behavior;
-- Start timers/intervals for periodic checks or cooldowns;
-- Do initial reads/sync (fetch current device states so the script starts consistently);
+- Define/load parameters (thresholds, IDs, limits) and validate them.
+- Set initial state variables (flags, counters).
+- Register triggers/event listeners (motion, input change, power/temperature threshold, repeated triggers).
+- Set active time windows and scheduling behavior.
+- Start timers/intervals for periodic checks or cooldowns.
+- Do initial reads/sync (fetch current device states so the script starts consistently).
 
 `when()`
 

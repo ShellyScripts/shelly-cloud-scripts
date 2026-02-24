@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 id: scene
-title: What is a scene?
+title: What is a Scene?
 sidebar_label: Scenes
 ---
 
@@ -53,7 +53,7 @@ Typical actions include:
 
 A scene can execute one or many actions in sequence.
 
-## Creating scenes
+## Creating Scenes
 
 There are several ways to create scenes, depending on your experience level and the complexity of the automation. To create a scene you have to use the buttons in the menu.
 
@@ -67,6 +67,7 @@ If you are comfortable with coding, you can use the **JS button** to create a ne
 - **Custom** - a blank editor where you define your own triggers, conditions, and actions. Useful when templates don't match your scenario.
 
 If you prefer a visual, step‑by‑step UI for building scenes without writing code, use the **+ button** to create a **Manual scene**. You can select and set up triggers, conditions, and actions, all through the menus.
+
 Or you can explore the last option - **Manual Scene with AI** - an AI‑assisted mode that helps you understand and build scenes by describing what you want in natural language. The structure is generated for you.
 
 ## Scene management interface

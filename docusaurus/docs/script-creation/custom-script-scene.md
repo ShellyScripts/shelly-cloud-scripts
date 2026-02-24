@@ -1,15 +1,16 @@
 ---
 sidebar_position: 3
+id: custom-script-scene
+title: Custom Script Scene - blank script
+sidebar_label: Custom Script Scene
 ---
-
-# Custom Script Scene
 
 A Custom Script Scene is the most flexible type of automation because it gives you a completely blank script editor to build your own logic. Instead of relying on predefined templates or the UI Scene builder, this type of scene starts as pure JavaScript, allowing you to design behavior that fits your exact needs - no matter how complex, conditional, or dynamic it may be.
 When you create a Custom Script Scene, an empty script with the three core functions is generated:
 
-- **init()** – the place where you set up triggers, time windows, variables, and any initial configuration
-- **when()** – the logic. Returns true or false depending on your conditions
-- **doBlock()** – the action section, where you execute commands, control devices, run scenes, or apply group actions
+- **init()** – the place where you set up triggers, time windows, variables, and any initial configuration.
+- **when()** – the logic. Returns true or false depending on your conditions.
+- **doBlock()** – the action section, where you execute commands, control devices, run scenes, or apply group actions.
 
 This structure gives you full control over how and when your automation behaves. It is ideal for scenarios where built‑in scenes aren't enough.
 

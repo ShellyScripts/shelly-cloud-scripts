@@ -1,8 +1,9 @@
 ---
 sidebar_position: 2
+id: description
+title: Detailed description of scene triggering
+sidebar_label: Scene triggering
 ---
-
-# Detailed description of scene triggering
 
 Scenes are _event-driven_ - they execute when a trigger event happens, typically a state change (e.g., motion -> detected, door -> open/closed, relay -> on/off, temperature crosses a threshold).
 
@@ -13,7 +14,7 @@ Scenes are _event-driven_ - they execute when a trigger event happens, typically
 
 ### Example
 
-You have a trigger for a motion detection. The trigger detects a motion and the Scene is executed. While the motion stays detected it will not re-trigger repeatedly unless motion changes again
+You have a trigger for a motion detection. The trigger detects a motion and the Scene is executed. While the motion stays detected it will not re-trigger repeatedly unless motion changes again.
 
 > 💡 If you want a Scene to run continuously, use a repeated trigger style automation.
 

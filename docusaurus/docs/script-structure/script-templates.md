@@ -1,8 +1,9 @@
 ---
 sidebar_position: 5
+id: script-templates
+title: Examples of Script templates
+sidebar_label: Script templates
 ---
-
-# Script templates
 
 We use templates to create a script because they give a working starting point
 

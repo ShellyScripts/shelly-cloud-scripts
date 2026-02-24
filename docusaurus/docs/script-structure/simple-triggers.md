@@ -4,9 +4,9 @@ sidebar_position: 4
 
 # Simple triggers
 
-Simple Trigger = a script where you don’t declare any DeviceTrigger in init(). The engine evaluates only the when() condition, and when it becomes true (based on the chosen condition type), it runs doBlock().
+Simple Trigger is a script where you don’t declare any DeviceTrigger in **init()**. The engine evaluates only the **when()** condition, and when it becomes true (based on the chosen condition type), it runs **doBlock()**.
 
-Best for: straightforward rules (time-based, basic device state/threshold) without advanced trigger behavior (repeat/hold-off).
+**Best for:** straightforward rules (time-based, basic device state/threshold) without advanced trigger behavior (repeat/hold-off).
 
 ## Example
 

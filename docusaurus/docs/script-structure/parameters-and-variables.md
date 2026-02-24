@@ -27,9 +27,9 @@ const params = {
 Change the value once in params, and the whole script updates automatically.
 The script then reads these values in `when()` and `doBlock()`.
 
-`Variables` are used to store and reuse values.
+**Variables** are used to store and reuse values.
 
-- `Readability` - meaningful names make code easier to understand
-- `Reuse` - avoid repeating the same value/device ID many times
-- `State` - keep _memory_ (last temp, armed status, last run time)
+- `Readability` - meaningful names make code easier to understand.
+- `Reuse` - avoid repeating the same value/device ID many times.
+- `State` - keep _memory_ (last temp, armed status, last run time).
 - `Flexibility` - change one variable and the whole logic updates.

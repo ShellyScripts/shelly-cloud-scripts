@@ -8,10 +8,10 @@ An alarm is a security automation that monitors one or more sensors in an Alarm 
 
 ## Key parts
 
-- **Zone** - the set of sensors being monitored
-- **Armed/Disarmed** - whether monitoring is active
-- **Trigger event** - what activates the alarm (motion/open)
-- **Actions** - typically push notifications and activity log
+- **Zone** - the set of sensors being monitored.
+- **Armed/Disarmed** - whether monitoring is active.
+- **Trigger event** - what activates the alarm (motion/open).
+- **Actions** - typically push notifications and activity log.
 
 <img src="/img/script-editor/script-page-add-alarm.png" alt="Script page add alarm" width="600" />
 

@@ -1,15 +1,16 @@
 ---
 sidebar_position: 2
+id: template-scene
+title: Template Scene from Script
+sidebar_label: Template Scene
 ---
-
-# Template Scene
 
 A Template Scene is a pre-built automation script generated from a ready-made template, so you don't start from scratch:
 
-- You choose a template (e.g., Air condition heating, Motion light, Auto power saver)
+- You choose a template (e.g., Air condition heating, Motion light, Auto power saver).
 - The UI generates a script structure with **init()**, **when()**, and **doBlock()** already filled in.
-- It also generates a params section (e.g., minTemp, maxTemp, illuminanceValue) that you can easily adjust without deep JavaScript knowledge
-- You can add more devices in the script
+- It also generates a params section (e.g., minTemp, maxTemp, illuminanceValue) that you can easily adjust without deep JavaScript knowledge.
+- You can add more devices in the script.
 
 Template Scenes are useful because they provide fast setup, reduce mistakes, and give you a clear starting point that you can later extend with additional conditions such as **active time** or **notifications**.
 
@@ -25,12 +26,10 @@ First, you choose a template which sets the name of the scene.
 
 Examples:
 
-- Air condition heating
-- Auto power save
-- Smart curtain controller
-- Motion Light
-
-and many others
+- Air condition heating.
+- Auto power save.
+- Smart curtain controller.
+- Motion Light.
 
 Every template has a short description about the processes it executes.
 
@@ -52,16 +51,12 @@ Scenes are allowed to be executed in specific intervals:
 
 <!-- ![Time interval](images/time-interval.png) -->
 
-- `Day(s) of the week` (Monday - Sunday)
-- `Time interval`
-  - Start time - (00:00 - 23:59)
-  - End time - (00:00 - 23:59)
-
-
+- `Day(s) of the week` (Monday - Sunday).
+- `Time interval`.
+  - Start time - (00:00 - 23:59).
+  - End time - (00:00 - 23:59).
 
 **⚠️ At least 1 day must be selected. Time interval must be at least 1 minute long.**
-
-
 
 If all of the previos steps are completed, script is generated.
 
