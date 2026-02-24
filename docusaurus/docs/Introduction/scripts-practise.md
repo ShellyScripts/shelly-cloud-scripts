@@ -10,33 +10,33 @@ Scene scripts follow a simple structure:
 
 Store configuration values such as:
 
-- Temperature limits
-- Device IDs
-- Thresholds
-- Custom state variables
+- Temperature limits.
+- Device IDs.
+- Thresholds.
+- Custom state variables.
 
 ### Initialization
 
-- Runs once when the script starts
-- Sets up triggers, timers, and active periods
-- Initializes variables
+- Runs once when the script starts.
+- Sets up triggers, timers, and active periods.
+- Initializes variables.
 
 ### Condition evaluation
 
-- Evaluates whether the rule should run
-- Returns true or false
-- Used to check conditions continuously or on events
+- Evaluates whether the rule should run.
+- Returns true or false.
+- Used to check conditions continuously or on events.
 
 ### Action execution
 
-- Executes the actions if when() returns true
-- Examples: turn on/off, set brightness, change mode
+- Executes the actions if **when()** returns true.
+- Examples: turn on/off, set brightness, change mode.
 
 ### Functional distinction between trigger and condition
 
-- Trigger (set in init()) is what wakes the automation up. It defines the event(s) that cause the system to re-check your logic. In this script, only the button double-press is registered as a trigger.
+- **Trigger (set in init())** is what wakes the automation up. It defines the event(s) that cause the system to re-check your logic. In this script, only the button double-press is registered as a trigger.
 
-- when() is the decision rule. It is evaluated when a trigger fires; only if it returns _true_ doBlock() will execute.
+- **when()** is the decision rule. It is evaluated when a trigger fires; only if it returns _true_ **doBlock()** will execute.
 
 ### Example
 
@@ -66,9 +66,9 @@ This script sends a phone alert notification when certain security-related event
 
 **Devices**
 
-- dwSensor: door/window sensor (checks if it is open)
-- motionSensor: motion sensor (checks if there is motion)
-- button: a button device (detects o1PressedTwice)
+- dwSensor: door/window sensor (checks if it is open).
+- motionSensor: motion sensor (checks if there is motion).
+- button: a button device (detects o1PressedTwice).
 
 **init()**
 

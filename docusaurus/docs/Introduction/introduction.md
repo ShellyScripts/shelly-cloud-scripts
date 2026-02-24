@@ -6,11 +6,7 @@ slug: /
 
 # Welcome
 
-This documentation is here to guide you through the main parts of the Shelly Control scripts in a simple and approachable way.
-
-We will start by looking at the different ways scenes can be created, giving you a clear picture of the templates and deviced that are used.
-
-Then we will walk you through the scripts - how they are structured, what they do, and how you can create your own.
+This documentation is here to guide you through the main parts of the Shelly Control scripts in a simple and approachable way. We will start by looking at the different ways scenes can be created, giving you a clear picture of the templates and deviced that are used. Then we will walk you through the scripts - how they are structured, what they do, and how you can create your own.
 
 You will also find an overview of the devices used in the system and how each one fits into the bigger workflow. To make your work easier, we have included the templates that support the project and help keep everything consistent.
 
@@ -38,7 +34,7 @@ This script **turns OFF** the relay output (o1) with a 5‑second delay whenever
 
 #### Device
 
-- References the light device obtained through
+- References the light device obtained through.
 
 ```js
 var relay = deviceFactory.getDevice("x");
@@ -48,7 +44,7 @@ var relay = deviceFactory.getDevice("x");
 
 #### Initialization
 
-- Registers a one‑time trigger for the event **o1On** using
+- Registers a one‑time trigger for the event **o1On** using:
 
 ```js
 function init() {
@@ -61,7 +57,7 @@ function init() {
 
 #### Action execution
 
-- Executes when the relay's output o1 turns **ON**
+- Executes when the relay's output o1 turns **ON**.
 - Sets o1On to false with a delayed action:
 
 ```js
@@ -70,4 +66,4 @@ function doBlock() {
 }
 ```
 
-- `value: false` - turns the output OFF
+- `value: false` - turns the output OFF.
