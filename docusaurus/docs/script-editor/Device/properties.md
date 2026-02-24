@@ -76,7 +76,7 @@ function when() {
 
 function doBlock() {
   light.off = true;
-  sceneUtils.logActivity("Button pressed once -> light is OFF");
+  sceneUtils.logActivity();
 }
 ```
 
@@ -95,9 +95,9 @@ function when() {
 
 function doBlock() {
   if (light.on) {
-    sceneUtils.logActivity("Light is ON");
+    sceneUtils.logActivity();
   } else {
-    sceneUtils.logActivity("Light is OFF");
+    sceneUtils.logActivity();
   }
 }
 ```
@@ -115,7 +115,7 @@ function when() {
 
 function doBlock() {
   colorLight.brightness = 40;
-  sceneUtils.logActivity("Light brightness raised to 40%");
+  sceneUtils.logActivity();
 }
 ```
 
@@ -232,6 +232,15 @@ function when() {
 
 - **on** – relay ON/OFF (read + write).
 - **power** – watts (read-only, if power metering).
+
+### Button
+
+- **pressedLong** - long press event.
+- **pressedOnce** - single press event.
+- **pressedTwice** - double press event.
+- **pressedThreeTimes** - triple press event.
+- **off** - button turned OFF / action ended.
+- **on** - button turned ON / action triggered.
 
 ### eMeter
 

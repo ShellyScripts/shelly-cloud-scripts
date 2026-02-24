@@ -1,6 +1,6 @@
 {
-  "label": "Action",
-  "position": 7,
+  "label": "Notification action",
+  "position": 15,
   "link": {
     "type": "doc",
     "id": "overview"

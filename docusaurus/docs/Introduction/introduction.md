@@ -26,7 +26,7 @@ function init() {
 }
 
 function doBlock() {
-  relay.o1On = { value: false, delay: { wait: 5, unit: "seconds" } };
+  relay.o1On = { value: false };
 }
 ```
 
@@ -66,11 +66,8 @@ function init() {
 
 ```js
 function doBlock() {
-  relay.o1On = { value: false, delay: { wait: 5, unit: "seconds" } };
+  relay.o1On = { value: false };
 }
 ```
 
 - `value: false` - turns the output OFF
-- `delay: { wait: 5, unit: "seconds" }` - schedules the OFF command to run 5 seconds later
-
-The result is a timed auto‑off behavior - the relay turns ON, stays ON for 5 seconds, then turns OFF automatically.
