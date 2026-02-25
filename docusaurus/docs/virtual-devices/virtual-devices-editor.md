@@ -1,8 +1,9 @@
 ---
-sidebar_position: 7
+sidebar_position: 2
+id: virtual-devices-editor
+title: Using virtual devices in the editor
+sidebar_label: Using virtual devices
 ---
-
-# Using Virtual Devices in the Editor
 
 Virtual devices allow you to create software‑only controls that behave like real devices inside the platform. They can be used in Scenes, Groups, and Scripts, making them extremely useful for automation logic, mode switching, and storing custom states.
 This section explains how to add a virtual device inside the Script Editor using the interface.
@@ -13,10 +14,10 @@ A virtual device is a device that exists only in software. It does not correspon
 
 Virtual devices are used to:
 
-- represent modes (e.g., Home, Away, Armed, Disarmed)
-- store logical states that automations can read or modify
-- expose script‑controlled values (booleans, numbers, buttons) as if they were real devices
-- interact with Scenes, Groups, and Scripts just like physical devices
+- represent modes (e.g., Home, Away, Armed, Disarmed).
+- store logical states that automations can read or modify.
+- expose script‑controlled values (booleans, numbers, buttons) as if they were real devices.
+- interact with Scenes, Groups, and Scripts just like physical devices.
 
 They are ideal when your automation logic requires a state or control that does not come from a physical sensor or relay.
 
@@ -36,14 +37,14 @@ Inside the left‑side panel of the Script Editor, locate the _Add_ button.
 
 This button is used to insert new elements into your script, such as:
 
-- Devices
-- Conditions
-- Actions
-- Groups
-- Global variables
-- Time conditions
-- Solar conditions
-- Nested scenes
+- Devices.
+- Conditions.
+- Actions.
+- Groups.
+- Global variables.
+- Time conditions.
+- Solar conditions.
+- Nested scenes.
 
 **3. Select Device**
 

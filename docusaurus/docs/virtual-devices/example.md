@@ -1,5 +1,5 @@
 ---
-sidebar_position: 13
+sidebar_position: 3
 ---
 
 # Example - Automatically control AC
@@ -54,31 +54,31 @@ function doBlock() {
 
 This script automates the control of an air conditioner (AC) based on two factors:
 
-- The current room temperature, measured by a temperature sensor
-- The Home/Away virtual variable, which acts as a mode switch
+- The current room temperature, measured by a temperature sensor.
+- The Home/Away virtual variable, which acts as a mode switch.
 
-The AC will operate only when Home/Away is ON. If Home/Away is OFF, the AC is forced OFF regardless of temperature.
+The AC will operate only when Home/Away is **ON**. If Home/Away is OFF, the AC is forced **OFF** regardless of temperature.
 
-When Home/Away is ON, the script keeps the room temperature within a defined range:
+When Home/Away is **ON**, the script keeps the room temperature within a defined range:
 
-- If the temperature drops below minTemp, the AC turns ON
-- If the temperature rises above maxTemp, the AC turns OFF
+- If the temperature drops below minTemp, the AC turns **ON**.
+- If the temperature rises above maxTemp, the AC turns **OFF**.
 
 This creates a simple thermostat behavior that is active only when the user is at home.
 
 **init()**
 
-- Sets 24/7 active time
-- Triggers on _homeaway.on_ changes
-- Re-triggers when temperature crosses min/max
+- Sets 24/7 active time.
+- Triggers on _homeaway.on_ changes.
+- Re-triggers when temperature crosses min/max.
 
 **when()**
 
-Allows execution either when Away (to turn AC off) or when Home and temp is outside the band
+Allows execution either when Away (to turn AC off) or when Home and temp is outside the band.
 
 **doBlock()**
 
-Applies the correct command (Away -> off, Home -> temp-based on/off)
+Applies the correct command (Away -> off, Home -> temp-based on/off).
 
 ### How the script works
 
@@ -93,7 +93,7 @@ const params = {
 
 These define the allowed temperature range. The AC should maintain the room between 22°C and 25°C.
 
-2. Device References
+2. Device references
 
 ```javascript
 var ac = deviceFactory.getDevice("x");
@@ -101,11 +101,11 @@ var tempSensor = deviceFactory.getDevice("y");
 var homeaway = deviceFactory.getDevice("z_200"); // virtual device
 ```
 
-- **ac** – the device being controlled (AC)
-- **tempSensor** – the temperature sensor providing readings
-- **homeaway** – a virtual boolean variable representing Home/Away mode
+- **ac** – the device being controlled (AC).
+- **tempSensor** – the temperature sensor providing readings.
+- **homeaway** – a virtual boolean variable representing Home/Away mode.
 
-3. init() – Setting Triggers and Active Time
+3. **init()** – setting triggers and active time
 
 ```javascript
 sceneUtils.setActiveTime({
@@ -130,7 +130,7 @@ tempSensor.setRepeatedTrigger("temperature > maxTemp");
 
 The script also triggers whenever the temperature goes outside the allowed range.
 
-4. when() – Deciding Whether the Script Should Run
+4. **when()** – deciding whether the Script should run
 
 ```javascript
 return (
@@ -143,12 +143,12 @@ return (
 
 The script runs in two situations:
 
-- Home/Away is OFF -> AC must be turned off
-- Home/Away is ON AND temperature is outside the allowed range -> AC must adjust
+- Home/Away is **OFF** -> AC must be turned off.
+- Home/Away is **ON** AND temperature is outside the allowed range -> AC must adjust.
 
-If Home/Away is ON and the temperature is within the range, the script does nothing.
+If Home/Away is **ON** and the temperature is within the range, the script does nothing.
 
-5. doBlock() – Executing the Action
+5. **doBlock()** – executing the action
 
 ```javascript
 if (!homeaway.on) {
@@ -157,7 +157,7 @@ if (!homeaway.on) {
 }
 ```
 
-If Home/Away is OFF -> AC is forced OFF.
+If Home/Away is **OFF** -> AC is forced OFF.
 
 ```javascript
 if (tempSensor.temperature < params.minTemp) {
@@ -167,7 +167,7 @@ if (tempSensor.temperature < params.minTemp) {
 }
 ```
 
-If Home/Away is ON:
+If Home/Away is **ON**:
 
-- Too cold -> AC turns ON
-- Too warm -> AC turns OFF
+- Too cold -> AC turns ON.
+- Too warm -> AC turns OFF.
