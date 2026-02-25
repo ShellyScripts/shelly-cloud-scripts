@@ -1,8 +1,9 @@
 ---
 sidebar_position: 6
+id: creation-menu
+title: Creation menu - groups
+sidebar_label: Creation menu
 ---
-
-# Creation menu
 
 At the bottom of the Groups list, you can select **Create group**.
 

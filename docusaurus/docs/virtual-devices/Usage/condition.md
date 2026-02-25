@@ -1,10 +1,10 @@
 ---
-sidebar_position: 9
+sidebar_position: 8
 ---
 
 # Adding a Device Condition
 
-Device conditions allow your automations to evaluate the current state or sensor value of a device. They are essential for building logic that reacts only when specific criteria are met — such as motion detected, temperature above a threshold, or a light being turned on.
+Device conditions allow your automations to evaluate the current state or sensor value of a device. They are essential for building logic that reacts only when specific criteria are met - such as motion detected, temperature above a threshold, or a light being turned on.
 This section explains how to add a Device Condition inside the Script Editor using the Add menu.
 
 ## What Is a Device Condition?
@@ -14,8 +14,8 @@ It evaluates to true or false, depending on what the device is reporting at that
 
 ## Where Device Conditions Are Used
 
-- Scenes — as conditions that determine whether actions should run after a trigger
-- Scripts — inside when() or if() expressions to control automation flow
+- Scenes - as conditions that determine whether actions should run after a trigger
+- Scripts - inside when() or if() expressions to control automation flow
 
 ### What a Device Condition Can Check
 
@@ -53,8 +53,8 @@ This option opens the condition creation dialog, where you can define the rule t
 
 **Condition Type**
 
-- `Device` — a condition based on a device’s state or measurement
-- `Time` — a condition based on time, schedule, or time ranges
+- `Device` - a condition based on a device’s state or measurement
+- `Time` - a condition based on time, schedule, or time ranges
 
 **Choosing the Device**
 
@@ -69,18 +69,18 @@ Virtual devices can expose different types of properties depending on how they w
 
 The Properties dropdown lists all available attributes of the selected device:
 
-- `booleanvar` — a boolean value (true/false)
-- `pressedOnce` — a button press event
-- `pressedTwice` — double‑press event
-- `pressedThreeTimes` — triple‑press event
-- `pressedLong` — long‑press event
+- `booleanvar` - a boolean value (true/false)
+- `pressedOnce` - a button press event
+- `pressedTwice` - double‑press event
+- `pressedThreeTimes` - triple‑press event
+- `pressedLong` - long‑press event
 
 **Watch the property as**
 
 When creating a device condition you choose whether the selected property should act as a **Condition** or a **Trigger**.
 
-- `Condition` — the value is checked only when another trigger fires.
-- `Trigger` — the value itself causes the automation to run when it changes.
+- `Condition` - the value is checked only when another trigger fires.
+- `Trigger` - the value itself causes the automation to run when it changes.
 
 ### What a Trigger is
 

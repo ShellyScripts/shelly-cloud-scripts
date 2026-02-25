@@ -4,10 +4,6 @@ sidebar_position: 3
 
 # Creating a new virtual component
 
-<img src="/img/virtual-devices/virtual-components.png" alt="Virtual components" width="auto" height="500" />
-
-<!-- ![Virtual components](images/virtual-components.png) -->
-
 A Virtual component is a device component that has no physical representation on the Shelly device, but can be created in the device’s interface and then updated by a script running on that device.
 
 **What it is used for**
@@ -31,3 +27,7 @@ Virtual components created here become part of the device’s structure and beha
 - Groups
 - Automations
 - Dashboards
+
+<img src="/img/virtual-devices/virtual-components.png" alt="Virtual components" width="auto" height="500" />
+
+<!-- ![Virtual components](images/virtual-components.png) -->
