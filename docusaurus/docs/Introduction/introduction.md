@@ -4,7 +4,7 @@ sidebar_position: 1
 slug: /
 ---
 
-# Welcome
+# Welcome!
 
 This documentation is here to guide you through the main parts of the Shelly Control scripts in a simple and approachable way. We will start by looking at the different ways scenes can be created, giving you a clear picture of the templates and deviced that are used. Then we will walk you through the scripts - how they are structured, what they do, and how you can create your own.
 
