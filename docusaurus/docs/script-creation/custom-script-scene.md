@@ -1,29 +1,55 @@
 ---
 sidebar_position: 3
 id: custom-script-scene
-title: Custom Script Scene - blank script
-sidebar_label: Custom Script Scene
+title: Write your own script
+sidebar_label: From Custom Script
 ---
 
-A Custom Script Scene is the most flexible type of automation because it gives you a completely blank script editor to build your own logic. Instead of relying on predefined templates or the UI Scene builder, this type of scene starts as pure JavaScript, allowing you to design behavior that fits your exact needs - no matter how complex, conditional, or dynamic it may be.
-When you create a Custom Script Scene, an empty script with the three core functions is generated:
+A **Custom Script Scene** iis the most advanced and flexible way to create automation. It provides a blank script in the editor, allowing you to build fully custom logic. Unlike predefined templates or the UI Scene builder, it starts as pure JavaScript, allowing you to implement behavior that is fully customized, conditional, or dynamic.
 
-- **init()** – the place where you set up triggers, time windows, variables, and any initial configuration.
-- **when()** – the logic. Returns true or false depending on your conditions.
-- **doBlock()** – the action section, where you execute commands, control devices, run scenes, or apply group actions.
+When creating a Custom Script Scene, an empty script with three core functions is generated:
 
-This structure gives you full control over how and when your automation behaves. It is ideal for scenarios where built‑in scenes aren't enough.
+- **init()** – Configure triggers, time windows, variables, and any initial setup.
+- **when()** – Define the logic that determines whether the actions should execute. Returns `true` or `false` based on your conditions.
+- **doBlock()** – Execute commands, control devices, trigger other scenes, or perform group actions.
+
+This structure gives you full control over how and when your automation runs, making it ideal for scenarios where built-in scenes or templates are not sufficient.
+
+---
+
+To start, select the **Manual creation** tab, and set a name for your scene.
 
 <img src="/img/script-creation/open-template-scene-modal.png" alt="Open custom scene modal" width="600" />
 
-<!-- ![Open custom scene modal](images/open-template-scene-modal.png) -->
-
-In the text input you write a name for the scene.
-
 <img src="/img/script-creation/custom-scene-modal.png" alt="Custom scene modal" width="600" />
 
-<!-- ![Custom scene modal](images/custom-scene-modal.png) -->
+---
 
-After you press the _Add_ button you are taken to the script editor page. The functions are empty and you have to implement your own logic.
+After pressing the **Add** button, you are taken to the script editor. The core functions are initially empty, and you need to implement your own logic to define the scene’s behavior.
 
 <img src="/img/script-creation/custom-scene-script-editor.png" alt="Custom scene script editor" width="600" />
+
+```js
+function init() {}
+
+function when() {}
+
+function doBlock() {}
+```
+
+### Summary
+
+This script is a temperature-threshold controller that switches the device **ON** or **OFF** when the room temperature goes outside a defined range.
+
+#### What it does
+
+- Runs 24/7 (Active time all day, all week).
+- If temperature < 22°C -> turns the device ON.
+- If temperature > 25°C -> turns the device OFF.
+
+#### How it works
+
+- **params** - holds the thresholds (minTemp, maxTemp) so you can change them in one place.
+- **init()** - sets active time and adds repeated triggers for crossing below/above the thresholds, so the script re-evaluates automatically.
+- **when()** - true only when temperature is outside the range.
+- **doBlock()** applies the matching command (below min -> ON, above max -> OFF).
