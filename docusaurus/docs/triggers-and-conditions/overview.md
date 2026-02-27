@@ -84,11 +84,11 @@ const params = {
 };
 var powerMeter = deviceFactory.getDevice("x"); // Power meter
 
-function init() {
+function when() {
   powerMeter.setCondition("power > " + params.limitW);
 }
 ```
 
 ### How it works
 
-The script defines a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `deviceFactory.getDevice("x")` and assigns it to powerMeter. When **init()** runs, it calls `powerMeter.setCondition("power > " + params.limitW)`, attempting to register a condition that becomes true when the meter reports power above 2000 W.
+The script defines a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `deviceFactory.getDevice("x")` and assigns it to powerMeter. As **when()** runs, it calls `powerMeter.setCondition("power > " + params.limitW)`, attempting to register a condition that becomes true when the meter reports power above 2000 W.

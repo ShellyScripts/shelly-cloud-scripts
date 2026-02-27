@@ -22,7 +22,6 @@ First, you select the **Snippets**. Then, condition. In the dialog you choose th
 
 ```js
 function init() {
-  motionSensor.setCondition("motion");
   colorLight.setTriggerOnAnyChange("brightness == 50");
   airConditioner.setTriggerOnce("on");
   powerMeter.setTriggerWithHoldOff("aPower > 30", 2);
@@ -35,7 +34,8 @@ function when() {
   return (
     colorLight.brightness == 50 &&
     airConditioner.on &&
-    livingroomTemperature.temperature < 25
+    livingroomTemperature.temperature < 25 &&
+    motionSensor.setCondition("motion")
   );
 }
 ```
@@ -43,12 +43,12 @@ function when() {
 ### Power meter
 
 ```js
-function init() {
-  powerMeter.setCondition("aPower");
-}
+// function init() {
+//   powerMeter.setCondition("aPower");
+// }
 
 function when() {
-  return powerMeter.aPower == 100;
+  return powerMeter.setCondition("aPower") && powerMeter.aPower == 100;
 }
 
 function doBlock() {
@@ -62,7 +62,7 @@ function doBlock() {
 
 #### Summary
 
-This script monitors the device's power consumption and sends a phone notification when the measured power reaches exactly **100 W**. During initialization, it links the condition to the aPower value. The **when()** function checks for the power threshold, and once it is met, the **doBlock()** function sends a notification indicating that the coffee machine is on and reports the current power usage.
+This script monitors the device's power consumption and sends a phone notification when the measured power reaches exactly **100 W**. The **when()** function checks for the power threshold, and once it is met, the **doBlock()** function sends a notification indicating that the coffee machine is on and reports the current power usage.
 
 ### Button
 
@@ -140,12 +140,12 @@ In this automation, the device continuously monitors the brightness level of a c
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
 
-function init() {
-  motionSensor.setCondition("battery");
-}
+// function init() {
+//   motionSensor.setCondition("battery");
+// }
 
 function when() {
-  return motionSensor.battery == 20;
+  return motionSensor.setCondition("battery") && motionSensor.battery == 20;
 }
 
 function doBlock() {
@@ -159,17 +159,19 @@ function doBlock() {
 
 #### Summary
 
-The automation keeps track of the motion sensor's battery level by monitoring its battery property. During initialization, the script links the condition to that value, allowing it to react as soon as the battery reaches **20%**. When this threshold is met, the action block sends a phone notification informing the user that the sensor's battery is **low**, including the exact percentage. This provides a simple way to receive timely alerts before the device stops functioning.
+The automation keeps track of the motion sensor's battery level by monitoring its battery property. When the threshold of **20%** is met, the action block sends a phone notification informing the user that the sensor's battery is **low**, including the exact percentage. This provides a simple way to receive timely alerts before the device stops functioning.
 
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
 
-function init() {
-  motionSensor.setCondition("illuminance");
-}
+// function init() {
+//   motionSensor.setCondition("illuminance");
+// }
 
 function when() {
-  return motionSensor.illuminance < 50;
+  return (
+    motionSensor.setCondition("illuminance") && motionSensor.illuminance < 50
+  );
 }
 
 function doBlock() {
@@ -183,17 +185,17 @@ function doBlock() {
 
 #### Summary
 
-The script monitors the motion sensor's illuminance value and reacts whenever the light level drops below **50 lx**. During initialization, the script binds its condition to the **illuminance** property, allowing it to respond immediately to changes. Once the threshold is crossed, the action block sends a phone notification that reports the current light level, ensuring the user is alerted whenever the environment becomes too dark.
+The script monitors the motion sensor's illuminance value and reacts whenever the light level drops below **50 lx**. Once the threshold is crossed, the action block sends a phone notification that reports the current light level, ensuring the user is alerted whenever the environment becomes too dark.
 
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
 
-function init() {
-  motionSensor.setCondition("motion");
-}
+// function init() {
+//   motionSensor.setCondition("motion");
+// }
 
 function when() {
-  return motionSensor.motion;
+  return motionSensor.setCondition("motion");
 }
 
 function doBlock() {
@@ -207,7 +209,7 @@ function doBlock() {
 
 #### Summary
 
-The logic here monitors the motion sensor's motion property and reacts the moment movement is **detected**. During initialization, the script binds its condition to the motion state, allowing it to trigger instantly when motion becomes **true**. Once that happens, the action block sends a phone notification informing the user that motion has been detected, ensuring immediate awareness of activity in the monitored area.
+The logic monitors the motion sensor’s motion property and reacts the moment movement is detected. The condition is evaluated directly inside the **when()** function, which allows the script to trigger as soon as the sensor reports motion. Once the condition becomes true, the **doBlock()** function sends a phone notification informing the user that motion has been detected, providing immediate awareness of activity in the monitored area.
 
 ### Door sensor
 
@@ -240,11 +242,13 @@ var doorSensor = deviceFactory.getDevice("x"); // Door Sensor
 
 function init() {
   doorSensor.setTriggerOnAnyChange("open");
-  doorSensor.setCondition("tilt");
 }
 
 function when() {
-  return doorSensor.open == true || doorSensor.tilt != 60;
+  return (
+    doorSensor.open == true ||
+    (doorSensor.setCondition("tilt") && doorSensor.tilt != 60)
+  );
 }
 
 function doBlock() {

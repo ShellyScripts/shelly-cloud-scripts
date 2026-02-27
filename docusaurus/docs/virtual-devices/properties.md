@@ -83,26 +83,54 @@ Each property becomes **true** only at the moment the corresponding press patter
 - Providing a flexible input mechanism for virtual devices that need multiple interaction patterns.
 
 ```js
-var textgroup = deviceFactory.getDevice("x"); // textGroup
-var enumgroup = deviceFactory.getDevice("y"); // enumGroup
-var numbergroup = deviceFactory.getDevice("z"); // numberGroup
-var booleangroup = deviceFactory.getDevice("m"); // booleanGroup
-var buttongroup = deviceFactory.getDevice("n"); // buttonGroup
+var myBoolean = deviceFactory.getVirtualDevice("x"); // myBoolean
+var trueFalse = myBoolean.trueFalse;
+var myTextGroup = deviceFactory.getVirtualDevice("y"); // my text group
+var myText = myTextGroup.myText;
+var myNumberGroup = deviceFactory.getVirtualDevice("z"); // my number group
+var myNumber = myNumberGroup.myNumber;
+var button = deviceFactory.getVirtualDevice("m"); // Button
+var testVirtualButton = button.testVirtualButton;
+var myenumgroup = deviceFactory.getDevice("n"); // enumGroup
 
 function init() {
-    buttongroup.("testVirtualButton = pressedOnce")
+  myBoolean.setTriggerOnce("trueFalse == true");
+  myTextGroup.setTriggerOnce("myText == text");
+  myNumberGroup.setTriggerOnce("myNumber == 15.0");
+  button.setTriggerOnce("testVirtualButton == pressedThreeTimes");
+  myenumgroup.setTriggerOnAnyChange("myenum == option_1");
 }
+
 function when() {
-    buttongroup.pressedOnce;
+  return (
+    trueFalse == true ||
+    myText == "text" ||
+    myNumber == 15.0 ||
+    testVirtualButton == pressedThreeTimes ||
+    myenumgroup.myenum == "option_1"
+  );
 }
 
 function doBlock() {
-  textgroup.mytext = "Text";
-  enumgroup.myenum = option_1;
-  numbergroup.mynumber = 17;
-  booleangroup.trueFalse = true;
+  myNumber = 11.0;
+  myText = "new text";
+  trueFalse = false;
 }
 ```
+
+#### Summary
+
+The script demonstrates a simple automation flow built with virtual devices. It begins by declaring several virtual components - **boolean**, **text**, **number**, **button**, and **enum** - so their properties can be read and updated inside the script.
+
+In the **init()** function these components are initialized by assigning trigger conditions, ensuring the script activates only when one of the specified virtual properties changes to a relevant value.
+
+The **when()** function then evaluates all declared properties and returns _true_ if any of them match the expected state, effectively acting as the condition block that decides whether the automation should run.
+
+Finally, the **doBlock()** function performs the resulting actions by modifying some of the virtual properties, updating their values to reflect the new state after the automation has been triggered.
+
+This structure illustrates the typical lifecycle of a script:
+
+**`Declare virtual devices -> Initialize triggers -> Evaluate conditions -> Execute actions`**
 
 ### Adding a property
 
