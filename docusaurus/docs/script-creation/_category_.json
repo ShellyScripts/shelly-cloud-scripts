@@ -1,8 +1,9 @@
 {
-  "label": "Script creation",
+  "label": "Scene Script creation",
   "position": 2,
   "link": {
-    "type": "doc",
-    "id": "overview"
+    "type": "generated-index",
+    "title": "How to Create a Scene Script in Detail",
+    "description": "Here you can find a complete reference of all the steps to create a scene script, from the very beginning to the end. This is a more detailed version of the quick start guide, and it will help you understand all the concepts and features of the scene script creation process."
   }
 }
