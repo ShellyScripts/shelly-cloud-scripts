@@ -2,13 +2,12 @@
 sidebar_position: 3
 id: script
 title: What is a Scene Script?
-sidebar_label: Scripts
+sidebar_label: Script
 ---
 
-A Script (Shelly Script) is a custom automation program that executes logic defined by the user. Scripts enable advanced, stateful, and highly flexible automations that go far beyond what can be achieved through the standard UI or Scenes. They allow you to implement complex logic, maintain internal state, and react to events in ways that Scenes alone cannot support.
+A **Script** (Script on Shelly device) is a custom automation program that executes logic defined by the user. Scripts enable advanced, stateful, and highly flexible automations that go far beyond what can be achieved through the standard configurations. They allow you to implement complex logic, maintain internal state, and react to events in ways that scenes alone cannot support. Find more details [here](#device-scripts).
 
-Scene Scripts are a separate type of automation script that run in the cloud, not on a specific device. They provide a global automation layer across the entire user profile.
-Scene Scripts are designed for scenarios where automation must involve multiple devices, global data, or cloud‑based information.
+**Scene Scripts** are a separate type of automation script that run in the cloud, not on a specific device. They provide a global automation layer across the entire user profile.
 
 ## What Scene Scripts are used for
 
@@ -24,43 +23,147 @@ Scene Scripts can evaluate complex mathematical formulas using values chosen by 
 
 ## Scene Scripts key features
 
-### 1. Execution environment
+#### 1. Execution environment
 
 - Scene Scripts run in the cloud.
 - They do not consume device resources.
 - They continue to operate only with the devices that are currently online.
 
-### 2. Access to all devices
+#### 2. Access to all devices
 
 - They can react to events coming from any device in the user’s profile.
 - They can read information from all devices (sensors, states, power readings, etc.).
 - They can send commands to any device, not only one.
 
-### 3. Group control
+#### 3. Group control
 
 - Scene Scripts can send group commands.
 - Useful for synchronized actions (e.g., turn off all lights in a group).
 
-### 4. Global context awareness
+#### 4. Global context awareness
 
 Scene Scripts have access to cloud‑based contextual information, including:
 
-**Sunrise and sunset times** - Automatically adjusted for the user’s location.
+- **Sunrise and sunset times** - Automatically adjusted for the user’s location.
 
-**Weather information** - Temperature, humidity, conditions.
+- **Weather information** - Temperature, humidity, conditions.
 
-**User's profile data** - Device states, room assignments, groups, and more.
+- **User's profile data** - Device states, room assignments, groups, and more.
 
-### 5. Global variables
+#### 5. Global variables
 
 - Scene Scripts can share information between scripts.
 - Global variables allow scripts to communicate, synchronize, or maintain shared state.
 - Enables multi‑script automation ecosystems.
 
-### 6. Cross‑device event handling
+#### 6. Cross‑device event handling
 
 Scene Scripts can react to:
 
 - Events from any device.
 - Combined events from multiple devices.
 - Complex multi‑device conditions. This makes them ideal for whole‑home logic.
+
+## Create a new scene script
+
+After logging into [**Shelly Cloud**](https://control.shelly.cloud/) or [**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app), use the **JS** button to start the process.
+
+You can start from either a predefined **template** or a fully **custom** configuration.
+
+- **_Template_** - provides a list with predefined automation logic covering common use cases. The templates include preconfigured triggers, conditions, and actions, making them suitable for quick setup or as a starting point for further customization.
+
+- **_Custom_** - opens a blank script page in the editor where you define all triggers, conditions, and actions manually. This option is recommended when predefined templates do not match your specific automation requirements or when implementing advanced scripting logic.
+
+When scripting a scene with the **_JS Editor_**, whether starting from a **Template** or a **Custom** scene, you can use **Snippets** to quickly add ready-to-use components to your script.
+
+## Example for a simple scripted scene
+
+```js
+var relay = deviceFactory.getDevice("x"); // Light
+
+function init() {
+  relay.setTriggerOnce("o1On");
+}
+
+function doBlock() {
+  relay.o1On = false;
+}
+```
+
+#### Summary and how this example works
+
+The script **turns OFF** the relay output (o1) whenever the output is switched **ON**. It uses a one‑time trigger bound to the o1On event, so the action executes automatically when the relay output becomes active.
+
+### Device
+
+The `Device` object represents a Shelly device in your script. You can obtain a reference to a device using:
+
+```js
+var relay = deviceFactory.getDevice("x");
+```
+
+Once you have a device reference, you can:
+
+- Access the device’s outputs (for example, o1On)
+
+- Register triggers to respond to device events
+
+This allows scripts to control the device dynamically and react to changes in its state.
+
+### Initialization
+
+The `Initialization` step sets up one-time triggers for device events. For example, to run a script the next time output **o1** turns **ON**, you can use:
+
+```js
+function init() {
+  relay.setTriggerOnce("o1On");
+}
+```
+
+`setTriggerOnce("o1On")` registers a one-time trigger for the `o1On` event.
+
+When the output **o1** turns **ON**, the script executes the `doBlock()` function (or your designated handler).
+
+The trigger ensures that the script runs **_only once per ON_** event, preventing repeated execution until it is reinitialized.
+
+### Action execution
+
+The `doBlock()` function defines the actions executed when a device event occurs. In this example, it runs when the relay’s output **o1** turns **ON**:
+
+```js
+function doBlock() {
+  relay.o1On = false;
+}
+```
+
+Assigning `false` to `relay.o1On` turns the output **OFF**.
+
+This function is triggered by the one-time `o1On` event set during initialization.
+
+Using `doBlock()` ensures that device actions are performed only when the specific event occurs, maintaining precise control over automation logic.
+
+---
+
+Find another example [here](./scripts-practise.md#basic-scene-script-structure).
+
+---
+
+#### Device Scripts
+
+_Device Scripts run directly on a specific Shelly device. Unlike cloud-based Scene Scripts, they execute locally, providing fast response times and reliable operation even without an internet connection._
+
+_Because they operate on the device itself, they can access only that device’s inputs, outputs, and sensors. This makes them ideal for precise, device-level logic that must react instantly to local events such as button presses, relay state changes, motion detection, or sensor readings._
+
+#### Comparison between Device Script and Scene Script
+
+| **Feature**              | **Device Scripts**          | **Scene Scripts**                      |
+| ------------------------ | --------------------------- | -------------------------------------- |
+| **_Execution location_** | On the device               | In the cloud                           |
+| **_Access to devices_**  | Only the local device       | All active devices in the user profile |
+| **_Reaction to events_** | Local device events         | Events from any device                 |
+| **_Commands_**           | Only to the local device    | To any device or group                 |
+| **_Weather data_**       | Not available               | Available                              |
+| **_Sunrise/sunset_**     | Not available               | Available                              |
+| **_Global variables_**   | Not available               | Available                              |
+| **_Offline operation_**  | Works without internet      | Required cloud connectivity            |
+| **_Best for_**           | Fast, device-specific logic | Whole home, multi-device logic         |
