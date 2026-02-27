@@ -1,55 +1,33 @@
 ---
-sidebar_position: 2
+sidebar_position: 1
 id: template-scene
-title: Template Scene from Script
-sidebar_label: Template Scene
+title: Create a Scene Script from a Template
+sidebar_label: From Template
 ---
 
-A Template Scene is a pre-built automation script generated from a ready-made template, so you don't start from scratch:
+A **Template Scene Script** is a pre-built automation script generated from a ready-to-use template, allowing you to start with a structured foundation instead of writing everything from scratch.
 
-- You choose a template (e.g., Air condition heating, Motion light, Auto power saver).
-- The UI generates a script structure with **init()**, **when()**, and **doBlock()** already filled in.
-- It also generates a params section (e.g., minTemp, maxTemp, illuminanceValue) that you can easily adjust without deep JavaScript knowledge.
-- You can add more devices in the script.
-
-Template Scenes are useful because they provide fast setup, reduce mistakes, and give you a clear starting point that you can later extend with additional conditions such as **active time** or **notifications**.
+To start, select a **template** from the list (_e.g., Air condition heating, Motion light, Auto power saver_), and optionally rename the scene to suit your setup. Every template has a short description about the processes it executes.
 
 <img src="/img/script-creation/open-template-scene-modal.png" alt="Open template scene modal" width="600" />
 
-<!-- ![Open template scene modal](images/open-template-scene-modal.png) -->
-
-First, you choose a template which sets the name of the scene.
-
 <img src="/img/script-creation/add-template-scene.png" alt="Add template scene modal" width="600" />
 
-<!-- ![Add template scene modal](images/add-template-scene.png) -->
+---
 
-Examples:
+Next, select one or more rooms, assign the required devices, and **configure** any additional parameters through the user interface, without needing deep JavaScript knowledge.
 
-- Air condition heating.
-- Auto power save.
-- Smart curtain controller.
-- Motion Light.
-
-Every template has a short description about the processes it executes.
-
-Scene parts:
+To explain the process, we use the template - **Air condition heating**.
 
 <img src="/img/script-creation/template-scene-parts.png" alt="Template scene parts" width="600" />
 
-<!-- ![Template scene parts](images/template-scene-parts.png) -->
-
-| Part       | Description                                                            |
-| ---------- | ---------------------------------------------------------------------- |
-| Rooms      | Organize your scripts                                                  |
-| Devices    | Any of your Shelly products that can be used for that particular scene |
-| Parameters | Input values used to run with chosen settings (depends on template)    |
+| Part       | Description                                                                  |
+| ---------- | ---------------------------------------------------------------------------- |
+| Rooms      | Organize your scripts by location or functional area.                        |
+| Devices    | Shelly devices included in the scene that the script can control or monitor. |
+| Parameters | Input values that configure the script’s behavior (template-dependent).      |
 
 Scenes are allowed to be executed in specific intervals:
-
-<img src="/img/script-creation/time-interval.png" alt="Time interval" width="600" />
-
-<!-- ![Time interval](images/time-interval.png) -->
 
 - `Day(s) of the week` (Monday - Sunday).
 - `Time interval`.
@@ -58,7 +36,18 @@ Scenes are allowed to be executed in specific intervals:
 
 **⚠️ At least 1 day must be selected. Time interval must be at least 1 minute long.**
 
-If all of the previos steps are completed, script is generated.
+<img src="/img/script-creation/time-interval.png" alt="Time interval" width="600" />
+
+---
+
+Once you confirm the setup, the system generates a new Scene Script with a [script structure](/docs/introduction/scripts-practise.md#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
+
+> - _You can adjust their behavior and logic later._
+> - _The script can also be extended by adding additional devices or custom logic._
+
+### Example for scene script - template "Air condition heating"
+
+_This Scene Script automatically controls an air conditioner based on temperature readings from a sensor._
 
 ```js
 // Generated Parameters
@@ -96,16 +85,22 @@ function doBlock() {
 }
 ```
 
-Scene
+---
 
-- **Trigger** - time/schedule, sunrise/sunset, device state change (motion, door, power, temp).
-- **Conditions** - time window (Active time), weekdays, thresholds, device state.
-- **Actions** - turn ON/OFF, toggle, set dim level, run scene.
+This script provides a simple, automated climate control workflow that runs continuously while the scene is active.
 
-#### Functions
+---
 
-`init()` - Initialization of the scene. Happens once.
+**Parameters** (maxTemp and minTemp) define the target temperature range.
 
-`when()` - Defines the condition under which the automation should run.
+**Devices**: `ac` is the air conditioner, and `tempSensor` measures the living room temperature.
 
-`doBlock()` - Triggers the action if `when()` is _true_.
+- `init()` sets the active time for the scene and registers repeated triggers for temperature exceeding the min or max thresholds.
+
+- `when()` checks if the current temperature is outside the defined range.
+
+- `doBlock()` turns the air conditioner **ON** if the temperature falls below `minTemp` or **OFF** if it rises above `maxTemp`.
+
+---
+
+Template Scene Scripts are valuable because they accelerate setup, reduce configuration errors, and provide a clear, maintainable starting point. They can later be enhanced with additional conditions such as active time scheduling or notifications.
