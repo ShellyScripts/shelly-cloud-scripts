@@ -2,7 +2,7 @@
 sidebar_position: 4
 id: scripts-practise
 title: Scripts - structure and scene components
-sidebar_label: Scene scripts structure
+sidebar_label: Scene Scripts Structure
 ---
 
 The **Scene Scripts** follow a clear, consistent structure that makes automations predictable, maintainable, and easy to understand. This design ensures that scripts behave consistently and can be easily extended as your automation needs evolve.

@@ -21,11 +21,11 @@ To explain the process, we use the template - **Air condition heating**.
 
 <img src="/img/script-creation/template-scene-parts.png" alt="Template scene parts" width="600" />
 
-| Part       | Description                                                                  |
-| ---------- | ---------------------------------------------------------------------------- |
-| Rooms      | Organize your scripts by location or functional area.                        |
-| Devices    | Shelly devices included in the scene that the script can control or monitor. |
-| Parameters | Input values that configure the script’s behavior (template-dependent).      |
+| **Part**         | **Description**                                                              |
+| ---------------- | ---------------------------------------------------------------------------- |
+| **_Rooms_**      | Organize your scripts by location or functional area.                        |
+| **_Devices_**    | Shelly devices included in the scene that the script can control or monitor. |
+| **_Parameters_** | Input values that configure the script’s behavior (template-dependent).      |
 
 Scenes are allowed to be executed in specific intervals:
 

@@ -2,7 +2,7 @@
 sidebar_position: 1
 id: overview
 title: How to create a Scene?
-sidebar_label: Scene creation
+sidebar_label: Scene Creation
 ---
 
 The scene represents some action that the user sets.
