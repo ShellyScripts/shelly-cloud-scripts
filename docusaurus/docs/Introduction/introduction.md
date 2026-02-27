@@ -6,64 +6,14 @@ slug: /
 
 # Welcome!
 
-This documentation is here to guide you through the main parts of the Shelly Control scripts in a simple and approachable way. We will start by looking at the different ways scenes can be created, giving you a clear picture of the templates and deviced that are used. Then we will walk you through the scripts - how they are structured, what they do, and how you can create your own.
+This documentation provides a complete guide to **Shelly Smart Control - Scene Scripting**. It explains the architecture and structure of scripts, how they interact with devices, and how you can write your own scripts to implement advanced automation scenarios. Code examples, templates, and best practices are included to help you quickly apply scripting in real-world workflows.
 
-You will also find an overview of the devices used in the system and how each one fits into the bigger workflow. To make your work easier, we have included the templates that support the project and help keep everything consistent.
+[**Shelly**](https://www.shelly.com/) offers a wide range of smart devices to suit your specific automation needs - whether you want to control lighting, heating, or appliances.
 
-Throughout the documentation, you will see screenshots that show how the features look in action, along with code examples that demonstrate how to use them in practice. The goal is to make everything as understandable as possible, so you can quickly get comfortable and start building your own scripts.
+[**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app) and [**Shelly Cloud**](https://control.shelly.cloud/) help you to control your Shelly devices remotely, to easily configure devices, manage their settings individually, and create personalized **scenes** by combining them to trigger certain actions in your home automation.
 
-#### Example
+- Standard [**Scene**](./scene.md) allows you to create simple automation workflows—such as turning on lights at sunset or switching off devices when a door closes—through the UI tool or AI-based assistant.
 
-```js
-var relay = deviceFactory.getDevice("x"); // Light
+- Scene [**Scripting**](./script.md) extends these capabilities by enabling programmable logic within your scenes. Instead of being limited to fixed triggers and actions, scripting allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
-function init() {
-  relay.setTriggerOnce("o1On");
-}
-
-function doBlock() {
-  relay.o1On = { value: false };
-}
-```
-
-#### Summary
-
-This script **turns OFF** the relay output (o1) with a 5‑second delay whenever the output is switched **ON**. It uses a one‑time trigger bound to the o1On event, so the action executes automatically when the relay output becomes active.
-
-#### How it works
-
-#### Device
-
-- References the light device obtained through.
-
-```js
-var relay = deviceFactory.getDevice("x");
-```
-
-- It provides access to the device's output (o1On) and allows registering triggers for its events.
-
-#### Initialization
-
-- Registers a one‑time trigger for the event **o1On** using:
-
-```js
-function init() {
-  relay.setTriggerOnce("o1On");
-}
-```
-
-- This means the script will run **doBlock()** the next time output o1 turns **ON**.
-- The trigger itself ensures the script runs only once per **ON event**.
-
-#### Action execution
-
-- Executes when the relay's output o1 turns **ON**.
-- Sets o1On to false with a delayed action:
-
-```js
-function doBlock() {
-  relay.o1On = { value: false };
-}
-```
-
-- `value: false` - turns the output OFF.
+The scripting transforms the scenes from static configurations into flexible, programmable automation units that can adapt to a wide range of scenarios.
