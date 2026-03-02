@@ -2,7 +2,8 @@
   "label": "Action",
   "position": 14,
   "link": {
-    "type": "doc",
-    "id": "overview"
+    "type": "generated-index",
+    "title": "Actions Overview",
+    "description": "Actions define what a script does once its conditions are met. They represent the operational part of an automation flow, allowing your script to control devices, trigger scenes, send notifications, or interact with groups and alarm systems. While triggers and conditions determine when an automation should run, actions specify how the system should respond."
   }
 }
