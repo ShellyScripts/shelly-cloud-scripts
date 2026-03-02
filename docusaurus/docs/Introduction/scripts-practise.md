@@ -55,27 +55,27 @@ function doBlock() {
 }
 ```
 
-#### How the code works
+### How the code works
 
 This script sends a phone alert notification when certain security-related events happen.
 
-**Devices**
+#### Devices
 
-- dwSensor: door/window sensor (checks if it is open).
-- motionSensor: motion sensor (checks if there is motion).
-- button: a button device (detects o1PressedTwice).
+- **dwSensor** - Door/window sensor (checks if it is open).
+- **motionSensor** - Motion sensor (checks if there is motion).
+- **button** - A button device (detects o1PressedTwice).
 
-**init()**
+#### init()
 
-- button.setTriggerOnce("o1PressedTwice") - registers the trigger event. The script will be evaluated when the button is double-pressed.
+- **button.setTriggerOnce("o1PressedTwice")** - Registers the trigger event. The script will be evaluated when the button is double-pressed.
 
-**when()**
+#### when()
 
 - Returns true if either:
   - door is open AND motion is detected, OR
   - the button was double-pressed.
 
-**doBlock()**
+#### doBlock()
 
 - Sends a standard phone notification with text/key: "alert".
 

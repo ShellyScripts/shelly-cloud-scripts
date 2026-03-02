@@ -13,9 +13,9 @@ A **Script** is a JavaScript program that runs on a Shelly device to implement c
 
 A **Shelly Script** normally contains three main functions:
 
-- **_init()_** - one-time initialization and registration of triggers.
-- **_when()_** - condition evaluator that returns true or false.
-- **_doBlock()_** - actions executed when when() returns true.
+- **_init()_** - One-time initialization and registration of triggers.
+- **_when()_** - Condition evaluator that returns true or false.
+- **_doBlock()_** - Actions executed when when() returns true.
 
 You may also add helper functions such as **_elseBlock()_**, utility functions, and any other modular code you need.
 
@@ -56,11 +56,11 @@ Purpose: prepare the script environment so logic runs consistently after code ch
 
 **In init() you typically:**
 
-- **Load and validate parameters** - thresholds, device IDs, time windows.
-- **Set initial state** - flags, counters, last-run timestamps.
-- **Register triggers** - event listeners for inputs, sensors, power/temperature thresholds, schedules.
-- **Start timers or intervals** - periodic checks, cooldowns.
-- **Perform initial reads** - fetch current device states so the script starts in a known state.
+- **Load and validate parameters** - Thresholds, device IDs, time windows.
+- **Set initial state** - Flags, counters, last-run timestamps.
+- **Register triggers** - Event listeners for inputs, sensors, power/temperature thresholds, schedules.
+- **Start timers or intervals** - Periodic checks, cooldowns.
+- **Perform initial reads** - Fetch current device states so the script starts in a known state.
 
 > - Keep init() idempotent
 > - Running it multiple times (for example after an edit) should not create duplicate timers or listeners.
@@ -97,7 +97,7 @@ Design action blocks to be idempotent where possible:
 
 ## Runtime flow summary
 
-- **init()** - runs once at script start or after edits; registers triggers and prepares state.
-- **Triggers fire** - events, timers, or scheduled checks cause the script to re-evaluate.
-- **when()** - evaluated on each trigger; returns true or false.
-- **doBlock() / elseBlock()** - executed based on when() result.
+- **init()** - Runs once at script start or after edits; registers triggers and prepares state.
+- **Triggers fire** - Events, timers, or scheduled checks cause the script to re-evaluate.
+- **when()** - Evaluated on each trigger; returns true or false.
+- **doBlock() / elseBlock()** - Executed based on when() result.

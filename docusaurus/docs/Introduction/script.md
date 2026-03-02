@@ -70,9 +70,9 @@ After logging into [**Shelly Cloud**](https://control.shelly.cloud/) or [**Shell
 
 You can start from either a predefined **template** or a fully **custom** configuration.
 
-- **_Template_** - provides a list with predefined automation logic covering common use cases. The templates include preconfigured triggers, conditions, and actions, making them suitable for quick setup or as a starting point for further customization.
+- **_Template_** - Provides a list with predefined automation logic covering common use cases. The templates include preconfigured triggers, conditions, and actions, making them suitable for quick setup or as a starting point for further customization.
 
-- **_Custom_** - opens a blank script page in the editor where you define all triggers, conditions, and actions manually. This option is recommended when predefined templates do not match your specific automation requirements or when implementing advanced scripting logic.
+- **_Custom_** - Opens a blank script page in the editor where you define all triggers, conditions, and actions manually. This option is recommended when predefined templates do not match your specific automation requirements or when implementing advanced scripting logic.
 
 When scripting a scene with the **_JS Editor_**, whether starting from a **Template** or a **Custom** scene, you can use **Snippets** to quickly add ready-to-use components to your script.
 

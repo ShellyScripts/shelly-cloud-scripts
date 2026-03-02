@@ -9,9 +9,9 @@ A **Custom Script Scene** is the most advanced and flexible way to create automa
 
 When creating a Custom Script Scene, an empty script with three core functions is generated:
 
-- **init()** – Configure triggers, time windows, variables, and any initial setup.
-- **when()** – Define the logic that determines whether the actions should execute. Returns `true` or `false` based on your conditions.
-- **doBlock()** – Execute commands, control devices, trigger other scenes, or perform group actions.
+- **init()** - Configure triggers, time windows, variables, and any initial setup.
+- **when()** - Define the logic that determines whether the actions should execute. Returns `true` or `false` based on your conditions.
+- **doBlock()** - Execute commands, control devices, trigger other scenes, or perform group actions.
 
 This structure gives you full control over how and when your automation runs, making it ideal for scenarios where built-in scenes or templates are not sufficient.
 
