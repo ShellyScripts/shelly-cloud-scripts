@@ -36,20 +36,3 @@ function when() {}
 
 function doBlock() {}
 ```
-
-### Summary
-
-This script is a temperature-threshold controller that switches the device **ON** or **OFF** when the room temperature goes outside a defined range.
-
-#### What it does
-
-- Runs 24/7 (Active time all day, all week).
-- If temperature < 22°C -> turns the device ON.
-- If temperature > 25°C -> turns the device OFF.
-
-#### How it works
-
-- **params** - holds the thresholds (minTemp, maxTemp) so you can change them in one place.
-- **init()** - sets active time and adds repeated triggers for crossing below/above the thresholds, so the script re-evaluates automatically.
-- **when()** - true only when temperature is outside the range.
-- **doBlock()** applies the matching command (below min -> ON, above max -> OFF).
