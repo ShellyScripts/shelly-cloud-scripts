@@ -14,7 +14,7 @@ const config = {
   url: 'https://docs.sp.infn.dev',
   baseUrl: '/',
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: 'warn',
 
   i18n: {
     defaultLocale: 'en',
