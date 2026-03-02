@@ -3,7 +3,7 @@
   "position": 8,
   "link": {
     "type": "generated-index",
-    "title": "Global variables overview",
+    "title": "Global Variables Overview",
     "description": "Global variables provide a way for scripts to store information that persists beyond a single execution cycle. A global variable is a named, persistent value that remains available even after the device restarts, loses power, or the script is edited. This makes them essential for building automation logic that needs to remember previous states, track history, or maintain context over time."
   }
 }
