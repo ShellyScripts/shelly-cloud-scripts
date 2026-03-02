@@ -5,34 +5,42 @@ title: How Scripts are structured?
 sidebar_label: Script Structure
 ---
 
-The script represents a _JavaScript_ program that runs on your Shelly environment to create custom automation.
+A **Script** is a JavaScript program that runs on a Shelly device to implement custom automation. Scripts let you react to events, encode logic (if/else, timers, counters), and perform actions such as switching relays, setting values, or scheduling delayed commands. This page describes the typical script structure, the role of each function, and practical tips to keep automations reliable and maintainable.
 
-With scripts you can do things like:
+---
 
-- React to events (power change, sensor value).
-- Make logic like if/else, timers.
+## The three core blocks in scripts
 
-The program contains 3 main functions:
+A **Shelly Script** normally contains three main functions:
 
-- `init()`.
-- `when()`.
-- `doBlock()`.
+- **_init()_** - one-time initialization and registration of triggers.
+- **_when()_** - condition evaluator that returns true or false.
+- **_doBlock()_** - actions executed when when() returns true.
 
-You can create whatever functions you want. A useful additional function is `elseBlock()`.
+You may also add helper functions such as **_elseBlock()_**, utility functions, and any other modular code you need.
 
 ```js
-// init devices
+// initialization
+function init() {
+  // register triggers, set defaults, start timers
+}
 
-function init() {}
+// condition check
+function when() {
+  // return true when action should run
+}
 
-function when() {}
+// action block
+function doBlock() {
+  // perform the automation actions
+}
 
-function doBlock() {}
+// optional fallback
+function elseBlock() {
+  // actions when when() is false
+}
 
-function elseBlock() {}
-
-// main
-
+// conceptual runtime
 if (when()) {
   doBlock();
 } else {
@@ -40,49 +48,56 @@ if (when()) {
 }
 ```
 
-## Functions
+---
 
-`init()`
+### init - what to do at startup
 
-This is the script’s initialization/startup block. It runs once when the script is started or when you added new things to the code. Its purpose is to prepare the automation before any logic is evaluated.
+Purpose: prepare the script environment so logic runs consistently after code changes.
 
-In _init()_ you typically:
+**In init() you typically:**
 
-- Define/load parameters (thresholds, IDs, limits) and validate them.
-- Set initial state variables (flags, counters).
-- Register triggers/event listeners (motion, input change, power/temperature threshold, repeated triggers).
-- Set active time windows and scheduling behavior.
-- Start timers/intervals for periodic checks or cooldowns.
-- Do initial reads/sync (fetch current device states so the script starts consistently).
+- **Load and validate parameters** - thresholds, device IDs, time windows.
+- **Set initial state** - flags, counters, last-run timestamps.
+- **Register triggers** - event listeners for inputs, sensors, power/temperature thresholds, schedules.
+- **Start timers or intervals** - periodic checks, cooldowns.
+- **Perform initial reads** - fetch current device states so the script starts in a known state.
 
-`when()`
+> - Keep init() idempotent
+> - Running it multiple times (for example after an edit) should not create duplicate timers or listeners.
 
-Returns _true_ when the parameters meet a given condition/event.
+### when - the condition evaluator
 
-`doBlock()`
+Purpose: decide whether the automation should run now.
 
-Runs if the _when()_ block returned _true_.
-_doBlock()_ triggers a defined action when the condition(s) is met.
+- Return true when the configured conditions are met (sensor values, time window, state flags).
+- Keep when() fast because it may be called frequently by triggers.
+- Avoid side effects inside when(); use it only to read state and compute a boolean result.
 
-### Relationship between init() and when()
+**Common checks inside when():**
 
-**init()** sets the script up (registers triggers, active time, timers). Those triggers decide when the script should re-evaluate. When an event happens, the script evaluates **when()**. If **when()** returns _true_, then **doBlock()** runs and performs the actual actions (turn on/off, set values, delayed actions, etc.).
+- Compare sensor value to a threshold.
+- Verify active time window and day of week.
+- Ensure cooldown period has expired.
 
-### Difference between init() and when()
+### doBlock and elseBlock - actions
 
-**init()**: one-time initialization at script edit. You configure "what to listen for" and prepare variables/state.
-**when()**: the rule/condition check. It runs whenever the script is triggered and returns true/false ("should I act now?").
+**doBlock()** runs when **when()** returns true. It performs the automation actions:
 
-### Script flow summary (init -> when -> doBlock)
+- Send commands to devices.
+- Start delayed actions or timers.
+- Update persistent state (last-run timestamp, counters).
 
-1. **init()** (runs once at start/restart)
+**elseBlock()** is optional and runs when **when()** is false. Use it for cleanup, reverting temporary states, or logging.
 
-You "set the rules": define parameters/variables, set Active time, and register triggers (motion, input change, temperature threshold, schedule, etc.).
+Design action blocks to be idempotent where possible:
 
-2. **when()** (runs on each trigger)
+**`repeated calls should not produce unintended side effects.`**
 
-The script checks your logic and returns true/false: "Are the conditions met right now?".
+---
 
-3. **doBlock()** (runs only if _when()_ is true)
+## Runtime flow summary
 
-The script performs the actions: switch a relay, dim lights, start/stop AC, run a delayed command.
+- **init()** - runs once at script start or after edits; registers triggers and prepares state.
+- **Triggers fire** - events, timers, or scheduled checks cause the script to re-evaluate.
+- **when()** - evaluated on each trigger; returns true or false.
+- **doBlock() / elseBlock()** - executed based on when() result.

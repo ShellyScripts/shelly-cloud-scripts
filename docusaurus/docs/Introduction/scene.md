@@ -45,7 +45,7 @@ _Conditions can be combined using **AND / OR** logic for complex evaluation rule
 
 **Common trigger and condition types include:**
 
-- Time‑based triggers (specific time - e.g., only between 18:00–23:00, sunrise/sunset, weekdays/weekends).
+- Time‑based triggers (specific time - e.g., only between 18:00-23:00, sunrise/sunset, weekdays/weekends).
 - Motion detection.
 - Door/window opening.
 - Light level (e.g., only if illuminance < 50).
@@ -78,13 +78,13 @@ In addition to triggers, conditions, and actions, each scene includes configurat
 
 **These settings include:**
 
-**Active Time** – Defines a schedule during which the scene is allowed to execute. Outside this time window, the scene will not run even if its triggers and conditions are met.
+**Active Time** - Defines a schedule during which the scene is allowed to execute. Outside this time window, the scene will not run even if its triggers and conditions are met.
 
-**More Options** – Additional parameters that control how the scene behaves at runtime, independent of its triggers and conditions.
+**More Options** - Additional parameters that control how the scene behaves at runtime, independent of its triggers and conditions.
 
-**Select room** – Associates the scene with a specific room for organizational and UI grouping purposes.
+**Select room** - Associates the scene with a specific room for organizational and UI grouping purposes.
 
-**Details** – Includes the scene name and layout preferences used for user interface display and organization.
+**Details** - Includes the scene name and layout preferences used for user interface display and organization.
 
 These configuration options allow you to control not only the logic of a scene, but also its operational context and presentation within the system.
 
@@ -100,7 +100,7 @@ Each scene is presented with its name, an ON/OFF toggle, and visual indicators t
 
 For additional guidance and reference materials about Shelly, devices, and How to work with Shelly Smart Control, you can consult the following resources:
 
-[**Shelly Knowledge Base**](https://kb.shelly.cloud/knowledge-base/) – Official documentation for Shelly devices, firmware, Shelly Smart Control Guides.
+[**Shelly Knowledge Base**](https://kb.shelly.cloud/knowledge-base/) - Official documentation for Shelly devices, firmware, Shelly Smart Control Guides.
 
 ---
 
