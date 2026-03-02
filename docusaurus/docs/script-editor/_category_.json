@@ -2,7 +2,8 @@
   "label": "Editor",
   "position": 4,
   "link": {
-    "type": "doc",
-    "id": "overview"
+    "type": "generated-index",
+    "title": "What is a Script Editor",
+    "description": "The Script Editor is the workspace where Script Scenes are written, modified, and executed. It provides a clean JavaScript environment that allows you to build fully customized automation logic, extending far beyond what predefined templates or UI‑based scenes can achieve. The editor gives you direct control over how your automation behaves, reacts to events, and interacts with devices across your Shelly ecosystem."
   }
 }
