@@ -2,7 +2,8 @@
   "label": "Script structure",
   "position": 3,
   "link": {
-    "type": "doc",
-    "id": "overview"
+    "type": "generated-index",
+    "title": "Understanding the Script Structure",
+    "description": "This section provides a detailed breakdown of how a scene script is organized. It explains the fundamental building blocks that define how a script behaves, executes, and interacts with devices and the automation flow. This overview helps you understand the role of each component before you begin writing or customizing scripts."
   }
 }
