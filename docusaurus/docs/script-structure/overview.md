@@ -5,99 +5,158 @@ title: How Scripts are structured?
 sidebar_label: Script Structure
 ---
 
-A **Script** is a JavaScript program that runs on a Shelly device to implement custom automation. Scripts let you react to events, encode logic (if/else, timers, counters), and perform actions such as switching relays, setting values, or scheduling delayed commands. This page describes the typical script structure, the role of each function, and practical tips to keep automations reliable and maintainable.
+**Shelly automation scripts** follow a clear, modular structure designed to keep logic predictable, maintainable, and easy to extend. The core principles are:
+
+- Define configuration.
+- Initialize the environment.
+- Evaluate conditions.
+- Execute actions.
+
+This page provides an overview of how the scripts are structured, what each function does, and how to design reliable automations.
 
 ---
 
-## The three core blocks in scripts
+## Core components of a Script
 
-A **Shelly Script** normally contains three main functions:
+A typical automation script consists of three main functional blocks:
 
-- **_init()_** - One-time initialization and registration of triggers.
-- **_when()_** - Condition evaluator that returns true or false.
-- **_doBlock()_** - Actions executed when when() returns true.
+- `init()` - One-time initialization and trigger registration.
+- `when()` - Condition evaluator that returns **true** or **false**.
+- `doBlock()` - Actions executed when `when()` returns **true**.
 
-You may also add helper functions such as **_elseBlock()_**, utility functions, and any other modular code you need.
+Optionally, you may include:
+
+- `elseBlock()` - Actions executed when `when()` returns **false**.
+- Helper or utility functions for modular logic.
+
+This structure ensures that configuration and actions remain cleanly separated.
+
+---
+
+## Configuration and Variables
+
+Scripts usually begin with a set of parameters, such as:
+
+- Device identifiers.
+- Threshold values.
+- Time windows.
+- Custom state variables.
+
+Centralizing configuration at the top makes scripts easier to adjust and reuse without modifying core logic.
+
+---
+
+### Initialization (init())
+
+The initialization phase prepares the script environment so that logic runs consistently after startup or code changes.
+
+**Typical responsibilities:**
+
+- Load and validate parameters (IDs, thresholds, schedules).
+- Set initial state (flags, counters, timestamps).
+- Register triggers for sensors, buttons, timers, or schedules.
+- Start timers or intervals for periodic checks.
+- Perform initial reads to ensure the script starts in a known state.
+
+> ⭐ **init() should be idempotent**
+>
+> Running it multiple times must not create duplicate timers or listeners.
+
+### Condition Evaluation (when())
+
+The `when()` function determines whether the automation should run at a given moment. It is evaluated whenever a trigger fires.
+
+**Guidelines:**
+
+- Return true when the required conditions are met.
+- Use it only to read state and compute a boolean result.
+
+**Common checks include:**
+
+- Sensor values and thresholds.
+- Time-of-day or day-of-week windows.
+- Cooldown logic.
+- Device states or flags.
+
+### Action Execution (doBlock() and elseBlock())
+
+When `when()` returns **true**, the script enters the action phase.
+
+**doBlock() typically:**
+
+- Sends commands to devices.
+- Starts delayed actions or timers.
+- Updates persistent state (counters, timestamps).
+- Sends notifications or logs events.
+
+**elseBlock() is optional and may:**
+
+- Revert temporary states.
+- Perform cleanup.
+- Log inactivity or failures.
+
+> ✏️ **Action blocks should be idempotent**
+>
+> Whenever possible to avoid unintended repeated effects.
+
+---
+
+## Runtime Flow
+
+- `init()` runs once at script start or after edits.
+- Triggers fire based on events, timers, or schedules.
+- `when()` evaluates the current conditions.
+- `doBlock()` runs if `when()` returns **true**.
+- `elseBlock()` runs if defined and `when()` returns **false**.
+
+This flow ensures stable and maintainable automation behavior.
+
+---
+
+## Example
 
 ```js
-// initialization
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
+var button = deviceFactory.getDevice("z"); // Button
+
 function init() {
-  // register triggers, set defaults, start timers
+  button.setTriggerOnce("o1PressedTwice");
 }
 
-// condition check
 function when() {
-  // return true when action should run
+  return (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
 }
 
-// action block
 function doBlock() {
-  // perform the automation actions
-}
-
-// optional fallback
-function elseBlock() {
-  // actions when when() is false
-}
-
-// conceptual runtime
-if (when()) {
-  doBlock();
-} else {
-  elseBlock();
+  sceneUtils.sendPhoneStandardNotification("alert");
 }
 ```
 
----
+### How the code works
 
-### init - what to do at startup
+This script sends a phone alert notification when certain security-related events happen.
 
-Purpose: prepare the script environment so logic runs consistently after code changes.
+#### Devices
 
-**In init() you typically:**
+- **dwSensor** - Door/window sensor (checks if it is open).
+- **motionSensor** - Motion sensor (checks if there is motion).
+- **button** - A button device (detects o1PressedTwice).
 
-- **Load and validate parameters** - Thresholds, device IDs, time windows.
-- **Set initial state** - Flags, counters, last-run timestamps.
-- **Register triggers** - Event listeners for inputs, sensors, power/temperature thresholds, schedules.
-- **Start timers or intervals** - Periodic checks, cooldowns.
-- **Perform initial reads** - Fetch current device states so the script starts in a known state.
+#### init()
 
-> - Keep init() idempotent
-> - Running it multiple times (for example after an edit) should not create duplicate timers or listeners.
+- **button.setTriggerOnce("o1PressedTwice")** - Registers the trigger event. The script will be evaluated when the button is double-pressed.
 
-### when - the condition evaluator
+#### when()
 
-Purpose: decide whether the automation should run now.
+- Returns true if either:
+  - door is open AND motion is detected, OR
+  - the button was double-pressed.
 
-- Return true when the configured conditions are met (sensor values, time window, state flags).
-- Keep when() fast because it may be called frequently by triggers.
-- Avoid side effects inside when(); use it only to read state and compute a boolean result.
+#### doBlock()
 
-**Common checks inside when():**
+- Sends a standard phone notification with text/key: "alert".
 
-- Compare sensor value to a threshold.
-- Verify active time window and day of week.
-- Ensure cooldown period has expired.
+#### Summary
 
-### doBlock and elseBlock - actions
-
-**doBlock()** runs when **when()** returns true. It performs the automation actions:
-
-- Send commands to devices.
-- Start delayed actions or timers.
-- Update persistent state (last-run timestamp, counters).
-
-**elseBlock()** is optional and runs when **when()** is false. Use it for cleanup, reverting temporary states, or logging.
-
-Design action blocks to be idempotent where possible:
-
-**`repeated calls should not produce unintended side effects.`**
-
----
-
-## Runtime flow summary
-
-- **init()** - Runs once at script start or after edits; registers triggers and prepares state.
-- **Triggers fire** - Events, timers, or scheduled checks cause the script to re-evaluate.
-- **when()** - Evaluated on each trigger; returns true or false.
-- **doBlock() / elseBlock()** - Executed based on when() result.
+This structured approach ensures that Scene Scripts are both flexible and reliable. By clearly separating configuration, initialization, condition checking, and action execution, the system provides a solid framework for building complex automations while keeping the logic easy to follow and extend.

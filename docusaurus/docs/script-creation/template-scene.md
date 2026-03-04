@@ -40,7 +40,7 @@ Scenes are allowed to be executed in specific intervals:
 
 ---
 
-Once you confirm the setup, the system generates a new Scene Script with a [script structure](https://docs.sp.infn.dev/Introduction/scripts-practise/#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
+Once you confirm the setup, the system generates a new Scene Script with a [script structure](https://docs.sp.infn.dev/script-structure/overview#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
 
 <!-- https://docs.sp.infn.dev/Introduction/scene/#creating-scenes -->
 <!-- /docs/introduction/scripts-practise.md#example -->

@@ -144,7 +144,10 @@ Using `doBlock()` ensures that device actions are performed only when the specif
 
 ---
 
-Find another example [here](./scripts-practise.md#basic-scene-script-structure).
+Find another example [here](https://docs.sp.infn.dev/script-structure/overview#example).
+
+<!-- [script structure](https://docs.sp.infn.dev/Introduction/scripts-practise/#example) -->
+<!-- ./scripts-practise.md#basic-scene-script-structure -->
 
 ---
 
