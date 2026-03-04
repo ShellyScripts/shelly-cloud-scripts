@@ -35,7 +35,7 @@ A **Scene condition** defines the rule in the **when** section of a scene. It de
 
 Scenes created through the UI can be converted into scripts when more advanced logic is needed-such as variables, loops, or additional conditional structures.
 
-> **Only scenes created via the UI can be converted.**  
+> ⚠️ **Important:** **Only scenes created via the UI can be converted.**  
 > Scenes created from templates or empty scripts are already script-based and do not require conversion.
 
 To convert a scene:
@@ -49,9 +49,10 @@ To convert a scene:
 When you confirm the conversion, a notification appears at the top of the screen:
 
 <img src="/img/script-creation/confirm-scene-conversion.png" alt="Confirm scene conversion" />
+<img src="/img/script-creation/converted-scene.png" alt="Converted scene to a script" width="600" />
+
+After conversion, the scene becomes a script where you can freely edit and extend the logic using JavaScript. Find more details here [Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-scene)
 
 **`⚠️ Once converted, the scene cannot be reverted back to a regular UI scene.`**
-
-After conversion, the scene becomes a script where you can freely edit and extend the logic using JavaScript.
 
 ---
