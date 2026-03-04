@@ -17,23 +17,17 @@ This approach allows users to build reliable and flexible automations quickly, w
 
 A **Scene condition** defines the rule in the **when** section of a scene. It determines _if_ and _when_ the scene should run. Conditions can be based on device states, time, weather, or solar events, and can be combined using logical operators such as **AND** and **OR**.
 
-Common types of conditions include:
-
-- **Device-based** - Triggered by a device state or value (relay ON/OFF, temperature, humidity, motion, door open, power consumption, etc.).
-- **Time-based** - Triggered at a specific time, on selected weekdays, or within a time window.
-- **Solar-based** - Triggered at sunrise or sunset, automatically adjusted based on location.
-- **Alarm-based** - Triggered when a configured alarm activates.
-- **Weather forecast-based** - Triggered based on forecasted weather conditions for your location (not from a local sensor).
-
 <img src="/img/script-creation/scene-add-condition.png" alt="Scene add condition" width="600" />
 
-| **Condition Type**           | **Description**                                                                  |
-| ---------------------------- | -------------------------------------------------------------------------------- |
-| **_Device based_**           | Runs when a specific Shelly device state/value matches a defined rule            |
-| **_Time based_**             | Runs when the current time/date matches the configured rules                     |
-| **_Alarm based_**            | Runs when a configured alarm is triggered                                        |
-| **_Weather forecast based_** | Triggers based on forecasted weather for your location                           |
-| **_Sunrise/Sunset based_**   | Triggers according to sunrise or sunset times (automatically adjusted by season) |
+**Common types of conditions include:**
+
+| **Condition Type**           | **Description**                                                                                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **_Device based_**           | Runs when a specific Shelly device state/value matches a defined rule (relay ON/OFF, temperature, humidity, motion, door open, power consumption, etc.) |
+| **_Time based_**             | Runs when the current time/date matches the configured rules                                                                                            |
+| **_Alarm based_**            | Runs when a configured alarm is triggered                                                                                                               |
+| **_Weather forecast based_** | Triggers based on forecasted weather for your location                                                                                                  |
+| **_Sunrise/Sunset based_**   | Triggers according to sunrise or sunset times (automatically adjusted by season)                                                                        |
 
 ---
 

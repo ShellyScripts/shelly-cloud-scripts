@@ -37,4 +37,7 @@ function when() {}
 function doBlock() {}
 ```
 
-For more details about the scripting environment used to write and manage scene logic, see the [Script Editor](/docs/script-editor/overview.md) section. It provides an overview of the editor interface, the structure of script-based scenes, and the functions.
+For more details about the scripting environment used to write and manage scene logic, see the [Script Editor](https://docs.sp.infn.dev/category/editor) section. It provides an overview of the editor interface, the structure of script-based scenes, and the functions.
+
+<!-- https://docs.sp.infn.dev/Introduction/scripts-practise/#example -->
+<!-- /docs/script-editor/overview.md -->
