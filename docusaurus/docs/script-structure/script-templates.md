@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 id: script-templates
-title: Examples of Script templates
+title: Examples of Script Templates
 sidebar_label: Script templates
 ---
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 id: description
-title: Detailed description of scene triggering
+title: Detailed description of Scene Triggering
 sidebar_label: Scene Triggering
 ---
 

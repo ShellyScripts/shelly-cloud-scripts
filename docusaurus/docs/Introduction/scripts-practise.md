@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 id: scripts-practise
-title: Scripts - structure and scene components
+title: Scripts - Structure and Scene Components
 sidebar_label: Scene Scripts Structure
 ---
 

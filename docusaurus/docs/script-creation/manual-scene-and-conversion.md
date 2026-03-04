@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 id: manual-scene-and-conversion
-title: Manual Scenes and Converting Them to Scripts
+title: Manual Scenes and converting them to Scripts
 sidebar_label: Manual Scenes & Conversion
 ---
 

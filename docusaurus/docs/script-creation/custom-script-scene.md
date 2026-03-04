@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 id: custom-script-scene
-title: Write your own script
+title: Write your own Script
 sidebar_label: From Custom Script
 ---
 

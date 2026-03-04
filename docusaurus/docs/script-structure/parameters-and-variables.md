@@ -1,16 +1,19 @@
 ---
 sidebar_position: 3
+id: parameters-and-variables
+title: Working with Scene Parameters and Script Variables
+sidebar_label: Parameters and Variables
 ---
 
-# Parameters and variables
+**Scene parameters** and **Script variables** form the foundation of configurable and reusable automation logic. They allow you to centralize user‑editable values, improve readability, and maintain consistent behavior across the entire script.
 
-You can have `params` block. This is where the scene/script stores user-editable settings in one place. You can change the values ​​of the parameters, both in the script editor and in the UI.
+## What parameters represent
+
+A **parameters block** (`params`) is a dedicated object that stores all user‑configurable settings for a scene or script. These values appear both in the script editor and in the UI, allowing users to adjust behavior without modifying the code itself.
 
 <img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
 
-<!-- ![Template scene - change parameters in UI](images/template-scene-parameters.png) -->
-
-When you create a **Template Scene** from the UI, the app generates a params object in the script editor:
+When a **Template Scene** is created from the UI, the system automatically generates a `params` object inside the script:
 
 ```js
 const params = {
@@ -19,17 +22,98 @@ const params = {
 };
 ```
 
-- **minTemp** and **maxTemp** are just named settings (labels) created by the template.
-- You can reuse these same names anywhere in the script as params.minTemp and params.maxTemp instead of hard-coding numbers.
+Each entry inside `params` represents a named setting. These names act as labels that can be referenced anywhere in the script, such as `params.minTemp` or `params.maxTemp`, instead of hard‑coding numeric values.
 
-## Why they matter
+---
 
-Change the value once in params, and the whole script updates automatically.
-The script then reads these values in `when()` and `doBlock()`.
+## Why parameters are essential
 
-**Variables** are used to store and reuse values.
+Parameters provide information for all configurable values. Updating a parameter in one place immediately affects the entire script logic.
 
-- `Readability` - meaningful names make code easier to understand.
-- `Reuse` - avoid repeating the same value/device ID many times.
-- `State` - keep _memory_ (last temp, armed status, last run time).
-- `Flexibility` - change one variable and the whole logic updates.
+**Key benefits include:**
+
+- **Centralized configuration** - All adjustable values are grouped together.
+- **Cleaner logic** - Conditions inside `when()` and actions inside `doBlock()` read directly from params.
+- **User-friendly editing** - Non‑technical users can modify behavior through the UI without touching the code.
+- **Reduced errors** - Avoids mismatched values or forgotten updates in multiple places.
+
+---
+
+## Understanding script variables
+
+In addition to parameters, scripts often rely on variables to store temporary or persistent values. Variables help maintain state, improve clarity, and reduce duplication.
+
+**Common uses of variables include:**
+
+- **Readability** - Descriptive names make the script easier to understand.
+- **Reuse** - Store device IDs, thresholds, or computed values once and reference them multiple times.
+- **State tracking** - Remember information such as the last measured temperature, whether a sensor is armed, or when the scene last executed.
+- **Flexibility** - Changing a single variable can update the behavior of multiple logic blocks.
+
+Variables can be defined at the top of the script or inside specific logic sections, depending on whether they need to persist across executions.
+
+---
+
+## How parameters and variables work together
+
+Parameters define what can be configured, while variables define how the script behaves at runtime.
+
+**A typical workflow looks like this:**
+
+> ⚠️ **The example below is based on a scene originally created through the Shelly Smart Control UI.**
+>
+> After configuring the scene visually, it was converted into a script, which is why the parameters and logic appear in this structured form.
+
+_The user adjusts values in the UI (for example, temperature thresholds). The script reads these values from `params`. Variables store intermediate results or state. The logic inside `when()` and `doBlock()` uses both **parameters** and **variables** to determine actions.
+This separation ensures that the script remains both powerful and easy to maintain._
+
+---
+
+## Best practices for structuring parameters and variables
+
+- Group related parameters to make the configuration intuitive.
+- Use clear, descriptive names.
+- Avoid hard‑coded values - Always reference params where appropriate.
+- Document your parameters via comments.
+- Keep variable scope minimal - Define variables only where they are needed.
+
+---
+
+## Example
+
+```js
+// Generated Parameters
+const params = {
+  carChargedNotification: "Car is fully charged",
+  carChargingNotification: "Car is currently charging",
+  lowDuration: 10.0,
+  highThreshold: 1000.0,
+  lowThreshold: 100.0,
+};
+
+var powerMeter = deviceFactory.getDevice("x"); // Emeter
+
+function init() {
+  powerMeter.setRepeatedTrigger("powerConsumption < " + params.lowThreshold);
+  powerMeter.setRepeatedTrigger("powerConsumption > " + params.highThreshold);
+}
+
+function when() {
+  return (
+    powerMeter.powerConsumption < params.lowThreshold ||
+    powerMeter.powerConsumption > params.highThreshold
+  );
+}
+
+function doBlock() {
+  if (powerMeter.powerConsumption < params.lowThreshold) {
+    sceneUtils.sendPhoneStandardNotification(params.carChargingNotification);
+  } else if (powerMeter.powerConsumption > params.highThreshold) {
+    sceneUtils.sendPhoneStandardNotification(params.carChargedNotification);
+  }
+}
+```
+
+### Summary
+
+_Automatically sends notifications based on car charging status using **power meter**. If consumption is below 100 W for 10 minutes - send notification that car started charging. If consumption rises above set consumption - send notification that car is fully charged._
