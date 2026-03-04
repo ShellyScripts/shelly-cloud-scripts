@@ -1,8 +1,8 @@
 ---
-sidebar_position: 4
+sidebar_position: 3
 id: manual-scene-and-conversion
-title: Manual Scenes and converting them to Scripts
-sidebar_label: Manual Scenes & Conversion
+title: Converting regular Scene to Script Scene
+sidebar_label: Scene Conversion
 ---
 
 A **Manual Scene** is the no‑code, UI‑driven way to build automations in **Shelly Smart Control**. It is designed for users who want to create logical automation flows without writing JavaScript, using guided dialogs that walk through each step of the process. You select what triggers the scene, define how the trigger should be interpreted, and specify the actions that should run when the conditions are met. The interface helps you choose devices, properties, thresholds, and actions, assembling the entire automation visually.

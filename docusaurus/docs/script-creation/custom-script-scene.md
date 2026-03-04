@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 2
 id: custom-script-scene
 title: Write your own Script
 sidebar_label: From Custom Script
@@ -36,3 +36,5 @@ function when() {}
 
 function doBlock() {}
 ```
+
+For more details about the scripting environment used to write and manage scene logic, see the [Script Editor](/docs/script-editor/overview.md) section. It provides an overview of the editor interface, the structure of script-based scenes, and the functions.
