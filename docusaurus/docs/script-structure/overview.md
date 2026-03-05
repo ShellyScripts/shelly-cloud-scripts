@@ -5,19 +5,6 @@ title: How Scripts are structured?
 sidebar_label: Script Structure
 ---
 
-**Shelly automation scripts** follow a clear, modular structure designed to keep logic predictable, maintainable, and easy to extend. The core principles are:
-
-- Define configuration.
-- Initialize the environment.
-- Evaluate conditions.
-- Execute actions.
-
-This page provides an overview of how the scripts are structured, what each function does, and how to design reliable automations.
-
----
-
-## Core components of a Script
-
 A typical automation script consists of three main functional blocks:
 
 - `init()` - One-time initialization and trigger registration.
