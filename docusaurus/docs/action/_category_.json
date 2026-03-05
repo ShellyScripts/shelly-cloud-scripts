@@ -4,6 +4,6 @@
   "link": {
     "type": "generated-index",
     "title": "Actions Overview",
-    "description": "Actions define what a script does once its conditions are met. They represent the operational part of an automation flow, allowing your script to control devices, trigger scenes, send notifications, or interact with groups and alarm systems. While triggers and conditions determine when an automation should run, actions specify how the system should respond."
+    "description": "Actions are the part of an automation that defines what happens after the conditions in when() are met. In the Script editor they appear inside doBlock(), where they run in the order they are added. They can change device fields or call helper methods such as scene controls or notifications. Actions represent the operational response of the system - while triggers and conditions decide when an automation runs, actions determine how the system reacts."
   }
 }
