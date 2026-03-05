@@ -83,38 +83,29 @@ Each property becomes **true** only at the moment the corresponding press patter
 - Providing a flexible input mechanism for virtual devices that need multiple interaction patterns.
 
 ```js
-var myBoolean = deviceFactory.getVirtualDevice("x"); // myBoolean
-var trueFalse = myBoolean.trueFalse;
-var myTextGroup = deviceFactory.getVirtualDevice("y"); // my text group
-var myText = myTextGroup.myText;
-var myNumberGroup = deviceFactory.getVirtualDevice("z"); // my number group
-var myNumber = myNumberGroup.myNumber;
-var button = deviceFactory.getVirtualDevice("m"); // Button
-var testVirtualButton = button.testVirtualButton;
-var myenumgroup = deviceFactory.getDevice("n"); // enumGroup
+var myTextGroup = deviceFactory.getDevice("x"); // my text group
+var myNumberGroup = deviceFactory.getDevice("y"); // my number group
+var myboolean = deviceFactory.getDevice("z"); // myBoolean
+var button = deviceFactory.getDevice("m"); // Button
 
 function init() {
-  myBoolean.setTriggerOnce("trueFalse == true");
-  myTextGroup.setTriggerOnce("myText == text");
-  myNumberGroup.setTriggerOnce("myNumber == 15.0");
+  myTextGroup.setTriggerOnce("mytext == Test");
+  myNumberGroup.setTriggerOnce("mynumber > 17.0");
+  myboolean.setTriggerOnce("trueFalse == true");
   button.setTriggerOnce("testVirtualButton == pressedThreeTimes");
-  myenumgroup.setTriggerOnAnyChange("myenum == option_1");
 }
 
 function when() {
   return (
-    trueFalse == true ||
-    myText == "text" ||
-    myNumber == 15.0 ||
-    testVirtualButton == pressedThreeTimes ||
-    myenumgroup.myenum == "option_1"
+    myTextGroup.mytext == "Test" &&
+    myNumberGroup.mynumber > 17.0 &&
+    myboolean.trueFalse == true &&
+    button.pressedThreeTimes
   );
 }
 
 function doBlock() {
-  myNumber = 11.0;
-  myText = "new text";
-  trueFalse = false;
+  sceneUtils.logActivity({ delay: 0, unit: "seconds" });
 }
 ```
 
