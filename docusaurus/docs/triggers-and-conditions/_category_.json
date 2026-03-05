@@ -1,9 +1,0 @@
-{
-  "label": "Triggers and Conditions",
-  "position": 16,
-  "link": {
-    "type": "generated-index",
-    "title": "Triggers and Conditions Overview",
-    "description": "Triggers and conditions form the logical foundation of every automation script in Shelly Smart Control. A trigger is the event that starts the evaluation process - the moment something happens, such as motion detection, a relay switching state, a door opening, or a scheduled time occurring. Once a trigger fires, the script begins checking whether the automation should proceed. A condition is an additional requirement that must be true before actions are executed. Conditions refine the automation by ensuring it runs only under specific circumstances, such as at night, when illuminance is below a threshold, when a mode is active, or when power consumption exceeds a certain value."
-  }
-}
