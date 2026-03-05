@@ -102,6 +102,6 @@ When you confirm the conversion, a notification appears at the top of the screen
 
 After conversion, the scene becomes a script where you can freely edit and extend the logic using JavaScript. Find more details here [Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-scene)
 
-**`⚠️ Once converted, the scene cannot be reverted back to a regular UI scene.`**
+**`⚠️ ONCE CONVERTED, THE SCENE CANNOT BE REVERTED BACK TO A REGULAR UI SCENE. ⚠️`**
 
 ---
