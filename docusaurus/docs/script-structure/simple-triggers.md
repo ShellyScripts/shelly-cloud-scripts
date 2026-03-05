@@ -4,13 +4,19 @@ sidebar_position: 5
 
 # Simple triggers
 
-Simple Trigger is a script where you don’t declare any DeviceTrigger in **init()**. The engine evaluates only the **when()** condition, and when it becomes true (based on the chosen condition type), it runs **doBlock()**.
+A **Simple trigger** is a script where you do not declare any **device trigger** inside `init()`. The automation evaluates only the `when()` condition, and when that condition becomes **true** (according to the selected condition type), it executes `doBlock()`.
 
-**Best for:** straightforward rules (time-based, basic device state/threshold) without advanced trigger behavior (repeat/hold-off).
+**Best for:**
+_Straightforward rules (time-based, basic device state/threshold checks) that do not require advanced trigger behavior such as repeat intervals, hold‑off logic, or edge‑based device triggers._
+
+In a **Simple trigger**, the `init()` function may still contain configuration logic - such as setting active time, defining parameters, or preparing references to devices. None of these count as **device triggers**.
+
+Configuring the scene in `init()` with setting active - does not create a trigger and does not change the script type.
+This is why the example below remains a **Simple trigger**, even though `init()` contains configuration code.
 
 ## Example
 
-```javascript
+```js
 // Turn AC OFF when room gets hot
 
 const params = {
@@ -21,6 +27,7 @@ var ac = deviceFactory.getDevice("x");
 var temp = deviceFactory.getDevice("y");
 
 function init() {
+  // This sets the active time window, but it is NOT a device trigger.
   sceneUtils.setActiveTime({
     start: "00:00",
     duration: "1439",
@@ -39,9 +46,9 @@ function doBlock() {
 
 ### Summary
 
-This script is a Simple Trigger automation that turns the AC OFF when the room gets too hot.
+This script is a **Simple trigger** automation that turns the AC OFF when the room gets too hot.
 
-- params.maxTemp sets the threshold (25°C).
-- In init(), the scene is set to be active all day, every day (00:00 for 1439 minutes, days 1–7). No device triggers are declared here.
-- when() is continuously evaluated; it becomes true when temp.temperature > 25.
-- When true, doBlock() runs and executes ac.on = false.
+- `params.maxTemp` sets the threshold (25°C).
+- In `init()`, the scene is set to be active all day, every day (00:00 for 1439 minutes, days 1–7). No device triggers are declared here.
+- `when()` is continuously evaluated; it becomes **true** when `temp.temperature > 25`.
+- When **true**, `doBlock()` runs and executes `ac.on = false`.
