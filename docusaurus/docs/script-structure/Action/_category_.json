@@ -1,6 +1,6 @@
 {
-  "label": "Action",
-  "position": 14,
+  "label": "Actions",
+  "position": 8,
   "link": {
     "type": "generated-index",
     "title": "Actions Overview",
