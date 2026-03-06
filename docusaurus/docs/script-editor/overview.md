@@ -1,15 +1,18 @@
 ---
 sidebar_position: 1
+id: overview
+title: What is a Script Editor?
+sidebar_label: Script Editor
 ---
 
-# Script Editor
+The **Script editor** is the workspace where Script Scenes are written, modified, and executed. It provides a clean JavaScript environment that allows you to build fully customized automation logic, extending far beyond what predefined templates or UI‑based scenes can achieve. The editor gives you direct control over how your automation behaves, reacts to events, and interacts with devices across your Shelly ecosystem.
 
 On this page you have 2 buttons:
 
 <!-- ![Script page buttons](images/script-page-buttons.png) -->
 
-- `Snippets` – inserts a new object into the current script, allowing you to reference the selected device as a variable within your script logic. It does not create a new script entry on the device itself.
-- `Save` - saves the current script (or any edits you made) so it is stored on the device/app
+- `Snippets` - Inserts a new object into the current script, allowing you to reference the selected device as a variable within your script logic. It does not create a new script entry on the device itself.
+- `Save` - Saves the current script (or any edits you made) so it is stored on the device/app.
 
 When you press the _Snippets_ button, a drop-down menu with entries appears.
 
@@ -17,7 +20,7 @@ When you press the _Snippets_ button, a drop-down menu with entries appears.
 
 <!-- ![Script page drop-down menu](images/script-page-drop-down.png) -->
 
-The next screenshot shows the complete editor layout, including the code panel where the entire script is written, edited, and executed. Within this environment, users can define devices, configure parameters, and implement automation logic using JavaScript.
+The next screenshot shows the complete editor layout, including the code panel where the entire script is written, edited, and executed.
 
 <img src="/img/script-creation/converted-scene.png" alt="Script page drop-down menu" width="600"/>
 
