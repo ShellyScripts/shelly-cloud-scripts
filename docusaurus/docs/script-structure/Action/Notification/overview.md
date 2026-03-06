@@ -6,7 +6,7 @@ sidebar_position: 1
 
 <!-- <img src="/img/actions/script-page-add-notification-action.png" alt="Script page add notification action" width="600" /> -->
 
-<img src="/img/actions/script-page-notifications.png" alt="Script page notifications" width="600" />
+<img src="/img/actions/script-page-add-notification-action.png" alt="Script page notifications" width="600" />
 
 ### What are Notifications
 
