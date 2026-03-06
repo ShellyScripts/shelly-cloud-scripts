@@ -1,5 +1,8 @@
 ---
-sidebar_position: 3
+sidebar_position: 1
+id: overview
+title: Troubleshooting -> common troubles
+sidebar_label: Troubleshooting
 ---
 
 # Troubleshooting
