@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 1
 id: virtual-devices-editor
 title: How to use virtual devices?
 sidebar_label: Using virtual devices

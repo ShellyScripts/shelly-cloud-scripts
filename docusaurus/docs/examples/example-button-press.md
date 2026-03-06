@@ -1,8 +1,8 @@
 ---
-sidebar_position: 3
+sidebar_position: 7
 ---
 
-# Example - Button press increments counter
+# Button press increments counter
 
 ```js
 var button = deviceFactory.getDevice("x"); // Button

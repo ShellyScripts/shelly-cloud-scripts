@@ -1,8 +1,8 @@
 ---
-sidebar_position: 1
+sidebar_position: 5
 ---
 
-# Example - Turn on RGB light
+# Turn on RGB light
 
 ```js
 var device = deviceFactory.getDevice("x"); // Light

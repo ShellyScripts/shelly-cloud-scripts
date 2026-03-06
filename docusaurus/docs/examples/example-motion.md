@@ -1,8 +1,8 @@
 ---
-sidebar_position: 2
+sidebar_position: 6
 ---
 
-# Example - Motion in Darkness with Timer
+# Motion in Darkness with Timer
 
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor

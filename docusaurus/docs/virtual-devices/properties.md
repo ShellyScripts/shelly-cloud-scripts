@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 2
 id: properties
 title: Virtual components properties
 sidebar_label: Properties
