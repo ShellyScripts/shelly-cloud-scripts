@@ -1,32 +1,30 @@
 ---
-sidebar_position: 5
+sidebar_position: 3
 ---
 
 # Example - Button press increments counter
 
 ```js
-var button = deviceFactory.getDevice("x"); // Button 
-var coffee = deviceFactory.getDevice("y"); // Coffee 
-var light = deviceFactory.getDevice("z"); // Light 
+var button = deviceFactory.getDevice("x"); // Button
+var coffee = deviceFactory.getDevice("y"); // Coffee
+var light = deviceFactory.getDevice("z"); // Light
 
-function init(){ 
-  global.counter = 0; // global variable 
+function init() {
+  global.counter = 0; // global variable
   button.setTriggerOnce("pressedOnce");
-} 
-function when(){ 
-  button.pressedOnce; 
-} 
-function doBlock(){ 
-  global.counter++; 
-  if (global.counter == 2){ 
-    coffee.on = true; 
-  } 
-  else if (global.counter == 1){ 
-    light.on = true; 
-  } 
-  else{
-    global.counter = 0; 
-  } 
+}
+function when() {
+  button.pressedOnce;
+}
+function doBlock() {
+  global.counter++;
+  if (global.counter == 2) {
+    coffee.on = true;
+  } else if (global.counter == 1) {
+    light.on = true;
+  } else {
+    global.counter = 0;
+  }
 }
 ```
 
@@ -39,6 +37,7 @@ This script implements a control mechanism using a button press counter. Each bu
 ### 1. Initialization
 
 The script retrieves three devices using `deviceFactory.getDevice()`:
+
 - **button** – the input trigger device
 - **light** – a controllable light
 - **coffee** – a controllable coffee machine
@@ -46,10 +45,10 @@ The script retrieves three devices using `deviceFactory.getDevice()`:
 In the **init()** function:
 
 ```js
-function init(){ 
-  global.counter = 0; // global variable 
+function init() {
+  global.counter = 0; // global variable
   button.setTriggerOnce("pressedOnce");
-} 
+}
 ```
 
 - A global counter is initialized
@@ -58,7 +57,7 @@ function init(){
 global.counter = 0;
 ```
 
-- A trigger is registered, which ensures the script runs whenever the button is pressed once: 
+- A trigger is registered, which ensures the script runs whenever the button is pressed once:
 
 ```js
 button.setTriggerOnce("pressedOnce");
@@ -66,10 +65,10 @@ button.setTriggerOnce("pressedOnce");
 
 ### 2. Condition Evaluation
 
-- The **when()** function evaluates the condition 
+- The **when()** function evaluates the condition
 
 ```js
-button.pressedOnce; 
+button.pressedOnce;
 ```
 
 - This condition determines when the action block (**doBlock()**) should execute
@@ -79,17 +78,15 @@ button.pressedOnce;
 - The **doBlock()** function performs the logic for each button press:
 
 ```js
-function doBlock(){ 
+function doBlock() {
   global.counter++; // value is incremented
-  if (global.counter == 2){ 
-    coffee.on = true; 
-  } 
-  else if (global.counter == 1){ 
-    light.on = true; 
-  } 
-  else{
-    global.counter = 0; 
-  } 
+  if (global.counter == 2) {
+    coffee.on = true;
+  } else if (global.counter == 1) {
+    light.on = true;
+  } else {
+    global.counter = 0;
+  }
 }
 ```
 
@@ -101,35 +98,37 @@ global.counter++;
 
 Based on the counter value
 
-|**Counter value**|**Action**| 
-|-----------------|----------|
-| 1 | light.on = true | 
-| 2 | coffee.on = true | 
-| other | global.counter = 0 | 
+| **Counter value** | **Action**         |
+| ----------------- | ------------------ |
+| 1                 | light.on = true    |
+| 2                 | coffee.on = true   |
+| other             | global.counter = 0 |
 
 This creates a repeating cycle:
 **Press 1 -> Light ON -> Press 2 -> Coffee ON -> Press 3 -> Reset**
 
 > ✏️ We use **++** to increase the value of a variable by 1
-```js
-function init(){ 
-  global.counter = 0; // global variable 
-} 
 
-function doBlock(){
-    // ...
-    global.counter++; // 0 -> 1
+```js
+function init() {
+  global.counter = 0; // global variable
+}
+
+function doBlock() {
+  // ...
+  global.counter++; // 0 -> 1
 }
 ```
 
 > ✏️ We use **--** to decrease the value of a variable by 1
-```js
-function init(){ 
-  global.counter = 3; // global variable 
-} 
 
-function doBlock(){
-    // ...
-    global.counter--; // 3 -> 2
+```js
+function init() {
+  global.counter = 3; // global variable
+}
+
+function doBlock() {
+  // ...
+  global.counter--; // 3 -> 2
 }
 ```
