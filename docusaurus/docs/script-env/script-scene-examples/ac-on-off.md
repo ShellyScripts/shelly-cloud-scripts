@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 ---
 
 # Turn on/off AC
@@ -27,7 +27,10 @@ function init() {
 }
 
 function when() {
-  return tempSensor.temperature < params.minTemp || btempSensor.temperature > params.maxTemp;
+  return (
+    tempSensor.temperature < params.minTemp ||
+    btempSensor.temperature > params.maxTemp
+  );
 }
 
 function doBlock() {

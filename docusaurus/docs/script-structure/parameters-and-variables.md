@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 2
 id: parameters-and-variables
 title: Working with Scene Parameters and Script Variables
 sidebar_label: Parameters and Variables

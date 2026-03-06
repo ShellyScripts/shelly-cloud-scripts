@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 4
 id: errors
 title: Common Errors
 sidebar_label: Errors
