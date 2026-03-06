@@ -1,9 +1,0 @@
-{
-  "label": "Examples",
-  "position": 4,
-  "link": {
-    "type": "generated-index",
-    "title": "Example Scenarios",
-    "description": "A collection of practical scene configurations demonstrating different condition types, actions, and use cases. These examples help illustrate how various features work together in real automation setups."
-  }
-}
