@@ -30,20 +30,20 @@ Device actions can control individual devices, groups, scenes, alarms, or notifi
 
 ```js
 function doBlock() {
-  fridge.on = {
+  coffeeMachine.o1On = {
     value: true,
-    timeout: { wait: 45, unit: "seconds" },
-    delay: { wait: 5, unit: "seconds" },
+    timeout: { wait: 10, unit: "seconds" },
+    delay: { wait: 0, unit: "seconds" }, // can be omitted
   };
 }
 ```
 
-`doBlock()` turns the fridge ON and applies timing options.
+`doBlock()` turns the coffeeMachine ON and applies timing options.
 
-- `fridge.on = { … }` sets the ON state as a structured object (not an immediate boolean):
+- `coffeeMachine.o1On = { … }` sets the ON state as a structured object (not an immediate boolean):
   - `value: true` -> target state is ON.
-  - `delay: 5 seconds` -> wait 5s before executing.
-  - `timeout: 45 seconds` -> maximum time to wait.
+  - `delay: 0 seconds` -> wait 0s before executing.
+  - `timeout: 10 seconds` -> maximum time to wait.
 
 ---
 
