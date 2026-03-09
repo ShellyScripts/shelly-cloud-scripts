@@ -1,8 +1,8 @@
 ---
-sidebar_position: 7
+sidebar_position: 2
 ---
 
-# Simple triggers
+# Simple Triggers
 
 A **Simple trigger** is a script where you do not declare any **device trigger** inside `init()`. The automation evaluates only the `when()` condition, and when that condition becomes **true** (according to the selected condition type), it executes `doBlock()`.
 

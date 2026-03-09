@@ -1,16 +1,14 @@
 ---
 sidebar_position: 3
 id: trigger
-title: Triggers and conditions
-sidebar_label: Triggers
+title: Difference between Triggers and Conditions
+sidebar_label: Triggers and Conditions
 ---
-
-### What is the difference
 
 - `Trigger` is the event that starts the evaluation (WHEN something happens).
 - `Condition` is the extra requirements that must be true before actions run (ONLY IF…).
 
-**Examples:**
+**Trigger use cases:**
 
 - motion detected
 - door opened
@@ -18,14 +16,14 @@ sidebar_label: Triggers
 - temperature crosses a threshold
 - schedule time occurs.
 
-**Examples:**
+**Condition use cases:**
 
 - only at night
 - only if illuminance < 50
 - only if Home mode is ON
 - only if power > 1000 W.
 
-#### How Triggers and Conditions Drive Automated Actions
+#### How Triggers and Conditions drive automated actions
 
 <img src="/img/triggers-and-conditions/trigger-and-condition.png" alt="How triggers and conditions work" width="600" />
 
