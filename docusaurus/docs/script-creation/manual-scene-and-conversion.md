@@ -63,8 +63,6 @@ A valid name and a selected visual style are required before saving. Once these 
 
 A **Scene condition** defines the rule in the **when** section of a scene. It determines _if_ and _when_ the scene should run. Conditions can be based on device states, time, weather, or solar events, and can be combined using logical operators such as **AND** and **OR**.
 
-<img src="/img/script-creation/scene-add-condition.png" alt="Scene add condition" width="600" />
-
 **Common types of conditions include:**
 
 | **Condition Type**           | **Description**                                                                                                                                         |
@@ -74,6 +72,8 @@ A **Scene condition** defines the rule in the **when** section of a scene. It de
 | **_Alarm based_**            | Runs when a configured alarm is triggered                                                                                                               |
 | **_Weather forecast based_** | Triggers based on forecasted weather for your location                                                                                                  |
 | **_Sunrise/Sunset based_**   | Triggers according to sunrise or sunset times (automatically adjusted by season)                                                                        |
+
+<img src="/img/script-creation/scene-add-condition.png" alt="Scene add condition" width="600" />
 
 ---
 

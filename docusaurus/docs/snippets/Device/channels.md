@@ -11,10 +11,10 @@ Each channel corresponds to a separate relay or logical output that can be contr
 
 ### Typical meaning
 
-- o1 -> Output / Relay Channel 1
-- o2 -> Output / Relay Channel 2
-- o3 -> Output / Relay Channel 3
-- o4 -> Output / Relay Channel 4
+- o1 -> Output / Relay Channel 1.
+- o2 -> Output / Relay Channel 2.
+- o3 -> Output / Relay Channel 3.
+- o4 -> Output / Relay Channel 4.
 
 These channels appear in scripts as properties of the device object, allowing you to read states, control outputs, and react to button events.
 
@@ -24,23 +24,23 @@ Each output channel has:
 
 **Control actions**
 
-- `device.o1On = true` -> turns channel 1 **ON**
-- `device.o1Off = true` -> turn channel 1 **OFF**
-- Same pattern for o2, o3, o4
+- `device.o1On = true` -> turns channel 1 **ON**.
+- `device.o1Off = true` -> turn channel 1 **OFF**.
+- Same pattern for o2, o3, o4.
 
 State checks
 
-- `device.o1PowerConsumption` -> returns power consumption state
+- `device.o1PowerConsumption` -> returns power consumption state.
 
 ### Button‑Event properties
 
 Each input channel also has event properties that scripts can react to.
 For each channel (o1–o4), you get:
 
-- oXPressedOnce
-- oXPressedTwice
-- oXPressedThreeTimes
-- oXPressedLong
+- oXPressedOnce.
+- oXPressedTwice.
+- oXPressedThreeTimes.
+- oXPressedLong.
   Where X = 1, 2, 3, 4
 
 #### What this event properties mean
@@ -59,15 +59,15 @@ Triggered when the button is held down for a configured duration.
 
 **Use cases:**
 
-- Toggle a light
-- Start a simple action
-- Increment a counter
-- Trigger a different scene
-- Switch a device to a secondary mode
-- Start automation (e.g., "Goodnight" routine)
-- Emergency actions
-- Special scenes
-- Reset logic
-- Dim lights
-- Start/stop a long‑running action
-- Toggle multiple devices at once
+- Toggle a light.
+- Start a simple action.
+- Increment a counter.
+- Trigger a different scene.
+- Switch a device to a secondary mode.
+- Start automation (e.g., "Goodnight" routine).
+- Emergency actions.
+- Special scenes.
+- Reset logic.
+- Dim lights.
+- Start/stop a long‑running action.
+- Toggle multiple devices at once.

@@ -4,13 +4,11 @@ sidebar_position: 1
 
 # Device
 
-<img src="/img/script-editor/script-page-add-device.png" alt="Script page add nested scene" width="600" />
-
 <!-- ![Script page add nested scene](images/script-page-add-device.png) -->
 
 A device is a physical Shelly product that connects to your network and can be monitored and controlled through the editor. Devices provide controls (on/off, brightness, open/close), states (current status), and measurements (power, energy, temperature, humidity, etc., depending on the model).
 
-## How to Add a Device as a Variable
+## How to add a device as a variable
 
 When creating a new variable, you can link it to an existing device. In the Add device dialog you select 2 things:
 
@@ -26,3 +24,5 @@ When creating a new variable, you can link it to an existing device. In the Add 
 ```js
 var bedroomTemperature = deviceFactory.getDevice("x"); // Bedroom Temperature
 ```
+
+<img src="/img/script-editor/script-page-add-device.png" alt="Script page add nested scene" width="600" />

@@ -10,8 +10,6 @@ Groups let you control multiple devices as one unit (all relays in “Living roo
 var relays = deviceFactory.getGroup(1);
 ```
 
-<img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />
-
 <!-- ![Script page add group](images/script-page-add-group.png) -->
 
 Adds a group (multiple devices combined together) variable.
@@ -63,3 +61,5 @@ This script is a group motion-light automation. It controls a group based on mot
 - **init()** - sets triggers on motion changes and repeats evaluation while it stays dark.
 - **when()** - condition check -> (motion + dark).
 - **doBlock()** - sends the actual commands to the group.
+
+<img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />

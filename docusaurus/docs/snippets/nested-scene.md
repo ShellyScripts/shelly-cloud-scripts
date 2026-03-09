@@ -9,8 +9,6 @@ A Nested Scene is a Scene that is called/controlled from a Script, instead of be
 - **parent** - one automation that decides when something should happen.
 - **child** - automation that runs and provides reusable actions.
 
-<img src="/img/script-editor/script-page-add-nested-scene.png" alt="Script page add nested scene" width="600" />
-
 <!-- ![Script page add nested scene](images/script-page-add-nested-scene.png) -->
 
 This allows you to use scenes in the code. A variable for the scene is created.
@@ -60,3 +58,5 @@ During initialization, the script sets two triggers on the motion sensor: one th
 
 The **when()** function checks whether motion is currently detected and whether the illuminance is below the specified value **50 lx**. If both conditions are **true** and the script is within the active time window, the **doBlock()** function is executed.
 Inside **doBlock()**, the script calls `motionSensorStoveActivation.runDo()`, which triggers the actions of the referenced scene without duplicating its logic. This allows the script to reuse existing automation behavior in a modular and efficient way.
+
+<img src="/img/script-editor/script-page-add-nested-scene.png" alt="Script page add nested scene" width="600" />
