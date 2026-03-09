@@ -1,6 +1,6 @@
 ---
-sidebar_position: 1
-id: overview
+sidebar_position: 4
+id: script-editor
 title: What is a Script Editor?
 sidebar_label: Script Editor
 ---
