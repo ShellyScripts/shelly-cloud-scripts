@@ -8,6 +8,8 @@ slug: /
 
 This documentation provides a complete guide to **Shelly Smart Control - Scene Scripting**. It explains the architecture and structure of scripts, how they interact with devices, and how you can write your own scripts to implement advanced automation scenarios. Code examples, templates, and best practices are included to help you quickly apply scripting in real-world workflows.
 
+All Scene scripts are written in JavaScript, allowing you to use familiar syntax and logic structures to build powerful automations.
+
 [**Shelly**](https://www.shelly.com/) offers a wide range of smart devices to suit your specific automation needs - whether you want to control lighting, heating, or appliances.
 
 [**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app) and [**Shelly Cloud**](https://control.shelly.cloud/) help you to control your Shelly devices remotely, to easily configure devices, manage their settings individually, and create personalized **scenes** by combining them to trigger certain actions in your home automation.
