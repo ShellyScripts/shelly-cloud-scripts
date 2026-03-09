@@ -71,7 +71,7 @@ The script obtains the Door Sensor device using `deviceFactory.getDevice("x")` a
 var device = deviceFactory.getDevice("x"); // Pool Temperature
 
 function init() {
-  device.setTriggerWithHoldOff("o1Off", 1);
+  device.setTriggerWithHoldOff("o1Off", 1); // 1 minute
 }
 ```
 

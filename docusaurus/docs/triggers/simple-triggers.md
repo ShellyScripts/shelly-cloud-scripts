@@ -4,51 +4,77 @@ sidebar_position: 2
 
 # Simple Triggers
 
-A **Simple trigger** is a script where you do not declare any **device trigger** inside `init()`. The automation evaluates only the `when()` condition, and when that condition becomes **true** (according to the selected condition type), it executes `doBlock()`.
+A Simple trigger is an automation script in which all triggers are declared inside `init()`, and the script does not use a `when()` function.
 
-**Best for:**
-_Straightforward rules (time-based, basic device state/threshold checks) that do not require advanced trigger behavior such as repeat intervals, hold‑off logic, or edge‑based device triggers._
+> ✏️ **This is what makes it simple**
+>
+> The automation reacts directly to trigger events, without continuous condition evaluation.
 
-In a **Simple trigger**, the `init()` function may still contain configuration logic - such as setting active time, defining parameters, or preparing references to devices. None of these count as **device triggers**.
+_Simple triggers are ideal for straightforward event‑based automations where you only need to react when a device emits a specific event (e.g., smoke detected, motion detected, button pressed)._
 
-Configuring the scene in `init()` with setting active - does not create a trigger and does not change the script type.
-This is why the example below remains a **Simple trigger**, even though `init()` contains configuration code.
+---
+
+## How Simple Triggers work
+
+- The `init()` function is responsible for declaring all device triggers. Any call such as
+
+```js
+device.setTriggerOnce("event");
+```
+
+defines the trigger that activates the automation.
+
+Because triggers are event‑based, there is no `when()` function.
+The script does not continuously evaluate conditions. Instead, it waits for the declared trigger to occur. When the trigger fires, `doBlock()` is executed immediately.
+
+- `init()` function may also contain configuration logic (e.g., setting active time windows). Using this configuration does not change the script type.
+
+---
 
 ## Example
 
 ```js
-// Turn AC OFF when room gets hot
-
-const params = {
-  maxTemp: 25,
-};
-
-var ac = deviceFactory.getDevice("x");
-var temp = deviceFactory.getDevice("y");
+var smokeSensor = deviceFactory.getDevice("x"); // Smoke Kitchen
+var emeter = deviceFactory.getDevice("y"); // Kitchen
 
 function init() {
-  // This sets the active time window, but it is NOT a device trigger.
-  sceneUtils.setActiveTime({
-    start: "00:00",
-    duration: "1439",
-    days: [1, 2, 3, 4, 5, 6, 7],
-  });
-}
-
-function when() {
-  return temp.temperature > params.maxTemp;
+  smokeSensor.setTriggerOnce("smoke");
 }
 
 function doBlock() {
-  ac.on = false;
+  emeter.off = true;
+  sceneUtils.sendPhoneStandardNotification(
+    "Smoke detect, kitchen appliances are switched off",
+  );
+  sceneUtils.sendEmailNotification(
+    "Smoke detected, kitchen appliances are switched off!",
+  );
 }
 ```
 
+---
+
+### How it works
+
+- `smokeSensor.setTriggerOnce("smoke")` registers a single‑fire trigger.
+
+When the smoke sensor reports a **smoke** event, the automation activates.
+
+- When the trigger fires, `doBlock()` executes:
+  - The kitchen energy meter is switched off.
+  - A phone notification is sent.
+  - An email alert is sent.
+
+---
+
 ### Summary
 
-This script is a **Simple trigger** automation that turns the AC OFF when the room gets too hot.
+**A Simple trigger automation:**
 
-- `params.maxTemp` sets the threshold (25°C).
-- In `init()`, the scene is set to be active all day, every day (00:00 for 1439 minutes, days 1–7). No device triggers are declared here.
-- `when()` is continuously evaluated; it becomes **true** when `temp.temperature > 25`.
-- When **true**, `doBlock()` runs and executes `ac.on = false`.
+- Declares all triggers inside `init()`.
+- Does not use a `when()` function.
+- Executes `doBlock()` immediately when the trigger event occurs.
+- Is best suited for direct, event‑driven automations such as:
+  - **Smoke alerts**.
+  - **Button presses**.
+  - **Motion detection**.
