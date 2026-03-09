@@ -16,17 +16,17 @@ Virtual devices are used to:
 
 They are ideal when your automation logic requires a state or control that does not come from a physical sensor or relay.
 
-## Adding a Virtual Device in the Script Editor
+## Adding a Virtual device in the Script editor
 
-**1. Open the Script Editor**
+**1. Open the Script editor**
 
-Navigate to the Script Editor and open the script where you want to use the virtual device.
+Navigate to the Script editor and open the script where you want to use the virtual device.
 
-**2. Click the Add Button**
+**2. Click the Snippets button**
 
-Inside the left‑side panel of the Script Editor, locate the _Add_ button.
+Inside the right‑side panel of the Script editor, locate the _Snippets_ button.
 
-<img src="/img/virtual-devices/virtual-device-add-menu.png" alt="Script editor - Add" width="auto" height="500"/>
+<img src="/img/virtual-devices/virtual-device-add-menu.png" alt="Script editor - Snippets" width="auto" height="500"/>
 
 <!-- ![Script editor - Add](images/virtual-device-add-menu.png) -->
 
@@ -41,12 +41,12 @@ This button is used to insert new elements into your script, such as:
 - Solar conditions.
 - Nested scenes.
 
-**3. Select Device**
+**3. Select device**
 
 From the dropdown list that appears, choose Device.
 This option allows you to insert a reference to any device available in your Shelly account - including virtual devices.
 
-**4. Choose the Virtual Device**
+**4. Choose the Virtual device**
 
 <img src="/img/virtual-devices/add-virtual-device.png" alt="Add virtual device" width="600" />
 
@@ -61,7 +61,7 @@ Virtual devices can be bound to a room, just like physical devices.
 Selecting a room filters the list of devices so that you only see devices assigned to that location.
 
 ```javascript
-var group200 = deviceFactory.getDevice("x_200"); // group200
+var button = deviceFactory.getVirtualDevice("x_201"); // x is your ID
 ```
 
 ## Selecting a device
@@ -76,7 +76,7 @@ Once virtual devices have been created, they can be viewed directly from the All
 
 <!-- ![Filter virtual devices](images/filter-virtual-devices.png) -->
 
-**Applying the Virtual Devices Filter**
+**Applying the Virtual devices filter**
 
 - Open the filter menu by selecting the filter icon located next to the search bar.
   The filter panel provides several filtering options for narrowing down the device list.
@@ -84,7 +84,7 @@ Once virtual devices have been created, they can be viewed directly from the All
 - The page updates automatically.
   Only virtual devices appear in the grid, each labeled with its name, current state, and standard device controls.
 
-**Purpose of the Filter**
+**Purpose of the filter**
 
 This helps you with:
 
