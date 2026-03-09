@@ -1,32 +1,22 @@
 ---
 sidebar_position: 2
 id: parameters-and-variables
-title: Working with Scene Parameters and Script Variables
+title: Working with Parameters and Variables
 sidebar_label: Parameters and Variables
 ---
 
 **Scene parameters** and **Script variables** form the foundation of configurable and reusable automation logic. They allow you to centralize user‑editable values, improve readability, and maintain consistent behavior across the entire script.
 
-## What parameters represent
+## When Parameters should be used
 
-A **parameters block** (`params`) is a dedicated object that stores all user‑configurable settings for a scene or script. These values appear both in the script editor and in the UI, allowing users to adjust behavior without modifying the code itself.
+Parameters are optional, but they become especially valuable when a scene is created from a **Template**. In these cases, all configurable values are automatically exposed in the UI, allowing users to adjust behavior without modifying the script.
+Parameters are designed to support users who prefer not to edit code directly. All values appear in a dedicated configuration panel, making the scene easy to customize even for non‑technical users.
 
-<img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
+When writing a script manually, parameters are not required. Users can freely use constants inside the code if they prefer. Parameters simply provide a more user‑friendly and maintainable way to expose settings when the script is intended to be reused or edited through the UI.
 
-When a **Template Scene** is created from the UI, the system automatically generates a `params` object inside the script:
+## <img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
 
-```js
-const params = {
-  maxTemp: 25,
-  minTemp: 22,
-};
-```
-
-Each entry inside `params` represents a named setting. These names act as labels that can be referenced anywhere in the script, such as `params.minTemp` or `params.maxTemp`, instead of hard‑coding numeric values.
-
----
-
-## Why parameters are essential
+## Why Parameters are essential
 
 Parameters provide information for all configurable values. Updating a parameter in one place immediately affects the entire script logic.
 
@@ -39,7 +29,7 @@ Parameters provide information for all configurable values. Updating a parameter
 
 ---
 
-## Understanding script variables
+## Understanding Script variables
 
 In addition to parameters, scripts often rely on variables to store temporary or persistent values. Variables help maintain state, improve clarity, and reduce duplication.
 
@@ -54,7 +44,7 @@ Variables can be defined at the top of the script or inside specific logic secti
 
 ---
 
-## How parameters and variables work together
+## How Parameters and Variables work together
 
 Parameters define what can be configured, while variables define how the script behaves at runtime.
 
@@ -69,7 +59,7 @@ This separation ensures that the script remains both powerful and easy to mainta
 
 ---
 
-## Best practices for structuring parameters and variables
+## Best practices for structuring Parameters and Variables
 
 - Group related parameters to make the configuration intuitive.
 - Use clear, descriptive names.
