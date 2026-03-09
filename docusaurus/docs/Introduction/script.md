@@ -76,71 +76,33 @@ You can start from either a predefined **template** or a fully **custom** config
 
 When scripting a scene with the **_JS Editor_**, whether starting from a **Template** or a **Custom** scene, you can use **Snippets** to quickly add ready-to-use components to your script.
 
-## Example for a simple scripted scene
+## Example
 
-```js
-var relay = deviceFactory.getDevice("x"); // Light
+The following script demonstrates the basic structure of a Scene Script. It triggers once when a specific device turns ON and logs a message to the console.
+
+```javascript
+var light = deviceFactory.getDevice("x"); // Replace "x" with your Device ID
 
 function init() {
-  relay.setTriggerOnce("o1On");
+  // Register a trigger for when the light turns ON
+  light.setTriggerOnce("on");
 }
 
 function doBlock() {
-  relay.o1On = false;
+  sceneUtils.sendPhoneStandardNotification({
+    message: "Hello World! The light has been turned on.",
+    delay: 0,
+    unit: "seconds",
+  });
 }
 ```
 
-#### Summary and how this example works
+To deploy this:
 
-The script **turns OFF** the relay output (o1) whenever the output is switched **ON**. It uses a one‑time trigger bound to the o1On event, so the action executes automatically when the relay output becomes active.
-
-### Device
-
-The `Device` object represents a Shelly device in your script. You can obtain a reference to a device using:
-
-```js
-var relay = deviceFactory.getDevice("x");
-```
-
-Once you have a device reference, you can:
-
-- Access the device’s outputs (for example, o1On)
-
-- Register triggers to respond to device events
-
-This allows scripts to control the device dynamically and react to changes in its state.
-
-### Initialization
-
-The `Initialization` step sets up one-time triggers for device events. For example, to run a script the next time output **o1** turns **ON**, you can use:
-
-```js
-function init() {
-  relay.setTriggerOnce("o1On");
-}
-```
-
-`setTriggerOnce("o1On")` registers a one-time trigger for the `o1On` event.
-
-When the output **o1** turns **ON**, the script executes the `doBlock()` function (or your designated handler).
-
-The trigger ensures that the script runs **_only once per ON_** event, preventing repeated execution until it is reinitialized.
-
-### Action execution
-
-The `doBlock()` function defines the actions executed when a device event occurs. In this example, it runs when the relay’s output **o1** turns **ON**:
-
-```js
-function doBlock() {
-  relay.o1On = false;
-}
-```
-
-Assigning `false` to `relay.o1On` turns the output **OFF**.
-
-This function is triggered by the one-time `o1On` event set during initialization.
-
-Using `doBlock()` ensures that device actions are performed only when the specific event occurs, maintaining precise control over automation logic.
+1. Open the **Script Editor**.
+2. Create a new **Custom Script**.
+3. Map your device ID to the `light` variable.
+4. **Save** and **Start** the script.
 
 ---
 
