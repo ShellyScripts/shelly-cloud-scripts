@@ -49,7 +49,7 @@ The initialization phase prepares the script environment so that logic runs cons
 >
 > Running it multiple times must not create duplicate timers or listeners.
 
-### Condition Evaluation (when())
+### Condition evaluation (when())
 
 The `when()` function determines whether the automation should run at a given moment. It is evaluated whenever a trigger fires.
 
@@ -65,7 +65,7 @@ The `when()` function determines whether the automation should run at a given mo
 - Cooldown logic.
 - Device states or flags.
 
-### Action Execution (doBlock() and elseBlock())
+### Action execution (doBlock() and elseBlock())
 
 When `when()` returns **true**, the script enters the action phase.
 
@@ -88,7 +88,7 @@ When `when()` returns **true**, the script enters the action phase.
 
 ---
 
-## Runtime Flow
+## Runtime flow
 
 - `init()` runs once at script start or after edits.
 - Triggers fire based on events, timers, or schedules.
