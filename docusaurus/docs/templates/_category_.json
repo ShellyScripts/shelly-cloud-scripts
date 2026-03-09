@@ -1,0 +1,9 @@
+{
+  "label": "Templates",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "title": "Templates overview",
+    "description": "Templates are pre-built, ready-to-use script setups that help you create automation faster by starting from a common scenario (e.g., routines like “Movie night”, “Away”, etc.). You typically just select devices, adjust the conditions/triggers and the actions, then save."
+  }
+}

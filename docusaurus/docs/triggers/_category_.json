@@ -3,7 +3,7 @@
   "position": 4,
   "link": {
     "type": "generated-index",
-    "title": "Explanation of triggers",
+    "title": "Explanation of Triggers",
     "description": "A trigger is a defined event or condition that, when it occurs or becomes true, starts an automation/scene and runs its configured actions."
   }
 }

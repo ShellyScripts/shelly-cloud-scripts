@@ -1,18 +1,27 @@
 ---
-sidebar_position: 3
+sidebar_position: 1
 id: script-templates
-title: Examples of Script Templates
+title: Examples of Script templates
 sidebar_label: Script templates
 ---
 
-We use templates to create a script because they give a working starting point
+Templates provide a starting point for creating scripts. They offer a structured foundation that includes predefined logic, event handling, and common automation patterns, allowing users to build reliable scenes quickly and with minimal effort.
 
-Main benefits:
+**Using templates offers several advantages:**
 
-- `Faster setup` - no need to write everything from scratch.
-- `Fewer mistakes` - structure, events, and timers are already correct.
-- `Best practices included` - common patterns (overheat protection, delays, retries).
-- `Easy to customize` - you usually only change a few values (device ID, temperature/power limits, timeouts).
+- **Faster setup** - No need to build a script entirely from scratch.
+- **Fewer mistakes** - The core structure, events, and timers are already implemented correctly.
+- **Best practices included** - Common patterns such as overheat protection, delays, and retry logic are built in.
+- **Easy to customize** - In most cases, only a few values need to be adjusted (device IDs, thresholds, timeouts).
+- **Based on real user scenarios** - The provided templates are derived from actual scenes that users frequently create.
+- **Cover the most common automations** - Each template implements a widely used automation pattern, ensuring relevance and practicality.
+- **Accessible for non‑programmers** - Templates make it possible for users with no coding experience to create complex and reliable scenes by simply modifying predefined parameters.
+
+> ⭐ **Templates serve as both a learning tool and a productivity booster**
+>
+> This allows users of all skill levels to create proper automations.
+
+---
 
 ## Templates
 
