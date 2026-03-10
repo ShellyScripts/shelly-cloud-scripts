@@ -6,6 +6,8 @@ sidebar_position: 10
 
 Global variables are named, persistent values that scripts use to store state and reuse information. They allow automation logic to remember data across script runs which makes them essential for maintaining context, tracking history, and implementing logic that depends on previous states.
 
+---
+
 ## How global variables work
 
 Global variables support two fundamental operations:
@@ -45,6 +47,8 @@ function when() {
 
 Global variables are typically used to initialize values or update state as events occur.
 
+---
+
 ## Initialization behavior
 
 When a global variable is first created, it is usually initialized inside the `init()` block. This ensures the script starts with a predictable and safe default state.
@@ -55,6 +59,8 @@ A common best practice is to check whether the variable is undefined and assign 
 
 This prevents unexpected behavior caused by empty or uninitialized values and ensures consistent logic execution.
 Global variables are shared across all scripts, allowing different automations to access and modify the same state.
+
+---
 
 ## When to use global variables
 
