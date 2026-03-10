@@ -1,8 +1,9 @@
 ---
 sidebar_position: 5
+id: example-light
+title: Turn on RGB light
+sidebar_label: RBG light
 ---
-
-# Turn on RGB light
 
 ```js
 var device = deviceFactory.getDevice("x"); // Light
@@ -36,13 +37,13 @@ function init() {
 }
 ```
 
-- Registers a one‑time trigger for the light device's ON event using
+- Registers a one‑time trigger for the light device's ON event using.
 
 ```js
 device.setTriggerOnce("on");
 ```
 
-- Initializes `global.counter` to 1, marking that the next trigger will be treated as the first activation
+- Initializes `global.counter` to 1, marking that the next trigger will be treated as the first activation.
 
 ```js
 global.counter = 1;
@@ -50,16 +51,16 @@ global.counter = 1;
 
 ### 2. Condition Evaluation
 
-- The script does not use a **when() function** because the trigger is registered directly inside **init()** using
+- The script does not use a **when() function** because the trigger is registered directly inside **init()** using.
 
 ```js
 device.setTriggerOnce("on");
 ```
 
-- setTriggerOnce("on") automatically binds the ON event to the **doBlock() function**
-- This means the script does not need a separate when() block to declare the condition; the trigger itself defines when the script should run
+- setTriggerOnce("on") automatically binds the ON event to the **doBlock() function**.
+- This means the script does not need a separate when() block to declare the condition; the trigger itself defines when the script should run.
 
-As a result, the code stays simpler: **init()** sets the trigger, and **doBlock()** executes when that trigger fires
+As a result, the code stays simpler: **init()** sets the trigger, and **doBlock()** executes when that trigger fires.
 
 ### 3. Action Execution
 
@@ -72,8 +73,8 @@ function doBlock() {
 }
 ```
 
-- Checks whether `global.counter` equals 1
-- If it is the first activation, the script turns the **color light ON** by setting
+- Checks whether `global.counter` equals 1.
+- If it is the first activation, the script turns the **color light ON** by setting.
 
 ```js
 if (global.counter == 1) {

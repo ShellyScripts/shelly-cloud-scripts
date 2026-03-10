@@ -1,8 +1,9 @@
 ---
 sidebar_position: 4
+id: ac-on-off
+title: Turn on/off AC
+sidebar_label: Toggle AC
 ---
-
-# Turn on/off AC
 
 Automatically turns AC on/off based on room temperature.
 
@@ -51,9 +52,9 @@ Works from 00:00 to 23:59, all days.
 
 ## How it works
 
-- **params** - defines thresholds:
-  - minTemp=22
-  - maxTemp=25
-- **init()** - enables _Active time_ and sets repeated triggers whenever temperature goes below/above the limits, so the automation re-evaluates automatically.
-- **when()** - returns true if temp is outside the limits (below min OR above max).
-- **doBlock()** - applies the action depending on which limit was crossed.
+- `params` - Defines thresholds:
+  - minTemp = 22.
+  - maxTemp = 25.
+- `init()` - Enables _Active time_ and sets repeated triggers whenever temperature goes below/above the limits, so the automation re-evaluates automatically.
+- `when()` - Returns true if temp is outside the limits (below min OR above max).
+- `doBlock()` - Applies the action depending on which limit was crossed.

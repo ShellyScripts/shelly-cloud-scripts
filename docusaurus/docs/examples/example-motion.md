@@ -1,8 +1,9 @@
 ---
 sidebar_position: 6
+id: example-motion
+title: Motion in darkness with timer
+sidebar_label: Motion in darkness
 ---
-
-# Motion in Darkness with Timer
 
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
@@ -32,7 +33,7 @@ When the motion sensor detects movement and the measured illuminance is below 5 
 
 The command is executed with:
 
-- a 1‑second delay before activation
+- a 1‑second delay before activation.
 - a 2‑minute timeout, after which the device automatically turns OFF unless re‑triggered.
 
 A global variable called - **timer**, defines the timeout duration, allowing easy adjustment.
@@ -43,7 +44,7 @@ A global variable called - **timer**, defines the timeout duration, allowing eas
 
 The initialization prepares the automation logic:
 
-- The motion sensor is configured to fire its trigger once whenever motion is detected
+- The motion sensor is configured to fire its trigger once whenever motion is detected.
 - A global variable is set to 2, representing the timeout duration in minutes.
 
 ```js
@@ -66,8 +67,8 @@ function when() {
 }
 ```
 
-- `motionSensor.motion` -> motion is currently detected
-- `motionSensor.illuminance < 5.0` -> the environment is very dark
+- `motionSensor.motion` -> motion is currently detected.
+- `motionSensor.illuminance < 5.0` -> the environment is very dark.
 
 This prevents unnecessary activation during daylight or bright conditions.
 
@@ -85,18 +86,18 @@ function doBlock() {
 }
 ```
 
-- `value: true` -> turns the device ON
+- `value: true` -> turns the device ON.
 
 ```js
 delay: { wait: 1, unit: "seconds" }
 ```
 
-- Waits 1 second before executing the command
+- Waits 1 second before executing the command.
 
 ```js
 timeout: { wait: global.timer, unit: "minutes" }
 ```
 
-- Automatically turns the device OFF after 2 minutes
+- Automatically turns the device OFF after 2 minutes.
 
 This ensures the device activates smoothly and does not remain ON indefinitely.

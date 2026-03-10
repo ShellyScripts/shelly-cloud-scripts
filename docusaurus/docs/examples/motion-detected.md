@@ -1,8 +1,9 @@
 ---
 sidebar_position: 3
+id: motion-detected
+title: Turn the light on when motion is detected
+sidebar_label: Motion‑activated light
 ---
-
-# Turn the light on when motion is detected
 
 Automatically turns the light on when motion is detected in low light conditions and turns it off when no motion is detected.
 
@@ -46,11 +47,11 @@ The script is active between 18:00 and 06:00 (720 min), every day. If motion is 
 
 ## How it works
 
-- **params.illuminanceValue** sets the darkness threshold (50).
-- **init()**:
-  - _setTriggerOnAnyChange("motion")_ reacts to motion state changes
-  - _setRepeatedTrigger("illuminance < 50")_ keeps triggering while it is dark
-  - _setActiveTime_ limits execution to 18:00–06:00 daily
-- **when()** - returns the result from:
-  - motion == true AND illuminance < 50
-- **doBlock()** - turns ON if currently off; otherwise, if noMotion, turns OFF.
+- `params.illuminanceValue` - Sets the darkness threshold (50).
+- `init()`:
+  - **setTriggerOnAnyChange("motion")** - Reacts to motion state changes.
+  - **setRepeatedTrigger("illuminance < 50")** - Keeps triggering while it is dark.
+  - **setActiveTime** - Limits execution to 18:00-06:00 daily.
+- `when()` - Returns the result from:
+  - motion == true AND illuminance < 50.
+- `doBlock()` - Turns ON if currently off; otherwise, if noMotion, turns OFF.

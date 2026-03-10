@@ -1,8 +1,9 @@
 ---
 sidebar_position: 7
+id: example-button-press
+title: Button press increments counter
+sidebar_label: Press to increment
 ---
-
-# Button press increments counter
 
 ```js
 var button = deviceFactory.getDevice("x"); // Button
@@ -38,9 +39,9 @@ This script implements a control mechanism using a button press counter. Each bu
 
 The script retrieves three devices using `deviceFactory.getDevice()`:
 
-- **button** – the input trigger device
-- **light** – a controllable light
-- **coffee** – a controllable coffee machine
+- **button** - The input trigger device.
+- **light** - A controllable light.
+- **coffee** - A controllable coffee machine.
 
 In the **init()** function:
 
@@ -51,7 +52,7 @@ function init() {
 }
 ```
 
-- A global counter is initialized
+- A global counter is initialized.
 
 ```js
 global.counter = 0;
@@ -65,13 +66,13 @@ button.setTriggerOnce("pressedOnce");
 
 ### 2. Condition Evaluation
 
-- The **when()** function evaluates the condition
+- The **when()** function evaluates the condition.
 
 ```js
 button.pressedOnce;
 ```
 
-- This condition determines when the action block (**doBlock()**) should execute
+- This condition determines when the action block (**doBlock()**) should execute.
 
 ### 3. Action Execution
 
@@ -90,13 +91,13 @@ function doBlock() {
 }
 ```
 
-- The counter is incremented
+- The counter is incremented.
 
 ```js
 global.counter++;
 ```
 
-Based on the counter value
+Based on the counter value:
 
 | **Counter value** | **Action**         |
 | ----------------- | ------------------ |
