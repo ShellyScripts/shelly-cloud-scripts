@@ -29,8 +29,6 @@ Scenes are allowed to be executed in specific intervals:
   - End time - (00:00 - 23:59).
 
 > **⚠️ At least 1 day must be selected.**
->
-> Time interval must be at least 1 minute long.
 
 Once you confirm the setup, a new Scene Script is generated with a [script structure](https://docs.sp.infn.dev/script-structure/overview#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
 

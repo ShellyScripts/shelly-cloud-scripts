@@ -15,6 +15,8 @@ When creating a Custom Script Scene, an empty script with three core functions i
 
 This structure gives you full control over how and when your automation runs, making it ideal for scenarios where built-in scenes or templates are not sufficient.
 
+For more details about the scripting environment used to write and manage scene logic, see the [Script Editor](https://docs.sp.infn.dev/category/editor) section. It provides an overview of the editor interface, the structure of script-based scenes, and the functions.
+
 ---
 
 To start, select the **Manual creation** tab, and set a name for your scene.
@@ -28,8 +30,3 @@ To start, select the **Manual creation** tab, and set a name for your scene.
 After pressing the **Add** button, you are taken to the script editor. The core functions are initially empty, and you need to implement your own logic to define the scene’s behavior.
 
 <img src="/img/script-creation/custom-scene-script-editor.png" alt="Custom scene script editor" width="600" />
-
-For more details about the scripting environment used to write and manage scene logic, see the [Script Editor](https://docs.sp.infn.dev/category/editor) section. It provides an overview of the editor interface, the structure of script-based scenes, and the functions.
-
-<!-- https://docs.sp.infn.dev/Introduction/scripts-practise/#example -->
-<!-- /docs/script-editor/overview.md -->
