@@ -19,15 +19,15 @@ After logging into [**Shelly Cloud**](https://control.shelly.cloud/) or [**Shell
 
 <!-- ![Scenes menu](images/scenes-menu.png) -->
 
-### Standard scene creation
+### Standard Scene creation
 
 If you prefer a visual, step‑by‑step UI for building scenes without writing code, use the **+ button** to create a **Manual scene**. You can select and set up triggers, conditions, and actions, all through the menus. This workflow is useful for quick setup or when a visual overview is preferred.
 
-### Creating scene with AI
+### Creating Scene with AI
 
 You can explore the option for **Manual Scene with AI** - an AI‑assisted mode that helps you understand and build scenes by describing what you want in natural language. The system generates the scene structure for you, making it easier to build complex workflows while learning the underlying structure of triggers, conditions, and actions.
 
-### Scene scripting for advanced automation
+### Advanced automation
 
 If you prefer a code-based approach, use the **JS** button. This opens the scripting editor, allowing you to create a scene from a **Template** or a **Custom** blank script. This is ideal for developers or advanced users who want full control over triggers, conditions, and actions. **Snippets** can be used here to insert reusable components into your script.
 
@@ -35,7 +35,7 @@ If you prefer a code-based approach, use the **JS** button. This opens the scrip
 
 A scene in Shelly Smart Control is composed of these core components: **Triggers and Conditions** (WHEN & IF), **Actions** (DO), and other **Settings** (active time, rooms, details etc.). These elements work together to define when and how automation is executed.
 
-### Triggers and Conditions (WHEN & IF)
+### Triggers and Conditions
 
 **Triggers** define what starts a scene. They are the events that initiate the evaluation of conditions and determine whether the scene should run.
 
@@ -57,7 +57,7 @@ _Conditions can be combined using **AND / OR** logic for complex evaluation rule
 
 A scene can include one or multiple triggers, and conditions ensure that the automation runs only when the specified criteria are met, enabling precise and context-aware control.
 
-### Action (DO)
+### Actions
 
 Actions define what happens when triggers occur and conditions are met. A scene can execute one or multiple actions in sequence.
 
@@ -72,7 +72,7 @@ Actions define what happens when triggers occur and conditions are met. A scene 
 
 A scene can execute one or many actions in sequence.
 
-### Settings and other scene details
+### Settings and details
 
 In addition to triggers, conditions, and actions, each scene includes configuration settings that define how and when it operates within the system.
 
@@ -96,7 +96,7 @@ Each scene is presented with its name, an ON/OFF toggle, and visual indicators t
 
 <img src="/img/introduction/scenes-interface.png" alt="Scenes interface" width="600" />
 
-## Other Resources
+## Other resources
 
 For additional guidance and reference materials about Shelly, devices, and How to work with Shelly Smart Control, you can consult the following resources:
 

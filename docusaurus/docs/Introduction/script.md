@@ -9,7 +9,7 @@ A **Script** (Script on Shelly device) is a custom automation program that execu
 
 **Scene Scripts** are a separate type of automation script that run in the cloud, not on a specific device. They provide a global automation layer across the entire user profile.
 
-## What Scene Scripts are used for
+## Why we use Scene Scripts?
 
 - Automations that depend on multiple devices.
 - Logic that requires global awareness (sunset, weather, location).
@@ -50,7 +50,7 @@ Scene Scripts have access to cloud‑based contextual information, including:
 
 - **User's profile data** - Device states, room assignments, groups, and more.
 
-#### 5. Global variables
+#### 5. Global Variables
 
 - Scene Scripts can share information between scripts.
 - Global variables allow scripts to communicate, synchronize, or maintain shared state.
@@ -64,7 +64,7 @@ Scene Scripts can react to:
 - Combined events from multiple devices.
 - Complex multi‑device conditions. This makes them ideal for whole‑home logic.
 
-## Create a new scene script
+## Create a new Scene Script
 
 After logging into [**Shelly Cloud**](https://control.shelly.cloud/) or [**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app), use the **JS** button to start the process.
 

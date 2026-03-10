@@ -33,7 +33,7 @@ Centralizing configuration at the top makes scripts easier to adjust and reuse w
 
 ---
 
-### Initialization (init())
+### Initialization
 
 The initialization phase prepares the script environment so that logic runs consistently after startup or code changes.
 
@@ -49,7 +49,7 @@ The initialization phase prepares the script environment so that logic runs cons
 >
 > Running it multiple times must not create duplicate timers or listeners.
 
-### Condition evaluation (when())
+### Condition evaluation
 
 The `when()` function determines whether the automation should run at a given moment. It is evaluated whenever a trigger fires.
 
@@ -65,7 +65,7 @@ The `when()` function determines whether the automation should run at a given mo
 - Cooldown logic.
 - Device states or flags.
 
-### Action execution (doBlock() and elseBlock())
+### Action execution
 
 When `when()` returns **true**, the script enters the action phase.
 

@@ -1,27 +1,21 @@
 ---
 sidebar_position: 1
 id: template-scene
-title: Create a Scene Script from a Template
+title: Scene Script with a Template
 sidebar_label: From Template
 ---
 
 A **Template Scene Script** is a pre-built automation script generated from a ready-to-use template, allowing you to start with a structured foundation instead of writing everything from scratch.
 
-To start, select a **template** from the list (_e.g., Air condition heating, Motion light, Auto power saver_), and optionally rename the scene to suit your setup. Every template has a short description about the processes it executes.
-
-<img src="/img/script-creation/open-template-scene-modal.png" alt="Open template scene modal" width="600" />
-
-<img src="/img/script-creation/add-template-scene.png" alt="Add template scene modal" width="600" />
-
----
+To start, select a **template** (_e.g., Air condition heating, Motion light, Auto power saver_), and optionally rename the scene to suit your setup. Every template has a short description about the processes it executes.
 
 Next, select one or more rooms, assign the required devices, and **configure** any additional parameters through the user interface, without needing deep JavaScript knowledge.
 
+---
+
 To explain the process, we use the template - **Air condition heating**.
 
-<img src="/img/script-creation/template-scene-parts.png" alt="Template scene parts" width="600" />
-
-| **Part**         | **Description**                                                              |
+| **Option**       | **Description**                                                              |
 | ---------------- | ---------------------------------------------------------------------------- |
 | **_Rooms_**      | Organize your scripts by location or functional area.                        |
 | **_Devices_**    | Shelly devices included in the scene that the script can control or monitor. |
@@ -34,13 +28,11 @@ Scenes are allowed to be executed in specific intervals:
   - Start time - (00:00 - 23:59).
   - End time - (00:00 - 23:59).
 
-**⚠️ At least 1 day must be selected. Time interval must be at least 1 minute long.**
+> **⚠️ At least 1 day must be selected.**
+>
+> Time interval must be at least 1 minute long.
 
-<img src="/img/script-creation/time-interval.png" alt="Time interval" width="600" />
-
----
-
-Once you confirm the setup, the system generates a new Scene Script with a [script structure](https://docs.sp.infn.dev/script-structure/overview#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
+Once you confirm the setup, a new Scene Script is generated with a [script structure](https://docs.sp.infn.dev/script-structure/overview#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
 
 <!-- https://docs.sp.infn.dev/Introduction/scene/#creating-scenes -->
 <!-- /docs/introduction/scripts-practise.md#example -->
@@ -48,7 +40,9 @@ Once you confirm the setup, the system generates a new Scene Script with a [scri
 > - _You can adjust their behavior and logic later._
 > - _The script can also be extended by adding additional devices or custom logic._
 
-### Example for scene script - template "Air condition heating"
+---
+
+### Example
 
 _This Scene Script automatically controls an air conditioner based on temperature readings from a sensor._
 
@@ -94,9 +88,9 @@ This script provides a simple, automated climate control workflow that runs cont
 
 ---
 
-**Parameters** (maxTemp and minTemp) define the target temperature range.
+**Parameters** - (maxTemp and minTemp) define the target temperature range.
 
-**Devices**: `ac` is the air conditioner, and `tempSensor` measures the living room temperature.
+**Devices** - `ac` is the air conditioner, and `tempSensor` measures the living room temperature.
 
 - `init()` sets the active time for the scene and registers repeated triggers for temperature exceeding the min or max thresholds.
 
@@ -107,3 +101,19 @@ This script provides a simple, automated climate control workflow that runs cont
 ---
 
 Template Scene Scripts are valuable because they accelerate setup, reduce configuration errors, and provide a clear, maintainable starting point. They can later be enhanced with additional conditions such as active time scheduling or notifications.
+
+---
+
+You press the **JS** button in the menu. A dialog opens and you choose the template you want.
+
+<img src="/img/script-creation/open-template-scene-modal.png" alt="Open template scene modal" width="600" />
+
+<img src="/img/script-creation/add-template-scene.png" alt="Add template scene modal" width="600" />
+
+Then you select a room, devices and parameters which are optional.
+
+<img src="/img/script-creation/template-scene-parts.png" alt="Template scene parts" width="600" />
+
+Finally, you choose the time interval in which the scene will be executed.
+
+<img src="/img/script-creation/time-interval.png" alt="Time interval" width="600" />
