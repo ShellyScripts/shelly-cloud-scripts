@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Retrieving the IDs manually
 
-Sometimes you need IDs for scripts or advanced integrations. You can get them directly from the app/device screens without any tools.
+Sometimes you need IDs for Scripts or advanced integrations. You can get them directly from the app/device screens without any tools.
 
 What IDs you may need:
 
