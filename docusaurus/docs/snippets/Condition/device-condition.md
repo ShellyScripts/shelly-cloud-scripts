@@ -2,11 +2,11 @@
 sidebar_position: 1
 ---
 
-# Device condition
+# Device Condition
 
 <!-- ![Script page add device condition](images/script-page-add-device-condition.png) -->
 
-A device condition is a rule based on a device’s property (sensor value/state) that must be met to trigger or allow an automation to run.
+A Device Condition is a rule based on a device’s property (sensor value/state) that must be met to trigger or allow an automation to run.
 
 | **Device**   | **Properties**                                                                                                                                                                                                                                                     |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -15,6 +15,8 @@ A device condition is a rule based on a device’s property (sensor value/state)
 | **_light_**  | brightness, choosing color, choosing temperature, color, consumed, consumption, dim, double pressed, double pushed, energy, mode, on/off, power consumed, power consumption, temperature, toggle, add-on temperature, external sensor temperature, add-on humidity |
 | **_relay_**  | power, connected, off, on, , pressedLong, pressed once, pressed three times, pressed twice, temperature, add-on humidity, connected, consumed, consumption, toggle, illumination                                                                                   |
 | **_sensor_** | add-on temperature, battery, battery health, close, closed, connected, gas concentration, gas detected, humidity, illumination, motion detected, on/off, temperature, tilt, vibration detected, voltage value,                                                     |
+
+---
 
 ## Property as a Trigger
 
@@ -28,9 +30,13 @@ Trigger is the event that starts an automation running. You can choose one of th
 
 The trigger is initialized in the _init()_ function. _when()_ checks whether the condition is met and returns _true/false_.
 
+---
+
 ## Property as a Condition
 
 Checks a specific device parameter and triggers an action only if it matches a rule.
+
+---
 
 ## Example
 
@@ -71,9 +77,9 @@ When motion is detected, and it is very dark (illuminance < 5), and the living r
 - **when()** - requires all 3 conditions to be true at once.
 - **doBlock()** - uses device.off = false (so effectively ON) with delay/timeout.
 
-<img src="/img/conditions/script-page-add-device.png" alt="Script page add device" width="600" />
+---
 
-<!-- ![Script page add device](images/script-page-add-device.png) -->
+<img src="/img/conditions/script-page-add-device.png" alt="Script page add device" width="600" />
 
 You can filter your devices by room. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
 

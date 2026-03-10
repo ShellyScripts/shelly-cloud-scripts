@@ -2,13 +2,15 @@
 sidebar_position: 2
 ---
 
-# Solar condition
+# Solar Condition
 
-A solar condition is a time-based scene condition that becomes true relative to the local sunrise or sunset for the home’s configured location. It triggers before or after the selected event by a specified offset (e.g., “10 min before sunrise”).
+A Solar Condition is a time-based Scene Condition that becomes true relative to the local sunrise or sunset for the home’s configured location. It triggers before or after the selected event by a specified offset (e.g., “10 min before sunrise”).
 
-> **⚠️ Solar condition is a premium feature**
+> **⚠️ Solar Condition is a premium feature**
 >
 > It is a sun event-based trigger using your location.
+
+---
 
 ## Fields
 
@@ -18,7 +20,9 @@ A solar condition is a time-based scene condition that becomes true relative to 
 
 This event is added to the _init_ block with its parameters
 
-## Dimming Lights Out - Sunset
+---
+
+## Example
 
 ```js
 var rgbLight = deviceFactory.getDevice("x"); // Color Light
@@ -58,8 +62,8 @@ function when() {
 }
 ```
 
-- returns **true** five minutes after sunset
-- Once this condition is met, the script proceeds to execute **doBlock()**
+- Returns **true** five minutes after sunset.
+- Once this condition is met, the script proceeds to execute `doBlock()`.
 
 #### Actions
 
@@ -71,7 +75,7 @@ function doBlock() {
 }
 ```
 
-- Immediately sets the RGB light brightness to 100%
+- Immediately sets the RGB light brightness to 100%.
 
 ```js
 rgbLight.brightness = 100.0;
@@ -91,8 +95,10 @@ rgbLight.on = { value: false, delay: { wait: 360, unit: "minutes" } };
 
 The result is a smooth evening lighting routine:
 
-- full brightness after sunset.
-- gradual dimming.
-- automatic shutdown later at night.
+- Full brightness after sunset.
+- Gradual dimming.
+- Automatic shutdown later at night.
+
+---
 
 <img src="/img/conditions/script-page-add-solar-condition.png" alt="Script page add solar condition" width="600" />

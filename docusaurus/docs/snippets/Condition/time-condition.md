@@ -2,18 +2,18 @@
 sidebar_position: 3
 ---
 
-# Time condition
+# Time Condition
 
-<!-- ![Script page add time condition](images/script-page-add-time-condition.png) -->
+A Time Condition is a built-in check that becomes true only when the current date/time matches the rule you set (time, date, weekdays, etc.). Possible Time Conditions are:
 
-A time condition is a built-in check that becomes true only when the current date/time matches the rule you set (time, date, weekdays, etc.). Possible time conditions are:
-
-| **Time condition**                  | **Definition**                                                                                                                               |
+| **Time Condition**                  | **Definition**                                                                                                                               |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **_Check DateTime (dateTime)_**     | Returns true when the current moment matches a date/time rule (can be a time window, weekdays, and can support advanced scheduling concepts) |
 | **_Check Schedule (time, days)_**   | Returns true when the current time matches the given HH:MM and today is in the selected days list (e.g., weekdays)                           |
 | **_Check SolarCondition (params)_** | Returns true when a configured solar/PV condition is met (used for PV surplus/self-consumption automations)                                  |
 | **_Check Timer (minutes)_**         | Returns true after the specified minutes have elapsed (useful for delays/cooldowns)                                                          |
+
+---
 
 ## Usage
 
@@ -49,7 +49,9 @@ function when() {
 }
 ```
 
-## Weekend Coffee Routine
+---
+
+## Example
 
 ```js
 var device = deviceFactory.getDevice("x"); // Coffee
@@ -75,7 +77,7 @@ This script automatically **turns ON** the coffee machine at a scheduled time an
 
 ### How it works
 
-#### device
+#### Device
 
 - This variable references the **Coffee machine device** obtained through
 
@@ -85,7 +87,7 @@ var device = deviceFactory.getDevice("x");
 
 - It provides access to the device's main power (ON) and its output (o1On), allowing the script to control the machine and schedule delayed actions.
 
-#### when()
+#### Condition evaluation
 
 ```js
 function when() {
@@ -95,9 +97,9 @@ function when() {
 
 - Defines the condition under which the scene should run.
 - Uses `sceneUtils.checkSchedule("10:00", 6, 7)` to trigger the scene at 10:00 AM on Saturday (6) and Sunday (7).
-- When the schedule matches, the scene proceeds to execute **doBlock()**.
+- When the schedule matches, the scene proceeds to execute `doBlock()`.
 
-#### doBlock()
+#### Actions
 
 ```js
 function doBlock() {
@@ -118,5 +120,7 @@ function doBlock() {
 ```js
 device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
 ```
+
+---
 
 <img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" />

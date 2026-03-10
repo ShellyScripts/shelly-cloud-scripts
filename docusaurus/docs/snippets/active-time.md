@@ -4,24 +4,22 @@ sidebar_position: 9
 
 # Active time
 
-<img src="/img/script-editor/active-time.png" alt="Active time" width="600" />
+Sets a time window when an action is allowed to run. Outside the window, the action wont't execute.
 
-Sets a _time window_ when an action is allowed to run. Outside the window, the action wont't execute.
+**You set an interval in which an action can be performed:**
 
-You set an interval in which an action can be performed.
-First, select a day(s) of the week using a checkbox.
-
-> ⚠️ At least 1 day must be selected.
-
-Then a start and end time interval is selected.
-
-> ⚠️ The interval must be at least 1 minute.
+- First, select a day(s) of the week using a checkbox (at least 1 day must be selected).
+- Then a start and end time interval is selected (at least 1 minute).
 
 Active time is initialized in the `init()` function.
 
-> ⚠️ If you do not specify a time interval, the default one is used, which is (00:00 - 23:59), (Monday - Sunday).
+> ⚠️ **If you do not specify a time interval**
+>
+> The default one is used, which is (00:00 - 23:59), (Monday - Sunday).
 
-### Example
+---
+
+## Example
 
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
@@ -48,25 +46,29 @@ function doBlock() {
 }
 ```
 
-#### What it does
+### What it does
 
-This script is a low-battery email alert for your motion sensor.
+This Script is a low-battery email alert for your motion sensor.
 
-- Runs every day (active 00:00 – 23:59, all weekdays)
-- When the sensor's battery value changes, it checks if battery is < 20%
-- If yes, it sends an email notification: **"Low battery!"**
+- Runs every day (active 00:00 – 23:59, all weekdays).
+- When the sensor's battery value changes, it checks if battery is < 20%.
+- If yes, it sends an email notification: **"Low battery!"**.
 
-#### How it works
+### How it works
 
-**init()**
+#### Initialization
 
-- `setTriggerOnAnyChange("battery")` makes the script re-evaluate whenever the battery property updates.
-- setActiveTime ensures it is allowed to run all day, every day.
+- `setTriggerOnAnyChange("battery")` makes the Script re-evaluate whenever the battery property updates.
+- `setActiveTime` ensures it is allowed to run all day, every day.
 
-**when()**
+#### Condition evaluation
 
-- checks the condition (battery below 20%).
+- Checks the condition (battery below 20%).
 
-**doBlock()**
+#### Actions
 
-- sends the email only if **when()** returns true.
+- Sends the email only if `when()` returns true.
+
+---
+
+<img src="/img/script-editor/active-time.png" alt="Active time" width="600" />
