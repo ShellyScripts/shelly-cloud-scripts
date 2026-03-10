@@ -78,31 +78,7 @@ When scripting a scene with the **_JS Editor_**, whether starting from a **Templ
 
 ## Example
 
-The following script demonstrates the basic structure of a Scene Script. It triggers once when a specific device turns ON and logs a message to the console.
-
-```javascript
-var light = deviceFactory.getDevice("x"); // Replace "x" with your Device ID
-
-function init() {
-  // Register a trigger for when the light turns ON
-  light.setTriggerOnce("on");
-}
-
-function doBlock() {
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Hello World! The light has been turned on.",
-    delay: 0,
-    unit: "seconds",
-  });
-}
-```
-
-To deploy this:
-
-1. Open the **Script Editor**.
-2. Create a new **Custom Script**.
-3. Map your device ID to the `light` variable.
-4. **Save** and **Start** the script.
+=
 
 ---
 

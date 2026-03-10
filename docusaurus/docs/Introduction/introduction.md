@@ -19,3 +19,33 @@ All Scene scripts are written in JavaScript, allowing you to use familiar syntax
 - Scene [**Scripting**](./script.md) extends these capabilities by enabling programmable logic within your scenes. Instead of being limited to fixed triggers and actions, scripting allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
 The scripting transforms the scenes from static configurations into flexible, programmable automation units that can adapt to a wide range of scenarios.
+
+---
+
+## Example
+
+The following script demonstrates the basic structure of a Scene Script. It triggers once when a specific device turns ON and logs a message to the console.
+
+```javascript
+var light = deviceFactory.getDevice("x"); // Replace "x" with your Device ID
+
+function init() {
+  // Register a trigger for when the light turns ON
+  light.setTriggerOnce("on");
+}
+
+function doBlock() {
+  sceneUtils.sendPhoneStandardNotification({
+    message: "Hello World! The light has been turned on.",
+    delay: 0,
+    unit: "seconds",
+  });
+}
+```
+
+To deploy this:
+
+1. Open the **Script Editor**.
+2. Create a new **Custom Script**.
+3. Map your device ID to the `light` variable.
+4. **Save** and **Start** the script.
