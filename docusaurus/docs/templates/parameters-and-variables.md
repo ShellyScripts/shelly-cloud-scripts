@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 id: parameters-and-variables
-title: Working with Parameters and Variables
+title: Using Parameters and Variables
 sidebar_label: Parameters and Variables
 ---
 
@@ -12,13 +12,13 @@ sidebar_label: Parameters and Variables
 Parameters are optional, but they become especially valuable when a scene is created from a **Template**. In these cases, all configurable values are automatically exposed in the UI, allowing users to adjust behavior without modifying the script.
 Parameters are designed to support users who prefer not to edit code directly. All values appear in a dedicated configuration panel, making the scene easy to customize even for non‑technical users.
 
-When writing a script manually, parameters are not required. Users can freely use constants inside the code if they prefer. Parameters simply provide a more user‑friendly and maintainable way to expose settings when the script is intended to be reused or edited through the UI.
+When writing a Script manually, parameters are not required. Users can freely use constants inside the code if they prefer. Parameters simply provide a more user‑friendly and maintainable way to expose settings when the Script is intended to be reused or edited through the UI.
 
 ## <img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
 
 ## Why Parameters are essential
 
-Parameters provide information for all configurable values. Updating a parameter in one place immediately affects the entire script logic.
+Parameters provide information for all configurable values. Updating a parameter in one place immediately affects the entire Script logic.
 
 **Key benefits include:**
 
@@ -29,9 +29,9 @@ Parameters provide information for all configurable values. Updating a parameter
 
 ---
 
-## Understanding Script variables
+## Understanding Script Variables
 
-In addition to parameters, scripts often rely on variables to store temporary or persistent values. Variables help maintain state, improve clarity, and reduce duplication.
+In addition to parameters, Scripts often rely on variables to store temporary or persistent values. Variables help maintain state, improve clarity, and reduce duplication.
 
 **Common uses of variables include:**
 
@@ -44,7 +44,7 @@ Variables can be defined at the top of the script or inside specific logic secti
 
 ---
 
-## How Parameters and Variables work together
+## Combining Parameters and Variables
 
 Parameters define what can be configured, while variables define how the script behaves at runtime.
 
@@ -59,7 +59,7 @@ This separation ensures that the script remains both powerful and easy to mainta
 
 ---
 
-## Best practices for structuring Parameters and Variables
+## Best practices
 
 - Group related parameters to make the configuration intuitive.
 - Use clear, descriptive names.
