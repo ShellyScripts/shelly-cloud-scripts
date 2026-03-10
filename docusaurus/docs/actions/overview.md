@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# Device actions
+# Device Actions
 
-Device actions are automation rules that execute one or more operations when a specific event or condition occurs on a device. They allow you to build flexible automation logic by combining triggers, conditions, and actions.
+Device Actions are automation rules that execute one or more operations when a specific event or condition occurs on a device. They allow you to build flexible automation logic by combining triggers, conditions, and actions.
 Device actions can control individual devices, groups, scenes, alarms, or notifications. Each action type has its own behavior and parameters.
 
 ---
