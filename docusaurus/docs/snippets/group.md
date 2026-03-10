@@ -1,8 +1,9 @@
 ---
 sidebar_position: 5
+id: group
+title: What are Groups?
+sidebar_label: Groups
 ---
-
-# Group
 
 Groups let you control multiple devices as one unit (all relays in “Living room lights”). In scripts, you create a group variable by referencing its _Group ID_:
 
@@ -17,6 +18,8 @@ Adds a group (multiple devices combined together) variable.
 - The group ID is an integer (1,2,3,...), unlike device IDs which are usually strings.
 - A group contains devices of the same type (switches/relays), so one command (ON/OFF) applies consistently to all members.
 - Use groups to avoid repeating the same action across many devices and keep scripts simpler.
+
+---
 
 ## Example
 
@@ -61,5 +64,7 @@ This script is a group motion-light automation. It controls a group based on mot
 - **init()** - sets triggers on motion changes and repeats evaluation while it stays dark.
 - **when()** - condition check -> (motion + dark).
 - **doBlock()** - sends the actual commands to the group.
+
+---
 
 <img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />
