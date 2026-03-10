@@ -23,13 +23,13 @@ sidebar_label: Triggers and Conditions
 - Only if home mode is ON.
 - Only if power > 1000 W.
 
-#### How Triggers and Conditions drive automated actions
+## How Triggers and Conditions drive automated actions
 
 <img src="/img/triggers-and-conditions/trigger-and-condition.png" alt="How triggers and conditions work" width="600" />
 
-<!-- ![How triggers and conditions work](images/triggers-and-conditions.png) -->
-
 ---
+
+#### Pool door opened detection
 
 ```js
 var dwSensor = deviceFactory.getDevice("x"); // Pool door
@@ -39,9 +39,11 @@ function init() {
 }
 ```
 
-The script retrieves the Pool door sensor device using `deviceFactory.getDevice("x")` and stores it in `dwSensor`. When **init()** runs at startup, it calls `dwSensor.setTriggerOnce("open")`, which registers a one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
+When `init()` runs at startup, it calls `dwSensor.setTriggerOnce("open")`, which registers a one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
 
 ---
+
+#### Door sensor motion change
 
 ```js
 var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
@@ -51,9 +53,11 @@ function init() {
 }
 ```
 
-The script retrieves the Door Sensor device using `deviceFactory.getDevice("x")` and assigns it to `dwSensor`. When **init()** runs at startup, it calls `dwSensor.setTriggerOnAnyChange("motion")`, which registers a trigger that fires whenever the sensor's motion property changes its value. Each change - whether motion becomes detected or stops being detected - causes the automation to be re‑evaluated. The same mechanism can be used for other properties such as open, temperature, or illuminance by passing the corresponding property name.
+When `init()` runs at startup, it calls `dwSensor.setTriggerOnAnyChange("motion")`, which registers a trigger that fires whenever the sensor's motion property changes its value. Each change - whether motion becomes detected or stops being detected - causes the automation to be re‑evaluated. The same mechanism can be used for other properties such as open, temperature, or illuminance by passing the corresponding property name.
 
 ---
+
+#### Door sensor check illuminance
 
 ```js
 var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
@@ -63,9 +67,11 @@ function init() {
 }
 ```
 
-The script obtains the Door Sensor device using `deviceFactory.getDevice("x")` and stores it in `dwSensor`. When **init()** executes at startup, it registers a repeated trigger with `dwSensor.setTriggerRepeatedTrigger("illuminance > 1.0")`. This instructs the system to continually re‑evaluate the script as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.
+When `init()` executes at startup, it registers a repeated trigger with `dwSensor.setTriggerRepeatedTrigger("illuminance > 1.0")`. This instructs the system to continually re‑evaluate the script as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.
 
 ---
+
+#### Pool temperature with timer
 
 ```js
 var device = deviceFactory.getDevice("x"); // Pool Temperature
@@ -75,14 +81,17 @@ function init() {
 }
 ```
 
-The script configures the device to react whenever it reports the **o1Off** event, which indicates that Output 1 has turned **OFF**. When **init()** runs, it registers this trigger so that each time the o1Off event occurs, the script is executed. After the trigger fires, a hold‑off period of 1 time unit is applied, during which any additional o1Off events are ignored. This prevents rapid or repeated triggering and ensures the script is evaluated no more than once within the defined hold‑off window.
+When `init()` runs, it registers this trigger so that each time the o1Off event occurs, the script is executed. After the trigger fires, a timer (hold-off) period of 1 time unit is applied, during which any additional o1Off events are ignored. This prevents rapid or repeated triggering and ensures the script is evaluated no more than once within the defined timer window.
 
 ---
+
+#### Power meter check usage (W)
 
 ```js
 const params = {
   limitW: 2000,
 };
+
 var powerMeter = deviceFactory.getDevice("x"); // Power meter
 
 function when() {
@@ -90,6 +99,10 @@ function when() {
 }
 ```
 
-The script defines a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `deviceFactory.getDevice("x")` and assigns it to powerMeter. As **when()** runs, it calls `powerMeter.setCondition("power > " + params.limitW)`, attempting to register a condition that becomes true when the meter reports power above 2000 W.
+It is defined a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `deviceFactory.getDevice("x")` and assigns it to powerMeter. As `when()` runs, it calls `powerMeter.setCondition("power > " + params.limitW)`, attempting to register a condition that becomes true when the meter reports power above 2000 W.
 
 ---
+
+This screen shows the configuration of adding a trigger. You select the device, choose which property to monitor, set a comparison operator, and enter the value that will be used for the condition. In this case, no value is set and the trigger will activate whenever the temperature changes.
+
+<img src="/img/triggers-and-conditions/add-trigger.png" alt="How triggers and conditions work" width="600" />
