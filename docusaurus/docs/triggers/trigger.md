@@ -10,18 +10,18 @@ sidebar_label: Triggers and Conditions
 
 **Trigger use cases:**
 
-- motion detected
-- door opened
-- relay turned on
-- temperature crosses a threshold
-- schedule time occurs.
+- Motion detected.
+- Door opened.
+- Relay turned on.
+- Temperature crosses a threshold.
+- Schedule time occurs.
 
 **Condition use cases:**
 
-- only at night
-- only if illuminance < 50
-- only if Home mode is ON
-- only if power > 1000 W.
+- Only at night.
+- Only if illuminance < 50.
+- Only if home mode is ON.
+- Only if power > 1000 W.
 
 #### How Triggers and Conditions drive automated actions
 

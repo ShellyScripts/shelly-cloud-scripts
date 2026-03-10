@@ -13,7 +13,7 @@ This screenshot shows the complete editor layout, including the code panel where
 
 ---
 
-- `Snippets` - Inserts a new object into the current Script, allowing you to reference the selected device as a variable within your Script logic. It does not create a new Script entry on the device itself.
+- `Snippets` - Inserts a new object into the current Script, allowing you to reference the selected device as a variable within your Script logic. It does not create a new Script entry on the device itself. Read more about snippets [here](https://docs.sp.infn.dev/category/script-elements).
 
 <img src="/img/script-editor/script-page-drop-down.png" alt="Script page drop-down menu" width="auto" height="500"/>
 

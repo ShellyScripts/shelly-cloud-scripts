@@ -46,6 +46,8 @@ function doBlock() {
 }
 ```
 
+> **✏️ No Active time check is performed in if() blocks.**
+
 ### What it does
 
 This Script is a low-battery email alert for your motion sensor.
