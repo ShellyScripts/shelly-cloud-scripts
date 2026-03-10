@@ -5,27 +5,28 @@ title: What is a Script Editor?
 sidebar_label: Script Editor
 ---
 
-The **Script editor** is the workspace where Script Scenes are written, modified, and executed. It provides a clean JavaScript environment that allows you to build fully customized automation logic, extending far beyond what predefined templates or UI‑based scenes can achieve. The editor gives you direct control over how your automation behaves, reacts to events, and interacts with devices across your Shelly ecosystem.
+The **Script editor** is the workspace where Script Scenes are written, modified, and executed. It provides a clean JavaScript environment that allows you to build fully customized automation logic, extending far beyond what predefined templates or UI‑based Scenes can achieve. The editor gives you direct control over how your automation behaves, reacts to events, and interacts with devices across your Shelly ecosystem.
 
-On this page you have 2 buttons:
+This screenshot shows the complete editor layout, including the code panel where the entire Script is written, edited, and executed.
 
-<!-- ![Script page buttons](images/script-page-buttons.png) -->
+<img src="/img/script-creation/converted-scene.png" alt="Script page drop-down menu" width="700"/>
 
-- `Snippets` - Inserts a new object into the current script, allowing you to reference the selected device as a variable within your script logic. It does not create a new script entry on the device itself.
-- `Save` - Saves the current script (or any edits you made) so it is stored on the device/app.
+---
 
-When you press the _Snippets_ button, a drop-down menu with entries appears.
+- `Snippets` - Inserts a new object into the current Script, allowing you to reference the selected device as a variable within your Script logic. It does not create a new Script entry on the device itself.
 
 <img src="/img/script-editor/script-page-drop-down.png" alt="Script page drop-down menu" width="auto" height="500"/>
 
-<!-- ![Script page drop-down menu](images/script-page-drop-down.png) -->
+---
 
-The next screenshot shows the complete editor layout, including the code panel where the entire script is written, edited, and executed.
+- `Save` - Saves the current Script (including any edits you have made) so it is stored on the device or in the app. When you press the Save button, the Script is automatically validated for both syntax and logic errors. If no issues are detected, the updated version is saved successfully.
 
-<img src="/img/script-creation/converted-scene.png" alt="Script page drop-down menu" width="600"/>
+<img src="/img/script-editor/script-page-save-button.png" alt="Script page save button" width="600"/>
 
-**The code contains 3 main functions:**
+---
 
-- `init()` - Runs once when the script is loaded or edited. It is used to initialize variables, set default states, and register triggers.
-- `when()` - Declares a trigger/condition (an event or state change) that, when **true**, will execute the `doBlock()`.
-- `doBlock()` - The action block - commands to execute when a `when()` condition is met.
+- To change the name of the Script, click inside the text field at the top of the editor. Once the field is active, delete the existing name and type the new one you want to assign. The updated name will be applied after you save the Script.
+
+<img src="/img/script-editor/script-page-name-field.png" alt="Script page name text field" width="600"/>
+
+---
