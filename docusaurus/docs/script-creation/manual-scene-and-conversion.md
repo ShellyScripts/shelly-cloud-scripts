@@ -23,7 +23,7 @@ The process begins by selecting the `+` button in the Scenes section. This opens
 
 This step determines when the Scene should activate. The user must add at least one condition that serves as the trigger logic for the automation. A condition can be based on a device state, a specific time, another Scene, an alarm event, a mathematical expression, weather data, or sunrise/sunset. The Scene will activate only when the defined condition becomes **true**.
 
-<img src="/img/script-creation/add-Scene.png" alt="Open Scene modal" width="600" />
+<img src="/img/script-creation/add-scene.png" alt="Open Scene modal" width="600" />
 
 #### 3. Adding the Scene Actions
 
@@ -98,7 +98,7 @@ To convert a Scene:
 When you confirm the conversion, a notification appears at the top of the screen:
 
 <img src="/img/script-creation/confirm-scene-conversion.png" alt="Confirm Scene conversion" />
-<img src="/img/script-creation/converted-Scene.png" alt="Converted Scene to a Script" width="600" />
+<img src="/img/script-creation/converted-scene.png" alt="Converted Scene to a Script" width="600" />
 
 After conversion, the Scene becomes a Script where you can freely edit and extend the logic using JavaScript. Find more details here [Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-Scene)
 
