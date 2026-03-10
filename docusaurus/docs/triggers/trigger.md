@@ -103,6 +103,22 @@ It is defined a parameter object containing `limitW = 2000`, which represents a 
 
 ---
 
-This screen shows the configuration of adding a trigger. You select the device, choose which property to monitor, set a comparison operator, and enter the value that will be used for the condition. In this case, no value is set and the trigger will activate whenever the temperature changes.
+## Adding triggers
 
-<img src="/img/triggers-and-conditions/add-trigger.png" alt="How triggers and conditions work" width="600" />
+### Script editor
+
+This screen shows the configuration of adding a trigger in the Script editor. You select the device, choose which property to monitor, set a comparison operator, and enter the value that will be used for the condition. In this case, no value is set and the trigger will activate whenever the temperature changes.
+
+<img src="/img/triggers-and-conditions/add-trigger.png" alt="Add trigger in the editor" width="600" />
+
+### Using UI
+
+This screen is used for adding a trigger through the UI. It lets you choose how a device property should be monitored and how to react when the property changes. Additional options allow you to define how the trigger behaves:
+
+- Whether it should fire on any change.
+- Only once when the condition becomes true.
+- Repeatedly at fixed intervals.
+
+You can also configure how long the condition remains valid (in minutes).
+
+<img src="/img/triggers-and-conditions/add-trigger-ui.png" alt="Add trigger using UI" width="600" />
