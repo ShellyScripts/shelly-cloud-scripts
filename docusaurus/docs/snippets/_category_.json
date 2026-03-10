@@ -1,9 +1,9 @@
 {
-  "label": "Snippets",
+  "label": "Script elements",
   "position": 4,
   "link": {
     "type": "generated-index",
-    "title": "What are Snippets?",
-    "description": "Snippets are predefined building blocks that you can insert directly into your script to speed up development and ensure consistency. Each snippet represents a ready‑made structure - such as a device reference, condition, action, or global variable - that automatically generates the correct code pattern for that element. By using snippets, you avoid writing repetitive code and reduce the chance of errors."
+    "title": "What are Script elements?",
+    "description": "Script elements are predefined blocks that you can insert directly into your Script to speed up development and ensure consistency. Each element represents a ready‑made structure - such as a device reference, condition, action, or global variable - that automatically generates the correct code pattern for that element. By using Script elements, you avoid writing repetitive code and reduce the chance of errors."
   }
 }
