@@ -11,22 +11,17 @@ Device actions can control individual devices, groups, scenes, alarms, or notifi
 
 **Actions have several condition types**
 
-| Action type  | Contains                                                                                                             |
-| ------------ | -------------------------------------------------------------------------------------------------------------------- |
-| Device       | You choose a device and actions to apply to it (on, off)                                                             |
-| Scene        | You choose a scene and apply scene actions - disable, enable, runDo, toggle, trigger                                 |
-| Group        | You use a group (multiple same-type devices combined) so one command is applied to all devices in that group at once |
-| Alarm        | You set an alarm when a trigger fires (i.e., when an armed zone detects an event like motion or door/window opened)  |
-| Notification | Could be activity log or alexa notification                                                                          |
+| **Action type**    | **Contains**                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| **_Device_**       | You choose a device and actions to apply to it (on, off)                                                             |
+| **_Scene_**        | You choose a scene and apply scene actions - disable, enable, runDo, toggle, trigger                                 |
+| **_Group_**        | You use a group (multiple same-type devices combined) so one command is applied to all devices in that group at once |
+| **_Alarm_**        | You set an alarm when a trigger fires (i.e., when an armed zone detects an event like motion or door/window opened)  |
+| **_Notification_** | Could be activity log or alexa notification                                                                          |
 
 ---
 
 ## Set values to variables:
-
-<img src="/img/actions/script-add-device-action.png" alt="Script page add device action" width="600" />
-<!-- ![Script page add device action](images/script-add-device-action.png) -->
-
----
 
 ```js
 function doBlock() {
@@ -67,3 +62,7 @@ This `doBlock()` function schedules turning the rgbLight ON with a delay.
 > 💡 **Only relay devices support timeout.**
 >
 > Lights, sensors, and other device types ignore this field.
+
+---
+
+<img src="/img/actions/script-add-device-action.png" alt="Script page add device action" width="600" />

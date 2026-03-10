@@ -5,12 +5,14 @@ title: What is a Trigger?
 sidebar_label: Triggers
 ---
 
-Triggers are the mechanism that allows Shelly devices and scripts to react automatically to changes in state, sensor readings, or scheduled events. They form the entry point of an automation: once a trigger activates, the associated actions or script logic are executed.
+Triggers are the mechanism that allows Shelly devices and Scripts to react automatically to changes in state, sensor readings, or scheduled events. They form the entry point of an automation: once a trigger activates, the associated actions or Script logic are executed.
 Triggers enable event‑driven behavior such as responding to device activity, monitoring sensor values, or running logic at specific times.
 
 > ⚠️ **A scene must contain at least one trigger.**
 >
 > If no triggers are defined, the scene will not run under any circumstances because there is no event or condition capable of initiating it.
+
+---
 
 ## Trigger types
 
