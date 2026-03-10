@@ -27,14 +27,6 @@ To start, select the **Manual creation** tab, and set a name for your scene.
 
 After pressing the **Add** button, you are taken to the script editor. The core functions are initially empty, and you need to implement your own logic to define the scene’s behavior.
 
-```js
-function init() {}
-
-function when() {}
-
-function doBlock() {}
-```
-
 <img src="/img/script-creation/custom-scene-script-editor.png" alt="Custom scene script editor" width="600" />
 
 For more details about the scripting environment used to write and manage scene logic, see the [Script Editor](https://docs.sp.infn.dev/category/editor) section. It provides an overview of the editor interface, the structure of script-based scenes, and the functions.
