@@ -16,9 +16,11 @@ Device properties are the fields/values a Shelly device exposes - they describe 
 | `sensor`       | battery, illuminance, motion, noMotion, temperature, humidity                                                                                                                                                                                                                                                                      |
 | `doorSensor`   | battery, open, closed, tilt                                                                                                                                                                                                                                                                                                        |
 
-First, you select the **Snippets**. Then, condition. In the dialog you choose the device you want to use and one of its properties.
+---
 
-<img src="/img/device-properties/add-condition.png" alt="Add condition" width="600" />
+## Examples
+
+---
 
 ```js
 function init() {
@@ -40,13 +42,11 @@ function when() {
 }
 ```
 
+---
+
 ### Power meter
 
 ```js
-// function init() {
-//   powerMeter.setCondition("aPower");
-// }
-
 function when() {
   return powerMeter.setCondition("aPower") && powerMeter.aPower == 100;
 }
@@ -63,6 +63,8 @@ function doBlock() {
 #### Summary
 
 This script monitors the device's power consumption and sends a phone notification when the measured power reaches exactly **100 W**. The **when()** function checks for the power threshold, and once it is met, the **doBlock()** function sends a notification indicating that the coffee machine is on and reports the current power usage.
+
+---
 
 ### Button
 
@@ -87,6 +89,8 @@ function doBlock() {
 #### Summary
 
 Thе script listens for a single‑press event on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event occurs, the condition becomes **true**, and the script executes its action block: it turns the selected light **OFF** and logs the activity.
+
+---
 
 ### Light
 
@@ -114,6 +118,8 @@ function doBlock() {
 
 This script reacts to any change in the light's **ON/OFF** state. During initialization, it configures a trigger that activates whenever the light's on property changes. The **when()** function becomes **true** whenever the light is turned **ON**, and the action block then logs the event. Although the **doBlock()** function logs activity in both cases, the script effectively tracks every state change of the light.
 
+---
+
 ```js
 var light = deviceFactory.getDevice("x"); // Light
 
@@ -135,14 +141,12 @@ function doBlock() {
 
 In this automation, the device continuously monitors the brightness level of a color light. A repeated trigger is configured to activate whenever the brightness drops below **30%**. When that condition becomes **true**, the script raises the brightness to **40** and logs the event. This ensures the light never stays too dim and automatically corrects itself whenever the threshold is crossed.
 
+---
+
 ### Motion sensor
 
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
-
-// function init() {
-//   motionSensor.setCondition("battery");
-// }
 
 function when() {
   return motionSensor.setCondition("battery") && motionSensor.battery == 20;
@@ -161,12 +165,10 @@ function doBlock() {
 
 The automation keeps track of the motion sensor's battery level by monitoring its battery property. When the threshold of **20%** is met, the action block sends a phone notification informing the user that the sensor's battery is **low**, including the exact percentage. This provides a simple way to receive timely alerts before the device stops functioning.
 
+---
+
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
-
-// function init() {
-//   motionSensor.setCondition("illuminance");
-// }
 
 function when() {
   return (
@@ -186,6 +188,8 @@ function doBlock() {
 #### Summary
 
 The script monitors the motion sensor's illuminance value and reacts whenever the light level drops below **50 lx**. Once the threshold is crossed, the action block sends a phone notification that reports the current light level, ensuring the user is alerted whenever the environment becomes too dark.
+
+---
 
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
@@ -210,6 +214,8 @@ function doBlock() {
 #### Summary
 
 The logic monitors the motion sensor’s motion property and reacts the moment movement is detected. The condition is evaluated directly inside the **when()** function, which allows the script to trigger as soon as the sensor reports motion. Once the condition becomes true, the **doBlock()** function sends a phone notification informing the user that motion has been detected, providing immediate awareness of activity in the monitored area.
+
+---
 
 ### Door sensor
 
@@ -236,6 +242,8 @@ function doBlock() {
 #### Summary
 
 This automation tracks the door sensor's open state and reacts whenever that value changes. During initialization, the script sets a trigger that fires on any update to the **open** property, allowing it to respond immediately when the door is **opened**. Once the condition becomes **true**, the action block sends a phone notification to alert the user that the door has been opened.
+
+---
 
 ```js
 var doorSensor = deviceFactory.getDevice("x"); // Door Sensor
@@ -272,6 +280,8 @@ function doBlock() {
 
 The script monitors two independent states of the door sensor: whether the door is **opened** and whether the **tilt angle** deviates from its expected value. During initialization, it sets up a trigger that reacts to any change in the open property and also binds a condition to the tilt value. This allows the automation to respond instantly to both physical door openings and unusual tilt changes. When either condition becomes **true**, the script sends a phone notification - alerting the user that the door has been **opened** or that the tilt angle has **shifted**, depending on which event occurred. This creates a reliable dual‑purpose alert mechanism for door monitoring.
 
+---
+
 ## Common properties
 
 ### Sensor
@@ -305,3 +315,9 @@ The script monitors two independent states of the door sensor: whether the door 
 
 - **power** – instantaneous power (W) (read-only).
 - **voltage** – measured voltage (V) (read-only).
+
+---
+
+First, you select the **Snippets**. Then, condition. In the dialog you choose the device you want to use and one of its properties.
+
+<img src="/img/device-properties/add-condition.png" alt="Add condition" width="600" />

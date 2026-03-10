@@ -1,14 +1,15 @@
 ---
 sidebar_position: 1
+id: overview
+title: Devices and Variables
+sidebar_label: Definition
 ---
-
-# Device
 
 <!-- ![Script page add nested scene](images/script-page-add-device.png) -->
 
 A device is a physical Shelly product that connects to your network and can be monitored and controlled through the editor. Devices provide controls (on/off, brightness, open/close), states (current status), and measurements (power, energy, temperature, humidity, etc., depending on the model).
 
-## How to add a device as a variable
+## Device as a Variable
 
 When creating a new variable, you can link it to an existing device. In the Add device dialog you select 2 things:
 
