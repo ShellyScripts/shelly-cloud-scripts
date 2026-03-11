@@ -99,8 +99,6 @@ function doBlock() {
 }
 ```
 
-#### Summary and how this example works
-
 The script **turns OFF** the relay output (o1) whenever the output is switched **ON**. It uses a one‑time trigger bound to the o1On event, so the action executes automatically when the relay output becomes active.
 
 ### Device
@@ -120,7 +118,7 @@ This allows scripts to control the device dynamically and react to changes in it
 
 ### Initialization
 
-The `Initialization` step sets up one-time triggers for device events. For example, to run a script the next time output **o1** turns **ON**, you can use:
+The `Initialization` step sets up one-time triggers for device events.
 
 ```js
 function init() {
@@ -134,7 +132,7 @@ The trigger ensures that the script runs **_only once per ON_** event, preventin
 
 ### Action execution
 
-The `doBlock()` function defines the actions executed when a device event occurs. In this example, it runs when the relay’s output **o1** turns **ON**:
+The `doBlock()` function defines the actions executed when a device event occurs.
 
 ```js
 function doBlock() {
