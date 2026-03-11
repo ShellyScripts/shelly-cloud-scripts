@@ -15,6 +15,8 @@ _To understand the difference between Device Script and Scene Script, check [her
 _Scene Scripts interact only with online devices._
 :::
 
+---
+
 ## Use cases and key features
 
 1. **Cloud execution -** Scene Scripts run in the cloud and do not consume device resources. They operate only with devices that are currently online.
@@ -25,6 +27,8 @@ _Scene Scripts interact only with online devices._
 6. **Cross-device event handling -** Scripts can react to events from multiple devices and evaluate complex multi-device conditions, enabling whole-home automation logic.
 
 Scene Scripts can evaluate complex mathematical formulas using values chosen by the user or retrieved from any device. This allows implementing advanced conditions such as calculated thresholds, dynamic limits, proportional logic, or multi‑sensor computations that are not possible with standard Scenes.
+
+---
 
 ## Scene Scripts key features
 
@@ -69,6 +73,8 @@ Scene Scripts can react to:
 - Combined events from multiple devices.
 - Complex multi‑device conditions. This makes them ideal for whole‑home logic.
 
+---
+
 ## Create a new Scene Script
 
 After logging into [**Shelly Cloud**](https://control.shelly.cloud/) or [**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app), use the **JS** button to start the process.
@@ -84,6 +90,8 @@ You can start from either a predefined **template** or a fully **custom** config
 :::info
 When scripting a scene with the **_JS Editor_**, whether starting from a [Template](https://docs.sp.infn.dev/script-creation/template-scene/) or a [Custom Scene](https://docs.sp.infn.dev/script-creation/custom-script-scene), you can use [Script elements](https://docs.sp.infn.dev/category/script-elements) to quickly add ready-to-use components to your script.
 :::
+
+---
 
 ## Example
 
