@@ -14,7 +14,9 @@ Parameters are designed to support users who prefer not to edit code directly. A
 
 When writing a Script manually, parameters are not required. Users can freely use constants inside the code if they prefer. Parameters simply provide a more user‑friendly and maintainable way to expose settings when the Script is intended to be reused or edited through the UI.
 
-## <img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
+<img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
+
+---
 
 ## Why Parameters are essential
 
@@ -104,11 +106,7 @@ function doBlock() {
 }
 ```
 
-### Summary
-
-_Automatically sends notifications based on car charging status using **power meter**. If consumption is below 100 W for 10 minutes - send notification that car started charging. If consumption rises above set consumption - send notification that car is fully charged._
-
-### How it works
+The script automatically sends notifications based on car charging status using **power meter**. If consumption is below 100 W for 10 minutes - send notification that car started charging. If consumption rises above set consumption - send notification that car is fully charged.
 
 - `params` - Define the messages and thresholds:
   - **lowThreshold (100 W)** - Treated as "car is charging".

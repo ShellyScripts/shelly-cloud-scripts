@@ -56,29 +56,17 @@ function doBlock() {
 }
 ```
 
----
-
-### How it works
-
-- `smokeSensor.setTriggerOnce("smoke")` registers a single‑fire trigger.
+`smokeSensor.setTriggerOnce("smoke")` registers a single‑fire trigger.
 
 When the smoke sensor reports a **smoke** event, the automation activates.
+When the trigger fires, `doBlock()` executes:
 
-- When the trigger fires, `doBlock()` executes:
-  - The kitchen energy meter is switched off.
-  - A phone notification is sent.
-  - An email alert is sent.
+- The kitchen energy meter is switched off.
+- A phone notification is sent.
+- An email alert is sent.
 
 ---
 
-### Summary
+## Summary
 
-**A Simple trigger automation:**
-
-- Declares all triggers inside `init()`.
-- Does not use a `when()` function.
-- Executes `doBlock()` immediately when the trigger event occurs.
-- Is best suited for direct, event‑driven automations such as:
-  - **Smoke alerts**.
-  - **Button presses**.
-  - **Motion detection**.
+A **Simple trigger** automation declares all triggers inside `init()`, does not use a `when()` function, and runs `doBlock()` immediately when the trigger event occurs. This type of automation is best suited for direct, event‑driven scenarios such as smoke alerts, button presses, or motion detection.
