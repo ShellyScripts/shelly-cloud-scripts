@@ -13,19 +13,13 @@ A Scene in Shelly Smart Control is an automation workflow that executes one or m
 
 Scenes run in the Shelly ecosystem and can coordinate multiple devices, even across different rooms or locations, depending on your setup.
 
+---
+
 ## Creating Scenes
 
 :::info
 To create a scene, you need a Shelly account and at least one registered device.
 :::
-
-Scenes are created in [**Shelly Cloud**](https://control.shelly.cloud/) or the [**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app) using three methods:
-
-- **Manual Scene (+)** - A visual UI for building Scenes by selecting triggers, conditions, and actions.
-- **Manual Scene with AI (AI)** - Describes desired automation in natural language to generate the scene structure.
-- **Scene Scripting (JS)** - A code-based editor for developers requiring full control over logic. Includes templates and snippets. Learn more about [Scene Scripting](https://docs.sp.infn.dev/Introduction/script)
-
-<img src="/img/introduction/scenes-menu.png" alt="Scenes menu" width="600" />
 
 <!-- ![Scenes menu](images/scenes-menu.png) -->
 
@@ -40,6 +34,8 @@ You can explore the option for **Manual Scene with AI** - an AI‑assisted mode 
 ### Advanced automation
 
 If you prefer a code-based approach, use the **JS** button. This opens the scripting editor, allowing you to create a scene from a **Template** or a **Custom** blank script. This is ideal for developers or advanced users who want full control over triggers, conditions, and actions. **Snippets** can be used here to insert reusable components into your script.
+
+---
 
 ## Scene components
 
@@ -100,13 +96,19 @@ In addition to triggers, conditions, and actions, each scene includes configurat
 
 These configuration options allow you to control not only the logic of a scene, but also its operational context and presentation within the system.
 
+---
+
 ## Scene management interface
 
 The **All Scenes** screen provides a clear and intuitive way to manage your smart home automations. It brings all your custom scenarios together in one place, allowing you to quickly review what is active, make adjustments, or create entirely new automations.
 
 Each scene is presented with its name, an ON/OFF toggle, and visual indicators that show whether it is currently enabled or inactive. This organized layout helps you maintain full control over your environment and ensures that every automation works exactly the way you want it to.
 
+<img src="/img/introduction/scenes-menu.png" alt="Scenes menu" width="600" />
+
 <img src="/img/introduction/scenes-interface.png" alt="Scenes interface" width="600" />
+
+---
 
 ## Other resources
 
