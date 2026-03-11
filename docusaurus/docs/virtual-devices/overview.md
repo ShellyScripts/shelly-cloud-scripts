@@ -61,7 +61,7 @@ Virtual devices can be bound to a room, just like physical devices.
 Selecting a room filters the list of devices so that you only see devices assigned to that location.
 
 ```javascript
-var button = deviceFactory.getVirtualDevice("x_201"); // x is your ID
+var button = deviceFactory.getDevice("x_201"); // x is your ID
 ```
 
 ## Selecting a device
