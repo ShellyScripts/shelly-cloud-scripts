@@ -59,6 +59,12 @@ This `doBlock()` function schedules turning the rgbLight ON with a delay.
 
 ---
 
+:::info
+**delay** and **timeout** serve different purposes. The delay is handled in the cloud and waits before the action is sent to the device. In contrast, the timeout runs directly on the device itself. Once triggered, the device executes the timeout action independently and only needs power to complete it.
+:::
+
+---
+
 > 💡 **Only relay devices support timeout.**
 >
 > Lights, sensors, and other device types ignore this field.

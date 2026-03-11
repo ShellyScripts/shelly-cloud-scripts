@@ -23,13 +23,15 @@ sidebar_label: Triggers and Conditions
 - Only if home mode is ON.
 - Only if power > 1000 W.
 
+---
+
 ## How Triggers and Conditions drive automated actions
 
 <img src="/img/triggers-and-conditions/trigger-and-condition.png" alt="How triggers and conditions work" width="600" />
 
 ---
 
-#### Pool door opened detection
+#### Set trigger once
 
 ```js
 var dwSensor = deviceFactory.getDevice("x"); // Pool door
@@ -43,21 +45,21 @@ When `init()` runs at startup, it calls `dwSensor.setTriggerOnce("open")`, which
 
 ---
 
-#### Door sensor motion change
+#### Trigger on any change
 
 ```js
 var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
 
 function init() {
-  dwSensor.setTriggerOnAnyChange("motion");
+  dwSensor.setTriggerOnAnyChange("temperature < 24");
 }
 ```
 
-When `init()` runs at startup, it calls `dwSensor.setTriggerOnAnyChange("motion")`, which registers a trigger that fires whenever the sensor's motion property changes its value. Each change - whether motion becomes detected or stops being detected - causes the automation to be re‑evaluated. The same mechanism can be used for other properties such as open, temperature, or illuminance by passing the corresponding property name.
+When `init()` runs at startup, it calls `dwSensor.setTriggerOnAnyChange("temperature < 24")`, which registers a trigger that fires whenever the sensor’s temperature value changes and the new value satisfies the condition. Each change - such as the temperature dropping below 24°C - causes the automation to be re‑evaluated.
 
 ---
 
-#### Door sensor check illuminance
+#### Repeated trigger
 
 ```js
 var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
@@ -71,7 +73,7 @@ When `init()` executes at startup, it registers a repeated trigger with `dwSenso
 
 ---
 
-#### Pool temperature with timer
+#### Trigger with timer
 
 ```js
 var device = deviceFactory.getDevice("x"); // Pool Temperature
@@ -85,7 +87,7 @@ When `init()` runs, it registers this trigger so that each time the o1Off event 
 
 ---
 
-#### Power meter check usage (W)
+#### Condition
 
 ```js
 const params = {
