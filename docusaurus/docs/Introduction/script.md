@@ -9,6 +9,8 @@ A **Script** is a custom automation program executing user-defined logic. Script
 
 _For the Shelly device script, find more details [here](https://docs.sp.infn.dev/Introduction/script#example)._
 
+_To understand the difference between Device Script and Scene Script, check [here](https://docs.sp.infn.dev/Introduction/script/#device-scripts)_
+
 **Scene Scripts** execute in the cloud, do not consume device resources, and provide a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
 :::info
@@ -153,7 +155,7 @@ Find another example [here](https://docs.sp.infn.dev/script-structure/overview#e
 
 ---
 
-#### Device Scripts
+## Device Scripts
 
 _Device Scripts run directly on a specific Shelly device. Unlike cloud-based Scene Scripts, they execute locally, providing fast response times and reliable operation even without an internet connection._
 
