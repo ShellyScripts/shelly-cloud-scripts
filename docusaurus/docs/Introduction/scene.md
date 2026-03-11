@@ -11,9 +11,15 @@ Scenes run in the Shelly ecosystem and can coordinate multiple devices, even acr
 
 ## Creating Scenes
 
-_To create a scene in Shelly Control, you must first have a Shelly account and at least one Shelly device registered in your account._
+:::info
+To create a scene, you need a Shelly account and at least one registered device.
+:::
 
-After logging into [**Shelly Cloud**](https://control.shelly.cloud/) or [**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app), you can create scenes in three ways, depending on your experience level and the complexity of the automation. Scenes are created using the buttons available in the menu: **JS**, **+** (Manual Scene), or **AI**(Manual Scene with AI).
+Scenes are created in [**Shelly Cloud**](https://control.shelly.cloud/) or the [**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app) using three methods:
+
+- **Manual Scene (+)** - A visual UI for building scenes by selecting triggers, conditions, and actions.
+- **Manual Scene with AI (AI)** - Describes desired automation in natural language to generate the scene structure.
+- **Scene Scripting (JS)** - A code-based editor for developers requiring full control over logic. Includes templates and snippets.
 
 <img src="/img/introduction/scenes-menu.png" alt="Scenes menu" width="600" />
 
