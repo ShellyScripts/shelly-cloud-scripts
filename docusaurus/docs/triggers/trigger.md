@@ -63,11 +63,11 @@ When `init()` runs at startup, it calls `dwSensor.setTriggerOnAnyChange("motion"
 var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
 
 function init() {
-  dwSensor.setTriggerRepeatedTrigger("illuminance > 1.0");
+  dwSensor.setRepeatedTrigger("illuminance > 1.0");
 }
 ```
 
-When `init()` executes at startup, it registers a repeated trigger with `dwSensor.setTriggerRepeatedTrigger("illuminance > 1.0")`. This instructs the system to continually re‑evaluate the script as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.
+When `init()` executes at startup, it registers a repeated trigger with `dwSensor.setRepeatedTrigger("illuminance > 1.0")`. This instructs the system to continually re‑evaluate the script as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.
 
 ---
 

@@ -43,12 +43,16 @@ function init() {
 
 function doBlock() {
   emeter.off = true;
-  sceneUtils.sendPhoneStandardNotification(
-    "Smoke detect, kitchen appliances are switched off",
-  );
-  sceneUtils.sendEmailNotification(
-    "Smoke detected, kitchen appliances are switched off!",
-  );
+  sceneUtils.sendPhoneStandardNotification({
+    message: "Smoke detect, kitchen appliances are switched off",
+    delay: 0,
+    unit: "seconds",
+  });
+  sceneUtils.sendEmailNotification({
+    message: "Smoke detected, kitchen appliances are switched off!",
+    delay: 0,
+    unit: "seconds",
+  });
 }
 ```
 
