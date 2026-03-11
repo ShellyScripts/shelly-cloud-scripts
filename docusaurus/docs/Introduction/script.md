@@ -11,17 +11,18 @@ _For the Shelly device script, find more details [here](https://docs.sp.infn.dev
 
 **Scene Scripts** execute in the cloud, do not consume device resources, and provide a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
+:::info
 _Scene Scripts interact only with online devices._
+:::
 
-## Why we use Scene Scripts?
+## Use cases and key features
 
-- Automations that depend on multiple devices.
-- Logic that requires global awareness (sunset, weather, location).
-- Coordinated actions across rooms or groups.
-- Scenarios where device scripts are too limited or too isolated.
-- Sharing data between automations.
-- Cloud‑level logic that must run even when devices are offline or rebooting.
-- Automations that require mathematical expressions based on selected values or sensor readings.
+1. **Cloud execution -** Scene Scripts run in the cloud and do not consume device resources. They operate only with devices that are currently online.
+2. **Access to all devices -** They can react to events from any device, read device data (sensors, states, power), and send commands to any device in the user profile.
+3. **Group control -** Scene Scripts can send commands to device groups, enabling synchronized actions (e.g., turning off all lights).
+4. **Global context awareness -** Scripts can use cloud context data such as sunrise/sunset times, weather information, and user profile data (device states, rooms, groups).
+5. **Global variables -** Scripts can share data using global variables, enabling communication, synchronization, and shared state between scripts.
+6. **Cross-device event handling -** Scripts can react to events from multiple devices and evaluate complex multi-device conditions, enabling whole-home automation logic.
 
 Scene Scripts can evaluate complex mathematical formulas using values chosen by the user or retrieved from any device. This allows implementing advanced conditions such as calculated thresholds, dynamic limits, proportional logic, or multi‑sensor computations that are not possible with standard Scenes.
 
@@ -78,7 +79,11 @@ You can start from either a predefined **template** or a fully **custom** config
 
 - **_Custom_** - Opens a blank script page in the editor where you define all triggers, conditions, and actions manually. This option is recommended when predefined templates do not match your specific automation requirements or when implementing advanced scripting logic.
 
-When scripting a scene with the **_JS Editor_**, whether starting from a **Template** or a **Custom** scene, you can use **Snippets** to quickly add ready-to-use components to your script.
+<!-- When scripting a scene with the **_JS Editor_**, whether starting from a **Template** or a **Custom** scene, you can use **Snippets** to quickly add ready-to-use components to your script. -->
+
+:::info
+When scripting a scene with the **_JS Editor_**, whether starting from a **Template** ([more info](https://docs.sp.infn.dev/script-creation/template-scene/)) or a **Custom Scene** ([more info](https://docs.sp.infn.dev/script-creation/custom-script-scene)), you can use **Script elements** ([more info](https://docs.sp.infn.dev/category/script-elements)) to quickly add ready-to-use components to your script.
+:::
 
 ## Example
 
