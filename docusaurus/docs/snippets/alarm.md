@@ -14,8 +14,6 @@ An alarm is a security automation that monitors one or more sensors in an Alarm 
 - **Trigger event** - what activates the alarm (motion/open).
 - **Actions** - typically push notifications and activity log.
 
-<!-- ![Script page add alarm](images/script-page-add-alarm.png) -->
-
 To use an alarm in the editor, you must have created it.
 
 ---
@@ -39,13 +37,11 @@ function doBlock() {
 }
 ```
 
-#### Summary
-
 This automation sets up a motion‑triggered alarm based on a motion sensor's state.
 
 - **Initialization**
   - The motion sensor is configured to trigger only once when it detects motion.
-- **Condition check** - the condition is **true** only if the 2 things are fulfilled:
+- **Condition check** - The condition is **true** only if the 2 things are fulfilled:
   - Motion is detected `motionSensor.motion`.
   - The ambient light level is very low `motionSensor.illuminance < 5.0`.
 - **Action**

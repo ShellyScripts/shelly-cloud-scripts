@@ -67,15 +67,11 @@ function doBlock() {
 }
 ```
 
-### Summary
-
 When motion is detected, and it is very dark (illuminance < 5), and the living room temperature is exactly 25°C, it turns the Coffee device ON after 1 second. It also sets a timeout of 2 minutes for that delayed command (if it can’t be applied in time, it is dropped).
 
-### How it works
-
-- **init()** - sets one-time triggers for motion and for “temperature == 25”.
-- **when()** - requires all 3 conditions to be true at once.
-- **doBlock()** - uses device.off = false (so effectively ON) with delay/timeout.
+- `init()` - Sets one-time triggers for motion and for “temperature == 25”.
+- `when()` - Requires all 3 conditions to be true at once.
+- `doBlock()` - Uses device.off = false (so effectively ON) with delay/timeout.
 
 ---
 

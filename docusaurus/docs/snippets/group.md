@@ -51,19 +51,15 @@ function doBlock() {
 }
 ```
 
-### What it does
-
 This script is a group motion-light automation. It controls a group based on motion and low light.
 
 - If motion is detected AND it is dark (illuminance < 50) -> turns the relays **ON**.
 - When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they were on).
 
-### How it works
-
-- **params.illuminanceValue** - the darkness threshold.
-- **init()** - sets triggers on motion changes and repeats evaluation while it stays dark.
-- **when()** - condition check -> (motion + dark).
-- **doBlock()** - sends the actual commands to the group.
+- `params.illuminanceValue` - The darkness threshold.
+- `init()` - Sets triggers on motion changes and repeats evaluation while it stays dark.
+- `when()` - Condition check -> (motion + dark).
+- `doBlock()` - Sends the actual commands to the group.
 
 ---
 
