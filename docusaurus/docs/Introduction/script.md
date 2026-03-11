@@ -7,7 +7,7 @@ sidebar_label: Scene Script
 
 A **Script** is a custom automation program executing user-defined logic. Scripts enable advanced, stateful automations extending beyond standard configurations, allowing complex logic, internal state maintenance, and event reactions.
 
-_For the Shelly device script, find more details [here](<[link](https://docs.sp.infn.dev/Introduction/script#example)>)._
+_For the Shelly device script, find more details [here](https://docs.sp.infn.dev/Introduction/script#example)._
 
 **Scene Scripts** execute in the cloud, do not consume device resources, and provide a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
