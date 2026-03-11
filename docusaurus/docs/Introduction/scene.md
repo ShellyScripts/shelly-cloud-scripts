@@ -19,7 +19,7 @@ Scenes are created in [**Shelly Cloud**](https://control.shelly.cloud/) or the [
 
 - **Manual Scene (+)** - A visual UI for building scenes by selecting triggers, conditions, and actions.
 - **Manual Scene with AI (AI)** - Describes desired automation in natural language to generate the scene structure.
-- **Scene Scripting (JS)** - A code-based editor for developers requiring full control over logic. Includes templates and snippets.
+- **Scene Scripting (JS)** - A code-based editor for developers requiring full control over logic. Includes templates and snippets. Learn more about [Scene Scripting](https://docs.sp.infn.dev/Introduction/script)
 
 <img src="/img/introduction/scenes-menu.png" alt="Scenes menu" width="600" />
 
