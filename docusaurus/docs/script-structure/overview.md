@@ -120,9 +120,7 @@ function doBlock() {
 }
 ```
 
-### How the code works
-
-This script sends a phone alert notification when certain security-related events happen.
+This Script sends a phone alert notification when certain security-related events happen.
 
 #### Devices
 
@@ -130,20 +128,20 @@ This script sends a phone alert notification when certain security-related event
 - **motionSensor** - Motion sensor (checks if there is motion).
 - **button** - A button device (detects o1PressedTwice).
 
-#### init()
+#### Initialization
 
 - **button.setTriggerOnce("o1PressedTwice")** - Registers the trigger event. The script will be evaluated when the button is double-pressed.
 
-#### when()
+#### Condition evaluation
 
 - Returns true if either:
   - door is open AND motion is detected, OR
   - the button was double-pressed.
 
-#### doBlock()
+#### Actions
 
 - Sends a standard phone notification with text/key: "alert".
 
-#### Summary
+---
 
 This structured approach ensures that Scene Scripts are both flexible and reliable. By clearly separating configuration, initialization, condition checking, and action execution, the system provides a solid framework for building complex automations while keeping the logic easy to follow and extend.
