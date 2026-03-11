@@ -5,7 +5,11 @@ title: What is a Scene?
 sidebar_label: Scene
 ---
 
-A scene in Shelly Smart Control is an automation workflow that executes one or more actions when specific triggers occur and optional conditions are met. Scenes allow you to connect devices, sensors, schedules, and logic into a single automated behavior without writing code. They are ideal for creating smart routines, safety rules, and multi‑device interactions across your home or workspace.
+[**Shelly**](https://www.shelly.com/) offers a wide range of smart devices to suit your specific automation needs - whether you want to control lighting, heating, or appliances.
+
+[**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app) and [**Shelly Cloud**](https://control.shelly.cloud/) help you to control your Shelly devices remotely, to easily configure devices, manage their settings individually, and create personalized **Scenes** by combining them to trigger certain actions in your home automation.
+
+A Scene in Shelly Smart Control is an automation workflow that executes one or more actions when specific triggers occur and optional conditions are met. Scenes allow you to connect devices, sensors, schedules, and logic into a single automated behavior without writing code. They are ideal for creating smart routines, safety rules, and multi‑device interactions across your home or workspace.
 
 Scenes run in the Shelly ecosystem and can coordinate multiple devices, even across different rooms or locations, depending on your setup.
 
@@ -17,7 +21,7 @@ To create a scene, you need a Shelly account and at least one registered device.
 
 Scenes are created in [**Shelly Cloud**](https://control.shelly.cloud/) or the [**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app) using three methods:
 
-- **Manual Scene (+)** - A visual UI for building scenes by selecting triggers, conditions, and actions.
+- **Manual Scene (+)** - A visual UI for building Scenes by selecting triggers, conditions, and actions.
 - **Manual Scene with AI (AI)** - Describes desired automation in natural language to generate the scene structure.
 - **Scene Scripting (JS)** - A code-based editor for developers requiring full control over logic. Includes templates and snippets. Learn more about [Scene Scripting](https://docs.sp.infn.dev/Introduction/script)
 
