@@ -7,7 +7,7 @@ sidebar_position: 10
 Global Variables are named, persistent values that Scripts use to store state and reuse information. They allow automation logic to remember data across Script runs which makes them essential for maintaining context, tracking history, and implementing logic that depends on previous states.
 
 :::info
-Global Variables are shared across all Scripts, allowing different automations to access and modify the same state.
+A Global Variable is first initialized inside **init()**, and once created, it becomes available to all script blocks. Global Variables are shared across all **Scripts**, allowing different automations to read and update the same state throughout execution.
 :::
 
 ---
