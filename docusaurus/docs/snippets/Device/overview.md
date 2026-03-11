@@ -5,8 +5,6 @@ title: Devices and Variables
 sidebar_label: Definition
 ---
 
-<!-- ![Script page add nested scene](images/script-page-add-device.png) -->
-
 A device is a physical Shelly product that connects to your network and can be monitored and controlled through the editor. Devices provide controls (on/off, brightness, open/close), states (current status), and measurements (power, energy, temperature, humidity, etc., depending on the model).
 
 ---
@@ -27,6 +25,10 @@ When creating a new variable, you can link it to an existing device. In the Add 
 ```js
 var bedroomTemperature = deviceFactory.getDevice("x"); // Bedroom Temperature
 ```
+
+:::info
+All devices used in a Scene must have their **own variables** defined at the beginning of every Script. This makes the device easy to access and control in the Script, and ensures the automation can always use its current state.
+:::
 
 ---
 

@@ -26,7 +26,6 @@ The following script demonstrates the basic structure of a Scene Script. It trig
 var light = deviceFactory.getDevice("x"); // Replace "x" with your Device ID
 
 function init() {
-  // Register a trigger for when the light turns ON
   light.setTriggerOnce("on");
 }
 
