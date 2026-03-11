@@ -42,15 +42,11 @@ function doBlock() {
 }
 ```
 
-### Summary
-
-This script turns on a color light shortly after sunset and then gradually reduces its brightness over time. It uses a solar‑based condition to detect when sunset has passed, increases the brightness to full, dims it after a set period, and finally turns the light off later in the evening.
-
-### How it works
+This Script turns on a color light shortly after sunset and then gradually reduces its brightness over time. It uses a solar‑based condition to detect when sunset has passed, increases the brightness to full, dims it after a set period, and finally turns the light off later in the evening.
 
 #### Condition evaluation
 
-- Uses a solar‑based condition to determine when the scene should run
+- Uses a solar‑based condition to determine when the scene should run.
 
 ```js
 function when() {
@@ -75,19 +71,19 @@ function doBlock() {
 }
 ```
 
-- Immediately sets the RGB light brightness to 100%.
+Immediately sets the RGB light brightness to 100%.
 
 ```js
 rgbLight.brightness = 100.0;
 ```
 
-- Schedules a dimming action that reduces brightness to 50% after 210 minutes.
+Schedules a dimming action that reduces brightness to 50% after 210 minutes.
 
 ```js
 rgbLight.brightness = { value: 50.0, delay: { wait: 210, unit: "minutes" } };
 ```
 
-- Schedules the light to turn OFF. This turns the light off after 360 minutes.
+Schedules the light to turn OFF. This turns the light off after 360 minutes.
 
 ```js
 rgbLight.on = { value: false, delay: { wait: 360, unit: "minutes" } };

@@ -4,13 +4,51 @@ sidebar_position: 10
 
 # Global Variables
 
-Global variables are named, persistent values that Scripts use to store state and reuse information. They allow automation logic to remember data across Script runs which makes them essential for maintaining context, tracking history, and implementing logic that depends on previous states.
+Global Variables are named, persistent values that Scripts use to store state and reuse information. They allow automation logic to remember data across Script runs which makes them essential for maintaining context, tracking history, and implementing logic that depends on previous states.
+
+:::info
+Global Variables are shared across all Scripts, allowing different automations to access and modify the same state.
+:::
 
 ---
 
-## How global variables work
+## Example
 
-Global variables support two fundamental operations:
+```js
+var microwave = deviceFactory.getDevice("x"); // Microwave
+var tv = deviceFactory.getDevice("y"); // TV
+
+function init() {
+  tv.setTriggerOnce("o1On");
+  global.counter = 3;
+}
+
+function doBlock() {
+  if (global.counter == 3) {
+    microwave.o1On = true;
+  }
+  global.counter = 4;
+}
+```
+
+#### Initialization
+
+During initialization, two devices are retrieved. The script then configures the TV to trigger once on the **o1On** event and sets a `global.counter` to 3.
+
+#### Condition Evaluation
+
+Inside `doBlock()`, the script checks whether `global.counter` is equal to 3. This condition determines whether the microwave should be activated.
+
+#### Actions
+
+If the condition is met, the script turns on the microwave - `microwave.o1On = true`.
+After executing the action, the `global.counter` is updated to 4, preventing the same action from running again under the same condition.
+
+---
+
+## How Global Variables work
+
+Global Variables support two fundamental operations:
 
 ### Reading (Get)
 
@@ -45,7 +83,7 @@ function when() {
 }
 ```
 
-Global variables are typically used to initialize values or update state as events occur.
+Global Variables are typically used to initialize values or update state as events occur.
 
 In the dialog for adding a global variable, you can choose how the variable will be used.
 
@@ -54,8 +92,6 @@ In the dialog for adding a global variable, you can choose how the variable will
 - The **Init** option restricts the variable to the `init()` block, where it can be used for initialization logic before the Script begins execution.
 
 _Once a global variable has been created, it can be freely used in the Script. You can retrieve its current value, or assign a new value. Initialization occurs only once - during the `init()` phase, and cannot be repeated during Script execution._
-
-<img src="/img/script-editor/global-variable-get.png" alt="Get the global variable" width="600" />
 
 ---
 
@@ -67,41 +103,38 @@ A common best practice is to check whether the variable is undefined and assign 
 - `global.armed = false`.
 - `global.lastRun = 0`.
 
-This prevents unexpected behavior caused by empty or uninitialized values and ensures consistent logic execution.
-Global variables are shared across all Scripts, allowing different automations to access and modify the same state.
-
 ---
 
-## When to use global variables
+## When to use Global Variables
 
-Global variables are useful in a wide range of automation scenarios, including:
+Global Variables are useful in a wide range of automation scenarios, including:
 
-### State and memory tracking
+#### State and memory tracking
 
 - armed/unarmed mode.
 - Last motion timestamp.
 - Already executed flag.
 - Last known temperature.
 
-### Counters and statistics
+#### Counters and statistics
 
 - Number of activations.
 - Daily usage counters.
 
-### Configuration values
+#### Configuration values
 
 - Thresholds.
 - Delays.
 
-### Cooldown Logic
+#### Cooldown Logic
 
-Used to prevent rapid or repeated actions.
-
-**Example:**
+Used to prevent rapid or repeated actions, for example:
 
 - Ensuring an AC cannot be toggled again for 10 minutes.
 
-### Summary
+---
+
+## Summary
 
 A global variable:
 
@@ -109,3 +142,7 @@ A global variable:
 - Can be read or updated at any time.
 - Works across all Script blocks (`init()`, `when()`, `doBlock()`, `elseBlock()`).
 - Enables reliable, stateful automations that depend on previous events.
+
+---
+
+<img src="/img/script-editor/global-variable-get.png" alt="Get the global variable" width="600" />

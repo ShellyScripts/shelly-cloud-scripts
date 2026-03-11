@@ -48,15 +48,11 @@ function doBlock() {
 
 > **✏️ No Active time check is performed in if() blocks.**
 
-### What it does
-
 This Script is a low-battery email alert for your motion sensor.
 
 - Runs every day (active 00:00 – 23:59, all weekdays).
 - When the sensor's battery value changes, it checks if battery is < 20%.
 - If yes, it sends an email notification: **"Low battery!"**.
-
-### How it works
 
 #### Initialization
 

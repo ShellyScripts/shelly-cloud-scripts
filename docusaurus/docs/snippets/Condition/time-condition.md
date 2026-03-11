@@ -71,15 +71,11 @@ function doBlock() {
 }
 ```
 
-### Summary
-
-This script automatically **turns ON** the coffee machine at a scheduled time and sends a phone notification when it starts. After powering ON, the script also schedules the output to **turn OFF** after 90 seconds, ensuring the coffee machine does not stay ON longer than intended.
-
-### How it works
+This Script automatically **turns ON** the coffee machine at a scheduled time and sends a phone notification when it starts. After powering ON, the script also schedules the output to **turn OFF** after 90 seconds, ensuring the coffee machine does not stay ON longer than intended.
 
 #### Device
 
-- This variable references the **Coffee machine device** obtained through
+- This variable references the **Coffee machine device** obtained through.
 
 ```js
 var device = deviceFactory.getDevice("x");
@@ -115,7 +111,7 @@ function doBlock() {
 
 - Turns the coffee machine ON by setting `device.on = true`.
 - Sends an immediate phone notification - "Coffee machine is ON".
-- Schedules the machine to turn OFF after 90 seconds using
+- Schedules the machine to turn OFF after 90 seconds using.
 
 ```js
 device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
