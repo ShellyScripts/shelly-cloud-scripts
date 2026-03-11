@@ -136,12 +136,7 @@ Used to prevent rapid or repeated actions, for example:
 
 ## Summary
 
-A global variable:
-
-- Stores persistent state across Script runs and device restarts.
-- Can be read or updated at any time.
-- Works across all Script blocks (`init()`, `when()`, `doBlock()`, `elseBlock()`).
-- Enables reliable, stateful automations that depend on previous events.
+A Global Variable stores persistent state across script runs and device restarts, can be accessed or updated at any point in the script, and remains available across all blocks such as (`init()`, `when()`, `doBlock()`, and `elseBlock()`). This makes it possible to build reliable, stateful automations that depend on information from previous events.
 
 ---
 
