@@ -13,6 +13,46 @@ sidebar_label: Errors
 - **Logic errors** - Conditions or boolean logic (AND/OR) are incorrect, producing unexpected behavior.
 - **Timer / event issues** - Duplicated handlers, infinite loops, or overly frequent triggers cause instability.
 
+Here are the errors that can occur if the Script is invalid:
+
+<!-- prettier-ignore-start -->
+
+```js
+INVALID_SCRIPT("The script you provided is invalid.");
+
+MISSING_DEVICE("A required device with id '${deviceId}' is missing.");
+
+INVALID_DEVICE_COMMAND("Device command '${deviceName}.${field}' is invalid.");
+
+INVALID_DEVICE_CHECK("Device check '${deviceName}.${field}' is invalid.");
+
+READ_ONLY_FIELD_COMMAND("Field '${deviceName}.${field}' is read-only and cannot be used in a command.");
+
+WRITE_ONLY_FIELD_CHECK("Field '${deviceName}.${field}' is write-only and cannot be used in a check.");
+
+COMMAND_TYPE_MISMATCH("Type mismatch for assignment '${deviceName}.${field}': expected ${expectedType} but got ${actualType}.");
+
+INVALID_UTILITY_COMMAND("Utility command '${method}' does not exist.");
+
+INVALID_UTILITY_CHECK("Utility command '${method}' does not exist.");
+
+INVALID_TRIGGER_DECLARATION("DeviceTrigger declaration '${deviceName}.${method}' does not exist.");
+
+INVALID_TRIGGER_CHECK("Invalid check '${field}' in trigger declaration '${deviceName}.${method}'.");
+
+TOO_MANY_COMMANDS("Scene device commands exceed the max limit: ${commands}/${limit}");
+
+JS_RUN_FAILED("Error during js run: ");
+
+FAILED_TO_CONVERT_SCENE("Failed to convert scene");
+
+TRIGGER_MISMATCH("DeviceTrigger set in init is different from when block");
+
+SOLAR_TRIGGER_PREMIUM_FEATURE("Sunrise and sunset conditions are available only with a premium subscription. Please upgrade your account to use them.");
+```
+
+<!-- prettier-ignore-end -->
+
 When an error occurs, the UI shows an error dialog with the stack trace and line number to help debugging.
 <img src="/img/script-structure/script-page-error-window.png" alt="Script page error window"/>
 

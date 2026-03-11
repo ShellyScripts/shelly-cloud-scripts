@@ -19,7 +19,7 @@ This screenshot shows the complete editor layout, including the code panel where
 
 ---
 
-- `Save` - Saves the current Script (including any edits you have made) so it is stored on the device or in the app. When you press the Save button, the Script is automatically validated for both syntax and logic errors. If no issues are detected, the updated version is saved successfully.
+- `Save` - Saves the current Script (including any edits you have made) so it is stored on the device or in the app. When you press the Save button, the Script is automatically validated for both syntax and logic errors. If no issues are detected, the updated version is saved successfully. Read more about errors [here](http://localhost:3000/script-env/troubleshooting/errors).
 
 <img src="/img/script-editor/script-page-save-button.png" alt="Script page save button" width="600"/>
 
