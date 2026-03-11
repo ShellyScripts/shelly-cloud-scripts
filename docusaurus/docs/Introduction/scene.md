@@ -61,7 +61,9 @@ _Conditions can be combined using **AND / OR** logic for complex evaluation rule
 - Device state changes (relay ON/OFF).
 - Phase voltage checks (aVoltage, bVoltage, cVoltage).
 
-A scene can include one or multiple triggers, and conditions ensure that the automation runs only when the specified criteria are met, enabling precise and context-aware control.
+:::info
+A scene can include one or multiple triggers, and conditions ensure that the automation runs only when the specified criteria are met, enabling precise control.
+:::
 
 ### Actions
 
