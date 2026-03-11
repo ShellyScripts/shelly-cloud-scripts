@@ -9,7 +9,9 @@ A **Template Scene Script** is a pre-built automation script generated from a re
 
 To start, select a **template** (_e.g., Air condition heating, Motion light, Auto power saver_), and optionally rename the scene to suit your setup. Every template has a short description about the processes it executes.
 
-Next, select one or more rooms, assign the required devices, and **configure** any additional parameters through the user interface, without needing deep JavaScript knowledge.
+For more information about the templates, check [here](http://localhost:3000/category/templates).
+
+Next, using the interface, **configure** the template by selecting the **room**, assigning the **devices** that will participate in the automation, and defining the required **parameters** for the script logic. Finally, set the **active time schedule** to control when the script is allowed to run. This configuration ensures the script operates only with the specified devices and within the defined time window.
 
 ---
 
@@ -21,12 +23,15 @@ To explain the process, we use the template - **Air condition heating**.
 | **_Devices_**    | Shelly devices included in the scene that the script can control or monitor. |
 | **_Parameters_** | Input values that configure the script’s behavior (template-dependent).      |
 
+:::info
 Scenes are allowed to be executed in specific intervals:
 
-- `Day(s) of the week` (Monday - Sunday).
-- `Time interval`.
+- **Day(s) of the week** (Monday - Sunday).
+- **Time interval:**
   - Start time - (00:00 - 23:59).
   - End time - (00:00 - 23:59).
+
+:::
 
 > **⚠️ At least 1 day must be selected.**
 
