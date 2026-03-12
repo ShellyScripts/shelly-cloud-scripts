@@ -13,36 +13,6 @@ For more information about the templates, check [here](https://docs.sp.infn.dev/
 
 Next, using the interface, **configure** the template by selecting the **room**, assigning the **devices** that will participate in the automation, and defining the required **parameters** for the script logic. Finally, set the **active time schedule** to control when the script is allowed to run. This configuration ensures the script operates only with the specified devices and within the defined time window.
 
-To explain the process, we use the template:
+If you want to see how a template is represented in a script, take a look at this [example](https://docs.sp.infn.dev/examples/templates/air-condition)
 
 ---
-
-## Scene execution rules and Script generation
-
-| **Option**       | **Description**                                                              |
-| ---------------- | ---------------------------------------------------------------------------- |
-| **_Rooms_**      | Organize your scripts by location or functional area.                        |
-| **_Devices_**    | Shelly devices included in the scene that the script can control or monitor. |
-| **_Parameters_** | Input values that configure the script’s behavior (template-dependent).      |
-
-:::info
-Scenes are allowed to be executed in specific intervals:
-
-- **Day(s) of the week** (Monday - Sunday).
-- **Time interval:**
-  - Start time - (00:00 - 23:59).
-  - End time - (00:00 - 23:59).
-
-:::
-
-> **⚠️ At least 1 day must be selected.**
-
-Once you confirm the setup, a new Scene Script is generated with a [script structure](https://docs.sp.infn.dev/script-structure/overview#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
-
-<!-- https://docs.sp.infn.dev/Introduction/scene/#creating-scenes -->
-<!-- /docs/introduction/scripts-practise.md#example -->
-
-> - _You can adjust their behavior and logic later._
-> - _The script can also be extended by adding additional devices or custom logic._
-
-Template Scene Scripts are valuable because they accelerate setup, reduce configuration errors, and provide a clear, maintainable starting point. They can later be enhanced with additional conditions such as active time scheduling or notifications.

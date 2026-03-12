@@ -20,6 +20,38 @@ When creating a scene using a template, the parameters are **optional**, but the
 
 ---
 
+## Scene execution rules and Script generation
+
+| **Option**       | **Description**                                                              |
+| ---------------- | ---------------------------------------------------------------------------- |
+| **_Rooms_**      | Organize your scripts by location or functional area.                        |
+| **_Devices_**    | Shelly devices included in the scene that the script can control or monitor. |
+| **_Parameters_** | Input values that configure the script’s behavior (template-dependent).      |
+
+:::info
+Scenes are allowed to be executed in specific intervals:
+
+- **Day(s) of the week** (Monday - Sunday).
+- **Time interval:**
+  - Start time - (00:00 - 23:59).
+  - End time - (00:00 - 23:59).
+
+:::
+
+> **⚠️ At least 1 day must be selected.**
+
+Once you confirm the setup, a new Scene Script is generated with a [script structure](https://docs.sp.infn.dev/script-structure/overview#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
+
+<!-- https://docs.sp.infn.dev/Introduction/scene/#creating-scenes -->
+<!-- /docs/introduction/scripts-practise.md#example -->
+
+> - _You can adjust their behavior and logic later._
+> - _The script can also be extended by adding additional devices or custom logic._
+
+Template Scene Scripts are valuable because they accelerate setup, reduce configuration errors, and provide a clear, maintainable starting point. They can later be enhanced with additional conditions such as active time scheduling or notifications.
+
+---
+
 ## Why Parameters are essential
 
 Parameters provide information for all configurable values. Updating a parameter in one place immediately affects the entire Script logic.
