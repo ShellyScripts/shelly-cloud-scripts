@@ -32,4 +32,30 @@ All devices used in a Scene must have their **own variables** defined at the beg
 
 ---
 
+## Example
+
+```js
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var device = deviceFactory.getDevice("y"); // Light
+var rgbLight = deviceFactory.getDevice("z"); // Color Light
+
+function init() {
+  sceneUtils.setActiveTime({
+    start: "17:00",
+    duration: "600",
+    days: [1, 2, 3, 4, 5, 6, 7],
+  });
+  dwSensor.setTriggerOnce("open");
+}
+
+function doBlock() {
+  device.on = true;
+  rgbLight.on = true;
+}
+```
+
+Тhe variables are declared at the beginning so they can be reused in the other blocks of the code. First, the devices are assigned to variables at the top, and then those variables are used later inside the `init()` and `doBlock()` functions. This makes the code cleaner, easier to read, and ensures that the same device references are available throughout the entire script.
+
+---
+
 <img src="/img/script-editor/script-page-add-device.png" alt="Script page add nested scene" width="600" />
