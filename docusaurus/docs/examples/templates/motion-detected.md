@@ -41,11 +41,9 @@ function doBlock() {
 }
 ```
 
-## Summary
+---
 
 The script is active between 18:00 and 06:00 (720 min), every day. If motion is detected and illuminance < 50 -> turns the light ON. When the sensor reports noMotion -> turns the light OFF.
-
-## How it works
 
 - `params.illuminanceValue` - Sets the darkness threshold (50).
 - `init()`:

@@ -29,11 +29,9 @@ function doBlock() {
 }
 ```
 
-## Summary
+---
 
 Every Monday-Friday at 07:00 AM, it turns Kitchen Light = ON and Coffee Machine = ON.
-
-## How it works
 
 - `deviceFactory.getDevice()` - Creates references to your two target devices (you must replace with real IDs).
 - `init()` - Sets the automation _Active time_ to the whole day - 1439 minutes (00:00 - 23:59) and all days (Monday - Sunday).

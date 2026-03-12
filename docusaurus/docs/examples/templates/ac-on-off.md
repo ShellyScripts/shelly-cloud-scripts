@@ -43,14 +43,12 @@ function doBlock() {
 }
 ```
 
-## Summary
+---
 
 Works from 00:00 to 23:59, all days.
 
 - If room temperature < 22°C -> sets AC ON.
 - If room temperature > 25°C -> sets AC OFF.
-
-## How it works
 
 - `params` - Defines thresholds:
   - minTemp = 22.

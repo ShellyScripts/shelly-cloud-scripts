@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 8
 id: example-button-press
 title: Button press increments counter
 sidebar_label: Press to increment
@@ -29,11 +29,9 @@ function doBlock() {
 }
 ```
 
-## Summary
+---
 
 This script implements a control mechanism using a button press counter. Each button press increments a counter and triggers a different action depending on its value. On the first press the script turns on a light, on the second press it turns on a coffee device, and on any further press the counter resets to zero so the sequence can start again.
-
-## How it works
 
 ### 1. Initialization
 

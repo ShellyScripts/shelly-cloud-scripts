@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 id: example-light
 title: Turn on RGB light
 sidebar_label: RBG light
@@ -22,11 +22,9 @@ function doBlock() {
 }
 ```
 
-## Summary
+---
 
 This script ensures that a color light (RGB light) **turns ON** only the first time the main light device is **switched ON**. It uses a global counter to detect the first activation and prevents repeated triggering on subsequent ON events.
-
-## How it works
 
 ### 1. Initialization
 

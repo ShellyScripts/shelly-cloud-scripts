@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 id: example-motion
 title: Motion in darkness with timer
 sidebar_label: Motion in darkness
@@ -27,7 +27,7 @@ function doBlock() {
 }
 ```
 
-## Summary
+---
 
 When the motion sensor detects movement and the measured illuminance is below 5 lux, the script issues a command to turn the **Coffee device** ON.
 
@@ -37,8 +37,6 @@ The command is executed with:
 - a 2‑minute timeout, after which the device automatically turns OFF unless re‑triggered.
 
 A global variable called - **timer**, defines the timeout duration, allowing easy adjustment.
-
-## How it works
 
 ### 1. Initialization
 
