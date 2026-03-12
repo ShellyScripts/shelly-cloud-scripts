@@ -1,0 +1,50 @@
+---
+sidebar_position: 3
+id: trigger
+title: What is a Condition?
+sidebar_label: Conditions
+---
+
+- `Trigger` is the event that starts the evaluation (WHEN something happens).
+- `Condition` is the extra requirements that must be true before actions run (ONLY IF…).
+
+**Trigger use cases:**
+
+- Motion detected.
+- Door opened.
+- Relay turned on.
+- Temperature crosses a threshold.
+- Schedule time occurs.
+
+**Condition use cases:**
+
+- Only at night.
+- Only if illuminance < 50.
+- Only if home mode is ON.
+- Only if power > 1000 W.
+
+---
+
+## How Triggers and Conditions drive automated actions
+
+<img src="/img/triggers-and-conditions/trigger-and-condition.png" alt="How triggers and conditions work" width="600" />
+
+---
+
+## Example
+
+```js
+const params = {
+  limitW: 2000,
+};
+
+var powerMeter = deviceFactory.getDevice("x"); // Power meter
+
+function when() {
+  powerMeter.power > params.limitW;
+}
+```
+
+It is defined a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `deviceFactory.getDevice("x")` and assigns it to powerMeter. As `when()` runs, it checks if `powerMeter.power > params.limitW`. The condition becomes true when the meter reports power above 2000 W.
+
+---
