@@ -7,6 +7,8 @@ sidebar_label: Motion‑activated light
 
 Automatically turns the light on when motion is detected in low light conditions and turns it off when no motion is detected.
 
+<!-- prettier-ignore-start -->
+
 ```js
 // Generated Parameters
 const params = {
@@ -27,9 +29,7 @@ function init() {
 }
 
 function when() {
-  return (
-    motionSensor.motion && motionSensor.illuminance < params.illuminanceValue
-  );
+  return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
 }
 
 function doBlock() {
@@ -40,6 +40,8 @@ function doBlock() {
   }
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 ---
 

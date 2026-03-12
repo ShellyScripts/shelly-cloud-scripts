@@ -40,6 +40,8 @@ Checks a specific device parameter and triggers an action only if it matches a r
 
 ## Example
 
+<!-- prettier-ignore-start -->
+
 ```js
 var livingroomTemperature = deviceFactory.getDevice("x"); // Livingroom Temperature
 var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
@@ -51,11 +53,10 @@ function init() {
 }
 
 function when() {
-  return (
+  return 
     motionSensor.motion &&
     motionSensor.illuminance < 5.0 &&
-    livingroomTemperature.temperature == 25
-  );
+    livingroomTemperature.temperature == 25;
 }
 
 function doBlock() {
@@ -66,6 +67,8 @@ function doBlock() {
   };
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 When motion is detected, and it is very dark (illuminance < 5), and the living room temperature is exactly 25°C, it turns the Coffee device ON after 1 second. It also sets a timeout of 2 minutes for that delayed command (if it can’t be applied in time, it is dropped).
 

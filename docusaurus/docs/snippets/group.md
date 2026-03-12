@@ -23,6 +23,8 @@ Adds a group (multiple devices combined together) variable.
 
 ## Example
 
+<!-- prettier-ignore-start -->
+
 ```js
 const params = {
   illuminanceValue: 50.0,
@@ -37,9 +39,7 @@ function init() {
 }
 
 function when() {
-  return (
-    motionSensor.motion && motionSensor.illuminance < params.illuminanceValue
-  );
+  return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
 }
 
 function doBlock() {
@@ -50,6 +50,8 @@ function doBlock() {
   }
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 This script is a group motion-light automation. It controls a group based on motion and low light.
 

@@ -31,16 +31,19 @@ function init() {
 }
 ```
 
+<!-- prettier-ignore-start -->
+
 ```js
 function when() {
-  return (
+  return
     colorLight.brightness == 50 &&
     airConditioner.on &&
     livingroomTemperature.temperature < 25 &&
-    motionSensor.setCondition("motion")
-  );
+    motionSensor.setCondition("motion");
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 ---
 
@@ -157,13 +160,13 @@ The automation keeps track of the motion sensor's battery level by monitoring it
 
 ---
 
+<!-- prettier-ignore-start -->
+
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
 
 function when() {
-  return (
-    motionSensor.setCondition("illuminance") && motionSensor.illuminance < 50
-  );
+  return motionSensor.setCondition("illuminance") && motionSensor.illuminance < 50;
 }
 
 function doBlock() {
@@ -174,6 +177,8 @@ function doBlock() {
   });
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 The script monitors the motion sensor's illuminance value and reacts whenever the light level drops below **50 lx**. Once the threshold is crossed, the action block sends a phone notification that reports the current light level, ensuring the user is alerted whenever the environment becomes too dark.
 
@@ -225,6 +230,8 @@ This automation tracks the door sensor's open state and reacts whenever that val
 
 ---
 
+<!-- prettier-ignore-start -->
+
 ```js
 var doorSensor = deviceFactory.getDevice("x"); // Door Sensor
 
@@ -233,10 +240,8 @@ function init() {
 }
 
 function when() {
-  return (
-    doorSensor.open == true ||
-    (doorSensor.setCondition("tilt") && doorSensor.tilt != 60)
-  );
+  return doorSensor.open == true || 
+        (doorSensor.setCondition("tilt") && doorSensor.tilt != 60);
 }
 
 function doBlock() {
@@ -255,6 +260,8 @@ function doBlock() {
   }
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 The script monitors two independent states of the door sensor: whether the door is **opened** and whether the **tilt angle** deviates from its expected value. During initialization, it sets up a trigger that reacts to any change in the open property and also binds a condition to the tilt value. This allows the automation to respond instantly to both physical door openings and unusual tilt changes. When either condition becomes **true**, the script sends a phone notification - alerting the user that the door has been **opened** or that the tilt angle has **shifted**, depending on which event occurred. This creates a reliable dual‑purpose alert mechanism for door monitoring.
 

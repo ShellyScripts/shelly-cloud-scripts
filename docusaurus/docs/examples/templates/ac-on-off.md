@@ -7,6 +7,8 @@ sidebar_label: Toggle AC
 
 Automatically turns AC on/off based on room temperature.
 
+<!-- prettier-ignore-start -->
+
 ```js
 // Generated Parameters
 const params = {
@@ -28,10 +30,8 @@ function init() {
 }
 
 function when() {
-  return (
-    tempSensor.temperature < params.minTemp ||
-    btempSensor.temperature > params.maxTemp
-  );
+  return tempSensor.temperature < params.minTemp ||
+         btempSensor.temperature > params.maxTemp;
 }
 
 function doBlock() {
@@ -42,6 +42,8 @@ function doBlock() {
   }
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 ---
 

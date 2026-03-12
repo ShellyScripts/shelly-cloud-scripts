@@ -4,6 +4,8 @@ sidebar_position: 3
 
 # Example - Automatically control AC
 
+<!-- prettier-ignore-start -->
+
 ```js
 // Automatically controls AC based on room temperature when Home/Away mode is active.
 
@@ -29,12 +31,11 @@ function init() {
 }
 
 function when() {
-  return (
+  return
     !homeaway.on ||
     (homeaway.on &&
       (tempSensor.temperature < params.minTemp ||
-        tempSensor.temperature > params.maxTemp))
-  );
+        tempSensor.temperature > params.maxTemp));
 }
 
 function doBlock() {
@@ -49,6 +50,8 @@ function doBlock() {
   }
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 ## What this script does
 
@@ -132,14 +135,17 @@ The script also triggers whenever the temperature goes outside the allowed range
 
 4. **when()** – deciding whether the Script should run
 
+<!-- prettier-ignore-start -->
+
 ```javascript
-return (
+return 
   !homeaway.on ||
   (homeaway.on &&
     (tempSensor.temperature < params.minTemp ||
-      tempSensor.temperature > params.maxTemp))
-);
+      tempSensor.temperature > params.maxTemp));
 ```
+
+<!-- prettier-ignore-end -->
 
 The script runs in two situations:
 

@@ -22,6 +22,8 @@ var weekendCoffeeRoutine = sceneFactory.getScene("x");
 
 ### Example
 
+<!-- prettier-ignore-start -->
+
 ```js
 var motionSensorStoveActivation = sceneFactory.getScene("x");
 var motionSensor = deviceFactory.getDevice("y");
@@ -41,15 +43,15 @@ function init() {
 }
 
 function when() {
-  return (
-    motionSensor.motion && motionSensor.illuminance < params.illuminanceValue
-  );
+  return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
 }
 
 function doBlock() {
   motionSensorStoveActivation.runDo();
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 ---
 

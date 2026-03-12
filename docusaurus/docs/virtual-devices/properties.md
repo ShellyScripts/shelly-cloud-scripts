@@ -84,6 +84,8 @@ Each property becomes **true** only at the moment the corresponding press patter
 - Implementing long‑press actions for continuous adjustments or special modes.
 - Providing a flexible input mechanism for virtual devices that need multiple interaction patterns.
 
+<!-- prettier-ignore-start -->
+
 ```js
 var myTextGroup = deviceFactory.getDevice("x"); // my text group
 var myNumberGroup = deviceFactory.getDevice("y"); // my number group
@@ -98,18 +100,19 @@ function init() {
 }
 
 function when() {
-  return (
+  return 
     myTextGroup.mytext == "Test" &&
     myNumberGroup.mynumber > 17.0 &&
     myboolean.trueFalse == true &&
-    button.pressedThreeTimes
-  );
+    button.pressedThreeTimes;
 }
 
 function doBlock() {
   sceneUtils.logActivity({ delay: 0, unit: "seconds" });
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 #### Summary
 

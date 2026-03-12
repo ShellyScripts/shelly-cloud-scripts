@@ -107,6 +107,8 @@ This separation ensures that the script remains both powerful and easy to mainta
 
 ## Example
 
+<!-- prettier-ignore-start -->
+
 ```js
 // Generated Parameters
 const params = {
@@ -125,10 +127,8 @@ function init() {
 }
 
 function when() {
-  return (
-    powerMeter.powerConsumption < params.lowThreshold ||
-    powerMeter.powerConsumption > params.highThreshold
-  );
+  return powerMeter.powerConsumption < params.lowThreshold ||
+         powerMeter.powerConsumption > params.highThreshold;
 }
 
 function doBlock() {
@@ -139,6 +139,8 @@ function doBlock() {
   }
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 The script automatically sends notifications based on car charging status using **power meter**. If consumption is below 100 W for 10 minutes - send notification that car started charging. If consumption rises above set consumption - send notification that car is fully charged.
 

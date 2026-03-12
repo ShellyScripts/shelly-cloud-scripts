@@ -5,6 +5,8 @@ title: Air condition heating
 sidebar_label: Air condition
 ---
 
+<!-- prettier-ignore-start -->
+
 ```js
 // Generated Parameters
 const params = {
@@ -26,10 +28,8 @@ function init() {
 }
 
 function when() {
-  return (
-    tempSensor.temperature < params.minTemp ||
-    tempSensor.temperature > params.maxTemp
-  );
+  return tempSensor.temperature < params.minTemp ||
+         tempSensor.temperature > params.maxTemp;
 }
 
 function doBlock() {
@@ -40,6 +40,8 @@ function doBlock() {
   }
 }
 ```
+
+<!-- prettier-ignore-end -->
 
 ---
 
