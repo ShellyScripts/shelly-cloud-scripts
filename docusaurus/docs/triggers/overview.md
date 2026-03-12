@@ -18,6 +18,16 @@ Triggers enable event‑driven behavior such as responding to device activity, m
 
 There are several trigger types that determine how and when a script is activated. These trigger types differ in how they evaluate device states, conditions, and timing.
 
+:::info
+The parameter used in trigger creation functions can be either a property name or a simple comparison expression between a property and a constant.
+
+- If you provide only the property name, the trigger activates whenever that property’s value changes.
+- If you provide a comparison expression, the trigger activates only when the condition becomes true.
+- Only basic comparison operators are supported: `==`, `!=`, `<`, `>`, `<=`, `>=`.
+
+Complex expressions or multiple conditions are **not allowed**.
+:::
+
 ### Trigger on any change
 
 This trigger activates whenever the monitored device property changes to a new value.
