@@ -62,11 +62,7 @@ Each notification type includes configurable parameters such as title and messag
 
 ```js
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification({
-    message: "My scene triggered!",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendPhoneStandardNotification("My scene triggered!");
   sceneUtils.sendPhoneStandardNotification({
     message: "My scene triggered!",
     delay: 5,
@@ -77,8 +73,8 @@ function doBlock() {
     delay: 10,
     unit: "minutes",
   });
-  sceneUtils.logActivity({ delay: 0, unit: "seconds" });
-  sceneUtils.sendAlexaNotification({ delay: 0, unit: "seconds" });
+  sceneUtils.logActivity();
+  sceneUtils.sendAlexaNotification();
 }
 ```
 
@@ -93,7 +89,7 @@ This example demonstrates how to trigger every available notification type. All 
 
 This shows how they can be combined in a single script. The script performs the following actions:
 
-- Sends immediate and delayed phone notifications
+- Sends immediate and delayed notifications
 - Schedules an email notification
 - Logs the script activity
 - Triggers an Alexa notification.
