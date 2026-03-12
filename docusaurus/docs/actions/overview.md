@@ -21,6 +21,25 @@ Device actions can control individual devices, groups, scenes, alarms, or notifi
 
 ---
 
+## Examples
+
+```js
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var rgbLight = deviceFactory.getDevice("z"); // Color Light
+
+function init() {
+  dwSensor.setTriggerOnce("open");
+}
+
+function doBlock() {
+  rgbLight.on = true;
+}
+```
+
+This script assigns the devices to variables at the beginning and then uses them inside the functions. When the door sensor detects an **open** event, the `doBlock()` function is triggered, turning on the RGB light.
+
+---
+
 ## Set values to variables:
 
 ```js

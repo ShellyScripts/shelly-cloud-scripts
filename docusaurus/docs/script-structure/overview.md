@@ -65,6 +65,10 @@ The `when()` function determines whether the automation should run at a given mo
 - Cooldown logic.
 - Device states or flags.
 
+:::info
+There is no need to re-check the trigger conditions inside the **when()** block. The trigger has already fired. The only exception is when multiple triggers are used and you need additional logic to determine which one activated the automation.
+:::
+
 ### Action execution
 
 When `when()` returns **true**, the script enters the action phase.

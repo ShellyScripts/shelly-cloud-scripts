@@ -7,12 +7,14 @@ sidebar_label: Parameters and Variables
 
 **Scene parameters** and **Script variables** form the foundation of configurable and reusable automation logic. They allow you to centralize user‑editable values, improve readability, and maintain consistent behavior across the entire script.
 
-## When Parameters should be used
+## Scene options
 
 Parameters are optional, but they become especially valuable when a scene is created from a **Template**. In these cases, all configurable values are automatically exposed in the UI, allowing users to adjust behavior without modifying the script.
 Parameters are designed to support users who prefer not to edit code directly. All values appear in a dedicated configuration panel, making the scene easy to customize even for non‑technical users.
 
-When writing a Script manually, parameters are not required. Users can freely use constants inside the code if they prefer. Parameters simply provide a more user‑friendly and maintainable way to expose settings when the Script is intended to be reused or edited through the UI.
+:::info
+When creating a scene using a template, the parameters are **optional**, but the variables are **mandatory**. The variables must be defined at the beginning so they can be used throughout the script.
+:::
 
 <img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
 
