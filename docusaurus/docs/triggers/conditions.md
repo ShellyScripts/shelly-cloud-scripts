@@ -25,6 +25,10 @@ Conditions determine whether a scene should run. Conditions can check things lik
 - Only if home mode is ON.
 - Only if power > 1000 W.
 
+:::info
+You can add an unlimited number of conditions to a Scene. However, conditions alone cannot start an automation - a trigger is always required to initiate the evaluation. For more details about triggers, see this [page](https://docs.sp.infn.dev/triggers/overview/)
+:::
+
 ---
 
 ## How Triggers and Conditions drive automated actions
