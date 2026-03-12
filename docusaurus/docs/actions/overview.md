@@ -25,7 +25,7 @@ Device actions can control individual devices, groups, scenes, alarms, or notifi
 
 ```js
 var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var rgbLight = deviceFactory.getDevice("z"); // Color Light
+var rgbLight = deviceFactory.getDevice("y"); // Color Light
 
 function init() {
   dwSensor.setTriggerOnce("open");
@@ -37,6 +37,48 @@ function doBlock() {
 ```
 
 This script assigns the devices to variables at the beginning and then uses them inside the functions. When the door sensor detects an **open** event, the `doBlock()` function is triggered, turning on the RGB light.
+
+---
+
+```js
+var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
+var rgbLight = deviceFactory.getDevice("y"); // Color Light
+
+function when() {
+  return sceneUtils.checkSchedule("19:30", 1, 2, 3, 4, 5, 6, 7);
+}
+
+function doBlock() {
+  rgbLight.on = true;
+}
+```
+
+The `when()` function checks whether the current time matches the configured schedule - **19:30** on any day of the week. When the schedule condition is met, the `doBlock()` function runs and turns on the RGB light.
+
+---
+
+```js
+var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
+var device = deviceFactory.getDevice("y"); // Coffee
+
+function init() {
+  motionSensor.setTriggerOnce("motion");
+}
+
+function when() {
+  return motionSensor.motion && motionSensor.illuminance < 5.0;
+}
+
+function doBlock() {
+  device.on = {
+    value: true,
+    delay: { wait: 1, unit: "seconds" },
+    timeout: { wait: 2, unit: "minutes" },
+  };
+}
+```
+
+This script initializes the devices and sets a one‑time trigger that activates when motion is detected. The `when()` function adds an additional condition, requiring both motion to be present and the illuminance to be below 5.0. When these requirements are met, the `doBlock()` function turns on the coffee device with a 1‑second delay and automatically switches it off after 2 minutes.
 
 ---
 
