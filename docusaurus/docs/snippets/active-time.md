@@ -50,7 +50,7 @@ function doBlock() {
 
 This Script is a low-battery email alert for your motion sensor.
 
-- Runs every day (active 00:00 – 23:59, all weekdays).
+- Runs every day (active 00:00 - 23:59, all weekdays).
 - When the sensor's battery value changes, it checks if battery is < 20%.
 - If yes, it sends an email notification: **"Low battery!"**.
 
@@ -66,6 +66,18 @@ This Script is a low-battery email alert for your motion sensor.
 #### Actions
 
 - Sends the email only if `when()` returns true.
+
+---
+
+:::info
+You can use four scheduling helper methods to control when a script should run:
+
+- `checkTimer(minutes)` - Repeats the action every N minutes.
+- `checkSchedule("08:00", 1, 2, 3, 4, 5)` - Weekly schedule based on time and selected weekdays.
+- `checkDateTime("2026-12-31", "23:59")` - One‑time trigger at a specific date and time.
+- `checkSolarCondition({...})` - Triggers based on sunrise or sunset conditions.
+
+:::
 
 ---
 
