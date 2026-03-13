@@ -12,9 +12,11 @@ sidebar_label: Parameters and Variables
 Parameters are optional, but they become especially valuable when a scene is created from a **Template**. In these cases, all configurable values are automatically exposed in the UI, allowing users to adjust behavior without modifying the script.
 Parameters are designed to support users who prefer not to edit code directly. All values appear in a dedicated configuration panel, making the scene easy to customize even for non‑technical users.
 
-:::info
+:::important
 When creating a scene using a template, the parameters are **optional**, but the variables are **mandatory**. The variables must be defined at the beginning so they can be used throughout the script.
 :::
+
+Here is an [example](https://docs.sp.infn.dev/examples/templates/car-change-status) with using both parameters and variables.
 
 <img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
 
@@ -104,50 +106,3 @@ This separation ensures that the script remains both powerful and easy to mainta
 - Keep variable scope minimal - Define variables only where they are needed.
 
 ---
-
-## Example
-
-<!-- prettier-ignore-start -->
-
-```js
-// Generated Parameters
-const params = {
-  carChargedNotification: "Car is fully charged",
-  carChargingNotification: "Car is currently charging",
-  lowDuration: 10.0,
-  highThreshold: 1000.0,
-  lowThreshold: 100.0,
-};
-
-var powerMeter = deviceFactory.getDevice("x"); // Emeter
-
-function init() {
-  powerMeter.setRepeatedTrigger("powerConsumption < " + params.lowThreshold);
-  powerMeter.setRepeatedTrigger("powerConsumption > " + params.highThreshold);
-}
-
-function when() {
-  return powerMeter.powerConsumption < params.lowThreshold ||
-         powerMeter.powerConsumption > params.highThreshold;
-}
-
-function doBlock() {
-  if (powerMeter.powerConsumption < params.lowThreshold) {
-    sceneUtils.sendPhoneStandardNotification(params.carChargingNotification);
-  } else if (powerMeter.powerConsumption > params.highThreshold) {
-    sceneUtils.sendPhoneStandardNotification(params.carChargedNotification);
-  }
-}
-```
-
-<!-- prettier-ignore-end -->
-
-The script automatically sends notifications based on car charging status using **power meter**. If consumption is below 100 W for 10 minutes - send notification that car started charging. If consumption rises above set consumption - send notification that car is fully charged.
-
-- `params` - Define the messages and thresholds:
-  - **lowThreshold (100 W)** - Treated as "car is charging".
-  - **highThreshold (1000 W)** - Treated as "car fully charged".
-  - Notification texts are reused via `params.carChargingNotification` and `params.carChargedNotification`.
-- `init()` - Registers two repeated triggers, so the script is re-evaluated whenever consumption is below/above the thresholds.
-- `when()` - Becomes **true** if power is outside the normal band (below low OR above high).
-- `doBlock()` - Decides which notification to send based on which threshold is currently met.

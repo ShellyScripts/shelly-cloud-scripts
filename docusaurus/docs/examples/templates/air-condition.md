@@ -1,8 +1,8 @@
 ---
-sidebar_position: 5
+sidebar_position: 4
 id: air-condition
 title: Air condition heating
-sidebar_label: Air condition
+sidebar_label: Air condition heating
 ---
 
 <!-- prettier-ignore-start -->
