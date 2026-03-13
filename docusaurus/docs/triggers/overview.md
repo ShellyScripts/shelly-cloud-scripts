@@ -8,9 +8,9 @@ sidebar_label: Triggers
 Triggers are the mechanism that allows Shelly devices and Scripts to react automatically to changes in state, sensor readings, or scheduled events. They form the entry point of an automation: once a trigger activates, the associated actions or Script logic are executed.
 Triggers enable event‑driven behavior such as responding to device activity, monitoring sensor values, or running logic at specific times.
 
-> ⚠️ **A scene must contain at least one trigger.**
->
-> If no triggers are defined, the scene will not run under any circumstances because there is no event or condition capable of initiating it.
+:::warning
+A scene needs at least **one trigger**. If no trigger is set, the scene will never run because nothing can start it.
+:::
 
 ---
 
@@ -24,7 +24,9 @@ The parameter used in trigger creation functions can be either a property name o
 - If you provide only the property name, the trigger activates whenever that property’s value changes.
 - If you provide a comparison expression, the trigger activates only when the condition becomes true.
 - Only basic comparison operators are supported: `==`, `!=`, `<`, `>`, `<=`, `>=`.
+  :::
 
+:::warning
 Complex expressions or multiple conditions are **not allowed**.
 :::
 

@@ -126,9 +126,11 @@ This `doBlock()` function schedules turning the rgbLight ON with a delay.
 
 ---
 
-> 💡 **Only relay devices support timeout.**
->
-> Lights, sensors, and other device types ignore this field.
+:::tip
+**Only relay devices support timeout.**
+
+Lights, sensors, and other device types ignore this field.
+:::
 
 ---
 

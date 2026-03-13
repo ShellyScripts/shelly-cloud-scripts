@@ -17,7 +17,7 @@ Scenes run in the Shelly ecosystem and can coordinate multiple devices, even acr
 
 ## Creating Scenes
 
-:::important
+:::warning
 To create a scene, you need a Shelly account and at least one registered device.
 :::
 
@@ -61,7 +61,7 @@ _Conditions can be combined using **AND / OR** logic for complex evaluation rule
 - Device state changes (relay ON/OFF).
 - Phase voltage checks (aVoltage, bVoltage, cVoltage).
 
-:::info
+:::tip
 A scene can include one or multiple triggers, and conditions ensure that the automation runs only when the specified criteria are met, enabling precise control.
 :::
 

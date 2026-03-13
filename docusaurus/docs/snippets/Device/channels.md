@@ -7,7 +7,9 @@ sidebar_position: 3
 o1, o2, o3, o4 represent the output channels of a multi‑channel Shelly device.
 Each channel corresponds to a separate relay or logical output that can be controlled independently.
 
-**`✏️ Channels are specifically for relays and buttons`**
+:::warning
+Channels are specifically for relays and buttons.
+:::
 
 ### Typical meaning
 

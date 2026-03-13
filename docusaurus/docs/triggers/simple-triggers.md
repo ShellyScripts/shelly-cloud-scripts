@@ -6,9 +6,9 @@ sidebar_position: 2
 
 A Simple trigger is an automation script in which all triggers are declared inside `init()`, and the script does not use a `when()` function.
 
-> ✏️ **This is what makes it simple**
->
-> The automation reacts directly to trigger events, without continuous condition evaluation.
+:::note
+This works because the automation reacts only when a trigger happens, without constantly checking conditions.
+:::
 
 _Simple triggers are ideal for straightforward event‑based automations where you only need to react when a device emits a specific event (e.g., smoke detected, motion detected, button pressed)._
 

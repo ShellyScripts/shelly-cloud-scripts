@@ -45,9 +45,11 @@ The initialization phase prepares the script environment so that logic runs cons
 - Start timers or intervals for periodic checks.
 - Perform initial reads to ensure the script starts in a known state.
 
-> ⭐ **init() should be safe to run multiple times**
->
-> Running it multiple times must not create duplicate timers or listeners.
+:::warning
+**init()** should be safe to run multiple times.
+
+Running it multiple times must not create duplicate timers or listeners.
+:::
 
 ### Condition evaluation
 
@@ -86,9 +88,11 @@ When `when()` returns **true**, the script enters the action phase.
 - Perform cleanup.
 - Log inactivity or failures.
 
-> ✏️ **Action blocks should be safe to run multiple times**
->
-> Whenever possible to avoid unintended repeated effects.
+:::tip
+Action blocks should be safe to run multiple times
+
+Whenever possible to avoid unintended repeated effects.
+:::
 
 ---
 

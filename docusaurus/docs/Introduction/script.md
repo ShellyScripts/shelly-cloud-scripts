@@ -11,8 +11,8 @@ _To understand the difference between Device Script and Scene Script, check [her
 
 **Scene Scripts** execute in the cloud, do not consume device resources, and provide a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
-:::info
-_Scene Scripts interact only with online devices._
+:::tip
+Scene Scripts interact only with online devices.
 :::
 
 ---

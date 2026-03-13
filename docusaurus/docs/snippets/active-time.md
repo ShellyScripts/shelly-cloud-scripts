@@ -13,9 +13,9 @@ Sets a time window when an action is allowed to run. Outside the window, the act
 
 Active time is initialized in the `init()` function.
 
-> ⚠️ **If you do not specify a time interval**
->
-> The default one is used, which is (00:00 - 23:59), (Monday - Sunday).
+:::info
+If you do not specify a time interval the default one is used, which is (00:00 - 23:59), (Monday - Sunday).
+:::
 
 ---
 
@@ -46,7 +46,9 @@ function doBlock() {
 }
 ```
 
-> **✏️ No Active time check is performed in if() blocks.**
+:::warning
+No Active time check is performed in **if() blocks**.
+:::
 
 This Script is a low-battery email alert for your motion sensor.
 

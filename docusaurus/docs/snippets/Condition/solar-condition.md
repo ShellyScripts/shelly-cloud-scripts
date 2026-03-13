@@ -6,9 +6,11 @@ sidebar_position: 3
 
 A Solar Condition is a time-based Scene Condition that becomes true relative to the local sunrise or sunset for the home’s configured location. It triggers before or after the selected event by a specified offset (e.g., “10 min before sunrise”).
 
-> **⚠️ Solar Condition is a premium feature**
->
-> It is a sun event-based trigger using your location.
+:::note
+Solar Condition is a **premium feature**.
+
+It is a sun event-based trigger using your location.
+:::
 
 ---
 
