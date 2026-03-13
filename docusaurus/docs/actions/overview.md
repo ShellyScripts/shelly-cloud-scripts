@@ -24,42 +24,51 @@ Device actions can control individual devices, groups, scenes, alarms, or notifi
 ## Examples
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var rgbLight = deviceFactory.getDevice("y"); // Color Light
-
-function init() {
-  dwSensor.setTriggerOnce("open");
-}
-
-function doBlock() {
-  rgbLight.on = true;
-}
-```
-
-This script assigns the devices to variables at the beginning and then uses them inside the functions. When the door sensor detects an **open** event, the `doBlock()` function is triggered, turning on the RGB light.
-
----
-
-```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
-var rgbLight = deviceFactory.getDevice("y"); // Color Light
+var colorLight = deviceFactory.getDevice("y"); // Color Light
 
 function when() {
   return sceneUtils.checkSchedule("19:30", 1, 2, 3, 4, 5, 6, 7);
 }
 
 function doBlock() {
-  rgbLight.on = true;
+  colorLight.on = true;
 }
 ```
 
-The `when()` function checks whether the current time matches the configured schedule - **19:30** on any day of the week. When the schedule condition is met, the `doBlock()` function runs and turns on the RGB light.
+The `when()` function checks whether the current time matches the configured schedule - **19:30** on any day of the week. When the schedule condition is met, the `doBlock()` function runs and turns on the color light.
+
+---
+
+```js
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var coffee = deviceFactory.getDevice("y"); // Coffee
+
+function init() {
+  dwSensor.setTriggerOnce("open");
+}
+
+function doBlock() {
+  coffee.o1On = {
+    value: true,
+    timeout: { wait: 30, unit: "seconds" },
+    delay: { wait: 3, unit: "seconds" },
+  };
+}
+```
+
+This script assigns the devices to variables at the beginning and then uses them inside the functions. When the door sensor detects an **open** event, the `doBlock()` function is triggered, turning on the coffee machine.
+
+- `coffee.o1On = { … }` sets the ON state as a structured object (not an immediate boolean):
+  - `value: true` -> Target state is ON.
+  - `timeout: 30 seconds` -> The time before the device returns to its previous state.
+  - `delay: 3 seconds` -> Wait 3s before executing.
 
 ---
 
 ```js
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
-var device = deviceFactory.getDevice("y"); // Coffee
+var coffee = deviceFactory.getDevice("y"); // Coffee
 
 function init() {
   motionSensor.setTriggerOnce("motion");
@@ -70,10 +79,10 @@ function when() {
 }
 
 function doBlock() {
-  device.on = {
+  coffee.o1On = {
     value: true,
-    delay: { wait: 1, unit: "seconds" },
     timeout: { wait: 2, unit: "minutes" },
+    delay: { wait: 1, unit: "seconds" },
   };
 }
 ```
@@ -82,49 +91,9 @@ This script initializes the devices and sets a one‑time trigger that activates
 
 ---
 
-## Set values to variables:
-
-```js
-function doBlock() {
-  coffeeMachine.o1On = {
-    value: true,
-    timeout: { wait: 10, unit: "seconds" },
-    delay: { wait: 0, unit: "seconds" }, // can be omitted
-  };
-}
-```
-
-`doBlock()` turns the coffeeMachine ON and applies timing options.
-
-- `coffeeMachine.o1On = { … }` sets the ON state as a structured object (not an immediate boolean):
-  - `value: true` -> target state is ON.
-  - `delay: 0 seconds` -> wait 0s before executing.
-  - `timeout: 10 seconds` -> maximum time to wait.
-
----
-
-```js
-function doBlock() {
-  rgbLight.on = {
-    value: true,
-    delay: { wait: 10, unit: "minutes" },
-  };
-}
-```
-
-This `doBlock()` function schedules turning the rgbLight ON with a delay.
-
-- `rgbLight.on = { … }` sets the turns the light ON as a structured object.
-  - `value: true` -> target state is ON.
-  - `delay: { wait: 10, unit: "minutes" }` -> the command will execute 10 minutes after this block. runs.
-
----
-
 :::info
 **delay** and **timeout** serve different purposes. The delay is handled in the cloud and waits before the action is sent to the device. In contrast, the timeout runs directly on the device itself. Once triggered, the device executes the timeout action independently and only needs power to complete it.
 :::
-
----
 
 :::tip
 **Only relay devices support timeout.**
