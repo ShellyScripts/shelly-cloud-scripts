@@ -12,13 +12,11 @@ sidebar_label: Parameters and Variables
 Parameters are optional, but they become especially valuable when a scene is created from a **Template**. In these cases, all configurable values are automatically exposed in the UI, allowing users to adjust behavior without modifying the script.
 Parameters are designed to support users who prefer not to edit code directly. All values appear in a dedicated configuration panel, making the scene easy to customize even for non‑technical users.
 
-:::important
+:::warning
 When creating a scene using a template, the parameters are **optional**, but the variables are **mandatory**. The variables must be defined at the beginning so they can be used throughout the script.
 :::
 
 Here is an [example](https://docs.sp.infn.dev/examples/templates/car-change-status) with using both parameters and variables.
-
-<img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
 
 ---
 
@@ -40,7 +38,9 @@ Scenes are allowed to be executed in specific intervals:
 
 :::
 
-> **⚠️ At least 1 day must be selected.**
+:::warning
+At least 1 day must be selected.
+:::
 
 Once you confirm the setup, a new Scene Script is generated with a [script structure](https://docs.sp.infn.dev/script-structure/overview#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
 
@@ -88,9 +88,11 @@ Parameters define what can be configured, while variables define how the script 
 
 **A typical workflow looks like this:**
 
-> ⚠️ **The example below is based on a scene originally created through the Shelly Smart Control UI.**
->
-> After configuring the scene visually, it was converted into a script, which is why the parameters and logic appear in this structured form.
+:::note
+The example below is based on a scene originally created through the Shelly Smart Control UI.
+
+After configuring the scene visually, it was converted into a script, which is why the parameters and logic appear in this structured form.
+:::
 
 _The user adjusts values in the UI (for example, temperature thresholds). The script reads these values from `params`. Variables store intermediate results or state. The logic inside `when()` and `doBlock()` uses both **parameters** and **variables** to determine actions.
 This separation ensures that the script remains both powerful and easy to maintain._
@@ -106,3 +108,27 @@ This separation ensures that the script remains both powerful and easy to mainta
 - Keep variable scope minimal - Define variables only where they are needed.
 
 ---
+
+## Add and change parameters
+
+The **Parameters section** allows to define the temperature thresholds that control the behavior of the automated heating scene. These values determine when the air conditioner should turn on or off based on the measured room temperature.
+
+**minTemp**
+
+- Defines the minimum temperature threshold.
+- When the room temperature drops below this value, the heating will turn on automatically.
+
+**maxTemp**
+
+- Defines the maximum temperature threshold.
+- When the room temperature rises above this value, the heating will turn off automatically.
+
+<img src="/img/script-structure/template-scene-parameters.png" alt="Template scene - change parameters in UI" width="600" />
+
+Once the scene has been created, its parameters can be modified directly from the UI. To edit an existing scene, the user can click the **pencil icon** associated with that scene. This action opens an editing window where all configurable parameters can be adjusted.
+
+<img src="/img/script-structure/edit-parameters.png" alt="Edit scene parameters" width="500" />
+
+After making the changes, the user can save the updated configuration, and the scene will immediately operate according to the new settings.
+
+<img src="/img/script-structure/parameters-editor.png" alt="Parameters editor" width="600" />
