@@ -1,0 +1,9 @@
+{
+  "label": "Notifications",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "title": "Common examples with Notifications",
+    "description": "Some of the commonly used scripts are included here."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "Devices",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "title": "Common examples with Devices",
+    "description": "Some of the commonly used scripts are included here."
+  }
+}

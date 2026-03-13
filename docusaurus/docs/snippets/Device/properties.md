@@ -18,9 +18,19 @@ Device properties are the fields/values a Shelly device exposes - they describe 
 
 ---
 
-## Examples
+## Working with Device Properties in Scripts
+
+Objects representing devices in a script expose the same properties as the physical devices themselves. These properties can be read at any time to check the current state of the device, and many of them can also be modified directly from the script.
+When a script changes a writable property, a command will be sent to the device after the script finishes execution, updating the actual device state accordingly.
+Device properties are also used in triggers. They can be referenced directly (e.g., light.on) or as part of comparison expressions (e.g., temperature < 25). This allows scenes to react to real‑time device states and measurements.
+
+:::note
+Property changes take effect only after the script completes, when the command is sent to the device.
+:::
 
 ---
+
+## Examples
 
 ```js
 function init() {
@@ -100,20 +110,12 @@ function init() {
   light.setTriggerOnAnyChange("on");
 }
 
-function when() {
-  return light.on;
-}
-
 function doBlock() {
-  if (light.on) {
-    sceneUtils.logActivity();
-  } else {
-    sceneUtils.logActivity();
-  }
+  sceneUtils.logActivity();
 }
 ```
 
-This script reacts to any change in the light's **ON/OFF** state. During initialization, it configures a trigger that activates whenever the light's on property changes. The **when()** function becomes **true** whenever the light is turned **ON**, and the action block then logs the event. Although the **doBlock()** function logs activity in both cases, the script effectively tracks every state change of the light.
+This script reacts to any change in the light's **ON/OFF** state. During initialization, it configures a trigger that activates whenever the light's on property changes. Although the **doBlock()** function logs activity.
 
 ---
 
@@ -245,7 +247,7 @@ function when() {
 }
 
 function doBlock() {
-  if (doorSensor.open === true) {
+  if (doorSensor.open == true) {
     sceneUtils.sendPhoneStandardNotification({
       message: "Door opened!",
       delay: 0,
