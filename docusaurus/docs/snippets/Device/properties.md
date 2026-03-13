@@ -49,7 +49,7 @@ function when() {
     colorLight.brightness == 50 &&
     airConditioner.on &&
     livingroomTemperature.temperature < 25 &&
-    motionSensor.setCondition("motion");
+    motionSensor.motion;
 }
 ```
 
@@ -61,7 +61,7 @@ function when() {
 
 ```js
 function when() {
-  return powerMeter.setCondition("aPower") && powerMeter.aPower == 100;
+  return powerMeter.aPower == 100;
 }
 
 function doBlock() {
@@ -146,7 +146,7 @@ In this automation, the device continuously monitors the brightness level of a c
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
 
 function when() {
-  return motionSensor.setCondition("battery") && motionSensor.battery == 20;
+  return motionSensor.battery == 20;
 }
 
 function doBlock() {
@@ -168,7 +168,7 @@ The automation keeps track of the motion sensor's battery level by monitoring it
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
 
 function when() {
-  return motionSensor.setCondition("illuminance") && motionSensor.illuminance < 50;
+  return motionSensor.illuminance < 50;
 }
 
 function doBlock() {
@@ -190,7 +190,7 @@ The script monitors the motion sensor's illuminance value and reacts whenever th
 var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
 
 function when() {
-  return motionSensor.setCondition("motion");
+  return motionSensor.motion;
 }
 
 function doBlock() {
@@ -242,8 +242,7 @@ function init() {
 }
 
 function when() {
-  return doorSensor.open == true || 
-        (doorSensor.setCondition("tilt") && doorSensor.tilt != 60);
+  return doorSensor.open == true || doorSensor.tilt != 60;
 }
 
 function doBlock() {
