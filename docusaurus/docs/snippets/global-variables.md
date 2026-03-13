@@ -20,7 +20,7 @@ var tv = deviceFactory.getDevice("y"); // TV
 
 function init() {
   tv.setTriggerOnce("o1On");
-  global.counter = 3;
+  global.counter = 3; // global variable
 }
 
 function doBlock() {
@@ -92,6 +92,16 @@ In the dialog for adding a global variable, you can choose how the variable will
 - The **Init** option restricts the variable to the `init()` block, where it can be used for initialization logic before the Script begins execution.
 
 _Once a global variable has been created, it can be freely used in the Script. You can retrieve its current value, or assign a new value. Initialization occurs only once - during the `init()` phase, and cannot be repeated during Script execution._
+
+---
+
+:::note
+**Global Variables** are not accessed through `deviceFactory.getDevice()` like regular devices.  
+They are always referenced directly via the `global` object (e.g., `global.counter`).
+
+Unlike devices or local variables, Global Variables are **not declared using the `var` keyword**.  
+They are created simply by assigning a value to `global.<name>` and can then be used anywhere in the script.
+:::
 
 ---
 
