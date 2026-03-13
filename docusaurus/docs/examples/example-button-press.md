@@ -106,7 +106,9 @@ Based on the counter value:
 This creates a repeating cycle:
 **Press 1 -> Light ON -> Press 2 -> Coffee ON -> Press 3 -> Reset**
 
-> ✏️ We use **++** to increase the value of a variable by 1
+:::note
+We use **++** to increase the value of a variable by 1.
+:::
 
 ```js
 function init() {
@@ -119,7 +121,9 @@ function doBlock() {
 }
 ```
 
-> ✏️ We use **--** to decrease the value of a variable by 1
+:::note
+We use **--** to decrease the value of a variable by 1.
+:::
 
 ```js
 function init() {

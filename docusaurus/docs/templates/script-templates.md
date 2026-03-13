@@ -17,9 +17,11 @@ Templates provide a starting point for creating scripts. They offer a structured
 - **Cover the most common automations** - Each template implements a widely used automation pattern, ensuring relevance and practicality.
 - **Accessible for non‑programmers** - Templates make it possible for users with no coding experience to create complex and reliable scenes by simply modifying predefined parameters.
 
-> ⭐ **Templates serve as both a learning tool and a productivity booster**
->
-> This allows users of all skill levels to create proper automations.
+:::info
+Templates serve as both a learning tool and a productivity booster
+
+This allows users of all skill levels to create proper automations.
+:::
 
 ---
 

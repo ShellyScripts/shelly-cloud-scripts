@@ -49,9 +49,11 @@ A number property stores a numeric value (integer or decimal).
 - Thresholds or limits used in scripts.
 - Storing calculated values such as averages or timers (**11, 17, 13.14**).
 
-> **⚠️ The valid range for the number has no limit.**
->
-> It depends on what the user has set up.
+:::tip
+**The valid range for the number has no limit.**
+
+It depends on what the user has set up.
+:::
 
 #### 4. Boolean property (true / false)
 
