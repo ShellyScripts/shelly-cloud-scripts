@@ -271,35 +271,36 @@ The script monitors two independent states of the door sensor: whether the door 
 
 ### Sensor
 
-- **temperature** – current temperature reading (read-only).
-- **humidity** – current humidity % (read-only).
-- **illuminance** – light level (read-only, if supported).
-- **motion** – motion detected / door open (read-only, model-dependent).
+- **temperature** - Current temperature reading (read-only).
+- **humidity** - Current humidity % (read-only).
+- **illuminance** - Light level (read-only, if supported).
+- **motion** - Motion detected (read-only, model-dependent).
+- **door open** - Door motion detected (read-only, model-dependent).
 
 ### Light
 
-- **on** – light ON/OFF (read + write).
-- **brightness** – dim level 0–100 (read + write, dimmers only).
-- **color** – color / white temperature (read + write, bulbs only).
+- **on** - Light ON/OFF (read + write).
+- **brightness** - Dim level 0-100 (read + write, dimmers only).
+- **color** - Color / white temperature (read + write, bulbs only).
 
 ### Relay
 
-- **on** – relay ON/OFF (read + write).
-- **power** – watts (read-only, if power metering).
+- **on** - Relay ON/OFF (read + write).
+- **power** - Watts (read-only, if power metering).
 
 ### Button
 
-- **pressedLong** - long press event.
-- **pressedOnce** - single press event.
-- **pressedTwice** - double press event.
-- **pressedThreeTimes** - triple press event.
-- **off** - button turned OFF / action ended.
-- **on** - button turned ON / action triggered.
+- **pressedLong** - Long press event.
+- **pressedOnce** - Single press event.
+- **pressedTwice** - Double press event.
+- **pressedThreeTimes** - Triple press event.
+- **off** - Button turned OFF / action ended.
+- **on** - Button turned ON / action triggered.
 
 ### eMeter
 
-- **power** – instantaneous power (W) (read-only).
-- **voltage** – measured voltage (V) (read-only).
+- **power** - Instantaneous power (W) (read-only).
+- **voltage** - Measured voltage (V) (read-only).
 
 ---
 

@@ -17,7 +17,7 @@ Scenes run in the Shelly ecosystem and can coordinate multiple devices, even acr
 
 ## Creating Scenes
 
-:::info
+:::important
 To create a scene, you need a Shelly account and at least one registered device.
 :::
 

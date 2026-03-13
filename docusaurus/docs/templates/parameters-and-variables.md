@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 id: parameters-and-variables
-title: Using Parameters and Variables
+title: Using Parameters
 sidebar_label: Parameters and Variables
 ---
 
