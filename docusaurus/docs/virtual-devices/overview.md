@@ -5,7 +5,13 @@ title: How to use virtual devices?
 sidebar_label: Using virtual devices
 ---
 
-A virtual device is a device that exists only in software. It does not correspond to a physical Shelly module but behaves like one inside the system.
+A virtual device is a component that runs inside a specific physical Shelly device. It behaves like a normal device in the system, but all of its states and controls exist only in software. This allows automations to use custom logic or values that do not come from real sensors or relays.
+
+A virtual property is an individual value exposed by the virtual device. It can be a number, a boolean, a text value, or a button control. Automations and scripts can read or change these properties just like they would with the properties of a physical device.
+
+:::note
+**Virtual properties** make it possible to store custom states, trigger actions, or pass information between different parts of your automation logic.
+:::
 
 Virtual devices are used to:
 

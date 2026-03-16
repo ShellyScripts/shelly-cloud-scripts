@@ -4,6 +4,6 @@
   "link": {
     "type": "generated-index",
     "title": "Virtual Devices Overview",
-    "description": "Virtual devices allow Shelly Smart Control to represent non‑Shelly or third‑party equipment as if it were a native device within the platform. A virtual device is a software‑defined device that exposes states, properties, and controls similar to a physical Shelly product, enabling unified automation and centralized management across mixed smart‑home ecosystems."
+    "description": "Virtual devices are software‑based devices that show states and controls just like physical ones, making it easy to include different types of equipment in your automations and manage everything from one place."
   }
 }

@@ -8,25 +8,25 @@ A Virtual component is a device component that has no physical representation on
 
 **What it is used for**
 
-- Store or transfer data between scripts or script runs (e.g., computed values, states)
-- Expose script logic as a usable control/state on the device’s home page/app (so automations can see it)
+- Store or transfer data between scripts or script runs (e.g., computed values, states).
+- Expose script logic as a usable control/state on the device’s home page/app (so automations can see it).
 
 **Types you can create**:
 
-- button
-- number
-- boolean
-- text
-- enum (depending on device).
+- Button.
+- Number.
+- Boolean.
+- Text.
+- Enum (depending on device).
 
 At the bottom of the Components section, you can press **Create virtual component**.
 Selecting this option opens a dedicated creation menu, where you choose the component type and configure its properties.
 Virtual components created here become part of the device’s structure and behave like real controls. They can be used in:
 
-- Scenes
-- Groups
-- Automations
-- Dashboards
+- Scenes.
+- Groups.
+- Automations.
+- Dashboards.
 
 <img src="/img/virtual-devices/virtual-components.png" alt="Virtual components" width="auto" height="500" />
 
