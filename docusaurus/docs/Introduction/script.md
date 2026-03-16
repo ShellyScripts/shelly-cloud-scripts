@@ -72,8 +72,9 @@ The `Device` object represents a Shelly device in your script. You can obtain a 
 var relay = deviceFactory.getDevice("x");
 ```
 
-:::info
+:::note
 The value **x** must be the Device ID of the specific device you want to access.
+
 For additional details, see the **[Device ID](https://docs.sp.infn.dev/snippets/Retrieve%20IDs%20Manually/device-id)** page.
 :::
 
