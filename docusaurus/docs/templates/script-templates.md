@@ -5,7 +5,7 @@ title: Examples of Script templates
 sidebar_label: Script templates
 ---
 
-Templates provide a starting point for creating scripts. They offer a structured foundation that includes predefined logic, event handling, and common automation patterns, allowing users to build reliable scenes quickly and with minimal effort.
+Templates are ready‑made script examples that help you create automations quickly. Each template provides the basic logic, event handling, and common automation patterns needed for a typical scenario, so you don’t have to start from scratch. You simply choose a template, select your devices, adjust a few settings, and save. This makes the process faster, reduces mistakes, and allows anyone (even without programming experience) to build reliable automations with minimal effort.
 
 **Using templates offers several advantages:**
 
