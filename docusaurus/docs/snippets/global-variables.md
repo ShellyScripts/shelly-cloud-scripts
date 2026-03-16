@@ -4,10 +4,10 @@ sidebar_position: 10
 
 # Global Variables
 
-Global Variables are named, persistent values that Scripts use to store state and reuse information. They allow automation logic to remember data across Script runs which makes them essential for maintaining context, tracking history, and implementing logic that depends on previous states.
+Global Variables are named, persistent values that Scripts use to store state and reuse information. They allow automation logic to remember data across Script runs which makes them essential for maintaining context, tracking history, and implementing logic that depends on previous states. A Global Variable is first initialized inside **init()**, and once created, it becomes available to all script blocks.
 
 :::info
-A Global Variable is first initialized inside **init()**, and once created, it becomes available to all script blocks. Global Variables are shared across all **Scripts**, allowing different automations to read and update the same state throughout execution.
+Global Variables are shared across all **Scripts**, allowing different automations to read and update the same state throughout execution.
 :::
 
 ---
@@ -91,16 +91,13 @@ In the dialog for adding a global variable, you can choose how the variable will
 - Switching to **Set** lets you assign a new value to that global variable.
 - The **Init** option restricts the variable to the `init()` block, where it can be used for initialization logic before the Script begins execution.
 
-_Once a global variable has been created, it can be freely used in the Script. You can retrieve its current value, or assign a new value. Initialization occurs only once - during the `init()` phase, and cannot be repeated during Script execution._
+Once a global variable has been created, it can be freely used in the Script. You can retrieve its current value, or assign a new value. Initialization occurs only once - during the `init()` phase, and cannot be repeated during Script execution.
 
 ---
 
 :::note
 **Global Variables** are not accessed through `deviceFactory.getDevice()` like regular devices.  
-They are always referenced directly via the `global` object (e.g., `global.counter`).
-
-Unlike devices or local variables, Global Variables are **not declared using the `var` keyword**.  
-They are created simply by assigning a value to `global.<name>` and can then be used anywhere in the script.
+They are always referenced directly via the `global` object (`global.<name>`).
 :::
 
 ---
@@ -141,12 +138,6 @@ Global Variables are useful in a wide range of automation scenarios, including:
 Used to prevent rapid or repeated actions, for example:
 
 - Ensuring an AC cannot be toggled again for 10 minutes.
-
----
-
-## Summary
-
-A Global Variable stores persistent state across script runs and device restarts, can be accessed or updated at any point in the script, and remains available across all blocks such as (`init()`, `when()`, `doBlock()`, and `elseBlock()`). This makes it possible to build reliable, stateful automations that depend on information from previous events.
 
 ---
 
