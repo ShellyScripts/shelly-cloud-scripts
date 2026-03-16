@@ -1,8 +1,9 @@
 ---
 sidebar_position: 1
+id: overview
+title: What are Actions?
+sidebar_label: Definition
 ---
-
-# What are Action?
 
 Actions are the operations that are performed when a condition or trigger occurs. An action defines what should happen - for example turning a device on or off, running a scene, controlling a group of devices, activating an alarm, or sending a notification. By choosing an action, you specify the exact outcome that will be executed automatically whenever the defined conditions are met.
 

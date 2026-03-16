@@ -31,7 +31,9 @@ When an event occurs, the script evaluates the scene’s condition logic and dec
 
 - **Single-event behavior** - A trigger fires when the observed state changes.
 
-  > 💡 Continuous true state does not cause repeated triggers.
+:::note
+Continuous true state does not cause repeated triggers.
+:::
 
 - **Repeated triggers** - Use explicit repeated triggers or timers when continuous execution is required.
 - **Cooldowns** - Implement time-based guards to avoid rapid re-triggering.
@@ -40,7 +42,9 @@ When an event occurs, the script evaluates the scene’s condition logic and dec
 
 A motion sensor triggers a scene when motion becomes detected. While motion remains detected, the scene will not re-run until motion changes state again `(true -> false -> true)`.
 
-> ✏️ For continuous behavior, combine a repeating timer with a state check inside the action block.
+:::info
+For continuous behavior, combine a repeating timer with a state check inside the action block.
+:::
 
 ---
 
