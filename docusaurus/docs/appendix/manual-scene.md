@@ -7,7 +7,7 @@ sidebar_label: Manual Scene
 
 A **Manual Scene** is the no‑code, UI‑driven way to build automations in **Shelly Smart Control**. It is designed for users who want to create logical automation flows without writing JavaScript, using guided dialogs that walk through each step of the process. You select what triggers the Scene, define how the trigger should be interpreted, and specify the actions that should run when the conditions are met. The interface helps you choose devices, properties, thresholds, and actions, assembling the entire automation visually.
 
-This approach allows users to build reliable and flexible automations quickly, while still covering most everyday smart‑home scenarios. For more information, check here [Shelly Scenes Scripting](https://docs.sp.infn.dev/Introduction/Scene/#creating-scenes)
+This approach allows users to build reliable and flexible automations quickly, while still covering most everyday smart‑home scenarios. For more information, check here **[Shelly Scenes Scripting](https://docs.sp.infn.dev/Introduction/Scene/#creating-scenes)**
 
 ---
 

@@ -5,7 +5,7 @@ title: What is a Condition?
 sidebar_label: Conditions
 ---
 
-Conditions determine whether a scene should run. Conditions can check things like time, device states, or sensor readings, and they can be combined using logical operators such as AND or OR. For more details on how conditions work, see the documentation [here](https://docs.sp.infn.dev/category/conditions).
+Conditions determine whether a scene should run. Conditions can check things like time, device states, or sensor readings, and they can be combined using logical operators such as AND or OR. For more details on how conditions work, see the documentation **[here](https://docs.sp.infn.dev/category/conditions)**.
 
 - `Trigger` is the event that starts the evaluation (WHEN something happens).
 - `Condition` is the extra requirements that must be true before actions run (ONLY IF…).
@@ -26,7 +26,7 @@ Conditions determine whether a scene should run. Conditions can check things lik
 - Only if power > 1000 W.
 
 :::info
-You can add an unlimited number of conditions to a Scene. However, conditions alone cannot start an automation - a trigger is always required to initiate the evaluation. For more details about triggers, see this [page](https://docs.sp.infn.dev/triggers/overview/)
+You can add an unlimited number of conditions to a Scene. However, conditions alone cannot start an automation - a trigger is always required to initiate the evaluation. For more details about triggers, see this **[page](https://docs.sp.infn.dev/triggers/overview/)**.
 :::
 
 ---

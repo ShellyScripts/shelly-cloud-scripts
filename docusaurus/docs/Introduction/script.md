@@ -5,13 +5,13 @@ title: What is a Scene Script?
 sidebar_label: Scene Script
 ---
 
-A [Script](/Introduction/script#example) is a custom automation program executing user-defined logic. Scripts enable advanced, stateful automations extending beyond standard configurations, allowing complex logic, internal state maintenance, and event reactions.
+A **[Script](/Introduction/script#example)** is a custom automation program executing user-defined logic. Scripts enable advanced, stateful automations extending beyond standard configurations, allowing complex logic, internal state maintenance, and event reactions.
 
-_To understand the difference between Device Script and Scene Script, check [here](/Introduction/script/#device-scripts)_
+To understand the difference between Device Script and Scene Script, check **[here](/Introduction/script/#device-scripts)**.
 
 **Scene Scripts** execute in the cloud, do not consume device resources, and provide a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
-:::tip
+:::note
 Scene Scripts interact only with online devices.
 :::
 
@@ -88,7 +88,7 @@ You can start from either a predefined **template** or a fully **custom** config
 <!-- When scripting a scene with the **_JS Editor_**, whether starting from a **Template** or a **Custom** scene, you can use **Snippets** to quickly add ready-to-use components to your script. -->
 
 :::info
-When scripting a scene with the **_JS Editor_**, whether starting from a [Template](https://docs.sp.infn.dev/script-creation/template-scene/) or a [Custom Scene](https://docs.sp.infn.dev/script-creation/custom-script-scene), you can use [Script elements](https://docs.sp.infn.dev/category/script-elements) to quickly add ready-to-use components to your script.
+When scripting a scene with the **_JS Editor_**, whether starting from a **[Template](https://docs.sp.infn.dev/script-creation/template-scene/)** or a **[Custom Scene](https://docs.sp.infn.dev/script-creation/custom-script-scene)**, you can use **[Script elements](https://docs.sp.infn.dev/category/script-elements)** to quickly add ready-to-use components to your script.
 :::
 
 ---
@@ -119,7 +119,7 @@ var relay = deviceFactory.getDevice("x");
 
 :::info
 The value **x** must be the Device ID of the specific device you want to access.
-For additional details, see the [Device ID](https://docs.sp.infn.dev/snippets/Retrieve%20IDs%20Manually/device-id) page.
+For additional details, see the **[Device ID](https://docs.sp.infn.dev/snippets/Retrieve%20IDs%20Manually/device-id)** page.
 :::
 
 Once you have a device reference, you can:
@@ -159,7 +159,7 @@ Using `doBlock()` ensures that device actions are performed only when the specif
 
 ---
 
-Find another example [here](https://docs.sp.infn.dev/script-structure/overview#example).
+Find another example **[here](https://docs.sp.infn.dev/script-structure/overview#example)**.
 
 ---
 

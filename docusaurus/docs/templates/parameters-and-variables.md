@@ -16,7 +16,7 @@ Parameters are designed to support users who prefer not to edit code directly. A
 When creating a scene using a template, the parameters are **optional**, but the variables are **mandatory**. The variables must be defined at the beginning so they can be used throughout the script.
 :::
 
-Here is an [example](https://docs.sp.infn.dev/examples/templates/car-change-status) with using both parameters and variables.
+Here is an **[example](https://docs.sp.infn.dev/examples/templates/car-change-status)** with using both parameters and variables.
 
 ---
 
@@ -42,7 +42,7 @@ Scenes are allowed to be executed in specific intervals:
 At least 1 day must be selected.
 :::
 
-Once you confirm the setup, a new Scene Script is generated with a [script structure](https://docs.sp.infn.dev/script-structure/overview#example) where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
+Once you confirm the setup, a new Scene Script is generated with a **[script structure](https://docs.sp.infn.dev/script-structure/overview#example)** where the **parameters** section, **init()**, **when()**, and **doBlock()** are already defined.
 
 <!-- https://docs.sp.infn.dev/Introduction/scene/#creating-scenes -->
 <!-- /docs/introduction/scripts-practise.md#example -->

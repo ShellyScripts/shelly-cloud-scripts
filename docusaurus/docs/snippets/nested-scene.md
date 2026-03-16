@@ -18,7 +18,7 @@ This allows you to use scenes in the code. A variable for the scene is created.
 var weekendCoffeeRoutine = sceneFactory.getScene("x");
 ```
 
-See an example with a Nested Scene [here](https://docs.sp.infn.dev/examples/example-stove).
+See an example with a Nested Scene **[here](https://docs.sp.infn.dev/examples/example-stove)**.
 
 ---
 
