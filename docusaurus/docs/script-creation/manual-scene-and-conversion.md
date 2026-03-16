@@ -5,12 +5,12 @@ title: Converting to Script Scene
 sidebar_label: Scene Conversion
 ---
 
-Scenes created through the UI can be converted into Scripts when more advanced logic is needed-such as variables, loops, or additional conditional structures.
+Scenes created through the UI can be converted into Scripts when more advanced logic is needed - such as variables, loops, or additional conditional structures.
 
-<!-- > ⚠️ **Important:** **Only Scenes created via the UI can be converted.** -->
+To convert a Scene into a Script, you must start with a Manual Scene. Scenes created from templates or empty Scripts are already script-based and do not require conversion. Manual Scenes are the UI‑based, no‑code automations created through the visual editor.
 
 :::info
-To convert a Scene into a Script, you must start with a Manual Scene. Scenes created from templates or empty Scripts are already script-based and do not require conversion. Manual Scenes are the UI‑based, no‑code automations created through the visual editor. Only these can be converted. You can learn more about them here: **[Manual Scenes](https://docs.sp.infn.dev/appendix/manual-scene)**.
+Only Manual Scenes can be converted. You can learn more about them here: **[Manual Scenes](https://docs.sp.infn.dev/appendix/manual-scene)**.
 :::
 
 ---
@@ -31,6 +31,6 @@ When you confirm the conversion, a notification appears at the top of the screen
 
 After conversion, the Scene becomes a Script where you can freely edit and extend the logic using JavaScript. Find more details here **[Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-scene)**.
 
-:::danger
+:::warning
 Once converted, the Scene cannot be reverted back to a Regular UI Scene.
 :::
