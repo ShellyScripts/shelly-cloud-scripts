@@ -5,21 +5,7 @@ title: Turn on RGB light
 sidebar_label: RBG light
 ---
 
-```js
-var device = deviceFactory.getDevice("x"); // Light
-var rgbLight = deviceFactory.getDevice("y"); // Color Light
-
-function init() {
-  device.setTriggerOnce("on");
-  global.counter = 1;
-}
-
-function doBlock() {
-  if (global.counter == 1) {
-    rgbLight.on = true;
-  }
-  global.counter = 2;
-}
+```js title="example-light.script.js" file=./scripts/example-light.script.js
 ```
 
 ---
