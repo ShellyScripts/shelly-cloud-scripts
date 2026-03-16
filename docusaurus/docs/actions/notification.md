@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 # Notification Action
@@ -77,8 +77,6 @@ function doBlock() {
   sceneUtils.sendAlexaNotification();
 }
 ```
-
-### Summary
 
 This example demonstrates how to trigger every available notification type. All notifications are executed inside the **doBlock() function**:
 
