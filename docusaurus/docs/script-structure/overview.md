@@ -45,10 +45,8 @@ The initialization phase prepares the script environment so that logic runs cons
 - Start timers or intervals for periodic checks.
 - Perform initial reads to ensure the script starts in a known state.
 
-:::warning
-**init()** should be safe to run multiple times.
-
-Running it multiple times must not create duplicate timers or listeners.
+:::important
+**init()** must not create duplicates.
 :::
 
 ### Condition evaluation
@@ -68,7 +66,9 @@ The `when()` function determines whether the automation should run at a given mo
 - Device states or flags.
 
 :::info
-There is no need to re-check the trigger conditions inside the **when()** block. The trigger has already fired. The only exception is when multiple triggers are used and you need additional logic to determine which one activated the automation.
+You don’t need to check the trigger conditions again inside **when()**.
+
+The trigger(s) already fired.
 :::
 
 ### Action execution
@@ -88,10 +88,10 @@ When `when()` returns **true**, the script enters the action phase.
 - Perform cleanup.
 - Log inactivity or failures.
 
-:::tip
-Action blocks should be safe to run multiple times
+:::important
+**Actions** should not cause repeated effects.
 
-Whenever possible to avoid unintended repeated effects.
+If something is already done, don’t do it again.
 :::
 
 ---
