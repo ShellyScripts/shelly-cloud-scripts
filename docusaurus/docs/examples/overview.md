@@ -7,7 +7,7 @@ sidebar_label: Examples list
 
 ### | [Global variables](https://docs.sp.infn.dev/category/global-variables) | [Rooms](https://docs.sp.infn.dev/category/rooms) | [Notifications](https://docs.sp.infn.dev/category/notifications) | [Active time](https://docs.sp.infn.dev/category/active-time) |
 
-### | [Time conditions](https://docs.sp.infn.dev/category/time-conditions) | [Parameters](https://docs.sp.infn.dev/category/parameters) | [Nested scenes](https://docs.sp.infn.dev/category/nested-scenes) | [Alarms](https://docs.sp.infn.dev/category/alarms) | [Groups](https://docs.sp.infn.dev/category/groups)
+### | [Time conditions](https://docs.sp.infn.dev/category/time-conditions) | [Parameters](https://docs.sp.infn.dev/category/parameters) | [Nested scenes](https://docs.sp.infn.dev/category/nested-scenes) | [Alarms](https://docs.sp.infn.dev/category/alarms) | [Groups](https://docs.sp.infn.dev/category/groups) |
 
 ---
 
