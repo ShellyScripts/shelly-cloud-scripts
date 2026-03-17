@@ -22,3 +22,4 @@ sidebar_label: Examples list
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition)**.
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**.
 - **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**.
+- **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**.

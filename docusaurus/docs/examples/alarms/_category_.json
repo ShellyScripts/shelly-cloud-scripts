@@ -1,0 +1,9 @@
+{
+  "label": "Alarms",
+  "position": 8,
+  "link": {
+    "type": "generated-index",
+    "title": "Common examples with Alarms",
+    "description": "Some of the commonly used scripts are included here."
+  }
+}
