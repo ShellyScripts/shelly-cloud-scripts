@@ -26,3 +26,4 @@ sidebar_label: Examples list
 - **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**.
 - **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**.
 - **[Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**.
+- **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/rooms/coffee-on-motion-temp)**.
