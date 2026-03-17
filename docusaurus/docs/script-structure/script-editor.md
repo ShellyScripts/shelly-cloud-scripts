@@ -9,13 +9,10 @@ The **Script editor** is the workspace where Script Scenes are written, modified
 
 This screenshot shows the complete editor layout, including the code panel where the entire Script is written, edited, and executed.
 
-<img src="/img/script-creation/converted-scene.png" alt="Script page drop-down menu" width="700"/>
-
----
-
 - `Snippets` - Inserts a new object into the current Script, allowing you to reference the selected device as a variable within your Script logic. It does not create a new Script entry on the device itself. Read more about snippets **[here](https://docs.sp.infn.dev/category/script-elements)**.
 
-<img src="/img/script-editor/script-page-drop-down.png" alt="Script page drop-down menu" width="auto" height="500"/>
+<!-- <img src="/img/script-creation/converted-scene.png" alt="Script page drop-down menu" width="700"/> -->
+<img src="/img/script-editor/editor-page.png" alt="Script editor and snippets" width="700"/>
 
 ---
 
