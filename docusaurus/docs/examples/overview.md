@@ -20,4 +20,5 @@ sidebar_label: Examples list
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**.
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**.
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition)**.
-- **[Combined Sensor Alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
+- **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**.
+- **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**.

@@ -1,8 +1,8 @@
 ---
 sidebar_position: 2
 id: combined-sensor-alert
-title: Combined Sensor Alert
-sidebar_label: Combined Sensor Alert
+title: Combined sensor alert
+sidebar_label: Combined sensor alert
 ---
 
 ```js
