@@ -106,6 +106,30 @@ If something is already done, don’t do it again.
 
 This flow ensures stable and maintainable automation behavior.
 
+```js
+// init devices
+
+function init() {
+  // ...
+}
+function when() {
+  // ...
+}
+function doBlock() {
+  // ...
+}
+function elseBlock() {
+  // ...
+}
+
+// main
+if (when()) {
+  doBlock();
+} else {
+  elseBlock();
+}
+```
+
 ---
 
 ## Example
