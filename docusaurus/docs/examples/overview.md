@@ -7,7 +7,7 @@ sidebar_label: Examples list
 
 ### | [Global variables](https://docs.sp.infn.dev/category/global-variables) | [Rooms](https://docs.sp.infn.dev/category/rooms) | [Notifications](https://docs.sp.infn.dev/category/notifications) | [Active time](https://docs.sp.infn.dev/category/active-time) |
 
-### | [Time conditions](https://docs.sp.infn.dev/category/time-conditions) | [Parameters](https://docs.sp.infn.dev/category/parameters) | [Nested scenes](https://docs.sp.infn.dev/category/nested-scenes) | [Alarms](https://docs.sp.infn.dev/category/alarms) |
+### | [Time conditions](https://docs.sp.infn.dev/category/time-conditions) | [Parameters](https://docs.sp.infn.dev/category/parameters) | [Nested scenes](https://docs.sp.infn.dev/category/nested-scenes) | [Alarms](https://docs.sp.infn.dev/category/alarms) | [Groups](https://docs.sp.infn.dev/category/groups)
 
 ---
 
@@ -25,3 +25,4 @@ sidebar_label: Examples list
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**.
 - **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**.
 - **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**.
+- **[Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**.
