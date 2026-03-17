@@ -10,6 +10,10 @@ Conditions determine whether a scene should run. Conditions can check things lik
 - `Trigger` is the event that starts the evaluation (WHEN something happens).
 - `Condition` is the extra requirements that must be true before actions run (ONLY IF…).
 
+:::important
+When a condition is checked, the last value received from the device is used. This value might be recent, but it can also be old if the device hasn’t sent data recently.
+:::
+
 **Trigger use cases:**
 
 - Motion detected.
