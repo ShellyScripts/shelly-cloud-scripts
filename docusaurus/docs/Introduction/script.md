@@ -11,8 +11,8 @@ To understand the difference between Device Script and Scene Script, check **[he
 
 **Scene Scripts** execute in the cloud, do not consume device resources, and provide a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
-:::note
-Scene Scripts interact only with online devices.
+:::important
+Scene Scripts can execute commands only on devices that are currently online.
 :::
 
 ---
@@ -118,23 +118,3 @@ Using `doBlock()` ensures that device actions are performed only when the specif
 Find another example **[here](https://docs.sp.infn.dev/script-structure/overview#example)**.
 
 ---
-
-## Device Scripts
-
-_Device Scripts run directly on a specific Shelly device. Unlike cloud-based Scene Scripts, they execute locally, providing fast response times and reliable operation even without an internet connection._
-
-_Because they operate on the device itself, they can access only that device’s inputs, outputs, and sensors. This makes them ideal for precise, device-level logic that must react instantly to local events such as button presses, relay state changes, motion detection, or sensor readings._
-
-#### Comparison between Device Script and Scene Script
-
-| **Feature**              | **Device Scripts**          | **Scene Scripts**                      |
-| ------------------------ | --------------------------- | -------------------------------------- |
-| **_Execution location_** | On the device               | In the cloud                           |
-| **_Access to devices_**  | Only the local device       | All active devices in the user profile |
-| **_Reaction to events_** | Local device events         | Events from any device                 |
-| **_Commands_**           | Only to the local device    | To any device or group                 |
-| **_Weather data_**       | Not available               | Available                              |
-| **_Sunrise/sunset_**     | Not available               | Available                              |
-| **_Global variables_**   | Not available               | Available                              |
-| **_Offline operation_**  | Works without internet      | Required cloud connectivity            |
-| **_Best for_**           | Fast, device-specific logic | Whole home, multi-device logic         |
