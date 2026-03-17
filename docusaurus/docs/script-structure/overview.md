@@ -172,7 +172,7 @@ This Script sends a phone alert notification when certain security-related event
 
 #### Actions
 
-- Sends a standard phone notification with text/key: "alert".
+- Sends a standard phone notification with text: "alert".
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 1
 id: car-change-status
 title: Car charge status
 sidebar_label: Car charge status

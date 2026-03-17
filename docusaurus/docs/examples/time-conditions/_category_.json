@@ -1,9 +1,9 @@
 {
-  "label": "Hours",
+  "label": "Time conditions",
   "position": 4,
   "link": {
     "type": "generated-index",
-    "title": "Common examples with hours",
+    "title": "Common examples with time conditions",
     "description": "Some of the commonly used scripts are included here."
   }
 }

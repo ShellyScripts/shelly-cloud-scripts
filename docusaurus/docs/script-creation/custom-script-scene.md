@@ -29,4 +29,4 @@ To start, select the **Manual creation** tab, and set a name for your scene.
 
 After pressing the **Add** button, you are taken to the script editor. The core functions are initially empty, and you need to implement your own logic to define the scene’s behavior.
 
-<img src="/img/script-creation/custom-scene-script-editor.png" alt="Custom scene script editor" width="600" />
+<img src="/img/script-editor/editor-page.png" alt="Custom scene script editor" width="600" />
