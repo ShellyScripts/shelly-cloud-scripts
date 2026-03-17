@@ -62,11 +62,7 @@ function when() {
 
 function doBlock() {
   device.on = true;
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Coffee machine is ON",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendPhoneStandardNotification("Coffee machine is ON");
   device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
 }
 ```
@@ -100,11 +96,7 @@ function when() {
 ```js
 function doBlock() {
   device.on = true;
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Coffee machine is ON",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendPhoneStandardNotification("Coffee machine is ON");
   device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
 }
 ```

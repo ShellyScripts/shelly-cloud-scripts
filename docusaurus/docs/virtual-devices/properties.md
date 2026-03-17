@@ -110,7 +110,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.logActivity({ delay: 0, unit: "seconds" });
+  sceneUtils.logActivity("1s");
 }
 ```
 

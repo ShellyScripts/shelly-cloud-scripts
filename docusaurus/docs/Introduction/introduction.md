@@ -30,11 +30,9 @@ function init() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Hello World! The light has been turned on.",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendPhoneStandardNotification(
+    "Hello World! The light has been turned on.",
+  );
 }
 ```
 

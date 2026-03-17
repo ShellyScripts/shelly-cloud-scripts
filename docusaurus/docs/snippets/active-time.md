@@ -38,11 +38,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendEmailNotification({
-    message: "Low battery!",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendEmailNotification("Low battery!");
 }
 ```
 

@@ -65,11 +65,9 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Coffee machine is ON. Current power: " + powerMeter.aPower + " W",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendPhoneStandardNotification(
+    "Coffee machine is ON. Current power: " + powerMeter.aPower + " W",
+  );
 }
 ```
 
@@ -150,11 +148,9 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Low battery: Motion Sensor is at " + motionSensor.battery + "%",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendPhoneStandardNotification(
+    "Low battery: Motion Sensor is at " + motionSensor.battery + "%",
+  );
 }
 ```
 
@@ -172,11 +168,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Low light detected: " + motionSensor.illuminance + " lx",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendPhoneStandardNotification("Low light detected: " + motionSensor.illuminance + " lx");
 }
 ```
 
@@ -194,11 +186,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Motion detected",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendPhoneStandardNotification("Motion detected");
 }
 ```
 
@@ -220,11 +208,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification({
-    message: "Door opened!",
-    delay: 0,
-    unit: "seconds",
-  });
+  sceneUtils.sendPhoneStandardNotification("Door opened!");
 }
 ```
 
@@ -247,17 +231,9 @@ function when() {
 
 function doBlock() {
   if (doorSensor.open == true) {
-    sceneUtils.sendPhoneStandardNotification({
-      message: "Door opened!",
-      delay: 0,
-      unit: "seconds",
-    });
+    sceneUtils.sendPhoneStandardNotification("Door opened!");
   } else {
-    sceneUtils.sendPhoneStandardNotification({
-      message: "Tilt changed: current value is " + doorSensor.tilt,
-      delay: 0,
-      unit: "seconds",
-    });
+    sceneUtils.sendPhoneStandardNotification("Tilt changed: current value is " + doorSensor.tilt);
   }
 }
 ```
