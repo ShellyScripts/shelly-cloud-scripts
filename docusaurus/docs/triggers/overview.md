@@ -5,7 +5,9 @@ title: What is a Trigger?
 sidebar_label: Triggers
 ---
 
-Triggers are the mechanism that allows Shelly devices and Scripts to react automatically to changes in state, sensor readings, or scheduled events. They form the entry point of an automation: once a trigger activates, the associated actions or Script logic are executed.
+Every Shelly device reports its state changes to the Cloud whenever one of its properties is updated. Triggers listen for these incoming property updates and determine whether an automation should start. When a trigger condition is met, the scene or script is executed immediately based on the new device state.
+
+Triggers are the mechanism that allows Shelly devices and scripts to react automatically to changes in state, sensor readings, or scheduled events. They form the entry point of an automation: once a trigger activates, the associated actions or script logic are executed.
 Triggers enable event‑driven behavior such as responding to device activity, monitoring sensor values, or running logic at specific times.
 
 :::warning
@@ -18,17 +20,17 @@ A scene needs at least **one trigger**. If no trigger is set, the scene will nev
 
 There are several trigger types that determine how and when a script is activated. These trigger types differ in how they evaluate device states, conditions, and timing.
 
-:::info
 The parameter used in trigger creation functions can be either a property name or a simple comparison expression between a property and a constant.
 
 - If you provide only the property name, the trigger activates whenever that property’s value changes.
 - If you provide a comparison expression, the trigger activates only when the condition becomes true.
 - Only basic comparison operators are supported: `==`, `!=`, `<`, `>`, `<=`, `>=`.
-  :::
 
 :::warning
 Complex expressions or multiple conditions are **not allowed**.
 :::
+
+---
 
 ### Trigger on any change
 
