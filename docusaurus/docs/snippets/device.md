@@ -93,7 +93,7 @@ Device objects in a script mirror the properties of the physical devices. These 
 | [**emeter**](#power-meter)               | `[a, b, c]Power` - instantaneous active power (W) per phase (_read-only_). <br/> `[a, b, c]Voltage` - measured voltage (V) per phase (_read-only_). <br/> _Where a, b, c are optional, and represent the [phase](#devices-phases)._ <br/>`powerConsumption` - returns power [consumption](#control-and-state-properties) state (_read-only_). <br/> `voltage` and `power` - for single-phase devices.                                                                                                                                                       |
 | [**inputsReader** / **button**](#button) | `[oX]PressedLong` - triggered when the button is held down for a configured duration. <br/> `[oX]PressedOnce` - triggered when the button on channel X is pressed once quickly. <br/> `[oX]PressedTwice` - triggered when the button is double‑clicked.<br/> `[oX]PressedThreeTimes` - triggered on triple‑click. <br/> _Where oX is optional, and represents the [channel](#devices-channels)._ <br/> _X = 1, 2, 3 or 4_                                                                                                                                   |
 | [**light**](#light)                      | `brightness` - dim level 0-100 (_read + write, dimmers only_). <br/> `on` and `off`- light ON/OFF (_read + write_). <br/> `color`and `temperature` - color / white temperature (_read + write, bulbs only_).                                                                                                                                                                                                                                                                                                                                                |
-| **relay**                                | `aPower` <br/> `connected` , `i1Connected` and `i1NotConnected` - <br/> `o1Off` / `o1On` - relay ON/OFF (_read + write_). <br/> `[oX]PowerConsumption` <br/> `[oX]PressedLong` , `[oX]PressedOnce`, `[oX]PressedTwice ` and `[oX]PressedThreeTimes` <br/> `powerConsumption` <br/> `pressedLong`, `pressedOnce `, `pressedTwice` and `pressedThreeTimes` -                                                                                                                                                                                                  |
+| [**relay**](#relay)                      | `aPower` <br/> `connected` , `i1Connected` and `i1NotConnected` - <br/> `o1Off` / `o1On` - relay ON/OFF (_read + write_). <br/> `[oX]PowerConsumption` <br/> `[oX]PressedLong` , `[oX]PressedOnce`, `[oX]PressedTwice ` and `[oX]PressedThreeTimes` <br/> `powerConsumption` <br/> `pressedLong`, `pressedOnce `, `pressedTwice` and `pressedThreeTimes` -                                                                                                                                                                                                  |
 | `relayRoller`                            | `direction`<br/> `position`<br/> `openRoller`<br/> `closeRoller`<br/> `stopRoller`<br/> `setPositionRoller`                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | [**sensor**](#sensor)                    | `battery`<br/> - state for battery-powered sensors - [example](#sensor). <br/> `temperature` - Current temperature reading (read-only). <br/> `humidity` - Current humidity % (read-only). <br/> `illuminance` - Light level (_read-only, if supported_) [example](#sensor-for-illuminance). <br/> `motion` / `noMotion` - Motion detected (_read-only, model-dependent_). <br/> `door open` - Door motion detected (_read-only, model-dependent_) [example](#motion-sensor). <br/> `open` / `closed` and `tilt` - special for [door sensors](#door-sensor) |
 
@@ -210,6 +210,26 @@ function doBlock() {
 ```
 
 In this automation, the device continuously monitors the brightness level of a color light. A repeated trigger is configured to activate whenever the brightness drops below **30%**. When that condition becomes **true**, the script function sends a notification indicating the problem.
+
+---
+
+### Relay
+
+```js
+var device = deviceFactory.getDevice("x"); // Coffee
+
+function when() {
+  return sceneUtils.checkSchedule("10:00", 6, 7);
+}
+
+function doBlock() {
+  device.on = true;
+  sceneUtils.sendPhoneStandardNotification("Coffee machine is ON");
+  device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
+}
+```
+
+This script automatically **turns ON** the coffee machine at a scheduled time and sends a phone notification when it starts. After powering ON, the script also schedules the output to **turn OFF** after 90 seconds, ensuring the coffee machine does not stay ON longer than intended.
 
 ---
 
