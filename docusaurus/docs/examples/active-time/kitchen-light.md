@@ -7,26 +7,8 @@ sidebar_label: Turn on lights & coffee machine
 
 Automatically turns on the kitchen light and coffee machine at 7:00 AM on weekdays.
 
-```js
-var kitchenLight = deviceFactory.getDevice("x"); // Light
-var coffeeMachine = deviceFactory.getDevice("y"); // Coffee
+```js title="kitchen-light.script.js" file=./scripts/kitchen-light.script.js
 
-function init() {
-  sceneUtils.setActiveTime({
-    start: "00:00",
-    duration: "1439",
-    days: [1, 2, 3, 4, 5, 6, 7],
-  });
-}
-
-function when() {
-  return sceneUtils.checkSchedule("07:00", [1, 2, 3, 4, 5]);
-}
-
-function doBlock() {
-  kitchenLight.on = true;
-  coffeeMachine.on = true;
-}
 ```
 
 ---

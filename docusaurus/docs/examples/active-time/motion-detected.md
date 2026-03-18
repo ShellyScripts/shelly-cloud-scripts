@@ -9,36 +9,8 @@ Automatically turns the light on when motion is detected in low light conditions
 
 <!-- prettier-ignore-start -->
 
-```js
-// Generated Parameters
-const params = {
-  illuminanceValue: 50,
-};
+```js title="motion-detected.script.js" file=./scripts/motion-detected.script.js
 
-var light = deviceFactory.getDevice("x"); // Color Light
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
-
-function init() {
-  motionSensor.setTriggerOnAnyChange("motion");
-  motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
-  sceneUtils.setActiveTime({
-    start: "18:00",
-    duration: "720",
-    days: [1, 2, 3, 4, 5, 6, 7],
-  });
-}
-
-function when() {
-  return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
-}
-
-function doBlock() {
-  if (light.off) {
-    light.on = true;
-  } else if (motionSensor.noMotion) {
-    light.off = true;
-  }
-}
 ```
 
 <!-- prettier-ignore-end -->

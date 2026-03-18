@@ -5,21 +5,8 @@ title: Motion alarm in darkness
 sidebar_label: Motion alarm in darkness
 ---
 
-```js
-var motionAlarm = sceneFactory.getAlarm("x");
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
+```js title="motion-alarm-in-darkness.script.js" file=./scripts/motion-alarm-in-darkness.script.js
 
-function init() {
-  motionSensor.setTriggerOnce("motion");
-}
-
-function when() {
-  return motionSensor.motion && motionSensor.illuminance < 5.0;
-}
-
-function doBlock() {
-  motionAlarm.enable();
-}
 ```
 
 This automation sets up a motion‑triggered alarm based on a motion sensor's state.
