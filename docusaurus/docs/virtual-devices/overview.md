@@ -13,6 +13,10 @@ Virtual components can be organized into **virtual groups**. A virtual group is 
 
 To use virtual components, they must first be created and placed inside a group. Each Shelly device can have up to 10 virtual components (IDs 200–299), and these components extend the device with new properties defined by the user.
 
+```javascript
+var button = deviceFactory.getDevice("x_201"); // x is your ID
+```
+
 For more details about how virtual components work, see this **[documentation](https://shelly-api-docs.shelly.cloud/gen2/DynamicComponents/Virtual/)**.
 
 :::note
@@ -26,7 +30,25 @@ Virtual devices are used to:
 - Expose script‑controlled values (booleans, numbers, buttons) as if they were real devices.
 - Interact with Scenes, Groups, and Scripts just like physical devices.
 
-They are ideal when your automation logic requires a state or control that does not come from a physical sensor or relay.
+---
+
+## Example
+
+```js
+var homeaway = deviceFactory.getDevice("x_200"); // homeAway - virtual device
+
+function init() {
+  homeaway.setTriggerOnAnyChange("on");
+}
+
+function doBlock() {
+  if (!homeaway.on) {
+    ac.off = true;
+  }
+}
+```
+
+This script listens for any change in the **homeAway** virtual device. When the device’s on state becomes false (meaning the home is set to “away”), the script automatically turns the AC off. The trigger is configured in `init()`, and the logic in `doBlock()` ensures the AC is disabled whenever the home is not in “home” mode.
 
 ---
 
@@ -69,10 +91,6 @@ Once selected, the Script Editor will automatically insert the device reference 
 
 Virtual devices can be bound to a room, just like physical devices.
 Selecting a room filters the list of devices so that you only see devices assigned to that location.
-
-```javascript
-var button = deviceFactory.getDevice("x_201"); // x is your ID
-```
 
 <img src="/img/virtual-devices/add-virtual-device.png" alt="Add virtual device" width="600" />
 
