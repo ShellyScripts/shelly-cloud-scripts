@@ -2,7 +2,7 @@
 sidebar_position: 1
 id: overview
 title: How Scripts are structured?
-sidebar_label: Script Structure
+sidebar_label: Script structure
 ---
 
 A typical automation script consists of three main functional blocks:

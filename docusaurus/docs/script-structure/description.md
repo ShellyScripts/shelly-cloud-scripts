@@ -21,7 +21,9 @@ Scenes run in response to events registered during initialization or by the trig
   - `temperature > 30`
 - **Schedule** - Time-based triggers or recurring timers.
 
+:::info
 When an event occurs, the script evaluates the scene’s condition logic and decides whether to execute the action block.
+:::
 
 ---
 
@@ -38,13 +40,7 @@ Continuous true state does not cause repeated triggers.
 - **Repeated triggers** - Use explicit repeated triggers or timers when continuous execution is required.
 - **Cooldowns** - Implement time-based guards to avoid rapid re-triggering.
 
-#### Example
-
-A motion sensor triggers a scene when motion becomes detected. While motion remains detected, the scene will not re-run until motion changes state again `(true -> false -> true)`.
-
-:::info
-For continuous behavior, combine a repeating timer with a state check inside the action block.
-:::
+Here is a simple example: a motion sensor triggers a scene when motion becomes detected. While motion remains detected, the scene will not re-run until motion changes state again `(true -> false -> true)`.
 
 ---
 
@@ -59,5 +55,3 @@ For continuous behavior, combine a repeating timer with a state check inside the
 **4. Action execution** - Scene performs commands, updates state.
 
 **5. Post-action** - Update last-run timestamps, set cooldowns, or schedule follow-ups.
-
-`Design scenes so each step is predictable and side effects are explicit`
