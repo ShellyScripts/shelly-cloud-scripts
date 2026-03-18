@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# Example - Automatically control AC
+# Automatically control AC
 
 <!-- prettier-ignore-start -->
 
@@ -53,6 +53,8 @@ function doBlock() {
 
 <!-- prettier-ignore-end -->
 
+---
+
 ## What this script does
 
 This script automates the control of an air conditioner (AC) based on two factors:
@@ -83,9 +85,11 @@ Allows execution either when Away (to turn AC off) or when Home and temp is outs
 
 Applies the correct command (Away -> off, Home -> temp-based on/off).
 
-### How the script works
+---
 
-1. Parameters
+## How the script works
+
+#### 1. Parameters
 
 ```javascript
 const params = {
@@ -96,7 +100,7 @@ const params = {
 
 These define the allowed temperature range. The AC should maintain the room between 22°C and 25°C.
 
-2. Device references
+#### 2. Device references
 
 ```javascript
 var ac = deviceFactory.getDevice("x");
@@ -104,11 +108,11 @@ var tempSensor = deviceFactory.getDevice("y");
 var homeaway = deviceFactory.getDevice("z_200"); // virtual device
 ```
 
-- **ac** – the device being controlled (AC).
-- **tempSensor** – the temperature sensor providing readings.
-- **homeaway** – a virtual boolean variable representing Home/Away mode.
+- **ac** - The device being controlled (AC).
+- **tempSensor** - The temperature sensor providing readings.
+- **homeaway** - A virtual boolean variable representing Home/Away mode.
 
-3. **init()** – setting triggers and active time
+#### 3. **init()** - setting triggers and active time
 
 ```javascript
 sceneUtils.setActiveTime({
@@ -133,7 +137,7 @@ tempSensor.setRepeatedTrigger("temperature > maxTemp");
 
 The script also triggers whenever the temperature goes outside the allowed range.
 
-4. **when()** – deciding whether the Script should run
+#### 4. **when()** - deciding whether the Script should run
 
 <!-- prettier-ignore-start -->
 
@@ -154,7 +158,7 @@ The script runs in two situations:
 
 If Home/Away is **ON** and the temperature is within the range, the script does nothing.
 
-5. **doBlock()** – executing the action
+#### 5. **doBlock()** - executing the action
 
 ```javascript
 if (!homeaway.on) {
