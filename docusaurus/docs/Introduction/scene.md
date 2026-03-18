@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 id: scene
-title: What is a Scene?
+title: Scenes in Shelly
 sidebar_label: Scene
 ---
 
@@ -18,22 +18,18 @@ Scenes run in the Shelly ecosystem and can coordinate multiple devices, even acr
 ## Creating Scenes
 
 :::important
-To create a scene, you need a Shelly account and at least one registered device.
+To create a scene, you need a [Shelly account](https://control.shelly.cloud/#/login) and at least one Shelly device.
 :::
 
 <!-- ![Scenes menu](images/scenes-menu.png) -->
 
-### Standard Scene creation
+Scenes are created in Shelly Cloud or the Shelly Smart Control App using these methods:
 
-If you prefer a visual, step‑by‑step UI for building scenes without writing code, use the **+ button** to create a **Manual scene**. You can select and set up triggers, conditions, and actions, all through the menus. This workflow is useful for quick setup or when a visual overview is preferred.
+- Manual Scene (+): A visual UI for building scenes by selecting triggers, conditions, and actions.
 
-### Creating Scene with AI
+- Scene with AI (AI): Describes desired automation in natural language to generate the scene structure.
 
-You can explore the option for **Manual Scene with AI** - an AI‑assisted mode that helps you understand and build scenes by describing what you want in natural language. The system generates the scene structure for you, making it easier to build complex workflows while learning the underlying structure of triggers, conditions, and actions.
-
-### Advanced automation
-
-If you prefer a code-based approach, use the **JS** button. This opens the scripting editor, allowing you to create a scene from a **Template** or a **Custom** blank script. This is ideal for developers or advanced users who want full control over triggers, conditions, and actions. **Snippets** can be used here to insert reusable components into your script.
+- [Scene Scripting](/docusaurus/docs/script-creation/custom-script-scene.md) (JS): A code-based editor for developers requiring full control over logic. Includes [**templates**](/docusaurus/docs/script-creation/template-scene.md) and [**snippets**](/docusaurus/docs/snippets).
 
 ---
 
@@ -61,10 +57,6 @@ _Conditions can be combined using **AND / OR** logic for complex evaluation rule
 - Device state changes (relay ON/OFF).
 - Phase voltage checks (aVoltage, bVoltage, cVoltage).
 
-:::note
-A scene can include one or multiple triggers, and conditions ensure that the automation runs only when the specified criteria are met, enabling precise control.
-:::
-
 ### Actions
 
 Actions define what happens when triggers occur and conditions are met. A scene can execute one or multiple actions in sequence.
@@ -78,7 +70,11 @@ Actions define what happens when triggers occur and conditions are met. A scene 
 - Adjusting thermostats or heating modes.
 - Controlling multiple devices simultaneously.
 
-A scene can execute one or many actions in sequence.
+:::tip
+A scene can include one or **multiple triggers**, and conditions ensure that the automation runs only when the specified criteria are met, enabling precise control.
+
+Each scene can execute **one or many actions** in sequence.
+:::
 
 ### Settings and details
 

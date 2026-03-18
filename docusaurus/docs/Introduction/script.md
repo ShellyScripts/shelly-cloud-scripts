@@ -12,7 +12,7 @@ To understand the difference between Device Script and Scene Script, check **[he
 **Scene Scripts** execute in the cloud, do not consume device resources, and provide a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
 :::important
-Scene Scripts can execute commands only on devices that are currently online.
+Scene Scripts can execute commands only on devices that are currently **online**.
 :::
 
 ---
@@ -40,9 +40,7 @@ You can start from either a predefined **template** or a fully **custom** config
 
 - **_Custom_** - Opens a blank script page in the editor where you define all triggers, conditions, and actions manually. This option is recommended when predefined templates do not match your specific automation requirements or when implementing advanced scripting logic.
 
-<!-- When scripting a scene with the **_JS Editor_**, whether starting from a **Template** or a **Custom** scene, you can use **Snippets** to quickly add ready-to-use components to your script. -->
-
-:::info
+:::note
 When scripting a scene with the **_JS Editor_**, whether starting from a **[Template](https://docs.sp.infn.dev/script-creation/template-scene/)** or a **[Custom Scene](https://docs.sp.infn.dev/script-creation/custom-script-scene)**, you can use **[Script elements](https://docs.sp.infn.dev/category/script-elements)** to quickly add ready-to-use components to your script.
 :::
 
@@ -72,22 +70,22 @@ The `Device` object represents a Shelly device in your script. You can obtain a 
 var relay = deviceFactory.getDevice("x");
 ```
 
-:::note
-The value **x** must be the Device ID of the specific device you want to access.
+:::important
+Declare a different variable for each device.
 
-For additional details, see the **[Device ID](https://docs.sp.infn.dev/snippets/Retrieve%20IDs%20Manually/device-id)** page.
+The value **x** must be the **[Device ID](https://docs.sp.infn.dev/snippets/Retrieve%20IDs%20Manually/device-id)** of the specific device you want to access.
 :::
 
 Once you have a device reference, you can:
 
-- Access the device’s outputs (for example, o1On).
+- Access the device’s outputs (*for example:* **"o1On"**).
 - Register triggers to respond to device events.
 
 This allows scripts to control the device dynamically and react to changes in its state.
 
 ### Initialization
 
-The `Initialization` step sets up one-time triggers for device events.
+In the `init()` function you sets up one-time triggers for the device events.
 
 ```js
 function init() {
@@ -95,9 +93,11 @@ function init() {
 }
 ```
 
-`setTriggerOnce("o1On")` registers a one-time trigger for the `o1On` event.
-When the output **o1** turns **ON**, the script executes the `doBlock()` function (or your designated handler).
-The trigger ensures that the script runs **_only once per ON_** event, preventing repeated execution until it is reinitialized.
+In this example, `setTriggerOnce("o1On")` registers a one-time trigger for the `o1On` event.
+
+When the output **o1** turns **ON**, the script will execute the actions defined in the next `doBlock()` function (*or your designated handler*).
+
+This trigger ensures that the script runs **_only once per ON_** event, preventing repeated execution until it is reinitialized.
 
 ### Action execution
 
@@ -110,11 +110,13 @@ function doBlock() {
 ```
 
 Assigning `false` to `relay.o1On` turns the output **OFF**.
+
 This function is triggered by the one-time `o1On` event set during initialization.
+
 Using `doBlock()` ensures that device actions are performed only when the specific event occurs, maintaining precise control over automation logic.
 
 ---
 
-Find another example **[here](https://docs.sp.infn.dev/script-structure/overview#example)**.
+View another example **[here](https://docs.sp.infn.dev/script-structure/overview#example)**.
 
 ---
