@@ -65,3 +65,9 @@ Once the scene has been created, its parameters can be modified directly from th
 After making the changes, the user can save the updated configuration, and the scene will immediately operate according to the new settings.
 
 <img src="/img/script-structure/parameters-editor.png" alt="Parameters editor" width="600" />
+
+---
+
+See all of the examples with parameters **[here](https://docs.sp.infn.dev/category/parameters)**.
+
+---

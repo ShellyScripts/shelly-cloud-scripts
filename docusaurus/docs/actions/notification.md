@@ -91,3 +91,9 @@ This shows how they can be combined in a single script. The script performs the 
 ---
 
 <img src="/img/actions/script-page-add-notification-action.png" alt="Script page notifications" width="600" />
+
+---
+
+See all of the examples with notifications **[here](https://docs.sp.infn.dev/category/notifications)**.
+
+---

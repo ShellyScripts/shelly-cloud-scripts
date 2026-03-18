@@ -23,3 +23,9 @@ See an example with a Nested Scene **[here](https://docs.sp.infn.dev/examples/ex
 ---
 
 <img src="/img/script-editor/script-page-add-nested-scene.png" alt="Script page add nested scene" width="600" />
+
+---
+
+See all of the examples for nested scenes **[here](https://docs.sp.infn.dev/category/nested-scenes)**.
+
+---

@@ -97,3 +97,5 @@ Selecting a room filters the list of devices so that you only see devices assign
 ---
 
 See all of the examples for virtual devices **[here](https://docs.sp.infn.dev/category/virtual-devices)**.
+
+---

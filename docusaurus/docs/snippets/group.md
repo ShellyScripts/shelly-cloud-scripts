@@ -66,3 +66,9 @@ This script is a group motion-light automation. It controls a group based on mot
 ---
 
 <img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />
+
+---
+
+See all of the examples for groups **[here](https://docs.sp.infn.dev/category/groups)**.
+
+---

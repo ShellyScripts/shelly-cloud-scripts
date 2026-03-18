@@ -77,3 +77,9 @@ You can use four scheduling helper methods to control when a script should run:
 ---
 
 <img src="/img/script-editor/active-time.png" alt="Active time" width="600" />
+
+---
+
+See all of the examples with active time **[here](https://docs.sp.infn.dev/category/active-time)**.
+
+---
