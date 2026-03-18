@@ -95,3 +95,5 @@ Selecting a room filters the list of devices so that you only see devices assign
 <img src="/img/virtual-devices/add-virtual-device.png" alt="Add virtual device" width="600" />
 
 ---
+
+See all of the examples for virtual devices **[here](https://docs.sp.infn.dev/category/virtual-devices)**.
