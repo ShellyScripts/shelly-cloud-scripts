@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-id: car-change-status
+id: car-charge-status
 title: Car charge status
 sidebar_label: Car charge status
 ---

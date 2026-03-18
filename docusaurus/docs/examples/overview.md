@@ -30,7 +30,7 @@ sidebar_label: Examples list
 
 ## Notifications
 
-- **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-change-status)**.
+- **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**.
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**.
 - **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**.
 
@@ -63,7 +63,7 @@ sidebar_label: Examples list
 - **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**.
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**.
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition)**.
-- **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-change-status)**.
+- **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**.
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**.
 
 ---

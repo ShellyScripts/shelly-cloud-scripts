@@ -44,7 +44,7 @@ rises above the ideal range.
 
 **Button door control** - Controls doors based on button presses. If any button is pressed twice - front door closes. If any button is pressed three times - garage door opens.
 
-**[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-change-status/)** - Sends notifications based on car charging status using power meter.
+**[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status/)** - Sends notifications based on car charging status using power meter.
 
 **AC window control** - Controls AC based on window status and temperature. If AC is on and the window opens - AC turns off and a notification is send.
 
