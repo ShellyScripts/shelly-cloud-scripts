@@ -1,9 +1,0 @@
-{
-  "label": "Devices",
-  "position": 2,
-  "link": {
-    "type": "generated-index",
-    "title": "What are Devices?",
-    "description": "A device а unit connected to your local network and integrated into Shelly Smart Control. Each device communicates its status and provides controls based on its capabilities. Depending on the model, devices can report measurements such as power consumption, energy usage, temperature, humidity, and other sensor data. Through the platform, devices can be managed, automated, and monitored in real time, forming the core of your smart environment."
-  }
-}
