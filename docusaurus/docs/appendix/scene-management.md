@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 id: scene-management
 title: Scene management interface
 sidebar_label: Scene management

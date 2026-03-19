@@ -1,4 +1,11 @@
-A typical automation script consists of three main functional blocks:
+---
+sidebar_position: 3
+id: script-structure
+title: Script structure with functions
+sidebar_label: Script structure
+---
+
+Script structure consists of three main functional blocks:
 
 - `init()` - One-time initialization and trigger registration.
 - `when()` - Condition evaluator that returns **true** or **false**.
@@ -10,6 +17,8 @@ Optionally, you may include:
 - Helper or utility functions for modular logic.
 
 This structure ensures that configuration and actions remain cleanly separated.
+
+---
 
 ### Initialization
 
