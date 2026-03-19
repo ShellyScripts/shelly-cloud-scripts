@@ -207,3 +207,32 @@ if (when()) {
 
 A mixed style where the condition is defined inside `when()`, but the action is executed directly in the main script using an **if** statement.
 This keeps the condition reusable while avoiding a separate `doBlock()` function, which makes the script shorter and easier to read when only one action is needed.
+
+---
+
+#### Manual flow syntax
+
+```js
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
+var button = deviceFactory.getDevice("z"); // Button
+
+button.setTriggerOnce("o1PressedTwice");
+
+function when() {
+  return (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
+}
+
+function doBlock() {
+  sceneUtils.sendPhoneStandardNotification("alert");
+}
+
+if (when()) {
+  doBlock();
+}
+```
+
+A style where the script defines the usual `when()` and `doBlock()` functions, but the execution is handled manually with an `if (when())` call at the bottom.
+This keeps the logic blocks separate and readable, while giving full control over when and how the condition is evaluated.
+
+---
