@@ -52,10 +52,8 @@ This automation sets up a motion‑triggered alarm based on a motion sensor's st
 
 ---
 
-<img src="/img/script-editor/script-page-add-alarm.png" alt="Script page add alarm" width="600" />
-
----
-
 See all of the examples with alarms **[here](https://docs.sp.infn.dev/category/alarms)**.
 
 ---
+
+<img src="/img/script-editor/script-page-add-alarm.png" alt="Script page add alarm" width="600" />

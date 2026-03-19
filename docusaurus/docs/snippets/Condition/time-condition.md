@@ -111,4 +111,8 @@ device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
 
 ---
 
+See all of the examples with time conditions **[here](https://docs.sp.infn.dev/category/time-conditions)**.
+
+---
+
 <img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" />

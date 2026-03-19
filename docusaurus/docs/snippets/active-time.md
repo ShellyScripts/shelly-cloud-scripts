@@ -67,6 +67,10 @@ This Script is a low-battery email alert for your motion sensor.
 
 ---
 
+See all of the examples with active time **[here](https://docs.sp.infn.dev/category/active-time)**.
+
+---
+
 You can use four scheduling helper methods to control when a script should run:
 
 - `checkTimer(minutes)` - Repeats the action every N minutes.
@@ -77,9 +81,3 @@ You can use four scheduling helper methods to control when a script should run:
 ---
 
 <img src="/img/script-editor/active-time.png" alt="Active time" width="600" />
-
----
-
-See all of the examples with active time **[here](https://docs.sp.infn.dev/category/active-time)**.
-
----

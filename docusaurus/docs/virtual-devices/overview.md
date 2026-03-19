@@ -77,6 +77,12 @@ This button is used to insert new elements into your script, such as:
 - Solar conditions.
 - Nested scenes.
 
+---
+
+See all of the examples for virtual devices **[here](https://docs.sp.infn.dev/category/virtual-devices)**.
+
+---
+
 **3. Select a device**
 
 From the dropdown list that appears, choose Device.
@@ -93,9 +99,3 @@ Virtual devices can be bound to a room, just like physical devices.
 Selecting a room filters the list of devices so that you only see devices assigned to that location.
 
 <img src="/img/virtual-devices/add-virtual-device.png" alt="Add virtual device" width="600" />
-
----
-
-See all of the examples for virtual devices **[here](https://docs.sp.infn.dev/category/virtual-devices)**.
-
----
