@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 id: device-scripts
 title: Comparison between Device Script and Scene Script
 sidebar_label: Device Scripts

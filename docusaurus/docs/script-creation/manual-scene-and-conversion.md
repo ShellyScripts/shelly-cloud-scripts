@@ -26,11 +26,10 @@ Only Manual Scenes can be converted. You can learn more about them here: **[Manu
 
 When you confirm the conversion, a notification appears at the top of the screen:
 
-<img src="/img/script-creation/confirm-scene-conversion.png" alt="Confirm Scene conversion" />
 <img src="/img/script-creation/converted-scene.png" alt="Converted Scene to a Script" width="600" />
 
-After conversion, the Scene becomes a Script where you can freely edit and extend the logic using JavaScript. Find more details here **[Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-scene)**.
+After conversion, the scene becomes a script where you can freely edit and extend the logic using JavaScript. Find more details here **[Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-scene)**. Read about the script structure here **[Script Structure](https://docs.sp.infn.dev/script-structure/overview)**.
 
 :::warning
-Once converted, the Scene cannot be reverted back to a Regular UI Scene.
+Once converted, the **Scene** cannot be reverted back to a **Regular UI Scene**.
 :::
