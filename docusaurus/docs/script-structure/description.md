@@ -1,11 +1,11 @@
 ---
 sidebar_position: 3
 id: description
-title: Description of Scene Triggering
-sidebar_label: Scene Triggering
+title: Description of Scene triggering
+sidebar_label: Scene triggering
 ---
 
-A **Scene** is an event-driven automation that executes when a trigger event occurs, typically a device state change (motion detected, door opened/closed, relay toggled, temperature crossing a threshold). This page explains how **Scene Triggering** works, how to avoid unwanted repetitions, common error types, and practical strategies to make scene scripts stable.
+A **Scene** is an event-driven automation that executes when a trigger event occurs, typically a device state change (motion detected, door opened/closed, relay toggled, temperature crossing a threshold, or a time condition is met). This page explains how **Scene Triggering** works, how to avoid unwanted repetitions, common error types, and practical strategies to make scene scripts stable.
 
 ---
 

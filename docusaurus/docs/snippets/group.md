@@ -15,7 +15,7 @@ var relays = deviceFactory.getGroup(1);
 
 Adds a group (multiple devices combined together) variable.
 
-- The group ID is an integer (1,2,3,...), unlike device IDs which are usually strings.
+- The group ID is an integer (1,2,3,...), unlike device IDs which are strings.
 - A group contains devices of the same type (switches/relays), so one command (ON/OFF) applies consistently to all members.
 - Use groups to avoid repeating the same action across many devices and keep scripts simpler.
 

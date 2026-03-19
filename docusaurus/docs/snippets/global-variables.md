@@ -104,7 +104,7 @@ They are always referenced directly via the `global` object (`global.<name>`).
 
 ## Initialization behavior
 
-When a global variable is first created, it is usually initialized inside the `init()` block. This ensures the Script starts with a predictable and safe default state.
+When a global variable is first created, it is always initialized inside the `init()` block. This ensures the Script starts with a predictable and safe default state.
 A common best practice is to check whether the variable is undefined and assign a default value:
 
 - `global.armed = false`.
