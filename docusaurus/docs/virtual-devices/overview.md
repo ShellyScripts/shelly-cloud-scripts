@@ -11,7 +11,7 @@ A **virtual component** is an individual property created inside a device. It ha
 
 Virtual components can be organized into **virtual groups**. A virtual group is a named container that contains multiple virtual components into one structured set. Groups help keep related logic together, make the UI cleaner, and can optionally be exposed as a virtual device for easier use.
 
-To use virtual components, they must first be created and placed inside a group. Each Shelly device can have up to 10 virtual components (IDs 200–299), and these components extend the device with new properties defined by the user.
+To use virtual components, they must first be created and placed inside a group. Each Shelly device can have up to 10 virtual components (IDs 200 - 299), and these components extend the device with new properties defined by the user.
 
 ```javascript
 var button = deviceFactory.getDevice("x_201"); // x is your ID
