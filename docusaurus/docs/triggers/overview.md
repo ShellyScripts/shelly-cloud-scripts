@@ -34,8 +34,7 @@ Complex expressions or multiple conditions are **not allowed**.
 
 ### Trigger on any change
 
-This trigger activates whenever the monitored device property changes to a new value.
-It does not evaluate conditions; it simply reacts to state transitions.
+Every time the value of the selected property changes and the condition remains valid, the script is re-run.
 
 **Typical use cases:**
 
@@ -57,8 +56,7 @@ When `init()` runs at startup, it calls `dwSensor.setTriggerOnAnyChange("tempera
 
 ### Set Trigger once with value
 
-This trigger activates once when a specific value or condition becomes true.
-It does not fire again until the condition becomes false and then true again.
+When it reaches the desired state, the script is triggered.
 
 **Typical use cases:**
 
@@ -80,8 +78,7 @@ When `init()` runs at startup, it calls `dwSensor.setTriggerOnce("open")`, which
 
 ### Trigger with timer
 
-This trigger includes a hold‑off period.
-After firing, it will not activate again until the hold‑off time has passed, even if the condition becomes true again.
+When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state
 
 **Typical use cases:**
 
@@ -103,8 +100,7 @@ When `init()` runs, it registers this trigger so that each time the o1Off event 
 
 ### Repeated Trigger
 
-This trigger continuously evaluates a condition and fires repeatedly as long as the condition remains true.
-It is suitable for scenarios where ongoing monitoring is required.
+When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
 
 **Typical use cases:**
 
