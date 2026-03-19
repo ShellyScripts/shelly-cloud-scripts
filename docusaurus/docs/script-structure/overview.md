@@ -132,16 +132,24 @@ if (when()) {
 
 ---
 
-## Example
+## Using different syntax
+
+Scripts can be written in several styles, depending on what feels clearer or easier to maintain. All examples below follow the same standard structure, but show different ways to express the logic.
+
+You can review the classic structure here: [Script Structure overview](https://docs.sp.infn.dev/category/notifications/combined-sensor-alert)
+
+### Alternative syntax variants
+
+Here are a few common ways to write the same script logic. Choose the style that fits your preference or the complexity of your automation.
+
+#### Basic Condition - Action syntax
 
 ```js
 var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
 var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
 var button = deviceFactory.getDevice("z"); // Button
 
-function init() {
-  button.setTriggerOnce("o1PressedTwice");
-}
+button.setTriggerOnce("o1PressedTwice");
 
 function when() {
   return (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
@@ -152,28 +160,8 @@ function doBlock() {
 }
 ```
 
-This Script sends a phone alert notification when certain security-related events happen.
-
-#### Devices
-
-- **dwSensor** - Door/window sensor (checks if it is open).
-- **motionSensor** - Motion sensor (checks if there is motion).
-- **button** - A button device (detects o1PressedTwice).
-
-#### Initialization
-
-- **button.setTriggerOnce("o1PressedTwice")** - Registers the trigger event. The script will be evaluated when the button is double-pressed.
-
-#### Condition evaluation
-
-- Returns true if either:
-  - door is open AND motion is detected, OR
-  - the button was double-pressed.
-
-#### Actions
-
-- Sends a standard phone notification with text: "alert".
+A simple style where the script uses only the required parts - a trigger and the main logic blocks.
+The trigger is set directly at the top of the script instead of inside an `init()` function, which keeps the structure short and easy to read.
+This style works well for small automations where only one or two triggers are needed and no additional setup is required.
 
 ---
-
-This structured approach ensures that Scene Scripts are both flexible and reliable. By clearly separating configuration, initialization, condition checking, and action execution, the system provides a solid framework for building complex automations while keeping the logic easy to follow and extend.
