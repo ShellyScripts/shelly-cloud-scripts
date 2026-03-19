@@ -32,6 +32,45 @@ Scripts begin with the following elements, which define the behavior, logic, and
 
 ---
 
+## Initialization
+
+The initialization phase sets up the script’s basic environment, ensuring everything is ready before the main logic starts running.
+
+**Typical responsibilities:**
+
+- Load and validate parameters (IDs, thresholds, schedules).
+- Set initial state (flags, counters, timestamps).
+- Register triggers for sensors, buttons, timers, or schedules.
+- Start timers or intervals for periodic checks.
+- Perform initial reads to ensure the script starts in a known state.
+
+---
+
+## Condition evaluation
+
+Conditions determine whether the automation should run at a given moment. It is evaluated whenever a trigger fires.
+
+**Common checks include:**
+
+- Sensor values and thresholds.
+- Time-of-day or day-of-week windows.
+- Cooldown logic.
+- Device states or flags.
+
+---
+
+## Action execution
+
+Action execution handles the operations the script performs once all conditions are met.
+
+**Typical actions include:**
+
+- Changing device states (turn on/off, adjust levels, switch modes).
+- Updating variables or flags to track progress or prevent repeated triggers.
+- Sending notifications or logging events.
+
+---
+
 See the different types of syntax for the script structure **[here](https://docs.sp.infn.dev/appendix/script-structure-syntax)**.
 
 ---
