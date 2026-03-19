@@ -32,7 +32,35 @@ Scripts begin with the following elements, which define the behavior, logic, and
 
 ---
 
-## Initialization
+## Example
+
+```js
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
+var button = deviceFactory.getDevice("z"); // Button
+
+button.setTriggerOnce("o1PressedTwice");
+
+var condition = (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
+
+if (condition) {
+  sceneUtils.sendPhoneStandardNotification("alert");
+}
+```
+
+The script begins by initializing three device variables:
+
+- Door sensor.
+- Motion sensor.
+- Button.
+
+After that, a trigger is configured so the button can detect a double press event. The main condition is then defined and stored in a separate variable.
+
+Finally, the script checks the value of this condition, and if it evaluates to true, a standard phone notification is sent.
+
+---
+
+### Initialization
 
 The initialization phase sets up the script’s basic environment, ensuring everything is ready before the main logic starts running.
 
@@ -46,7 +74,7 @@ The initialization phase sets up the script’s basic environment, ensuring ever
 
 ---
 
-## Condition evaluation
+### Condition evaluation
 
 Conditions determine whether the automation should run at a given moment. It is evaluated whenever a trigger fires.
 
@@ -59,7 +87,7 @@ Conditions determine whether the automation should run at a given moment. It is 
 
 ---
 
-## Action execution
+### Action execution
 
 Action execution handles the operations the script performs once all conditions are met.
 
