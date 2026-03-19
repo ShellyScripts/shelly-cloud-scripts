@@ -239,5 +239,19 @@ This keeps the logic blocks separate and readable, while giving full control ove
 
 #### 5. Pre‑evaluated Condition syntax
 
+```js
+var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
+var button = deviceFactory.getDevice("z"); // Button
+
+button.setTriggerOnce("o1PressedTwice");
+
+var condition = (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
+
+if (condition) {
+  sceneUtils.sendPhoneStandardNotification("alert");
+}
+```
+
 A minimal style where the condition is calculated once and stored in a variable, and the action is executed directly based on that value.
 The trigger is still registered at the top, but the script avoids separate logic functions, making it very compact and easy to read when the automation is simple.
