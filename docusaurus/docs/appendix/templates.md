@@ -5,18 +5,20 @@ title: Frequently used Script templates
 sidebar_label: Script templates
 ---
 
-**[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition/)** - Turns AC on/off based on room temperature.
+**Air condition heating** - Turns AC on/off based on room temperature. See the **[example](https://docs.sp.infn.dev/examples/parameters/air-condition/)**.
 
-**[Auto power saver](https://docs.sp.infn.dev/examples/active-time/turn-off-lights/)** - Turns off house lights and AC when the main door is closed.
+**Auto power saver** - Turns off house lights and AC when the main door is closed. See the **[example](https://docs.sp.infn.dev/examples/active-time/turn-off-lights/)**.
+
+**Motion light** - Turns the light on when motion is detected. See the **[example](https://docs.sp.infn.dev/examples/active-time/motion-detected/)**.
+
+**Mourning routine starter** - Turns on the kitchen light and coffee machine at 7:00 AM on weekdays. See the **[example](https://docs.sp.infn.dev/examples/rooms/kitchen-light/)**.
+
+**Car charge status** - Sends notifications based on car charging status using power meter. See the **[example](https://docs.sp.infn.dev/examples/notifications/car-charge-status/)**.
 
 **Smart curtain controller** - Opens or closes the curtains based on light levels.
 
 **Humidy regulator** - Turns the humidifier on when the air is too dry and off when humidity
 rises above the ideal range.
-
-**[Motion light](https://docs.sp.infn.dev/examples/active-time/motion-detected/)** - Turns the light on when motion is detected.
-
-**[Mourning routine starter](https://docs.sp.infn.dev/examples/rooms/kitchen-light/)** - Turns on the kitchen light and coffee machine at 7:00 AM on weekdays.
 
 **Night power saver** - Turns off the TV and AC during late-night hours when no motion is detected.
 
@@ -43,8 +45,6 @@ rises above the ideal range.
 **Garage motion light** - Controls garage light based on two motion sensors. If either motion sensor detects movement - light turns on.
 
 **Button door control** - Controls doors based on button presses. If any button is pressed twice - front door closes. If any button is pressed three times - garage door opens.
-
-**[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status/)** - Sends notifications based on car charging status using power meter.
 
 **AC window control** - Controls AC based on window status and temperature. If AC is on and the window opens - AC turns off and a notification is send.
 
