@@ -118,4 +118,6 @@ The returned result is **true** or **false**.
 
 ---
 
+You press **Snippets**, then choose **Action**, and select the **Scene** tab. The interface displays the available operations, allowing you to enable, disable, trigger, or otherwise control another scene. In this example, the scene **weekendCoffeeRoutine** is selected, and the preview shows how the chosen action is added inside the `doBlock()` function.
+
 <img src="/img/actions/script-page-add-scene-action.png" alt="Script page add scene action" width="600" />

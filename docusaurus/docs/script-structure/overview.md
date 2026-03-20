@@ -7,8 +7,6 @@ sidebar_label: Script structure
 
 ---
 
-Script structure is designed to be more direct, readable, and intuitive. Instead of separating logic into predefined functions like `init()`, `when()`, and `doBlock()`, scripts now execute from top to bottom just like standard **JavaScript**.
-
 You begin by declaring devices, thresholds, time windows, and any custom state you need. Triggers are registered at the top as well, keeping all configuration in one place.
 
 Once the setup is defined, the logic is checked in **if** and **else blocks**. Conditions are expressed inline, and actions follow immediately, making the script easier to understand. This structure helps you focus on the actual automation logic rather than on specific functions.
