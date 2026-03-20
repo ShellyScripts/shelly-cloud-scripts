@@ -38,6 +38,6 @@ function doBlock() {
 
 ---
 
-**Snippets**, one of the available options is adding an Alarm action. After choosing this action type, the interface switches to the Alarm tab, where you can pick a specific alarm and define how the script should control it. In the example shown, the motionAlarm is selected, and the preview demonstrates how enabling it is inserted into the doBlock() function.
+Select **Snippets**, the **Action**. Then, switch to the **Alarm** tab, where you can pick a specific alarm and define how the script should control it.
 
 <img src="/img/actions/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />
