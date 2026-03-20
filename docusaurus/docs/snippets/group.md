@@ -69,6 +69,6 @@ See all of the examples for groups **[here](https://docs.sp.infn.dev/category/gr
 
 ---
 
-On this dialog you select a group. Then, a group state. On the code preview you can see how it looks.
+In the **Snippets** menu you select the **Group** option. On this dialog you select a group. On the code preview you can see how it looks.
 
 <img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />

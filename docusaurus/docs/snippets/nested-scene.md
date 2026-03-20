@@ -24,4 +24,6 @@ See all of the examples for nested scenes **[here](https://docs.sp.infn.dev/cate
 
 ---
 
+In the **Snippets** menu you select the **Nested scene** option. A dialog appears and you choose the scene you want to use.
+
 <img src="/img/script-editor/script-page-add-nested-scene.png" alt="Script page add nested scene" width="600" />

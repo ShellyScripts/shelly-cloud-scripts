@@ -56,4 +56,6 @@ See all of the examples with alarms **[here](https://docs.sp.infn.dev/category/a
 
 ---
 
+In the **Snippets** menu you select the **Alarm** option. A dialog appears and you choose the alarm you want to use.
+
 <img src="/img/script-editor/script-page-add-alarm.png" alt="Script page add alarm" width="600" />
