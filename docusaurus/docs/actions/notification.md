@@ -27,7 +27,7 @@ With compatible sensors, notifications can warn you about conditions that may re
 - Power overload.
 - Water leak detection.
 
-#### Automation Status
+#### Automation status
 
 Notifications can confirm that your automations are working as intended:
 
@@ -90,10 +90,10 @@ This shows how they can be combined in a single script. The script performs the 
 
 ---
 
-<img src="/img/actions/script-page-add-notification-action.png" alt="Script page notifications" width="600" />
-
----
-
 See all of the examples with notifications **[here](https://docs.sp.infn.dev/category/notifications)**.
 
 ---
+
+You press **Snippets**, then choose the **Action**, and from there select the **Notification** tab. The dialog displays the available notification types you can add to your script, allowing you to define how to be notified you when the action is executed.
+
+<img src="/img/actions/script-page-add-notification-action.png" alt="Script page notifications" width="600" />
