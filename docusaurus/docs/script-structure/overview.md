@@ -32,18 +32,8 @@ Scripts begin with the following elements, which define the behavior, logic, and
 
 ## Example
 
-```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
-var button = deviceFactory.getDevice("z"); // Button
+```js title="alert-on-motion.script.js" file=./scripts/alert-on-motion.script.js
 
-button.setTriggerOnce("o1PressedTwice");
-
-var condition = (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
-
-if (condition) {
-  sceneUtils.sendPhoneStandardNotification("alert");
-}
 ```
 
 The script begins by initializing three device variables:
