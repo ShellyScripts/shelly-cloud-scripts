@@ -115,4 +115,13 @@ See all of the examples with time conditions **[here](https://docs.sp.infn.dev/c
 
 ---
 
+You select **Snippets**, then **Condition**. When the dialog appers you select the **Time** tab and a dropdown menu displays the available condition types:
+
+- Check DateTime.
+- Check Schedule.
+- Check SolarCondition.
+- Check Timer.
+
+These options allow to define when an automation should trigger based on time‑related rules.
+
 <img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" />
