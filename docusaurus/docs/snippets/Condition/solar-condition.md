@@ -99,4 +99,6 @@ The result is a smooth evening lighting routine:
 
 ---
 
+You select **Snippets**, after than **Condition**. When the dialog appers you select the **Sunrise/Sunset** tab. You can choose between sunrise or sunset, specify whether the trigger occurs before or after the event, and set a time offset.
+
 <img src="/img/conditions/script-page-add-solar-condition.png" alt="Script page add solar condition" width="600" />
