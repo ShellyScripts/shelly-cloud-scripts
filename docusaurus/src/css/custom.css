@@ -61,3 +61,7 @@
   color: #c45a00;
   font-weight: 600;
 }
+
+.hidden {
+  display: none;
+}
