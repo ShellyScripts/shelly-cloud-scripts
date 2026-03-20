@@ -16,10 +16,6 @@ A Group of virtual components is a named container that bundles multiple virtual
 
 Once virtual components have been created for a device, they can be organized into Groups.
 
-<img src="/img/virtual-devices/virtual-components-groups.png" alt="Groups of virtual compoents" width="auto" height="500" />
-
-<!-- ![Groups of virtual compoents](images/virtual-components-groups.png) -->
-
 In the Groups tab, you see a list of all existing groups associated with the selected device. Each group displays:
 
 - The group name
@@ -27,3 +23,5 @@ In the Groups tab, you see a list of all existing groups associated with the sel
 - The current value or state of that component
 
 This provides a clear, organized overview of all virtual components that are part of the device’s UI.
+
+<img src="/img/virtual-devices/virtual-components-groups.png" alt="Groups of virtual compoents" width="auto" height="500" />
