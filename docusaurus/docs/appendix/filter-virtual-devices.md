@@ -19,7 +19,7 @@ Once virtual devices have been created, they can be viewed directly from the All
 
 This helps you with:
 
-- Quickly locate all virtual devices created through the Components and Groups workflows.
+- Quickly locate all virtual devices created through the components and device groups workflows.
 - Manage or edit virtual devices without navigating through physical device entries.
 - Validate that newly created virtual groups or components have been successfully exposed as virtual devices.
 - Maintain a clean and organized overview.

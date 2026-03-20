@@ -76,7 +76,7 @@ If the Scene is **disabled** -> it becomes **enabled**.
 
 **Use cases:**
 
-- Toggle a group of Scenes.
+- Toggle a device group of scenes.
 - A **master switch** Scene that changes automation modes.
 - Quick mode switching without writing separate enable/disable logic.
 

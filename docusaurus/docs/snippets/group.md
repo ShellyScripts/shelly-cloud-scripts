@@ -1,11 +1,11 @@
 ---
 sidebar_position: 5
 id: group
-title: What are Groups?
-sidebar_label: Groups
+title: What are Device Groups?
+sidebar_label: Device Groups
 ---
 
-Groups let you control multiple devices as one unit (all relays in “Living room lights”). In scripts, you create a group variable by referencing its _Group ID_:
+Device Groups let you control multiple devices as one unit (all relays in “Living room lights”). In scripts, you create a group variable by referencing its _Group ID_:
 
 ```js
 var relays = deviceFactory.getGroup(1);
@@ -65,7 +65,7 @@ This script is a group motion-light automation. It controls a group based on mot
 
 ---
 
-See all of the examples for groups **[here](https://docs.sp.infn.dev/category/groups)**.
+See all of the examples for device groups **[here](https://docs.sp.infn.dev/category/groups)**.
 
 ---
 

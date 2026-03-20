@@ -14,7 +14,7 @@ Because they operate on the device itself, they can access only that device’s 
 | **_Execution location_** | On the device               | In the cloud                           |
 | **_Access to devices_**  | Only the local device       | All active devices in the user profile |
 | **_Reaction to events_** | Local device events         | Events from any device                 |
-| **_Commands_**           | Only to the local device    | To any device or group                 |
+| **_Commands_**           | Only to the local device    | To any device or device group          |
 | **_Weather data_**       | Not available               | Available                              |
 | **_Sunrise/sunset_**     | Not available               | Available                              |
 | **_Global variables_**   | Not available               | Available                              |

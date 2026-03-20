@@ -15,9 +15,9 @@ sidebar_label: Examples list
 
 ---
 
-## Groups
+## Device Groups
 
-- **[Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**.
+- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**.
 
 ---
 

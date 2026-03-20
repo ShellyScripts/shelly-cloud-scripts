@@ -2,17 +2,17 @@
 sidebar_position: 5
 ---
 
-# Group Action
+# Device Group Action
 
-Group Аctions target an entire group. Group is a collection of devices of the same type (relays, lights, plugs, dimmers, covers, etc.). Instead of controlling each device individually, a Group Аction applies a single command to all members at once, ensuring synchronized and consistent behavior.
+Device Group Аctions target an entire group. Group is a collection of devices of the same type (relays, lights, plugs, dimmers, covers, etc.). Instead of controlling each device individually, a Device group action applies a single command to all members at once, ensuring synchronized and consistent behavior.
 They are essential for building clean, scalable automations where multiple devices must act together.
 
 ---
 
-## Where Group Аctions are used
+## Where Device Group Аctions are used
 
-There are used inside the `doBlock()` function. You can select a Group and apply an action such as turning all relays **ON** or **OFF**.
-This allows Scenes to manage entire device clusters with one instruction.
+There are used inside the `doBlock()` function. You can select a group and apply an action such as turning all relays **ON** or **OFF**.
+This allows scenes to manage entire device clusters with one instruction.
 
 ```js
 var relays = deviceFactory.getGroup(1);
@@ -32,15 +32,15 @@ function doBlock() {
 
 ---
 
-## Available Group Actions
+## Available Device Group Actions
 
 #### 1. Turn on
 
-**Purpose** - `turnOn()` turns all devices in the Group **ON**.
+**Purpose** - `turnOn()` turns all devices in the group **ON**.
 
 **Behavior:**
 
-- Every device in the Group receives an **ON** command.
+- Every device in the group receives an **ON** command.
 - Devices that are already **ON** remain unchanged.
 - Ensures synchronized activation.
 
@@ -51,7 +51,7 @@ function doBlock() {
 
 #### 2. Turn off
 
-**Purpose** - `turnOff()` turns all devices in the Group **OFF**
+**Purpose** - `turnOff()` turns all devices in the group **OFF**
 
 **Behavior:**
 

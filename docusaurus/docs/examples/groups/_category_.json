@@ -1,9 +1,9 @@
 {
-  "label": "Groups",
+  "label": "Device Groups",
   "position": 9,
   "link": {
     "type": "generated-index",
-    "title": "Common examples with Groups",
+    "title": "Common examples with Device Groups",
     "description": "Some of the commonly used scripts are included here."
   }
 }

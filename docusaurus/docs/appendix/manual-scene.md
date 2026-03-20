@@ -32,7 +32,7 @@ The available action types are:
 
 - **Device Action** - Controls a specific device (turn on/off, set value, change mode, etc.).
 - **Notify Action** - Sends a notification.
-- **Group Action** - Executes a command on a device group.
+- **Device Group Action** - Executes a command on a device group.
 - **Scene Action** - Starts or stops another Scene.
 - **Alarm Action** - Triggers an alarm event.
 

@@ -5,7 +5,7 @@ title: Retrieving IDs for Scripts and integrations
 sidebar_label: Retrieve IDs
 ---
 
-Automation scripts and advanced integrations often require access to internal identifiers. These identifiers allow scripts to reference devices, groups, and scenes. All IDs can be retrieved directly from the Shelly Control interface without additional tools.
+Automation scripts and advanced integrations often require access to internal identifiers. These identifiers allow scripts to reference devices, device groups, and scenes. All IDs can be retrieved directly from the Shelly Control interface without additional tools.
 
 _This page explains the different types of IDs, how to obtain them, and how they are used in scripts._
 
@@ -56,7 +56,7 @@ The device ID can be retrieved either through the Shelly Control web interface o
 - It remains constant unless the device is removed and added again.
 - Device IDs are case‑sensitive and must be used exactly as shown.
 
-### Device ID from a group
+### Device ID from a device group
 
 Devices can be organized into groups for easier management. You can retrieve a device’s ID directly from its group view.
 
