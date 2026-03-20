@@ -15,24 +15,15 @@ The scripting transforms the scenes from static configurations into flexible, pr
 :::info
 All Scene Scripts are written in **JavaScript**, allowing you to use familiar syntax and logic structures to build powerful automations.
 :::
+
 ---
 
 #### Example
 
 The following script demonstrates the basic structure of a Scene Script. It triggers once when a specific device turns ON and logs a message to the console.
 
-```javascript
-var light = deviceFactory.getDevice("x"); // Replace "x" with your Device ID
+```js title="hello-world.script.js" file=./scripts/hello-world.script.js
 
-function init() {
-  light.setTriggerOnce("on");
-}
-
-function doBlock() {
-  sceneUtils.sendPhoneStandardNotification(
-    "Hello World! The light has been turned on.",
-  );
-}
 ```
 
 To deploy this:

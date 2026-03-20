@@ -48,16 +48,8 @@ When scripting a scene with the **_JS Editor_**, whether starting from a **[Temp
 
 ## Example
 
-```js
-var relay = deviceFactory.getDevice("x"); // Light
+```js title="light-trigger.script.js" file=./scripts/light-trigger.script.js
 
-function init() {
-  relay.setTriggerOnce("o1On");
-}
-
-function doBlock() {
-  relay.o1On = false;
-}
 ```
 
 The script **turns OFF** the relay output (o1) whenever the output is switched **ON**. It uses a one‑time trigger bound to the o1On event, so the action executes automatically when the relay output becomes active.
@@ -78,7 +70,7 @@ The value **x** must be the **[Device ID](https://docs.sp.infn.dev/snippets/Retr
 
 Once you have a device reference, you can:
 
-- Access the device’s outputs (*for example:* **"o1On"**).
+- Access the device’s outputs (_for example:_ **"o1On"**).
 - Register triggers to respond to device events.
 
 This allows scripts to control the device dynamically and react to changes in its state.
@@ -95,7 +87,7 @@ function init() {
 
 In this example, `setTriggerOnce("o1On")` registers a one-time trigger for the `o1On` event.
 
-When the output **o1** turns **ON**, the script will execute the actions defined in the next `doBlock()` function (*or your designated handler*).
+When the output **o1** turns **ON**, the script will execute the actions defined in the next `doBlock()` function (_or your designated handler_).
 
 This trigger ensures that the script runs **_only once per ON_** event, preventing repeated execution until it is reinitialized.
 
