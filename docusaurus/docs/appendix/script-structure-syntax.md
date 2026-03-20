@@ -9,7 +9,7 @@ sidebar_label: Using different syntax
 
 Scripts can be written in several styles, depending on what feels clearer or easier to maintain. All examples below follow the same standard structure, but show different ways to express the logic.
 
-You can review the classic structure here: **[Script Structure overview](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
+You can review the classic structure here: **[Script Structure overview](https://docs.sp.infn.dev/appendix/script-structure)**
 
 ### Alternative syntax variants
 
