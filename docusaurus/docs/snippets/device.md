@@ -28,24 +28,8 @@ All devices used in a Scene must have their **own variables** defined at the beg
 
 #### Example
 
-```js
-var dwSensor = Shelly.getDevice("x"); // Door Sensor
-var device = Shelly.getDevice("y"); // Light
-var rgbLight = Shelly.getDevice("z"); // Color Light
+```js title="one-time-door-trigger.script.js" file=./scripts/one-time-door-trigger.script.js
 
-function init() {
-  Shelly.setActiveTime({
-    start: "17:00",
-    duration: "600",
-    days: [1, 2, 3, 4, 5, 6, 7],
-  });
-  dwSensor.setTriggerOnce("open");
-}
-
-function doBlock() {
-  device.on = true;
-  rgbLight.on = true;
-}
 ```
 
 In this script, each device is first declared as a variable (`dwSensor`, `device`, `rgbLight`) to represent a physical device in the system, where `Shelly.getDevice("id")` retrieves the device by its unique identifier (_x, y, z_).
@@ -151,19 +135,11 @@ For single-phase devices, use `power` and `voltage`.
 
 ### Power meter
 
-```js
-function when() {
-  return powerMeter.aPower == 100;
-}
+```js title="coffee-machine-power.script.js" file=./scripts/coffee-machine-power.script.js
 
-function doBlock() {
-  Shelly.sendPhoneStandardNotification(
-    "Coffee machine is ON. Current power: " + powerMeter.aPower + " W",
-  );
-}
 ```
 
-This script monitors the device's power consumption and sends a phone notification when the measured power reaches exactly **100 W**. The **when()** function checks for the power threshold, and once it is met, the **doBlock()** function sends a notification indicating that the coffee machine is on and reports the current power usage.
+This script monitors the device's power consumption and sends a phone notification when the measured power reaches exactly **100 W**. **if()** checks for the power threshold, and once it is met, the script sends a notification indicating that the coffee machine is on and reports the current power usage.
 
 ---
 

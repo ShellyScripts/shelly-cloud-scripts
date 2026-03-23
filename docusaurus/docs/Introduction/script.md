@@ -32,7 +32,7 @@ Scene Scripts can evaluate complex mathematical formulas using values chosen by 
 
 ## Create a new Scene Script
 
-After logging into [**Shelly Cloud**](https://control.shelly.cloud/) or [**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app), use the **JS** button to start the process.
+After logging into <a href="https://control.shelly.cloud/" target="_blank"><strong>Shelly Cloud</strong></a> or <a href="https://www.shelly.com/pages/shelly-app" target="_blank"><strong>Shelly Smart Control App</strong></a>, use the **JS** button to start the process.
 
 You can start from either a predefined **template** or a fully **custom** configuration.
 
