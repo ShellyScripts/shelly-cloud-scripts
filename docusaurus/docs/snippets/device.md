@@ -145,45 +145,18 @@ This script monitors the device's power consumption and sends a phone notificati
 
 ### Button
 
-```js
-var button = Shelly.getDevice("x"); // Button
-var light = Shelly.getDevice("y"); // Light
+```js title="button-press-light-off.script.js" file=./scripts/button-press-light-off.script.js
 
-function init() {
-  button.setTriggerOnce("o1PressedOnce");
-}
-
-function when() {
-  return button.o1PressedOnce;
-}
-
-function doBlock() {
-  light.off = true;
-  Shelly.logActivity();
-}
 ```
 
-This script listens for a single‑press event on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event occurs, the condition becomes **true**, and the script executes its action block: it turns the selected light **OFF** and logs the activity.
+This script listens for a single‑press event on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event occurs, the condition becomes **true**, and the script executes its action - it turns the selected light **OFF** and logs the activity.
 
 ---
 
 ### Light
 
-```js
-var light = Shelly.getDevice("x");
+```js title="low-brightness-alert.script.js" file=./scripts/low-brightness-alert.script.js
 
-function init() {
-  light.setTriggerOnAnyChange("on");
-  light.setRepeatedTrigger("brightness < 30");
-}
-
-function when() {
-  return light.brightness < 30;
-}
-
-function doBlock() {
-  Shelly.sendPhoneStandardNotification("Low light!");
-}
 ```
 
 In this automation, the device continuously monitors the brightness level of a color light. A repeated trigger is configured to activate whenever the brightness drops below **30%**. When that condition becomes **true**, the script function sends a notification indicating the problem.
@@ -192,18 +165,8 @@ In this automation, the device continuously monitors the brightness level of a c
 
 ### Relay
 
-```js
-var device = Shelly.getDevice("x"); // Coffee
+```js title="scheduled-coffee-start.script.js" file=./scripts/scheduled-coffee-start.script.js
 
-function when() {
-  return Shelly.checkSchedule("10:00", 6, 7);
-}
-
-function doBlock() {
-  device.on = true;
-  Shelly.sendPhoneStandardNotification("Coffee machine is ON");
-  device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
-}
 ```
 
 This script automatically **turns ON** the coffee machine at a scheduled time and sends a phone notification when it starts. After powering ON, the script also schedules the output to **turn OFF** after 90 seconds, ensuring the coffee machine does not stay ON longer than intended.
@@ -212,18 +175,8 @@ This script automatically **turns ON** the coffee machine at a scheduled time an
 
 ### Sensor
 
-```js
-var someSensor = Shelly.getDevice("x");
+```js title="low-batery-alert.script.js" file=./scripts/low-batery-alert.script.js
 
-function when() {
-  return someSensor.battery == 20;
-}
-
-function doBlock() {
-  Shelly.sendPhoneStandardNotification(
-    "Low battery: Your Sensor is at " + someSensor.battery + "%",
-  );
-}
 ```
 
 The automation keeps track of the regular sensor's battery level by monitoring its battery property. When the threshold of **20%** is met, the action block sends a phone notification informing the user that the sensor's battery is **low**, including the exact percentage. This provides a simple way to receive timely alerts before the device stops functioning.
