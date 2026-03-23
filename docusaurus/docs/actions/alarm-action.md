@@ -13,7 +13,7 @@ Alarm Actions are typically used when you want your automation logic to interact
 ---
 
 ```js
-var alarm = sceneFactory.getAlarm("x");
+var alarm = Shelly.getAlarm("x");
 
 function doBlock() {
   alarm.enable();
@@ -21,7 +21,7 @@ function doBlock() {
 ```
 
 ```js
-var alarm = sceneFactory.getAlarm("x");
+var alarm = Shelly.getAlarm("x");
 
 function doBlock() {
   alarm.disable();
@@ -29,7 +29,7 @@ function doBlock() {
 ```
 
 ```js
-var alarm = sceneFactory.getAlarm("x");
+var alarm = Shelly.getAlarm("x");
 
 function doBlock() {
   alarm.toggle();

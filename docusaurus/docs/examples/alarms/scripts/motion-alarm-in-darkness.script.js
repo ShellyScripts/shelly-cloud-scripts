@@ -1,4 +1,4 @@
-var motionAlarm = sceneFactory.getAlarm("x");
+var motionAlarm = Shelly.getAlarm("x");
 var motionSensor = Shelly.getDevice("y"); // Motion Sensor
 
 function init() {

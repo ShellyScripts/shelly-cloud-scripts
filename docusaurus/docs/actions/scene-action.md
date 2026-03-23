@@ -22,7 +22,7 @@ Scene actions are added inside the **doBlock** function.
 This allows one Scene to manage another Scene’s behavior.
 
 ```js
-var weekendCoffeeRoutine = sceneFactory.getScene("x");
+var weekendCoffeeRoutine = Shelly.getScene("x");
 
 function doBlock() {
   weekendCoffeeRoutine.enable();

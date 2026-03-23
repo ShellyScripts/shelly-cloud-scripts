@@ -15,7 +15,7 @@ A Nested Scene is a Scene that is called/controlled from a Script, instead of be
 This allows you to use scenes in the code. A variable for the scene is created.
 
 ```js
-var weekendCoffeeRoutine = sceneFactory.getScene("x");
+var weekendCoffeeRoutine = Shelly.getScene("x");
 ```
 
 ---

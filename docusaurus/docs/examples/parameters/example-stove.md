@@ -8,7 +8,7 @@ sidebar_label: Stove activation
 <!-- prettier-ignore-start -->
 
 ```js
-var motionSensorStoveActivation = sceneFactory.getScene("x");
+var motionSensorStoveActivation = Shelly.getScene("x");
 var motionSensor = Shelly.getDevice("y");
 
 const params = {

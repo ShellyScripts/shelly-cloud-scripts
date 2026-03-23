@@ -21,7 +21,7 @@ To use an alarm in the editor, you must have created it.
 ## Example
 
 ```js
-var motionAlarm = sceneFactory.getAlarm("x");
+var motionAlarm = Shelly.getAlarm("x");
 var motionSensor = Shelly.getDevice("y"); // Motion Sensor
 
 function init() {

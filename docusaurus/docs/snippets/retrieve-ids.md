@@ -23,7 +23,7 @@ Shelly.getGroup(1);
 - **Scene ID** - string
 
 ```javascript
-sceneFactory.getScene("x");
+Shelly.getScene("x");
 ```
 
 ---

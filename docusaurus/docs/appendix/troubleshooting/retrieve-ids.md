@@ -28,7 +28,7 @@ Shelly.getGroup(1);
 - **Scene ID** - A unique string used to reference a specific scene.
 
 ```js
-sceneFactory.getScene("177XXO1234567");
+Shelly.getScene("177XXO1234567");
 ```
 
 These IDs ensure that your script interacts with the correct elements in the system.
