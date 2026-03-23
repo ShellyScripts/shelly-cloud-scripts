@@ -26,47 +26,31 @@ This event is added to the _init_ block with its parameters
 
 ## Example
 
-```js
-var rgbLight = Shelly.getDevice("x"); // Color Light
+```js title="sunset-light-routine.script.js" file=scripts/sunset-light-routine.script.js
 
-function when() {
-  return Shelly.checkSolarCondition({
-    event: "sunset",
-    direction: "after",
-    time: "00:05",
-  });
-}
-
-function doBlock() {
-  rgbLight.brightness = 100.0;
-  rgbLight.brightness = { value: 50.0, delay: { wait: 210, unit: "minutes" } };
-  rgbLight.on = { value: false, delay: { wait: 360, unit: "minutes" } };
-}
 ```
 
-This Script turns on a color light shortly after sunset and then gradually reduces its brightness over time. It uses a solar‑based condition to detect when sunset has passed, increases the brightness to full, dims it after a set period, and finally turns the light off later in the evening.
+This script turns on a color light shortly after sunset and then gradually reduces its brightness over time. It uses a solar‑based condition to detect when sunset has passed, increases the brightness to full, dims it after a set period, and finally turns the light off later in the evening.
 
 #### Condition evaluation
 
 - Uses a solar‑based condition to determine when the scene should run.
 
 ```js
-function when() {
-  return Shelly.checkSolarCondition({
-    event: "sunset",
-    direction: "after",
-    time: "00:05",
-  });
-}
+var condition = Shelly.checkSolarCondition({
+  event: "sunset",
+  direction: "after",
+  time: "00:05",
+});
 ```
 
 - Returns **true** five minutes after sunset.
-- Once this condition is met, the script proceeds to execute `doBlock()`.
+- Once this condition is met, actions are executed.
 
 #### Actions
 
 ```js
-function doBlock() {
+if (condition) {
   rgbLight.brightness = 100.0;
   rgbLight.brightness = { value: 50.0, delay: { wait: 210, unit: "minutes" } };
   rgbLight.on = { value: false, delay: { wait: 360, unit: "minutes" } };

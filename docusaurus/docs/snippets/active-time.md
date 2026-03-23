@@ -21,25 +21,8 @@ You should specify a time interval; otherwise, the default one will be used: (00
 
 ## Example
 
-```js
-var motionSensor = Shelly.getDevice("x"); // Motion Sensor
+```js title="low-batery-active-time.script.js" file=./scripts/low-batery-active-time.script.js
 
-function init() {
-  motionSensor.setTriggerOnAnyChange("battery");
-  Shelly.setActiveTime({
-    start: "00:00",
-    duration: "1439",
-    days: [1, 2, 3, 4, 5, 6, 7],
-  });
-}
-
-function when() {
-  return motionSensor.battery < 20.0;
-}
-
-function doBlock() {
-  Shelly.sendEmailNotification("Low battery!");
-}
 ```
 
 :::warning
@@ -54,7 +37,7 @@ This Script is a low-battery email alert for your motion sensor.
 
 #### Initialization
 
-- `setTriggerOnAnyChange("battery")` makes the Script re-evaluate whenever the battery property updates.
+- `setTriggerOnAnyChange("battery")` makes the script re-evaluate whenever the battery property updates.
 - `setActiveTime` ensures it is allowed to run all day, every day.
 
 #### Condition evaluation
@@ -63,7 +46,7 @@ This Script is a low-battery email alert for your motion sensor.
 
 #### Actions
 
-- Sends the email only if `when()` returns true.
+- Sends the email only if the condition returns true.
 
 ---
 
