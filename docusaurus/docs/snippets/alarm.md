@@ -20,21 +20,8 @@ To use an alarm in the editor, you must have created it.
 
 ## Example
 
-```js
-var motionAlarm = Shelly.getAlarm("x");
-var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+```js title="motion-based-alarm.script.js" file=./scripts/motion-based-alarm.script.js
 
-function init() {
-  motionSensor.setTriggerOnce("motion");
-}
-
-function when() {
-  return motionSensor.motion && motionSensor.illuminance < 5.0;
-}
-
-function doBlock() {
-  motionAlarm.enable();
-}
 ```
 
 This automation sets up a motion‑triggered alarm based on a motion sensor's state.

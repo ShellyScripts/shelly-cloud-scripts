@@ -25,43 +25,21 @@ Adds a group (multiple devices combined together) variable.
 
 <!-- prettier-ignore-start -->
 
-```js
-const params = {
-  illuminanceValue: 50.0,
-};
+```js title="motion-light-control.script.js" file=./scripts/motion-light-control.script.js
 
-var relays = Shelly.getGroup(1);
-var motionSensor = Shelly.getDevice("x"); // Motion Sensor
-
-function init() {
-  motionSensor.setTriggerOnAnyChange("motion");
-  motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
-}
-
-function when() {
-  return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
-}
-
-function doBlock() {
-  if (relays.off) {
-    relays.on = true;
-  } else if (motionSensor.noMotion) {
-    relays.off = true;
-  }
-}
 ```
 
 <!-- prettier-ignore-end -->
 
 This script is a group motion-light automation. It controls a group based on motion and low light.
 
-- If motion is detected AND it is dark (illuminance < 50) -> turns the relays **ON**.
-- When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they were on).
+If motion is detected AND it is dark (illuminance < 50) -> turns the relays **ON**.
+When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they were on).
 
-- `params.illuminanceValue` - The darkness threshold.
-- `init()` - Sets triggers on motion changes and repeats evaluation while it stays dark.
-- `when()` - Condition check -> (motion + dark).
-- `doBlock()` - Sends the actual commands to the group.
+- **params.illuminanceValue** - The darkness threshold.
+- **Initialization** - Sets triggers on motion changes and repeats evaluation while it stays dark.
+- **condition** - Condition check -> (motion + dark).
+- **if/else if** - Sends the actual commands to the group.
 
 ---
 
