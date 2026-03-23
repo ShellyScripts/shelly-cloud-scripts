@@ -7,7 +7,7 @@ sidebar_label: Scene Script
 
 A **[Script](/Introduction/script#example)** is a custom automation program executing user-defined logic. Scripts enable advanced, stateful automations extending beyond standard configurations, allowing complex logic, internal state maintenance, and event reactions.
 
-To understand the difference between Device Script and Scene Script, check **[here](/Introduction/script/#device-scripts)**.
+To understand the difference between Device Script and Scene Script, check **[here](https://docs.sp.infn.dev/appendix/device-scripts)**.
 
 **Scene Scripts** execute in the cloud, do not consume device resources, and provide a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states, and orchestrate complex workflows across multiple devices.
 
@@ -77,35 +77,31 @@ This allows scripts to control the device dynamically and react to changes in it
 
 ### Initialization
 
-In the `init()` function you sets up one-time triggers for the device events.
+Initialization sets up a trigger for device events.
 
 ```js
-function init() {
-  relay.setTriggerOnce("o1On");
-}
+relay.setTriggerOnce("o1On");
 ```
 
 In this example, `setTriggerOnce("o1On")` registers a one-time trigger for the `o1On` event.
 
-When the output **o1** turns **ON**, the script will execute the actions defined in the next `doBlock()` function (_or your designated handler_).
+When the output **o1** turns **ON**, the script will execute the actions.
 
 This trigger ensures that the script runs **_only once per ON_** event, preventing repeated execution until it is reinitialized.
 
 ### Action execution
 
-The `doBlock()` function defines the actions executed when a device event occurs.
+When a device event occurs the actions are executed.
 
 ```js
-function doBlock() {
-  relay.o1On = false;
-}
+relay.o1On = false;
 ```
 
 Assigning `false` to `relay.o1On` turns the output **OFF**.
 
 This function is triggered by the one-time `o1On` event set during initialization.
 
-Using `doBlock()` ensures that device actions are performed only when the specific event occurs, maintaining precise control over automation logic.
+Device actions are performed only when the specific event occurs, maintaining precise control over automation logic.
 
 ---
 
