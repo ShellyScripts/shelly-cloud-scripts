@@ -187,16 +187,8 @@ The automation keeps track of the regular sensor's battery level by monitoring i
 
 ### Sensor for illuminance
 
-```js
-var lightsensor = Shelly.getDevice("x"); // Motion Sensor
+```js title="low-light-alert.script.js" file=./scripts/low-light-alert.script.js
 
-function when() {
-  return lightSensor.illuminance < 50;
-}
-
-function doBlock() {
-  Shelly.sendPhoneStandardNotification("Low light detected: " + lightSensor.illuminance + " lx");
-}
 ```
 
 <!-- prettier-ignore-end -->
@@ -207,47 +199,23 @@ The script monitors the motion sensor's illuminance value and reacts whenever th
 
 ### Motion sensor
 
-```js
-var motionSensor = Shelly.getDevice("x"); // Motion Sensor
+```js title="motion-detection-alert.script.js" file=./scripts/motion-detection-alert.script.js
 
-function when() {
-  return motionSensor.motion;
-}
-
-function doBlock() {
-  Shelly.sendPhoneStandardNotification("Motion detected");
-}
 ```
 
-The logic monitors the motion sensor’s motion property and reacts the moment movement is detected. The condition is evaluated directly inside the **when()** function, which allows the script to trigger as soon as the sensor reports motion. Once the condition becomes true, the **doBlock()** function sends a phone notification informing the user that motion has been detected, providing immediate awareness of activity in the monitored area.
+The logic monitors the motion sensor’s motion property and reacts the moment movement is detected. The condition is evaluated in **if()**, which allows the script to trigger as soon as the sensor reports motion. Once the condition becomes true, the script sends a phone notification informing the user that motion has been detected, providing immediate awareness of activity in the monitored area.
 
 ---
 
 ### Door sensor
 
-```js
-function init() {
-  doorSensor.setTriggerOnAnyChange("open");
-}
+```js title="door-tilt-alert.script.js" file=./scripts/door-tilt-alert.script.js
 
-function when() {
-  return doorSensor.open == true || doorSensor.tilt != 60;
-}
-
-function doBlock() {
-  if (doorSensor.open == true) {
-    Shelly.sendPhoneStandardNotification("Door opened!");
-  } else {
-    Shelly.sendPhoneStandardNotification(
-      "Tilt changed: current value is " + doorSensor.tilt,
-    );
-  }
-}
 ```
 
 <!-- prettier-ignore-end -->
 
-The script monitors two independent states of the door sensor: whether the door is **opened** and whether the **tilt angle** deviates from its expected value. During initialization, it sets up a trigger that reacts to any change in the open property and also binds a condition to the tilt value. This allows the automation to respond instantly to both physical door openings and unusual tilt changes. When either condition becomes **true**, the script sends a phone notification - alerting the user that the door has been **opened** or that the tilt angle has **shifted**, depending on which event occurred. This creates a reliable dual‑purpose alert mechanism for door monitoring.
+The script monitors two independent states of the door sensor: whether the door is open and whether the tilt angle changes from its normal value. It registers a trigger that reacts to any change in the open property and also checks the tilt value directly. When the door opens or the tilt angle shifts, the script immediately sends a phone notification, providing an alert for door activity.
 
 ### Setup through the interface
 
