@@ -5,9 +5,9 @@ title: Scenes in Shelly
 sidebar_label: Scene
 ---
 
-[**Shelly**](https://www.shelly.com/) offers a wide range of smart devices to suit your specific automation needs - whether you want to control lighting, heating, or appliances.
+<a href="https://www.shelly.com/" target="_blank"><strong>Shelly</strong></a> offers a wide range of smart devices to suit your specific automation needs - whether you want to control lighting, heating, or appliances.
 
-[**Shelly Smart Control App**](https://www.shelly.com/pages/shelly-app) and [**Shelly Cloud**](https://control.shelly.cloud/) help you to control your Shelly devices remotely, to easily configure devices, manage their settings individually, and create personalized **Scenes** by combining them to trigger certain actions in your home automation.
+<a href="https://www.shelly.com/pages/shelly-app" target="_blank"><strong>Shelly Smart Control App</strong></a> and <a href="https://control.shelly.cloud/" target="_blank"><strong>Shelly Cloud</strong></a> help you to control your Shelly devices remotely, to easily configure devices, manage their settings individually, and create personalized **Scenes** by combining them to trigger certain actions in your home automation.
 
 A Scene in Shelly Smart Control is an automation workflow that executes one or more actions when specific triggers occur and optional conditions are met. Scenes allow you to connect devices, sensors, schedules, and logic into a single automated behavior without writing code. They are ideal for creating smart routines, safety rules, and multi‑device interactions across your home or workspace.
 
@@ -23,7 +23,7 @@ Scenes are created in Shelly Cloud or the Shelly Smart Control App using these m
 
 - Scene with AI (AI): Describes desired automation in natural language to generate the scene structure.
 
-- [Scene Scripting](/docusaurus/docs/script-creation/custom-script-scene.md) (JS): A code-based editor for developers requiring full control over logic. Includes [**templates**](/docusaurus/docs/script-creation/template-scene.md) and [**snippets**](/docusaurus/docs/snippets).
+- **[Scene Scripting](https://docs.sp.infn.dev/Introduction/script)** (JS): A code-based editor for developers requiring full control over logic. Includes [**templates**](https://docs.sp.infn.dev/category/templates) and [**snippets**](https://docs.sp.infn.dev/category/script-elements).
 
 ---
 

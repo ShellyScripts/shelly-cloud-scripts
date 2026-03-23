@@ -1,6 +1,7 @@
 // @ts-check
 import { themes as prismThemes } from 'prism-react-renderer';
 import codeImport from 'remark-code-import';
+import remarkLinkTarget from './remark-link-target.js';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -30,7 +31,7 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           routeBasePath: '/',
-          remarkPlugins: [[codeImport, {preserveTrailingNewline: true}]],
+          remarkPlugins: [ [codeImport, { preserveTrailingNewline: true }], remarkLinkTarget, ],
         },
         blog: false,
 
