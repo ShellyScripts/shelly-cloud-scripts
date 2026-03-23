@@ -6,9 +6,9 @@ sidebar_label: Coffee on motion & temp
 ---
 
 ```js
-var livingroomTemperature = deviceFactory.getDevice("x"); // Livingroom Temperature
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
-var device = deviceFactory.getDevice("z"); // Coffee
+var livingroomTemperature = Shelly.getDevice("x"); // Livingroom Temperature
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var device = Shelly.getDevice("z"); // Coffee
 
 function init() {
   motionSensor.setTriggerOnce("motion");

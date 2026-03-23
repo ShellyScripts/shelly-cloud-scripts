@@ -9,7 +9,7 @@ sidebar_label: Stove activation
 
 ```js
 var motionSensorStoveActivation = sceneFactory.getScene("x");
-var motionSensor = deviceFactory.getDevice("y");
+var motionSensor = Shelly.getDevice("y");
 
 const params = {
   illuminanceValue: 50.0,
@@ -18,7 +18,7 @@ const params = {
 function init() {
   motionSensor.setTriggerOnAnyChange("motion");
   motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
-  sceneUtils.setActiveTime({
+  Shelly.setActiveTime({
     start: "18:00",
     duration: "720",
     days: [1, 2, 3, 4, 5, 6, 7],

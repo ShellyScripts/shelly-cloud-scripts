@@ -17,7 +17,7 @@ const params = {
   lowThreshold: 100.0,
 };
 
-var powerMeter = deviceFactory.getDevice("x"); // Emeter
+var powerMeter = Shelly.getDevice("x"); // Emeter
 
 function init() {
   powerMeter.setRepeatedTrigger("powerConsumption < " + params.lowThreshold);
@@ -31,9 +31,9 @@ function when() {
 
 function doBlock() {
   if (powerMeter.powerConsumption < params.lowThreshold) {
-    sceneUtils.sendPhoneStandardNotification(params.carChargingNotification);
+    Shelly.sendPhoneStandardNotification(params.carChargingNotification);
   } else if (powerMeter.powerConsumption > params.highThreshold) {
-    sceneUtils.sendPhoneStandardNotification(params.carChargedNotification);
+    Shelly.sendPhoneStandardNotification(params.carChargedNotification);
   }
 }
 ```

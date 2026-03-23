@@ -117,7 +117,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.logActivity("1s");
+  Shelly.logActivity("1s");
 }
 ```
 

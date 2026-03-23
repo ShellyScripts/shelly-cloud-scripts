@@ -12,11 +12,11 @@ Device actions can control individual devices, device groups, scenes, alarms, or
 ## Examples
 
 ```js
-var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
-var colorLight = deviceFactory.getDevice("y"); // Color Light
+var motionSensor = Shelly.getDevice("x"); // Motion Sensor
+var colorLight = Shelly.getDevice("y"); // Color Light
 
 function when() {
-  return sceneUtils.checkSchedule("19:30", 1, 2, 3, 4, 5, 6, 7);
+  return Shelly.checkSchedule("19:30", 1, 2, 3, 4, 5, 6, 7);
 }
 
 function doBlock() {
@@ -29,8 +29,8 @@ The `when()` function checks whether the current time matches the configured sch
 ---
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var coffee = deviceFactory.getDevice("y"); // Coffee
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var coffee = Shelly.getDevice("y"); // Coffee
 
 function init() {
   dwSensor.setTriggerOnce("open");
@@ -55,8 +55,8 @@ This script assigns the devices to variables at the beginning and then uses them
 ---
 
 ```js
-var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
-var coffee = deviceFactory.getDevice("y"); // Coffee
+var motionSensor = Shelly.getDevice("x"); // Motion Sensor
+var coffee = Shelly.getDevice("y"); // Coffee
 
 function init() {
   motionSensor.setTriggerOnce("motion");

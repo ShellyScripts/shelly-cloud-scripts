@@ -48,13 +48,13 @@ const params = {
   limitW: 2000,
 };
 
-var powerMeter = deviceFactory.getDevice("x"); // Power meter
+var powerMeter = Shelly.getDevice("x"); // Power meter
 
 function when() {
   powerMeter.power > params.limitW;
 }
 ```
 
-It is defined a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `deviceFactory.getDevice("x")` and assigns it to powerMeter. As `when()` runs, it checks if `powerMeter.power > params.limitW`. The condition becomes true when the meter reports power above 2000 W.
+It is defined a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `Shelly.getDevice("x")` and assigns it to powerMeter. As `when()` runs, it checks if `powerMeter.power > params.limitW`. The condition becomes true when the meter reports power above 2000 W.
 
 ---

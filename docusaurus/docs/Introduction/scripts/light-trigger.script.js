@@ -1,4 +1,4 @@
-var relay = deviceFactory.getDevice("x"); // Light
+var relay = Shelly.getDevice("x"); // Light
 
 function init() {
   relay.setTriggerOnce("o1On");

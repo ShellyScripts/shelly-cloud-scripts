@@ -59,7 +59,7 @@ The script **turns OFF** the relay output (o1) whenever the output is switched *
 The `Device` object represents a Shelly device in your script. You can obtain a reference to a device using:
 
 ```js
-var relay = deviceFactory.getDevice("x");
+var relay = Shelly.getDevice("x");
 ```
 
 :::important

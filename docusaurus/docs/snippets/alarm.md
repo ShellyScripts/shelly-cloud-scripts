@@ -22,7 +22,7 @@ To use an alarm in the editor, you must have created it.
 
 ```js
 var motionAlarm = sceneFactory.getAlarm("x");
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
 
 function init() {
   motionSensor.setTriggerOnce("motion");

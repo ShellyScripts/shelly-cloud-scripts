@@ -15,8 +15,8 @@ Global Variables are shared across all **Scripts**, allowing different automatio
 ## Example
 
 ```js
-var microwave = deviceFactory.getDevice("x"); // Microwave
-var tv = deviceFactory.getDevice("y"); // TV
+var microwave = Shelly.getDevice("x"); // Microwave
+var tv = Shelly.getDevice("y"); // TV
 
 function init() {
   tv.setTriggerOnce("o1On");
@@ -96,7 +96,7 @@ Once a global variable has been created, it can be freely used in the Script. Yo
 ---
 
 :::note
-**Global Variables** are not accessed through `deviceFactory.getDevice()` like regular devices.  
+**Global Variables** are not accessed through `Shelly.getDevice()` like regular devices.  
 They are always referenced directly via the `global` object (`global.<name>`).
 :::
 

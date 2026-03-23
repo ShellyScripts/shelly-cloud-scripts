@@ -1,6 +1,6 @@
-var button = deviceFactory.getDevice("x"); // Button
-var coffee = deviceFactory.getDevice("y"); // Coffee
-var light = deviceFactory.getDevice("z"); // Light
+var button = Shelly.getDevice("x"); // Button
+var coffee = Shelly.getDevice("y"); // Coffee
+var light = Shelly.getDevice("z"); // Light
 
 function init() {
   global.counter = 0; // global variable

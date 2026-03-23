@@ -15,12 +15,12 @@ const params = {
   minTemp: 22,
 };
 
-var ac = deviceFactory.getDevice("x"); // Light
-var tempSensor = deviceFactory.getDevice("y"); //Livingroom Temperature
+var ac = Shelly.getDevice("x"); // Light
+var tempSensor = Shelly.getDevice("y"); //Livingroom Temperature
 var homeaway = Virtual.getDevice("z_200"); // Home Away - virtual variable
 
 function init() {
-  sceneUtils.setActiveTime({
+  Shelly.setActiveTime({
     start: "00:00",
     duration: "1439",
     days: [1, 2, 3, 4, 5, 6, 7],
@@ -103,8 +103,8 @@ These define the allowed temperature range. The AC should maintain the room betw
 #### 2. Device references
 
 ```javascript
-var ac = deviceFactory.getDevice("x");
-var tempSensor = deviceFactory.getDevice("y");
+var ac = Shelly.getDevice("x");
+var tempSensor = Shelly.getDevice("y");
 var homeaway = Virtual.getDevice("z_200"); // virtual device
 ```
 
@@ -115,7 +115,7 @@ var homeaway = Virtual.getDevice("z_200"); // virtual device
 #### 3. **init()** - setting triggers and active time
 
 ```javascript
-sceneUtils.setActiveTime({
+Shelly.setActiveTime({
   start: "00:00",
   duration: "1439",
   days: [1, 2, 3, 4, 5, 6, 7],

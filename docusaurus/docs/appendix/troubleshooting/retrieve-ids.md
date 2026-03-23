@@ -16,13 +16,13 @@ Several types of identifiers may be required when writing or extending automatio
 - **Device ID** - A unique string used to reference a specific device.
 
 ```js
-deviceFactory.getDevice("177XXO1234567");
+Shelly.getDevice("177XXO1234567");
 ```
 
 - **Group ID** - A numeric identifier representing a device group.
 
 ```js
-deviceFactory.getGroup(1);
+Shelly.getGroup(1);
 ```
 
 - **Scene ID** - A unique string used to reference a specific scene.

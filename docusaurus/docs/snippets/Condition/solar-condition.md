@@ -27,10 +27,10 @@ This event is added to the _init_ block with its parameters
 ## Example
 
 ```js
-var rgbLight = deviceFactory.getDevice("x"); // Color Light
+var rgbLight = Shelly.getDevice("x"); // Color Light
 
 function when() {
-  return sceneUtils.checkSolarCondition({
+  return Shelly.checkSolarCondition({
     event: "sunset",
     direction: "after",
     time: "00:05",
@@ -52,7 +52,7 @@ This Script turns on a color light shortly after sunset and then gradually reduc
 
 ```js
 function when() {
-  return sceneUtils.checkSolarCondition({
+  return Shelly.checkSolarCondition({
     event: "sunset",
     direction: "after",
     time: "00:05",

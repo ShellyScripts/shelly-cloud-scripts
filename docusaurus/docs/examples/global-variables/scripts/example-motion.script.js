@@ -1,5 +1,5 @@
-var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
-var device = deviceFactory.getDevice("y"); // Coffee
+var motionSensor = Shelly.getDevice("x"); // Motion Sensor
+var device = Shelly.getDevice("y"); // Coffee
 
 function init() {
   motionSensor.setTriggerOnce("motion");

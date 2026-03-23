@@ -43,7 +43,7 @@ Every time the value of the selected property changes and the condition remains 
 - Relay switched on or off.
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
 
 function init() {
   dwSensor.setTriggerOnAnyChange("temperature < 24");
@@ -65,7 +65,7 @@ When it reaches the desired state, the script is triggered.
 - A device reports a particular state.
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Pool door
+var dwSensor = Shelly.getDevice("x"); // Pool door
 
 function init() {
   dwSensor.setTriggerOnce("open");
@@ -87,7 +87,7 @@ When it transitions to the desired state, a timer is started during which the co
 - Rate‑limiting automation execution.
 
 ```js
-var device = deviceFactory.getDevice("x"); // Pool Temperature
+var device = Shelly.getDevice("x"); // Pool Temperature
 
 function init() {
   device.setTriggerWithHoldOff("o1Off", 1); // 1 minute
@@ -109,7 +109,7 @@ When it reaches the desired state, the script is triggered, and every minute it 
 - Running logic repeatedly while a sensor value stays above or below a threshold.
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
 
 function init() {
   dwSensor.setRepeatedTrigger("illuminance > 1.0");

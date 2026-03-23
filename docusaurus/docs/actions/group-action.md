@@ -15,7 +15,7 @@ There are used inside the `doBlock()` function. You can select a group and apply
 This allows scenes to manage entire device clusters with one instruction.
 
 ```js
-var relays = deviceFactory.getGroup(1);
+var relays = Shelly.getGroup(1);
 
 function doBlock() {
   relays.turnOn();
@@ -23,7 +23,7 @@ function doBlock() {
 ```
 
 ```js
-var relays = deviceFactory.getGroup(1);
+var relays = Shelly.getGroup(1);
 
 function doBlock() {
   relays.turnOff();

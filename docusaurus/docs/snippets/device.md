@@ -15,7 +15,7 @@ Each Shelly device should be represented by a variable. Declare it at the beginn
 - **Device** - you want to associate with the variable. Only devices available in the selected room will appear.
 
 ```js
-var bedroomTemperature = deviceFactory.getDevice("x"); // Bedroom Temperature
+var bedroomTemperature = Shelly.getDevice("x"); // Bedroom Temperature
 ```
 
 The device is now linked to the variable and can be used in scripts.
@@ -29,12 +29,12 @@ All devices used in a Scene must have their **own variables** defined at the beg
 #### Example
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var device = deviceFactory.getDevice("y"); // Light
-var rgbLight = deviceFactory.getDevice("z"); // Color Light
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var device = Shelly.getDevice("y"); // Light
+var rgbLight = Shelly.getDevice("z"); // Color Light
 
 function init() {
-  sceneUtils.setActiveTime({
+  Shelly.setActiveTime({
     start: "17:00",
     duration: "600",
     days: [1, 2, 3, 4, 5, 6, 7],
@@ -48,7 +48,7 @@ function doBlock() {
 }
 ```
 
-In this script, each device is first declared as a variable (`dwSensor`, `device`, `rgbLight`) to represent a physical device in the system, where `deviceFactory.getDevice("id")` retrieves the device by its unique identifier (_x, y, z_).
+In this script, each device is first declared as a variable (`dwSensor`, `device`, `rgbLight`) to represent a physical device in the system, where `Shelly.getDevice("id")` retrieves the device by its unique identifier (_x, y, z_).
 
 Later, these variables are used to configure triggers and perform actions:
 
@@ -143,8 +143,9 @@ Use for load distribution, overload detection, and consumption tracking.
 
 Use for phase imbalance detection, voltage drop analysis, and supply stability monitoring.
 
-:::Note
-For single-phase devices, use `power` and `voltage`.:::
+:::note
+For single-phase devices, use `power` and `voltage`.
+:::
 
 ## Examples for common properties:
 
@@ -156,7 +157,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification(
+  Shelly.sendPhoneStandardNotification(
     "Coffee machine is ON. Current power: " + powerMeter.aPower + " W",
   );
 }
@@ -169,8 +170,8 @@ This script monitors the device's power consumption and sends a phone notificati
 ### Button
 
 ```js
-var button = deviceFactory.getDevice("x"); // Button
-var light = deviceFactory.getDevice("y"); // Light
+var button = Shelly.getDevice("x"); // Button
+var light = Shelly.getDevice("y"); // Light
 
 function init() {
   button.setTriggerOnce("o1PressedOnce");
@@ -182,7 +183,7 @@ function when() {
 
 function doBlock() {
   light.off = true;
-  sceneUtils.logActivity();
+  Shelly.logActivity();
 }
 ```
 
@@ -193,7 +194,7 @@ This script listens for a single‑press event on a specific button. During init
 ### Light
 
 ```js
-var light = deviceFactory.getDevice("x");
+var light = Shelly.getDevice("x");
 
 function init() {
   light.setTriggerOnAnyChange("on");
@@ -205,7 +206,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification("Low light!");
+  Shelly.sendPhoneStandardNotification("Low light!");
 }
 ```
 
@@ -216,15 +217,15 @@ In this automation, the device continuously monitors the brightness level of a c
 ### Relay
 
 ```js
-var device = deviceFactory.getDevice("x"); // Coffee
+var device = Shelly.getDevice("x"); // Coffee
 
 function when() {
-  return sceneUtils.checkSchedule("10:00", 6, 7);
+  return Shelly.checkSchedule("10:00", 6, 7);
 }
 
 function doBlock() {
   device.on = true;
-  sceneUtils.sendPhoneStandardNotification("Coffee machine is ON");
+  Shelly.sendPhoneStandardNotification("Coffee machine is ON");
   device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
 }
 ```
@@ -236,14 +237,14 @@ This script automatically **turns ON** the coffee machine at a scheduled time an
 ### Sensor
 
 ```js
-var someSensor = deviceFactory.getDevice("x");
+var someSensor = Shelly.getDevice("x");
 
 function when() {
   return someSensor.battery == 20;
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification(
+  Shelly.sendPhoneStandardNotification(
     "Low battery: Your Sensor is at " + someSensor.battery + "%",
   );
 }
@@ -258,14 +259,14 @@ The automation keeps track of the regular sensor's battery level by monitoring i
 ### Sensor for illuminance
 
 ```js
-var lightsensor = deviceFactory.getDevice("x"); // Motion Sensor
+var lightsensor = Shelly.getDevice("x"); // Motion Sensor
 
 function when() {
   return lightSensor.illuminance < 50;
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification("Low light detected: " + lightSensor.illuminance + " lx");
+  Shelly.sendPhoneStandardNotification("Low light detected: " + lightSensor.illuminance + " lx");
 }
 ```
 
@@ -278,14 +279,14 @@ The script monitors the motion sensor's illuminance value and reacts whenever th
 ### Motion sensor
 
 ```js
-var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
+var motionSensor = Shelly.getDevice("x"); // Motion Sensor
 
 function when() {
   return motionSensor.motion;
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification("Motion detected");
+  Shelly.sendPhoneStandardNotification("Motion detected");
 }
 ```
 
@@ -306,9 +307,9 @@ function when() {
 
 function doBlock() {
   if (doorSensor.open == true) {
-    sceneUtils.sendPhoneStandardNotification("Door opened!");
+    Shelly.sendPhoneStandardNotification("Door opened!");
   } else {
-    sceneUtils.sendPhoneStandardNotification(
+    Shelly.sendPhoneStandardNotification(
       "Tilt changed: current value is " + doorSensor.tilt,
     );
   }

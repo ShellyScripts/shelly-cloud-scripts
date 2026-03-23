@@ -22,11 +22,11 @@ You should specify a time interval; otherwise, the default one will be used: (00
 ## Example
 
 ```js
-var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
+var motionSensor = Shelly.getDevice("x"); // Motion Sensor
 
 function init() {
   motionSensor.setTriggerOnAnyChange("battery");
-  sceneUtils.setActiveTime({
+  Shelly.setActiveTime({
     start: "00:00",
     duration: "1439",
     days: [1, 2, 3, 4, 5, 6, 7],
@@ -38,7 +38,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendEmailNotification("Low battery!");
+  Shelly.sendEmailNotification("Low battery!");
 }
 ```
 

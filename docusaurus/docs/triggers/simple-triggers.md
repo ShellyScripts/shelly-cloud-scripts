@@ -34,8 +34,8 @@ The script does not continuously evaluate conditions. Instead, it waits for the 
 ## Example
 
 ```js
-var smokeSensor = deviceFactory.getDevice("x"); // Smoke Kitchen
-var emeter = deviceFactory.getDevice("y"); // Kitchen
+var smokeSensor = Shelly.getDevice("x"); // Smoke Kitchen
+var emeter = Shelly.getDevice("y"); // Kitchen
 
 function init() {
   smokeSensor.setTriggerOnce("smoke");
@@ -43,10 +43,10 @@ function init() {
 
 function doBlock() {
   emeter.off = true;
-  sceneUtils.sendPhoneStandardNotification(
+  Shelly.sendPhoneStandardNotification(
     "Smoke detect, kitchen appliances are switched off",
   );
-  sceneUtils.sendEmailNotification(
+  Shelly.sendEmailNotification(
     "Smoke detected, kitchen appliances are switched off!",
   );
 }

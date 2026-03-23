@@ -1,5 +1,5 @@
-var device = deviceFactory.getDevice("x"); // Light
-var rgbLight = deviceFactory.getDevice("y"); // Color Light
+var device = Shelly.getDevice("x"); // Light
+var rgbLight = Shelly.getDevice("y"); // Color Light
 
 function init() {
   device.setTriggerOnce("on");

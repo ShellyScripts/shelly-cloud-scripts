@@ -41,7 +41,7 @@ Checks a specific device parameter and triggers an action only if it matches a r
 You can filter your devices by room. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
 
 ```js
-var bedroomTemperature = deviceFactory.getDevice("x"); // Coffee
+var bedroomTemperature = Shelly.getDevice("x"); // Coffee
 ```
 
 <img src="/img/conditions/script-page-add-device.png" alt="Script page add device" width="600" />

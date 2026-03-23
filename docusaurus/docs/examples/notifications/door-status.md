@@ -6,7 +6,7 @@ sidebar_label: Door status alert
 ---
 
 ```js
-var doorSensor = deviceFactory.getDevice("x"); // Door Sensor
+var doorSensor = Shelly.getDevice("x"); // Door Sensor
 
 function init() {
   doorSensor.setTriggerOnAnyChange("open");
@@ -18,9 +18,9 @@ function when() {
 
 function doBlock() {
   if (doorSensor.open == true) {
-    sceneUtils.sendPhoneStandardNotification("Door opened!");
+    Shelly.sendPhoneStandardNotification("Door opened!");
   } else {
-    sceneUtils.sendPhoneStandardNotification(
+    Shelly.sendPhoneStandardNotification(
       "Tilt changed: current value is " + doorSensor.tilt,
     );
   }

@@ -21,7 +21,7 @@ if (temp > 25   // closing bracket is missing
 ("A required device with id `'${deviceId}'` is missing.") - A referenced deviceId isn’t found/paired/accessible; automation can’t bind to it.
 
 ```javascript
-deviceFactory.getDevice("BAD_ID_123");
+Shelly.getDevice("BAD_ID_123");
 ```
 
 ("Device command `'${deviceName}.${field}'` is invalid.") - You tried to write a non-existent/unsupported field (e.g., deviceName.field).
@@ -55,7 +55,7 @@ ac.on = "true"; // string - expected boolean
 ("Utility command `'${method}'` does not exist.") - Utility method name doesn’t exist (typo/unsupported).
 
 ```javascript
-sceneUtils.setActiveTimes(...)  // typo; method name wrong; should be setActiveTime
+Shelly.setActiveTimes(...)  // typo; method name wrong; should be setActiveTime
 ```
 
 ("DeviceTrigger declaration `'${deviceName}.${method}'` does not exist.") - Trigger method in init() is invalid/unknown.

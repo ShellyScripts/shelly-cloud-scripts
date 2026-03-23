@@ -8,7 +8,7 @@ sidebar_label: Device Groups
 Device Groups let you control multiple devices as one unit (all relays in “Living room lights”). In scripts, you create a group variable by referencing its _Group ID_:
 
 ```js
-var relays = deviceFactory.getGroup(1);
+var relays = Shelly.getGroup(1);
 ```
 
 <!-- ![Script page add group](images/script-page-add-group.png) -->
@@ -30,8 +30,8 @@ const params = {
   illuminanceValue: 50.0,
 };
 
-var relays = deviceFactory.getGroup(1);
-var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
+var relays = Shelly.getGroup(1);
+var motionSensor = Shelly.getDevice("x"); // Motion Sensor
 
 function init() {
   motionSensor.setTriggerOnAnyChange("motion");

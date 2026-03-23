@@ -2,8 +2,8 @@ const params = {
   illuminanceValue: 50.0,
 };
 
-var relays = deviceFactory.getGroup(1);
-var motionSensor = deviceFactory.getDevice("x"); // Motion Sensor
+var relays = Shelly.getGroup(1);
+var motionSensor = Shelly.getDevice("x"); // Motion Sensor
 
 function init() {
   motionSensor.setTriggerOnAnyChange("motion");
@@ -11,7 +11,9 @@ function init() {
 }
 
 function when() {
-  return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
+  return (
+    motionSensor.motion && motionSensor.illuminance < params.illuminanceValue
+  );
 }
 
 function doBlock() {

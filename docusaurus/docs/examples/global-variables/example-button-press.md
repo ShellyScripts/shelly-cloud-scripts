@@ -15,7 +15,7 @@ This script implements a control mechanism using a button press counter. Each bu
 
 ### 1. Initialization
 
-The script retrieves three devices using `deviceFactory.getDevice()`:
+The script retrieves three devices using `Shelly.getDevice()`:
 
 - **button** - The input trigger device.
 - **light** - A controllable light.

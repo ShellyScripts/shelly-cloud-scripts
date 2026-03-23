@@ -11,13 +11,13 @@ What IDs you may need:
 - **Device ID** - string
 
 ```javascript
-deviceFactory.getDevice("x");
+Shelly.getDevice("x");
 ```
 
 - **Group ID** - integer
 
 ```javascript
-deviceFactory.getGroup(1);
+Shelly.getGroup(1);
 ```
 
 - **Scene ID** - string

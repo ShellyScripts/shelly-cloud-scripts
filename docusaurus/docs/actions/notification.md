@@ -62,15 +62,15 @@ Each notification type includes configurable parameters such as title and messag
 
 ```js
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification("My scene triggered!");
-  sceneUtils.sendPhoneStandardNotification("My scene triggered!", "5s");
-  sceneUtils.sendPhoneAlertNotification("My scene triggered!");
-  sceneUtils.sendEmailNotification("My scene triggered!", "1m");
-  sceneUtils.sendPhoneStandardNotification("My scene triggered!", "3s");
-  sceneUtils.logActivity();
-  sceneUtils.logActivity("2s");
-  sceneUtils.logActivity("6m");
-  sceneUtils.sendAlexaNotification();
+  Shelly.sendPhoneStandardNotification("My scene triggered!");
+  Shelly.sendPhoneStandardNotification("My scene triggered!", "5s");
+  Shelly.sendPhoneAlertNotification("My scene triggered!");
+  Shelly.sendEmailNotification("My scene triggered!", "1m");
+  Shelly.sendPhoneStandardNotification("My scene triggered!", "3s");
+  Shelly.logActivity();
+  Shelly.logActivity("2s");
+  Shelly.logActivity("6m");
+  Shelly.sendAlexaNotification();
 }
 ```
 

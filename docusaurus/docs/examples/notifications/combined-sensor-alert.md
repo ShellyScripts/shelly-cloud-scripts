@@ -6,9 +6,9 @@ sidebar_label: Combined sensor alert
 ---
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
-var button = deviceFactory.getDevice("z"); // Button
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var button = Shelly.getDevice("z"); // Button
 
 function init() {
   button.setTriggerOnce("o1PressedTwice");
@@ -19,7 +19,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification("alert");
+  Shelly.sendPhoneStandardNotification("alert");
 }
 ```
 

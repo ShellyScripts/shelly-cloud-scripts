@@ -18,9 +18,9 @@ Here are a few common ways to write the same script logic. Choose the style that
 #### 1. Basic Condition - Action syntax
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
-var button = deviceFactory.getDevice("z"); // Button
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var button = Shelly.getDevice("z"); // Button
 
 button.setTriggerOnce("o1PressedTwice");
 
@@ -29,7 +29,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification("alert");
+  Shelly.sendPhoneStandardNotification("alert");
 }
 ```
 
@@ -42,16 +42,16 @@ This style works well for small automations where only one or two triggers are n
 #### 2. Inline Condition syntax
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
-var button = deviceFactory.getDevice("z"); // Button
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var button = Shelly.getDevice("z"); // Button
 
 function init() {
   button.setTriggerOnce("o1PressedTwice");
 }
 
 if ((dwSensor.open && motionSensor.motion) || button.o1PressedTwice) {
-  sceneUtils.sendPhoneStandardNotification("alert");
+  Shelly.sendPhoneStandardNotification("alert");
 }
 ```
 
@@ -63,9 +63,9 @@ This keeps the script short and easy to follow, especially when the logic is sim
 #### 3. Check Condition in Action syntax
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
-var button = deviceFactory.getDevice("z"); // Button
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var button = Shelly.getDevice("z"); // Button
 
 button.setTriggerOnce("o1PressedTwice");
 
@@ -74,7 +74,7 @@ function when() {
 }
 
 if (when()) {
-  sceneUtils.sendPhoneStandardNotification("alert");
+  Shelly.sendPhoneStandardNotification("alert");
 }
 ```
 
@@ -86,9 +86,9 @@ This keeps the condition reusable while avoiding a separate `doBlock()` function
 #### 4. Manual flow syntax
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
-var button = deviceFactory.getDevice("z"); // Button
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var button = Shelly.getDevice("z"); // Button
 
 button.setTriggerOnce("o1PressedTwice");
 
@@ -97,7 +97,7 @@ function when() {
 }
 
 function doBlock() {
-  sceneUtils.sendPhoneStandardNotification("alert");
+  Shelly.sendPhoneStandardNotification("alert");
 }
 
 if (when()) {
@@ -113,16 +113,16 @@ This keeps the logic blocks separate and readable, while giving full control ove
 #### 5. Pre‑evaluated Condition syntax
 
 ```js
-var dwSensor = deviceFactory.getDevice("x"); // Door Sensor
-var motionSensor = deviceFactory.getDevice("y"); // Motion Sensor
-var button = deviceFactory.getDevice("z"); // Button
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var button = Shelly.getDevice("z"); // Button
 
 button.setTriggerOnce("o1PressedTwice");
 
 var condition = (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
 
 if (condition) {
-  sceneUtils.sendPhoneStandardNotification("alert");
+  Shelly.sendPhoneStandardNotification("alert");
 }
 ```
 

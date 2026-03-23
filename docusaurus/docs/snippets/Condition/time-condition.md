@@ -21,7 +21,7 @@ A Time Condition is a built-in check that becomes true only when the current dat
 
 ```js
 function when() {
-  return sceneUtils.checkDateTime("2026-02-13 10:30");
+  return Shelly.checkDateTime("2026-02-13 10:30");
 }
 ```
 
@@ -29,7 +29,7 @@ function when() {
 
 ```js
 function when() {
-  return sceneUtils.checkSchedule("10:00", 6, 7);
+  return Shelly.checkSchedule("10:00", 6, 7);
 }
 ```
 
@@ -37,7 +37,7 @@ function when() {
 
 ```js
 function when() {
-  return sceneUtils.checkSolarCondition({ wattsAbove: 500 });
+  return Shelly.checkSolarCondition({ wattsAbove: 500 });
 }
 ```
 
@@ -45,7 +45,7 @@ function when() {
 
 ```js
 function when() {
-  return sceneUtils.checkTimer(15);
+  return Shelly.checkTimer(15);
 }
 ```
 
@@ -54,15 +54,15 @@ function when() {
 ## Example
 
 ```js
-var device = deviceFactory.getDevice("x"); // Coffee
+var device = Shelly.getDevice("x"); // Coffee
 
 function when() {
-  return sceneUtils.checkSchedule("10:00", 6, 7);
+  return Shelly.checkSchedule("10:00", 6, 7);
 }
 
 function doBlock() {
   device.on = true;
-  sceneUtils.sendPhoneStandardNotification("Coffee machine is ON");
+  Shelly.sendPhoneStandardNotification("Coffee machine is ON");
   device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
 }
 ```
@@ -74,7 +74,7 @@ This Script automatically **turns ON** the coffee machine at a scheduled time an
 - This variable references the **Coffee machine device** obtained through.
 
 ```js
-var device = deviceFactory.getDevice("x");
+var device = Shelly.getDevice("x");
 ```
 
 - It provides access to the device's main power (ON) and its output (o1On), allowing the script to control the machine and schedule delayed actions.
@@ -83,12 +83,12 @@ var device = deviceFactory.getDevice("x");
 
 ```js
 function when() {
-  return sceneUtils.checkSchedule("10:00", 6, 7);
+  return Shelly.checkSchedule("10:00", 6, 7);
 }
 ```
 
 - Defines the condition under which the scene should run.
-- Uses `sceneUtils.checkSchedule("10:00", 6, 7)` to trigger the scene at 10:00 AM on Saturday (6) and Sunday (7).
+- Uses `Shelly.checkSchedule("10:00", 6, 7)` to trigger the scene at 10:00 AM on Saturday (6) and Sunday (7).
 - When the schedule matches, the scene proceeds to execute `doBlock()`.
 
 #### Actions
@@ -96,7 +96,7 @@ function when() {
 ```js
 function doBlock() {
   device.on = true;
-  sceneUtils.sendPhoneStandardNotification("Coffee machine is ON");
+  Shelly.sendPhoneStandardNotification("Coffee machine is ON");
   device.o1On = { value: false, delay: { wait: 90, unit: "seconds" } };
 }
 ```
