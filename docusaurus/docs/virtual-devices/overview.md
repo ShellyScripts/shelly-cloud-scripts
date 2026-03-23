@@ -14,7 +14,7 @@ Virtual components can be organized into **virtual groups**. A virtual group is 
 To use virtual components, they must first be created and placed inside a group. Each Shelly device can have up to 10 virtual components (IDs 200 - 299), and these components extend the device with new properties defined by the user.
 
 ```javascript
-var button = deviceFactory.getDevice("x_201"); // x is your ID
+var button = Virtual.getDevice("x_201"); // x is your ID
 ```
 
 For more details about how virtual components work, see this **[documentation](https://shelly-api-docs.shelly.cloud/gen2/DynamicComponents/Virtual/)**.
@@ -35,7 +35,7 @@ Virtual devices are used to:
 ## Example
 
 ```js
-var homeaway = deviceFactory.getDevice("x_200"); // homeAway - virtual device
+var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
 
 function init() {
   homeaway.setTriggerOnAnyChange("on");

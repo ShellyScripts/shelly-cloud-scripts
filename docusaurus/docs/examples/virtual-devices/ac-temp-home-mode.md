@@ -17,7 +17,7 @@ const params = {
 
 var ac = deviceFactory.getDevice("x"); // Light
 var tempSensor = deviceFactory.getDevice("y"); //Livingroom Temperature
-var homeaway = deviceFactory.getDevice("z_200"); // homeAway - virtual variable
+var homeaway = Virtual.getDevice("z_200"); // Home Away - virtual variable
 
 function init() {
   sceneUtils.setActiveTime({
@@ -105,7 +105,7 @@ These define the allowed temperature range. The AC should maintain the room betw
 ```javascript
 var ac = deviceFactory.getDevice("x");
 var tempSensor = deviceFactory.getDevice("y");
-var homeaway = deviceFactory.getDevice("z_200"); // virtual device
+var homeaway = Virtual.getDevice("z_200"); // virtual device
 ```
 
 - **ac** - The device being controlled (AC).

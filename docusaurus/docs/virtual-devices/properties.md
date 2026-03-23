@@ -96,10 +96,10 @@ Each property becomes **true** only at the moment the corresponding press patter
 <!-- prettier-ignore-start -->
 
 ```js
-var myTextGroup = deviceFactory.getDevice("x"); // my text group
-var myNumberGroup = deviceFactory.getDevice("y"); // my number group
-var myboolean = deviceFactory.getDevice("z"); // myBoolean
-var button = deviceFactory.getDevice("m"); // Button
+var myTextGroup = Virtual.getDevice("x"); // my text group
+var myNumberGroup = Virtual.getDevice("y"); // my number group
+var myboolean = Virtual.getDevice("z"); // myBoolean
+var button = Virtual.getDevice("m"); // Button
 
 function init() {
   myTextGroup.setTriggerOnce("mytext == Test");
