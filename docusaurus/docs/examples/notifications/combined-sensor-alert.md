@@ -5,22 +5,8 @@ title: Combined sensor alert
 sidebar_label: Combined sensor alert
 ---
 
-```js
-var dwSensor = Shelly.getDevice("x"); // Door Sensor
-var motionSensor = Shelly.getDevice("y"); // Motion Sensor
-var button = Shelly.getDevice("z"); // Button
+```js title="combined-sensor-alert.script.js" file=./scripts/combined-sensor-alert.script.js
 
-function init() {
-  button.setTriggerOnce("o1PressedTwice");
-}
-
-function when() {
-  return (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
-}
-
-function doBlock() {
-  Shelly.sendPhoneStandardNotification("alert");
-}
 ```
 
 This Script sends a phone alert notification when certain security-related events happen.
