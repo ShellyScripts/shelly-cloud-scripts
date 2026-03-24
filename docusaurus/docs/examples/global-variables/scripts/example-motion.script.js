@@ -1,16 +1,12 @@
 var motionSensor = Shelly.getDevice("x"); // Motion Sensor
 var device = Shelly.getDevice("y"); // Coffee
 
-function init() {
-  motionSensor.setTriggerOnce("motion");
-  global.timer = 2; // global variable
-}
+motionSensor.setTriggerOnce("motion");
+global.timer = 2; // global variable
 
-function when() {
-  return motionSensor.motion && motionSensor.illuminance < 5.0;
-}
+var condition = motionSensor.motion && motionSensor.illuminance < 5.0;
 
-function doBlock() {
+if(condition) {
   device.on = {
     value: true,
     delay: { wait: 1, unit: "seconds" },

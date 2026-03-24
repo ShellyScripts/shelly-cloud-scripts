@@ -21,13 +21,9 @@ The script retrieves three devices using `Shelly.getDevice()`:
 - **light** - A controllable light.
 - **coffee** - A controllable coffee machine.
 
-In the **init()** function:
-
 ```js
-function init() {
-  global.counter = 0; // global variable
-  button.setTriggerOnce("pressedOnce");
-}
+global.counter = 0; // global variable
+button.setTriggerOnce("pressedOnce");
 ```
 
 - A global counter is initialized.
@@ -42,22 +38,12 @@ global.counter = 0;
 button.setTriggerOnce("pressedOnce");
 ```
 
-### 2. Condition Evaluation
+### 2. Condition evaluation and execution
 
-- The **when()** function evaluates the condition.
-
-```js
-button.pressedOnce;
-```
-
-- This condition determines when the action block (**doBlock()**) should execute.
-
-### 3. Action Execution
-
-- The **doBlock()** function performs the logic for each button press:
+- The **if()** performs the logic for each button press:
 
 ```js
-function doBlock() {
+if (button.pressedOnce) {
   global.counter++; // value is incremented
   if (global.counter == 2) {
     coffee.on = true;
@@ -91,14 +77,10 @@ We use **++** to increase the value of a variable by 1.
 :::
 
 ```js
-function init() {
-  global.counter = 0; // global variable
-}
+global.counter = 0; // global variable
 
-function doBlock() {
-  // ...
-  global.counter++; // 0 -> 1
-}
+// ...
+global.counter++; // 0 -> 1
 ```
 
 :::note
@@ -106,12 +88,8 @@ We use **--** to decrease the value of a variable by 1.
 :::
 
 ```js
-function init() {
-  global.counter = 3; // global variable
-}
+global.counter = 3; // global variable
 
-function doBlock() {
-  // ...
-  global.counter--; // 3 -> 2
-}
+// ...
+global.counter--; // 3 -> 2
 ```

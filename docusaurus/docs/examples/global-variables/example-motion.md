@@ -15,8 +15,8 @@ When the motion sensor detects movement and the measured illuminance is below 5 
 
 The command is executed with:
 
-- a 1‑second delay before activation.
-- a 2‑minute timeout, after which the device automatically turns OFF unless re‑triggered.
+- A 1‑second delay before activation.
+- A 2‑minute timeout, after which the device automatically turns OFF unless re‑triggered.
 
 A global variable called - **timer**, defines the timeout duration, allowing easy adjustment.
 
@@ -28,23 +28,19 @@ The initialization prepares the automation logic:
 - A global variable is set to 2, representing the timeout duration in minutes.
 
 ```js
-function init() {
-  motionSensor.setTriggerOnce("motion");
-  global.timer = 2; // global variable
-}
+motionSensor.setTriggerOnce("motion");
+global.timer = 2; // global variable
 ```
 
 This ensures consistent behavior and centralizes the timeout configuration.
 
-### 2. Condition Evaluation
+### 2. Condition evaluation
 
-The **when()** function determines whether the action should run.
+The **condition** variable determines whether the action should run.
 It returns true only when both conditions are satisfied:
 
 ```js
-function when() {
-  return motionSensor.motion && motionSensor.illuminance < 5.0;
-}
+var condition = motionSensor.motion && motionSensor.illuminance < 5.0;
 ```
 
 - `motionSensor.motion` -> motion is currently detected.
@@ -52,18 +48,16 @@ function when() {
 
 This prevents unnecessary activation during daylight or bright conditions.
 
-### 3. Action Execution
+### 3. Action execution
 
 If the conditions evaluate to true, the script sends an ON command to the **Coffee device** with the following parameters:
 
 ```js
-function doBlock() {
-  device.on = {
-    value: true,
-    delay: { wait: 1, unit: "seconds" },
-    timeout: { wait: global.timer, unit: "minutes" },
-  };
-}
+device.on = {
+  value: true,
+  delay: { wait: 1, unit: "seconds" },
+  timeout: { wait: global.timer, unit: "minutes" },
+};
 ```
 
 - `value: true` -> turns the device ON.

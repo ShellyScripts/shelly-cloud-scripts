@@ -6,6 +6,7 @@ sidebar_label: RBG light
 ---
 
 ```js title="example-light.script.js" file=./scripts/example-light.script.js
+
 ```
 
 ---
@@ -15,59 +16,22 @@ This script ensures that a color light (RGB light) **turns ON** only the first t
 ### 1. Initialization
 
 ```js
-function init() {
-  device.setTriggerOnce("on");
-  global.counter = 1;
-}
-```
-
-- Registers a one‑time trigger for the light device's ON event using.
-
-```js
 device.setTriggerOnce("on");
-```
-
-- Initializes `global.counter` to 1, marking that the next trigger will be treated as the first activation.
-
-```js
 global.counter = 1;
 ```
 
-### 2. Condition Evaluation
+- Registers a one‑time trigger for the device’s **on** event. The script will run the next time the light is turned on.
+- Initializes **global.counter** to 1, indicating that the first trigger should activate the color light.
 
-- The script does not use a **when() function** because the trigger is registered directly inside **init()** using.
-
-```js
-device.setTriggerOnce("on");
-```
-
-- setTriggerOnce("on") automatically binds the ON event to the **doBlock() function**.
-- This means the script does not need a separate when() block to declare the condition; the trigger itself defines when the script should run.
-
-As a result, the code stays simpler: **init()** sets the trigger, and **doBlock()** executes when that trigger fires.
-
-### 3. Action Execution
-
-```js
-function doBlock() {
-  if (global.counter == 1) {
-    rgbLight.on = true;
-  }
-  global.counter = 2;
-}
-```
-
-- Checks whether `global.counter` equals 1.
-- If it is the first activation, the script turns the **color light ON** by setting.
+### 2. Condition evaluation and execution
 
 ```js
 if (global.counter == 1) {
   rgbLight.on = true;
 }
-```
-
-- Updates `global.counter` to 2 so that future **ON** events will not trigger the **color light** again.
-
-```js
 global.counter = 2;
 ```
+
+- When the trigger fires, the script checks whether this is the first activation by evaluating **global.counter**.
+- If **global.counter** equals 1, the script turns on the RGB light.
+- After that, the script sets **global.counter** to 2 so the RGB light won’t turn on again next time.
