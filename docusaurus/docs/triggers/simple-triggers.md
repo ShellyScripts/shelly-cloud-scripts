@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Simple Triggers
 
-A Simple trigger is an automation script in which all triggers are declared inside `init()`, and the script does not use a `when()` function.
+A Simple trigger is an automation script which does not use a condition.
 
 :::note
 This works because the automation reacts only when a trigger happens, without constantly checking conditions.
@@ -16,46 +16,29 @@ _Simple triggers are ideal for straightforward event‑based automations where y
 
 ## How Simple Triggers work
 
-- The `init()` function is responsible for declaring all device triggers. Any call such as
+This code defines the trigger that activates the automation.
 
 ```js
 device.setTriggerOnce("event");
 ```
 
-defines the trigger that activates the automation.
+Because triggers are event‑based, there is no condition.
+The script does not continuously evaluate conditions. Instead, it waits for the declared trigger to occur. When the trigger fires, actions are executed immediately.
 
-Because triggers are event‑based, there is no `when()` function.
-The script does not continuously evaluate conditions. Instead, it waits for the declared trigger to occur. When the trigger fires, `doBlock()` is executed immediately.
-
-- `init()` function may also contain configuration logic (e.g., setting active time windows). Using this configuration does not change the script type.
+- Using configuration logic (e.g., setting active time windows) does not change the script type.
 
 ---
 
 ## Example
 
-```js
-var smokeSensor = Shelly.getDevice("x"); // Smoke Kitchen
-var emeter = Shelly.getDevice("y"); // Kitchen
+```js title="kitchen-smoke-alert.script.js" file=./scripts/kitchen-smoke-alert.script.js
 
-function init() {
-  smokeSensor.setTriggerOnce("smoke");
-}
-
-function doBlock() {
-  emeter.off = true;
-  Shelly.sendPhoneStandardNotification(
-    "Smoke detect, kitchen appliances are switched off",
-  );
-  Shelly.sendEmailNotification(
-    "Smoke detected, kitchen appliances are switched off!",
-  );
-}
 ```
 
 `smokeSensor.setTriggerOnce("smoke")` registers a single‑fire trigger.
 
 When the smoke sensor reports a **smoke** event, the automation activates.
-When the trigger fires, `doBlock()` executes:
+When the trigger fires, actions execute:
 
 - The kitchen energy meter is switched off.
 - A phone notification is sent.
@@ -65,4 +48,4 @@ When the trigger fires, `doBlock()` executes:
 
 ## Summary
 
-A **Simple trigger** automation declares all triggers inside `init()`, does not use a `when()` function, and runs `doBlock()` immediately when the trigger event occurs. This type of automation is best suited for direct, event‑driven scenarios such as smoke alerts, button presses, or motion detection.
+A **Simple trigger** automation does not use a condition, and runs the actions immediately when the trigger event occurs. This type of automation is best suited for direct, event‑driven scenarios such as smoke alerts, button presses, or motion detection.
