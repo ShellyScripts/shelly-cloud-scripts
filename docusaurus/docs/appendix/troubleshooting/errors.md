@@ -54,7 +54,6 @@ SOLAR_TRIGGER_PREMIUM_FEATURE("Sunrise and sunset conditions are available only 
 <!-- prettier-ignore-end -->
 
 When an error occurs, the UI shows an error dialog with the stack trace and line number to help debugging.
-<img src="/img/script-structure/script-page-error-window.png" alt="Script page error window"/>
 
 ---
 
