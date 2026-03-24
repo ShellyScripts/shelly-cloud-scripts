@@ -94,4 +94,4 @@ See all of the examples with notifications **[here](https://docs.sp.infn.dev/cat
 
 You press **Snippets**, then choose the **Action**, and from there select the **Notification** tab. The dialog displays the available notification types you can add to your script, allowing you to define how to be notified you when the action is executed.
 
-<img src="/img/actions/script-page-add-notification-action.png" alt="Script page notifications" width="600" />
+<img src="/img/actions/script-page-notifications.png" alt="Script page notifications" width="600" />

@@ -116,4 +116,4 @@ See all of the examples for global variables **[here](https://docs.sp.infn.dev/c
 
 This dialog lets you create a global variable and choose how it will be used in the script. You select whether you want to retrieve the value, set a value or initialize it. You give it a name, and choose in which block it should appear. The code preview shows how the variable will look in the generated code.
 
-<img src="/img/script-editor/global-variable-get.png" alt="Get the global variable" width="600" />
+<img src="/img/global-variables/global-variable-get.png" alt="Get the global variable" width="600" />

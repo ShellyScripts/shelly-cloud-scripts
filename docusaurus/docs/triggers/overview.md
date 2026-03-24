@@ -142,7 +142,7 @@ Triggers are evaluated independently. If a scene contains multiple triggers, the
 
 This screen shows the configuration of adding a trigger in the Script editor. You select the device, choose which property to monitor, set a comparison operator, and enter the value that will be used for the condition. In this case, no value is set and the trigger will activate whenever the temperature changes.
 
-<img src="/img/triggers-and-conditions/add-trigger.png" alt="Add trigger in the editor" width="600" />
+<img src="/img/device-properties/add-condition.png" alt="Add trigger in the editor" width="600" />
 
 ### Using UI
 
