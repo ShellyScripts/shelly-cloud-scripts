@@ -44,7 +44,7 @@ You can filter your devices by room. The selection for both is made via a drop-d
 var bedroomTemperature = Shelly.getDevice("x"); // Coffee
 ```
 
-<img src="/img/conditions/script-page-add-device.png" alt="Script page add device" width="600" />
+<img src="/img/script-editor/script-page-add-device.png" alt="Script page add device" width="600" />
 
 To add a condition you select a device. After that, a property. The property is watched as a _trigger_ or a _condition_. Then a comparator (comparison operator) is used to check whether the condition meets a specified value in a certain format (in оur case is Celsius °C).
 
