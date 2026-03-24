@@ -43,18 +43,10 @@ You can add an unlimited number of conditions to a Scene. However, conditions al
 
 ## Example
 
-```js
-const params = {
-  limitW: 2000,
-};
+```js title="power-limit.script.js" file=./scripts/power-limit.script.js
 
-var powerMeter = Shelly.getDevice("x"); // Power meter
-
-function when() {
-  powerMeter.power > params.limitW;
-}
 ```
 
-It is defined a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `Shelly.getDevice("x")` and assigns it to powerMeter. As `when()` runs, it checks if `powerMeter.power > params.limitW`. The condition becomes true when the meter reports power above 2000 W.
+It is defined a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `Shelly.getDevice("x")` and assigns it to powerMeter. This comparison `powerMeter.power > params.limitW` is assigned to the variable **condition**. The condition becomes true when the meter reports power above 2000 W.
 
 ---
