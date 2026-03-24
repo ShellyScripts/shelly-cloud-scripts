@@ -7,47 +7,20 @@ sidebar_label: Air condition heating
 
 <!-- prettier-ignore-start -->
 
-```js
-// Generated Parameters
-const params = {
-  maxTemp: 25,
-  minTemp: 22,
-};
+```js title="air-condition.script.js" file=./scripts/air-condition.script.js
 
-var ac = Shelly.getDevice("x"); // Air conditioner
-var tempSensor = Shelly.getDevice("y"); //Livingroom Temperature
-
-function init() {
-  Shelly.setActiveTime({
-    start: "00:00",
-    duration: "1439",
-    days: [1, 2, 3, 4, 5, 6, 7],
-  });
-  tempSensor.setRepeatedTrigger("temperature < " + params.minTemp);
-  tempSensor.setRepeatedTrigger("temperature > " + params.maxTemp);
-}
-
-function when() {
-  return tempSensor.temperature < params.minTemp ||
-         tempSensor.temperature > params.maxTemp;
-}
-
-function doBlock() {
-  if (tempSensor.temperature < params.minTemp) {
-    ac.on = true;
-  } else if (tempSensor.temperature > params.maxTemp) {
-    ac.on = false;
-  }
-}
 ```
 
 <!-- prettier-ignore-end -->
 
 ---
 
-- Upon initialization, a Template Script natively structures core JavaScript execution (`params`, `init()`, `when()`, `doBlock()`). Users may alter behavior directly inside the code subsequent to UI deployment.
-- **Parameters Initialization** - Registers bounding constraints (`maxTemp` and `minTemp`) directly from the user UI declaration.
-- **Devices** - `ac` is the air conditioner, and `tempSensor` measures the living room temperature.
-- **Initialization (**`init`**)** - Implements strict functional interval execution (`Shelly.setActiveTime`) with the active time for the scene and registers repeated triggers for temperature exceeding the min or max thresholds.
-- **Condition evaluation (**`when`**)** - Continually validates the boolean statement determining out-of-bounds occurrences.
-- **Action (**`doBlock`**)** - Actions executed when `the Condition evaluation` returns **true** (On < Minimum; Off > Maximum).
+This script controls an air conditioner based on temperature readings from a sensor. Two parameters define the allowed temperature range: **minTemp** and **maxTemp**.
+
+The script activates for the entire day using `Shelly.setActiveTime()`, and the temperature sensor registers repeated triggers whenever the temperature goes below the minimum or above the maximum threshold.
+Each time the script runs, it checks whether the current temperature is outside the defined range.
+
+- If the temperature is below **minTemp**, the air conditioner is turned **on**.
+- If the temperature is above **maxTemp**, the air conditioner is turned **off**.
+
+This ensures that the AC automatically maintains the temperature within the user‑defined limits.

@@ -7,39 +7,15 @@ sidebar_label: Lights & AC off when door closes
 
 Turns off house lights and AC automatically when the main door is closed.
 
-```js
-// Generated Parameters
-const params = {};
+```js title="turn-off-lights.script.js" file=./scripts/turn-off-lights.script.js
 
-var mainDoor = Shelly.getDevice("x"); // Stove
-var houseLights = Shelly.getDevice("y"); // Color Light
-var ac = Shelly.getDevice("z"); // Air conditioner
-
-function init() {
-  mainDoor.setTriggerOnce("closed");
-  Shelly.setActiveTime({
-    start: "00:00",
-    duration: "1439",
-    days: [1, 2, 3, 4, 5, 6, 7],
-  });
-}
-
-function when() {
-  return houseLights.on || ac.on;
-}
-
-function doBlock() {
-  houseLights.off = true;
-  ac.off = true;
-}
 ```
 
 ---
 
 A trigger is set when the door is closed. This turns OFF the house lights and the ac. The script is active from 00:00 to 23:59, Monday-Sunday
 
-- `init()`:
+- **Initialization**:
   - **setTriggerOnce("closed")** - Runs the automation once each time the door reports “closed”.
   - **setActiveTime** - Enables it 00:00-23:59 (1439 minutes), Monday-Sunday.
-- `when()` - only proceeds if either lights or ac are currently ON (avoids pointless actions).
-- `doBlock()` - forces both devices to OFF.
+- **if() block** - Only proceeds if either lights or ac are currently ON (avoids pointless actions). Forces both devices to OFF.

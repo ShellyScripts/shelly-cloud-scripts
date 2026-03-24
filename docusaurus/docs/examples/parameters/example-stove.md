@@ -7,31 +7,8 @@ sidebar_label: Stove activation
 
 <!-- prettier-ignore-start -->
 
-```js
-var motionSensorStoveActivation = Shelly.getScene("x");
-var motionSensor = Shelly.getDevice("y");
+```js title="example-stove.script.js" file=./scripts/example-stove.script.js
 
-const params = {
-  illuminanceValue: 50.0,
-};
-
-function init() {
-  motionSensor.setTriggerOnAnyChange("motion");
-  motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
-  Shelly.setActiveTime({
-    start: "18:00",
-    duration: "720",
-    days: [1, 2, 3, 4, 5, 6, 7],
-  });
-}
-
-function when() {
-  return motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
-}
-
-function doBlock() {
-  motionSensorStoveActivation.runDo();
-}
 ```
 
 <!-- prettier-ignore-end -->
@@ -40,5 +17,6 @@ This automation acts as a night‑time motion trigger that activates another sce
 
 During initialization, the script sets two triggers on the motion sensor: one that reacts to any change in the motion state, and another that repeatedly evaluates the illuminance condition while the value remains below the configured threshold. It also defines an active period ensuring the automation runs only during the evening and night.
 
-The `when()` function checks whether motion is currently detected and whether the illuminance is below the specified value **50 lx**. If both conditions are **true** and the script is within the active time window, the `doBlock()` function is executed.
-Inside `doBlock()`, the script calls `motionSensorStoveActivation.runDo()`, which triggers the actions of the referenced scene without duplicating its logic. This allows the script to reuse existing automation behavior in a modular and efficient way.
+The **if()** checks whether motion is currently detected and whether the illuminance is below the specified value **50 lx**. If both conditions are **true** and the script is within the active time window, the action is executed.
+
+The script calls `motionSensorStoveActivation.runDo()`, which triggers the actions of the referenced scene without duplicating its logic. This allows the script to reuse existing automation behavior in an efficient way.
