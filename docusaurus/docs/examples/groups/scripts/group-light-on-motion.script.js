@@ -5,18 +5,12 @@ const params = {
 var relays = Shelly.getGroup(1);
 var motionSensor = Shelly.getDevice("x"); // Motion Sensor
 
-function init() {
-  motionSensor.setTriggerOnAnyChange("motion");
-  motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
-}
+motionSensor.setTriggerOnAnyChange("motion");
+motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
 
-function when() {
-  return (
-    motionSensor.motion && motionSensor.illuminance < params.illuminanceValue
-  );
-}
+var condition = motionSensor.motion && motionSensor.illuminance < params.illuminanceValue;
 
-function doBlock() {
+if (condition) {
   if (relays.off) {
     relays.on = true;
   } else if (motionSensor.noMotion) {
