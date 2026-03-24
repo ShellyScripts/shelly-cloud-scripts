@@ -9,25 +9,21 @@ They are essential for building clean, scalable automations where multiple devic
 
 ---
 
-## Where Device Group Аctions are used
+## How to use them?
 
-There are used inside the `doBlock()` function. You can select a group and apply an action such as turning all relays **ON** or **OFF**.
+You can select a group and apply an action such as turning all relays **ON** or **OFF**.
 This allows scenes to manage entire device clusters with one instruction.
 
 ```js
 var relays = Shelly.getGroup(1);
 
-function doBlock() {
-  relays.turnOn();
-}
+relays.turnOn();
 ```
 
 ```js
 var relays = Shelly.getGroup(1);
 
-function doBlock() {
-  relays.turnOff();
-}
+relays.turnOff();
 ```
 
 ---
