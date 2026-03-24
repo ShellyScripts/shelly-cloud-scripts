@@ -15,25 +15,19 @@ Alarm Actions are typically used when you want your automation logic to interact
 ```js
 var alarm = Shelly.getAlarm("x");
 
-function doBlock() {
-  alarm.enable();
-}
+alarm.enable();
 ```
 
 ```js
 var alarm = Shelly.getAlarm("x");
 
-function doBlock() {
-  alarm.disable();
-}
+alarm.disable();
 ```
 
 ```js
 var alarm = Shelly.getAlarm("x");
 
-function doBlock() {
-  alarm.toggle();
-}
+alarm.toggle();
 ```
 
 ---

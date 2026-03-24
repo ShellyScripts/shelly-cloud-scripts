@@ -65,4 +65,4 @@ You can use four scheduling helper methods to control when a script should run:
 
 You select **Snippets**, after than **Active Time**. In the dialog you select specific weekdays and define a start and end time during which a script is permitted to run. All days are enabled, and the time range spans the full day, with options to adjust hours and minutes before saving the interval.
 
-<img src="/img/script-editor/active-time.png" alt="Active time" width="600" />
+<img src="/img/script-creation/time-interval.png" alt="Active time" width="600" />

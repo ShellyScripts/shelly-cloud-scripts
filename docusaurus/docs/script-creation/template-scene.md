@@ -7,7 +7,7 @@ sidebar_label: From Template
 
 A **Template Scene Script** is a pre-built automation script generated from a ready-to-use template, allowing you to start with a structured foundation instead of writing everything from scratch.
 
-To start, select a **template** (_e.g., Air condition heating, Motion light, Auto power saver_), and optionally rename the scene to suit your setup. Every template has a short description about the processes it executes.
+To start, select a **template** (_e.g., Air condition heating, Motion light, Auto power saver_), and optionally rename the scene to suit your setup. Every template has a short description about the processes it executes. If the template is orange, it means a device is missing, but the script can still be created.
 
 For more information about the templates, check **[here](https://docs.sp.infn.dev/category/templates)**.
 
@@ -19,4 +19,4 @@ If you want to see how a template is represented in a script, take a look at thi
 
 <img src="/img/script-creation/add-template-scene.png" alt="Add a Template Scene" width="600" />
 <img src="/img/script-creation/template-scene-parts.png" alt="Template Scene parts" width="600" />
-<img src="/img/script-editor/active-time.png" alt="Active time" width="600" />
+<img src="/img/script-creation/time-interval.png" alt="Active time" width="600" />
