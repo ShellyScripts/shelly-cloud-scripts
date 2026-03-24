@@ -31,9 +31,9 @@ With compatible sensors, notifications can warn you about conditions that may re
 
 Notifications can confirm that your automations are working as intended:
 
-- `Scene executed`.
-- `AC turned off in Away mode`.
-- `Custom script‑generated alerts`.
+- **Scene executed**.
+- **AC turned off in Away mode**.
+- **Custom script‑generated alerts**.
 
 ## Where Notifications appear
 
@@ -61,20 +61,18 @@ When creating a notification in the script editor, you can choose from several p
 Each notification type includes configurable parameters such as title and message text.
 
 ```js
-function doBlock() {
-  Shelly.sendPhoneStandardNotification("My scene triggered!");
-  Shelly.sendPhoneStandardNotification("My scene triggered!", "5s");
-  Shelly.sendPhoneAlertNotification("My scene triggered!");
-  Shelly.sendEmailNotification("My scene triggered!", "1m");
-  Shelly.sendPhoneStandardNotification("My scene triggered!", "3s");
-  Shelly.logActivity();
-  Shelly.logActivity("2s");
-  Shelly.logActivity("6m");
-  Shelly.sendAlexaNotification();
-}
+Shelly.sendPhoneStandardNotification("My scene triggered!");
+Shelly.sendPhoneStandardNotification("My scene triggered!", "5s");
+Shelly.sendPhoneAlertNotification("My scene triggered!");
+Shelly.sendEmailNotification("My scene triggered!", "1m");
+Shelly.sendPhoneStandardNotification("My scene triggered!", "3s");
+Shelly.logActivity();
+Shelly.logActivity("2s");
+Shelly.logActivity("6m");
+Shelly.sendAlexaNotification();
 ```
 
-This example demonstrates how to trigger every available notification type. All notifications are executed inside the **doBlock() function**:
+This example demonstrates how to trigger every available notification type:
 
 - Phone notifications.
 - Email notifications.
