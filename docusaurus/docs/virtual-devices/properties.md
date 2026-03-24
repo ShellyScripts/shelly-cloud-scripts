@@ -95,41 +95,20 @@ Each property becomes **true** only at the moment the corresponding press patter
 
 <!-- prettier-ignore-start -->
 
-```js
-var myTextGroup = Virtual.getDevice("x"); // my text group
-var myNumberGroup = Virtual.getDevice("y"); // my number group
-var myboolean = Virtual.getDevice("z"); // myBoolean
-var button = Virtual.getDevice("m"); // Button
+```js title="virtual-conditions-check.script.js" file=./scripts/virtual-conditions-check.script.js
 
-function init() {
-  myTextGroup.setTriggerOnce("mytext == Test");
-  myNumberGroup.setTriggerOnce("mynumber > 17.0");
-  myboolean.setTriggerOnce("trueFalse == true");
-  button.setTriggerOnce("testVirtualButton == pressedThreeTimes");
-}
-
-function when() {
-  return 
-    myTextGroup.mytext == "Test" &&
-    myNumberGroup.mynumber > 17.0 &&
-    myboolean.trueFalse == true &&
-    button.pressedThreeTimes;
-}
-
-function doBlock() {
-  Shelly.logActivity("1s");
-}
 ```
 
 <!-- prettier-ignore-end -->
 
-The script demonstrates a simple automation flow built with virtual devices. It begins by declaring several virtual components - **boolean**, **text**, **number**, **button**, and **enum** - so their properties can be read and updated inside the script.
+This script registers one‑time triggers for several virtual devices, each monitoring a different type of value:
 
-In the **init()** function these components are initialized by assigning trigger conditions, ensuring the script activates only when one of the specified virtual properties changes to a relevant value.
+- Text.
+- Number.
+- Boolean.
+- Virtual button.
 
-The **when()** function then evaluates all declared properties and returns _true_ if any of them match the expected state, effectively acting as the condition block that decides whether the automation should run.
-
-Finally, the **doBlock()** function performs the resulting actions by modifying some of the virtual properties, updating their values to reflect the new state after the automation has been triggered.
+Once all triggers have been activated, the script evaluates a combined condition that checks whether every virtual parameter meets its required state. Only when all conditions are true the script executes its action, which in this case logs an activity entry.
 
 :::info
 **This structure illustrates the typical lifecycle of a script:**

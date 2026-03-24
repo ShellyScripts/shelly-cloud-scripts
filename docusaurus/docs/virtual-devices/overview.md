@@ -34,21 +34,11 @@ Virtual devices are used to:
 
 ## Example
 
-```js
-var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
+```js title="homeaway-ac-off.script.js" file=./scripts/homeaway-ac-off.script.js
 
-function init() {
-  homeaway.setTriggerOnAnyChange("on");
-}
-
-function doBlock() {
-  if (!homeaway.on) {
-    ac.off = true;
-  }
-}
 ```
 
-This script listens for any change in the **homeAway** virtual device. When the device’s on state becomes false (meaning the home is set to “away”), the script automatically turns the AC off. The trigger is configured in `init()`, and the logic in `doBlock()` ensures the AC is disabled whenever the home is not in “home” mode.
+This script listens for any change in the **homeAway** virtual device. When the device’s on state becomes false (meaning the home is set to “away”), the script automatically turns the AC off. The script ensures that the AC is disabled whenever the home is not in “home” mode.
 
 ---
 
