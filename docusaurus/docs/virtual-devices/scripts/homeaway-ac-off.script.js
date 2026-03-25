@@ -1,11 +1,7 @@
 var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
 
-function init() {
-  homeaway.setTriggerOnAnyChange("on");
-}
+homeaway.setTriggerOnAnyChange("on");
 
-function doBlock() {
-  if (!homeaway.on) {
+if (!homeaway.on) {
     ac.off = true;
-  }
 }
