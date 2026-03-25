@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 8
 id: washing-machine-monitor
 title: Monitor washing machine and send a notification
 sidebar_label: Washing machine monitor

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 1
+sidebar_position: 2
 id: scheduled-coffee-start
 title: Scheduled coffee start
 sidebar_label: Scheduled coffee start

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 id: sequential-relay-toggle
 title: Sequential relay toggle with interval
 sidebar_label: Relay toggle

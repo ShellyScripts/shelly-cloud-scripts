@@ -13,6 +13,7 @@ sidebar_label: Examples list
 - **[Motion in darkness](https://docs.sp.infn.dev/examples/global-variables/example-motion)**
 - **[Increment counter](https://docs.sp.infn.dev/examples/global-variables/example-button-press)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
+- **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
 
 ---
 
@@ -52,6 +53,7 @@ sidebar_label: Examples list
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/active-time/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/active-time/sequential-relay-toggle)**
+- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
 
 ---
 
@@ -61,7 +63,9 @@ sidebar_label: Examples list
 - **[Scheduled coffee start](https://docs.sp.infn.dev/examples/time-conditions/scheduled-coffee-start)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/time-conditions/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
-- **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
+- **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
+- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/time-conditions/kitchen-lights-hourly-off)**
+- **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 
 ---
 
@@ -74,6 +78,7 @@ sidebar_label: Examples list
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/parameters/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
+- **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)**
 
 ---
 
