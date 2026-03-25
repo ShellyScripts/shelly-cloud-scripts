@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 id: templates
 title: Frequently used Script templates
 sidebar_label: Script templates

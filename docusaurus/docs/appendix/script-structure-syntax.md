@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 3
 id: script-structure-syntax
 title: Script structure syntax
 sidebar_label: Using different syntax
@@ -15,7 +15,28 @@ You can review the classic structure here: **[Script Structure overview](https:/
 
 Here are a few common ways to write the same script logic. Choose the style that fits your preference or the complexity of your automation.
 
-#### 1. Basic Condition - Action syntax
+#### 1. Pre‑evaluated Condition syntax
+
+```js
+var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var button = Shelly.getDevice("z"); // Button
+
+button.setTriggerOnce("o1PressedTwice");
+
+var condition = (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
+
+if (condition) {
+  Shelly.sendPhoneStandardNotification("alert");
+}
+```
+
+A minimal style where the condition is calculated once and stored in a variable, and the action is executed directly based on that value.
+The trigger is still registered at the top, but the script avoids separate logic functions, making it very compact and easy to read when the automation is simple.
+
+---
+
+#### 2. Basic Condition - Action syntax
 
 ```js
 var dwSensor = Shelly.getDevice("x"); // Door Sensor
@@ -39,7 +60,7 @@ This style works well for small automations where only one or two triggers are n
 
 ---
 
-#### 2. Inline Condition syntax
+#### 3. Inline Condition syntax
 
 ```js
 var dwSensor = Shelly.getDevice("x"); // Door Sensor
@@ -60,7 +81,7 @@ This keeps the script short and easy to follow, especially when the logic is sim
 
 ---
 
-#### 3. Check Condition in Action syntax
+#### 4. Check Condition in Action syntax
 
 ```js
 var dwSensor = Shelly.getDevice("x"); // Door Sensor
@@ -83,7 +104,7 @@ This keeps the condition reusable while avoiding a separate `doBlock()` function
 
 ---
 
-#### 4. Manual flow syntax
+#### 5. Manual flow syntax
 
 ```js
 var dwSensor = Shelly.getDevice("x"); // Door Sensor
@@ -109,22 +130,3 @@ A style where the script defines the usual `when()` and `doBlock()` functions, b
 This keeps the logic blocks separate and readable, while giving full control over when and how the condition is evaluated.
 
 ---
-
-#### 5. Pre‑evaluated Condition syntax
-
-```js
-var dwSensor = Shelly.getDevice("x"); // Door Sensor
-var motionSensor = Shelly.getDevice("y"); // Motion Sensor
-var button = Shelly.getDevice("z"); // Button
-
-button.setTriggerOnce("o1PressedTwice");
-
-var condition = (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
-
-if (condition) {
-  Shelly.sendPhoneStandardNotification("alert");
-}
-```
-
-A minimal style where the condition is calculated once and stored in a variable, and the action is executed directly based on that value.
-The trigger is still registered at the top, but the script avoids separate logic functions, making it very compact and easy to read when the automation is simple.

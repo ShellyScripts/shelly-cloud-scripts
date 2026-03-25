@@ -20,15 +20,12 @@ All Scene Scripts are written in **JavaScript**, allowing you to use familiar sy
 
 #### Example
 
-The following script demonstrates the basic structure of a Scene Script. It triggers once when a specific device turns ON and logs a message to the console.
+The following script demonstrates the basic structure of a Scene Script.
 
 ```js title="hello-world.script.js" file=./scripts/hello-world.script.js
 
 ```
 
-To deploy this:
+This script controls a **Shelly smart device**.
 
-1. Open the **Script Editor**.
-2. Create a new **Custom Script**.
-3. Map your device ID to the `light` variable.
-4. **Save** and **Start** the script.
+First, it gets a device using its ID and stores it in the variable **light**. Then it sets a trigger so that an action happens only once when the light turns on. After that, it sends a standard phone notification saying **“Hello World! The light has been turned on.”**

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 id: script-structure
 title: Script structure with functions
 sidebar_label: Script structure

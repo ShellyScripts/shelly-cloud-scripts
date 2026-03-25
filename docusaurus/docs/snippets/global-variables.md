@@ -110,9 +110,17 @@ Used to prevent rapid or repeated actions, for example:
 
 ---
 
-See all of the examples for global variables **[here](https://docs.sp.infn.dev/category/global-variables)**.
+## Examples
+
+- **[Turn on RGB light](https://docs.sp.infn.dev/examples/global-variables/example-light/)**
+- **[Motion in darkness](https://docs.sp.infn.dev/examples/global-variables/example-motion)**
+- **[Increment counter](https://docs.sp.infn.dev/examples/global-variables/example-button-press)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
+- **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
 
 ---
+
+## Creation through the UI
 
 This dialog lets you create a global variable and choose how it will be used in the script. You select whether you want to retrieve the value, set a value or initialize it. You give it a name, and choose in which block it should appear. The code preview shows how the variable will look in the generated code.
 
