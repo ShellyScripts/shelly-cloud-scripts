@@ -110,7 +110,7 @@ Used to prevent rapid or repeated actions, for example:
 
 ---
 
-## Examples
+## More examples
 
 - **[Turn on RGB light](https://docs.sp.infn.dev/examples/global-variables/example-light/)**
 - **[Motion in darkness](https://docs.sp.infn.dev/examples/global-variables/example-motion)**

@@ -27,7 +27,7 @@ Parameters provide information for all configurable values. Updating a parameter
 **Key benefits include:**
 
 - **Centralized configuration** - All adjustable values are grouped together.
-- **Cleaner logic** - Conditions inside `when()` and actions inside `doBlock()` read directly from params.
+- **Cleaner logic** - Conditions and actions read directly from params.
 - **User-friendly editing** - Non‑technical users can modify behavior through the UI without touching the code.
 - **Reduced errors** - Avoids mismatched values or forgotten updates in multiple places.
 
@@ -42,7 +42,16 @@ Parameters provide information for all configurable values. Updating a parameter
 
 ---
 
-See all of the examples with parameters **[here](https://docs.sp.infn.dev/category/parameters)**.
+## More examples
+
+- **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
+- **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition)**
+- **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
+- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/parameters/washing-machine-monitor)**
+- **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
+- **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)**
 
 ---
 

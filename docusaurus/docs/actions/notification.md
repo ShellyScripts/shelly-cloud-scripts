@@ -88,9 +88,16 @@ This shows how they can be combined in a single script. The script performs the 
 
 ---
 
-See all of the examples with notifications **[here](https://docs.sp.infn.dev/category/notifications)**.
+## More examples
+
+- **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
+- **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
+- **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/notifications/washing-machine-monitor)**
 
 ---
+
+## Creation through the UI
 
 You press **Snippets**, then choose the **Action**, and from there select the **Notification** tab. The dialog displays the available notification types you can add to your script, allowing you to define how to be notified you when the action is executed.
 

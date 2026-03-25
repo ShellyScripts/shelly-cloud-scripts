@@ -93,9 +93,19 @@ device.o1On = {
 
 ---
 
-See all of the examples with time conditions **[here](https://docs.sp.infn.dev/category/time-conditions)**.
+## More examples
+
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**
+- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/time-conditions/scheduled-coffee-start)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/time-conditions/washing-machine-monitor)**
+- **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
+- **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
+- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/time-conditions/kitchen-lights-hourly-off)**
+- **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 
 ---
+
+## Creation through the UI
 
 You select **Snippets**, then **Condition**. When the dialog appers you select the **Time** tab and a dropdown menu displays the available condition types:
 

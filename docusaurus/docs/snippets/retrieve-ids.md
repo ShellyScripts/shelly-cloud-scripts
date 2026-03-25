@@ -90,7 +90,7 @@ To perform operations on a specific Scene you must first obtain its unique ident
 
 ---
 
-### Access via Web Interface
+### Access via UI
 
 - Navigate to the **All Scenes** tab in the Shelly Control dashboard.
 - Locate and select the desired scene from the list of available Scenes.

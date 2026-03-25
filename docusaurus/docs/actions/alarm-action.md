@@ -32,6 +32,14 @@ alarm.toggle();
 
 ---
 
+## More examples
+
+- **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**
+
+---
+
+## Creation through the UI
+
 Select **Snippets**, the **Action**. Then, switch to the **Alarm** tab, where you can pick a specific alarm and define how the script should control it.
 
 <img src="/img/actions/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />

@@ -49,6 +49,8 @@ Lights, sensors, and other device types ignore this field.
 
 ---
 
+## Creation through the UI
+
 Choose **Snippets**, then select the **Action**. When the script runs actions configure how a device should behave. In the dialog a property (such as o1On) can be assigned a value, along with optional delay and timeout parameters. A code preview displays the resulting action.
 
 <img src="/img/actions/script-add-device-action.png" alt="Script page add device action" width="600" />

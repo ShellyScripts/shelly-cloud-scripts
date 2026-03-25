@@ -39,9 +39,13 @@ This automation sets up a motion‑triggered alarm based on a motion sensor's st
 
 ---
 
-See all of the examples with alarms **[here](https://docs.sp.infn.dev/category/alarms)**.
+## More examples
+
+- **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**
 
 ---
+
+## Creation through the UI
 
 In the **Snippets** menu you select the **Alarm** option. A dialog appears and you choose the alarm you want to use.
 
