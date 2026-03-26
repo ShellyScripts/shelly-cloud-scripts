@@ -93,9 +93,21 @@ Commands available for groups of devices.
 
 These methods define how a device triggers script execution.
 
-- `device.setTriggerOnAnyChange()` - Triggers whenever the specified property changes.
-- `device.setTriggerOnce()` - Triggers once when the event occurs, then automatically unregisters.
-- `device.setTriggerWithHoldOff()` - Triggers on the event but prevents retriggering for the specified hold‑off period.
-- `device.setRepeatedTrigger()` - Triggers repeatedly while the event condition remains true.
+- `Shelly.setTriggerOnAnyChange()` - Triggers whenever the specified property changes.
+- `Shelly.setTriggerOnce()` - Triggers once when the event occurs, then automatically unregisters.
+- `Shelly.setTriggerWithHoldOff()` - Triggers on the event but prevents retriggering for the specified hold‑off period.
+- `Shelly.setRepeatedTrigger()` - Triggers repeatedly while the event condition remains true.
+- `Shelly.setCondition()` - Defines a logical condition that must be true for the trigger to execute.
+
+```js
+Shelly.setTriggerOnAnyChange(device, "motion");
+Shelly.setTriggerOnce(device, "closed");
+Shelly.setTriggerOnce(device, "temperature", ">", 30);
+Shelly.setCondition(device, "noMotion");
+Shelly.setCondition(device, "temperature", ">", 30);
+Shelly.setRepeatedTrigger(device, "humidity", "<", 40);
+Shelly.setTriggerWithHoldOff(device, "motion", 5);
+Shelly.setTriggerWithHoldOff(device, "temperature", ">", 25, 10);
+```
 
 ---

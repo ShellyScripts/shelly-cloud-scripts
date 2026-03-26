@@ -23,6 +23,14 @@ sidebar_label: Examples list
 
 ---
 
+## Virtual devices
+
+- **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
+- **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
+
+---
+
 ## Rooms
 
 - **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**

@@ -1,13 +1,12 @@
-// Generated Parameters
 const params = {
-  illuminanceValue: 50,
+  illuminanceValue: 50.0,
 };
 
 var light = Shelly.getDevice("x"); // Color Light
 var motionSensor = Shelly.getDevice("y"); // Motion Sensor
 
-motionSensor.setTriggerOnAnyChange("motion");
-motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
+Shelly.setTriggerOnAnyChange(motionSensor, "motion");
+Shelly.setRepeatedTrigger(motionSensor, "illuminance", "<", params.illuminanceValue);
 Shelly.setActiveTime({
   start: "18:00",
   duration: "720",

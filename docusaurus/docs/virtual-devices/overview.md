@@ -69,7 +69,11 @@ This button is used to insert new elements into your script, such as:
 
 ---
 
-See all of the examples for virtual devices **[here](https://docs.sp.infn.dev/category/virtual-devices)**.
+## More examples
+
+- **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
+- **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
 
 ---
 
