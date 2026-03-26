@@ -1,6 +1,6 @@
 var doorSensor = Shelly.getDevice("x"); // Door Sensor
 
-doorSensor.setTriggerOnAnyChange("open");
+Shelly.setTriggerOnAnyChange(doorSensor, "open");
 
 if (doorSensor.open == true){
     Shelly.sendPhoneStandardNotification("Door opened!");

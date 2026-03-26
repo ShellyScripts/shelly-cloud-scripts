@@ -1,7 +1,7 @@
 var microwave = Shelly.getDevice("x"); // Microwave
 var tv = Shelly.getDevice("y"); // TV
 
-tv.setTriggerOnce("o1On");
+Shelly.setTriggerOnce(tv, "o1On");
 global.counter = 3; // global variable
 
 if (global.counter == 3) {

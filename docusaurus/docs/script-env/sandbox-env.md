@@ -4,46 +4,29 @@ sidebar_position: 2
 
 # Sandbox
 
-All scripts execute inside a strictly controlled Sandbox designed to ensure security, stability, and resource fairness. The Sandbox isolates scripts from the underlying system and enforces a set of restrictions that limit what a script can access or perform.
+All scripts run inside a controlled Sandbox that ensures security, stability, and fair use of system resources. The Sandbox keeps scripts isolated from the system and applies strict rules that limit what a script can access or do.
 
-## Environment Restrictions
+---
+
+## Environment restrictions
 
 The following limitations apply to all scripts:
 
-- **No filesystem access** -
-  Scripts cannot read, write, or modify files in any form.
+- **No filesystem access** - Scripts cannot read or write files in any way.
+- **No network access** - Scripts cannot send requests or communicate with external services.
+- **No external processes** - Scripts cannot start or interact with system processes or threads.
+- **No direct device access** - Scripts cannot control devices while running; all actions are applied only after the script finishes.
+- **Resource limits** - CPU time, memory usage, and execution behavior are restricted to keep scripts safe and predictable.
+- **No dynamic code loading** - Scripts cannot load or generate code at runtime; features like import or runtime evaluation are not allowed.
 
-- **No network access** -
-  Scripts cannot send HTTP requests, open sockets, or communicate with external services.
+---
 
-- **No access to external processes** -
-  Scripts cannot manage or interact with system processes or threads.
+## Automatic termination conditions
 
-- **No direct device access** -
-  Scripts cannot communicate with devices during execution. All device interactions occur only through the generated command file after execution ends.
+The Sandbox constantly monitors scripts to keep the system stable. A script is stopped automatically if it breaks any of the safety limits:
 
-- **Resource usage limits** -
-  The Sandbox enforces strict limits on CPU time, memory consumption, and execution behavior.
-  These restrictions ensure that scripts remain deterministic, safe, and isolated from the system and external environment.
-
-- **No dynamic code loading** -
-  Scripts cannot load, import, evaluate, or generate executable code at runtime. Features such as _import{}_ or any mechanism that introduces new code during execution are strictly prohibited to ensure secure behavior.
-
-## Automatic Termination Conditions
-
-To maintain system stability and prevent mistreatment, the Sandbox continuously monitors script behavior. A script will be automatically terminated if it violates any of the enforced limits:
-
-- **Execution time limit** -
-  If a script exceeds the maximum allowed execution time (100 ms) - for example, due to an infinite loop or excessively long computation - the Sandbox immediately stops its execution.
-
-- **Memory usage limit** -
-  If a script allocates more memory than the permitted threshold, the Sandbox terminates it to prevent resource exhaustion.
-
-- **Infinite loops and infinite recursion** -
-  Scripts that enter infinite loops or infinite recursive calls are automatically detected and terminated once they exceed the execution time or recursion depth limits.
-
-- **Uncontrolled or excessive resource consumption** -
-  If a script behaves unpredictably, attempts to consume more CPU or memory, or otherwise exceeds safe operational boundaries, the Sandbox forcibly terminates it.
-
-- **Script disabling** -
-  If a script fails only once, violates Sandbox restrictions, or behaves in a way that threatens system stability, the platform may automatically disable it. A disabled script will not run again until manually re‑enabled by the user. This mechanism prevents problematic scripts from repeatedly causing failures or consuming resources.
+- **Execution time** - If a script runs longer than 100 ms (for example, due to an endless loop), it is stopped.
+- **Memory usage** - If a script uses more memory than allowed, it is terminated.
+- **Infinite loops or recursion** - Scripts that loop forever or recurse too deeply are stopped once they hit time or depth limits.
+- **Excessive resource use** - If a script behaves unpredictably or tries to use too much CPU or memory, it is force‑stopped.
+- **Script disabling** - If a script fails or violates Sandbox rules, it may be automatically disabled and will not run again until the user enables it manually.

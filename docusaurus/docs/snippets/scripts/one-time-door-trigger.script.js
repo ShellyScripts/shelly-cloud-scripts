@@ -8,7 +8,7 @@ Shelly.setActiveTime({
     days: [1, 2, 3, 4, 5, 6, 7],
 });
 
-dwSensor.setTriggerOnce("open");
+Shelly.setTriggerOnce(dwSensor, "open");
 
 device.on = true;
 rgbLight.on = true;

@@ -1,6 +1,7 @@
 var motionSensor = Shelly.getDevice("x"); // Motion Sensor
 
-motionSensor.setTriggerOnAnyChange("battery");
+Shelly.setTriggerOnAnyChange(motionSensor, "battery");
+
 Shelly.setActiveTime({
     start: "00:00",
     duration: "1439",
