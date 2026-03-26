@@ -25,7 +25,6 @@ var isTempOutOfRange = isTempTooLow || isTempTooHigh;
 
 var condition = isHomeAwayOff || (isHomeAwayOn && isTempOutOfRange);
 
-
 if (condition) {
   if (isHomeAwayOff) {
     ac.off = true;

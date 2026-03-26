@@ -7,7 +7,11 @@ sidebar_label: Retrieve IDs
 
 Automation scripts and advanced integrations often require access to internal identifiers. These identifiers allow scripts to reference devices, device groups, and scenes. All IDs can be retrieved directly from the Shelly Control interface without additional tools.
 
-_This page explains the different types of IDs, how to obtain them, and how they are used in scripts._
+:::info
+This page explains the different types of IDs, how to obtain them, and how they are used in scripts.
+:::
+
+---
 
 ## Types of IDs
 
@@ -33,6 +37,8 @@ Shelly.getScene("177XXO1234567");
 
 These IDs ensure that your script interacts with the correct elements in the system.
 
+---
+
 ### Device ID
 
 To interact with a specific device in a script, you must first obtain its device ID. This identifier is required for all device operations, such as reading sensor values or controlling outputs.
@@ -55,6 +61,8 @@ The device ID can be retrieved either through the Shelly Control web interface o
 - The device ID is globally unique within your account.
 - It remains constant unless the device is removed and added again.
 - Device IDs are case‑sensitive and must be used exactly as shown.
+
+---
 
 ### Device ID from a device group
 
@@ -82,6 +90,8 @@ Find the field labeled **Device ID**. This is the identifier required for script
 
 <img src="/img/script-editor/get-device-id-group.png" alt="Retrieve Device ID from a Group" width="600" />
 <img src="/img/script-editor/get-device-id-group-2.png" alt="Retrieve Device ID from a Group" width="600" />
+
+---
 
 ### Scene ID
 

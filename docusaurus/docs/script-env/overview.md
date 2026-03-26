@@ -4,21 +4,29 @@ sidebar_position: 1
 
 # Execution environment
 
-The script functionality in Shelly Control operates within a fully isolated cloud‑based JavaScript Sandbox environment. Scripts are never executed on the physical devices themselves. Instead, the platform provides the script with a complete snapshot of the current state of all devices. After processing this data, the script produces an output file containing a list of commands that must be executed. Once the script finishes running, these commands are delivered to the respective devices by the system.
-This model ensures predictable behavior, strict isolation, and a secure execution flow that prevents scripts from directly interacting with devices or the underlying infrastructure during runtime.
+In Shelly Control, scripts don’t run on the actual devices. They run in a secure cloud environment instead.
 
-## Execution Model
+- The system gives the script a snapshot of all device states.
+- The script processes this information and creates a list of commands in an output file.
+- After the script finishes, the system sends those commands to the devices.
 
-The execution process follows a controlled and deterministic sequence:
+This setup keeps everything predictable, safe, and isolated, because scripts can’t directly control devices or access the system while they are running.
 
-- The platform collects the current state of all devices and provides it to the script as input.
-- The script runs in the cloud Sandbox and processes the provided state data.
-- The script generates a structured set of commands based on its logic.
-- After execution completes, the system sends the generated commands to the devices.
-- At no point during execution does the script have direct access to devices or device APIs.
+---
 
-Scripts do not run on devices, cannot query devices during execution, and cannot modify device state directly. All device interactions occur only after the script has completed and the command file has been processed by the platform.
+## Execution model
 
-## Controlled Execution Environment
+The execution process follows a strict and predictable sequence:
 
-The scripting engine is designed to ensure that all scripts run in a predictable, isolated, and secure environment. The Sandbox enforces strict boundaries around what scripts can do, how long they can run, and how many resources they can consume. This guarantees that user‑defined logic cannot interfere with system operations, device performance, or platform stability.
+- The platform first gathers the current state of all devices and passes this information to the script as input.
+- The script runs inside the cloud‑based Sandbox, where it analyzes and processes the provided device data.
+- Based on its logic, the script creates a structured list of commands that should be carried out.
+- When the script finishes, the system takes these generated commands and sends them to the appropriate devices.
+
+Scripts never run on the devices themselves. They cannot request live data from devices while running, and they cannot directly change any device state. All interactions with devices happen only after the script has completed and the platform has processed the resulting command file.
+
+---
+
+## Controlled еxecution еnvironment
+
+The scripting engine is built to make sure every script runs in a predictable, isolated, and secure environment. The Sandbox strictly controls what scripts are allowed to do, how long they can run, and how many system resources they can use. These limitations ensure that user‑created scripts cannot disrupt system processes, affect device performance, or compromise the stability of the platform.
