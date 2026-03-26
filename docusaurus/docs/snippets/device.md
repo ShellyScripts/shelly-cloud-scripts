@@ -216,11 +216,3 @@ The logic monitors the motion sensor’s motion property and reacts the moment m
 <!-- prettier-ignore-end -->
 
 The script monitors two independent states of the door sensor: whether the door is open and whether the tilt angle changes from its normal value. It registers a trigger that reacts to any change in the open property and also checks the tilt value directly. When the door opens or the tilt angle shifts, the script immediately sends a phone notification, providing an alert for door activity.
-
----
-
-## Creation through the UI
-
-First, you select the **Snippets**. Then, condition. In the dialog you choose the device you want to use and one of its properties.
-
-<img src="/img/device-properties/add-condition.png" alt="Add condition" width="600" />

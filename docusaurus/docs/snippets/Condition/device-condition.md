@@ -32,19 +32,21 @@ Trigger is the event that starts an automation running. You can choose one of th
 
 The trigger is initialized. A variable checks whether the condition is met and returns _true/false_. Then, the condition is used in **if/else blocks**
 
+First, you select the **Snippets**. Then, condition. In the dialog you choose the device you want to use and one of its properties. You can filter your devices by room. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
+
+<img src="/img/script-editor/script-page-add-device.png" alt="Script page add device" width="600" />
+
+<img src="/img/device-properties/add-condition.png" alt="Add condition" width="600" />
+
 ---
 
 ## Property as a Condition
 
 Checks a specific device parameter and triggers an action only if it matches a rule.
 
-You can filter your devices by room. The selection for both is made via a drop-down list. This creates a variable with an id that corresponds to the selected device.
-
 ```js
 var bedroomTemperature = Shelly.getDevice("x"); // Coffee
 ```
-
-<img src="/img/script-editor/script-page-add-device.png" alt="Script page add device" width="600" />
 
 To add a condition you select a device. After that, a property. The property is watched as a _trigger_ or a _condition_. Then a comparator (comparison operator) is used to check whether the condition meets a specified value in a certain format (in оur case is Celsius °C).
 
