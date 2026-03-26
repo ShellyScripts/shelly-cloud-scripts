@@ -9,7 +9,7 @@ var condition = motionSensor.motion && motionSensor.illuminance < 5.0;
 if(condition) {
   device.on = {
     value: true,
-    delay: { wait: 1, unit: "seconds" },
-    timeout: { wait: global.timer, unit: "minutes" },
+    delay: "1s",
+    timeout: "2m" // global.timer
   };
 }

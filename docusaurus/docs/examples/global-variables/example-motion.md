@@ -55,23 +55,9 @@ If the conditions evaluate to true, the script sends an ON command to the **Coff
 ```js
 device.on = {
   value: true,
-  delay: { wait: 1, unit: "seconds" },
-  timeout: { wait: global.timer, unit: "minutes" },
+  delay: "1s",
+  timeout: "2m",
 };
 ```
 
-- `value: true` -> turns the device ON.
-
-```js
-delay: { wait: 1, unit: "seconds" }
-```
-
-- Waits 1 second before executing the command.
-
-```js
-timeout: { wait: global.timer, unit: "minutes" }
-```
-
-- Automatically turns the device OFF after 2 minutes.
-
-This ensures the device activates smoothly and does not remain ON indefinitely.
+This helps the device turn on smoothly and prevents it from staying on longer than needed.

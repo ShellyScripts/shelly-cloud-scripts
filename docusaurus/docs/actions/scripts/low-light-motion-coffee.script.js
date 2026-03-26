@@ -6,7 +6,7 @@ motionSensor.setTriggerOnce("motion");
 if (motionSensor.motion && motionSensor.illuminance < 5.0){
   coffee.o1On = {
     value: true,
-    timeout: { wait: 2, unit: "minutes" },
-    delay: { wait: 1, unit: "seconds" },
+    timeout: "2m",
+    delay: "1s",
   };
 }

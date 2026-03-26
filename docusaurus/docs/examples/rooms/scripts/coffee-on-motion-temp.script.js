@@ -12,7 +12,7 @@ var condition = motionSensor.motion &&
 if (condition) {
   device.off = {
     value: false,
-    delay: { wait: 1, unit: "seconds" },
-    timeout: { wait: 2, unit: "minutes" },
+    delay: "1s",
+    timeout: "2m"
   };
 }

@@ -7,6 +7,6 @@ if (condition) {
   Shelly.sendPhoneStandardNotification("Coffee machine is ON");
   device.o1On = { 
     value: false, 
-    delay: { wait: 90, unit: "seconds" } 
+    delay: "90s"
   };
 }

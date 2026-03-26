@@ -8,6 +8,6 @@ var condition = Shelly.checkSolarCondition({
 
 if (condition){
   rgbLight.brightness = 100.0;
-  rgbLight.brightness = { value: 50.0, delay: { wait: 210, unit: "minutes" } };
-  rgbLight.on = { value: false, delay: { wait: 360, unit: "minutes" } };
+  rgbLight.brightness = { value: 50.0, delay: "210m" };
+  rgbLight.on = { value: false, delay: "360m" };
 }

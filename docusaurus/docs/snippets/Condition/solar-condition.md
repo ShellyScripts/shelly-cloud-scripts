@@ -52,8 +52,8 @@ var condition = Shelly.checkSolarCondition({
 ```js
 if (condition) {
   rgbLight.brightness = 100.0;
-  rgbLight.brightness = { value: 50.0, delay: { wait: 210, unit: "minutes" } };
-  rgbLight.on = { value: false, delay: { wait: 360, unit: "minutes" } };
+  rgbLight.brightness = { value: 50.0, delay: "210m" };
+  rgbLight.on = { value: false, delay: "360m" };
 }
 ```
 
@@ -66,13 +66,13 @@ rgbLight.brightness = 100.0;
 Schedules a dimming action that reduces brightness to 50% after 210 minutes.
 
 ```js
-rgbLight.brightness = { value: 50.0, delay: { wait: 210, unit: "minutes" } };
+rgbLight.brightness = { value: 50.0, delay: "210m" };
 ```
 
 Schedules the light to turn OFF. This turns the light off after 360 minutes.
 
 ```js
-rgbLight.on = { value: false, delay: { wait: 360, unit: "minutes" } };
+rgbLight.on = { value: false, delay: "360m" };
 ```
 
 The result is a smooth evening lighting routine:

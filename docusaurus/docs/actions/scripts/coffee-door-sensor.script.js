@@ -5,6 +5,6 @@ dwSensor.setTriggerOnce("open");
 
 coffee.o1On = {
     value: true,
-    timeout: { wait: 30, unit: "seconds" },
-    delay: { wait: 3, unit: "seconds" },
+    timeout: "30s",
+    delay: "3s"
 };

@@ -8,12 +8,12 @@ Shelly.setActiveTime({ start: "05:00", duration: "240", days: [1, 2, 3, 4, 5] })
 var condition = Shelly.checkSchedule("08:00", [1,2,3,4,5]);
 
 if (condition) {
-    relay1.on = { value: true, delay: { wait: 0, unit: "seconds" } };
-    relay2.on = { value: true, delay: { wait: 1, unit: "seconds" } };
-    relay3.on = { value: true, delay: { wait: 2, unit: "seconds" } };
-    relay4.on = { value: true, delay: { wait: 3, unit: "seconds" } };
-    relay1.on = { value: false, delay: { wait: 4, unit: "seconds" } };
-    relay2.on = { value: false, delay: { wait: 5, unit: "seconds" } };
-    relay3.on = { value: false, delay: { wait: 6, unit: "seconds" } };
-    relay4.on = { value: false, delay: { wait: 7, unit: "seconds" } };
+    relay1.on = { value: true, delay: "0s" };
+    relay2.on = { value: true, delay: "1s" };
+    relay3.on = { value: true, delay: "2s" };
+    relay4.on = { value: true, delay: "3s" };
+    relay1.on = { value: false, delay: "4s" };
+    relay2.on = { value: false, delay: "5s" };
+    relay3.on = { value: false, delay: "6s" };
+    relay4.on = { value: false, delay: "7s" };
 }

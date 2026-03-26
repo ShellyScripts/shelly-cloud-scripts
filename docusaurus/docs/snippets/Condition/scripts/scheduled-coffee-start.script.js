@@ -7,9 +7,6 @@ if (Shelly.checkSchedule("10:00", 6, 7)) {
   
   device.o1On = { 
     value: false, 
-    delay: { 
-        wait: 90, 
-        unit: "seconds" 
-    } 
+    delay: "90s"
   };
 }
