@@ -56,7 +56,7 @@ The script **turns OFF** the relay output (o1) whenever the output is switched *
 
 ### Device
 
-The `Device` object represents a Shelly device in your script. You can obtain a reference to a device using:
+The **Device** object represents a Shelly device in your script. You can obtain a reference to a device using:
 
 ```js
 var relay = Shelly.getDevice("x");
@@ -80,10 +80,10 @@ This allows scripts to control the device dynamically and react to changes in it
 Initialization sets up a trigger for device events.
 
 ```js
-relay.setTriggerOnce("o1On");
+setTriggerOnce(relay, "o1On");
 ```
 
-In this example, `setTriggerOnce("o1On")` registers a one-time trigger for the `o1On` event.
+In this example, a one-time trigger is used for the **o1On** event.
 
 When the output **o1** turns **ON**, the script will execute the actions.
 
@@ -97,9 +97,9 @@ When a device event occurs the actions are executed.
 relay.o1On = false;
 ```
 
-Assigning `false` to `relay.o1On` turns the output **OFF**.
+Assigning **false** to **relay.o1On** turns the output **OFF**.
 
-This function is triggered by the one-time `o1On` event set during initialization.
+This function is triggered by the one-time **o1On** event set during initialization.
 
 Device actions are performed only when the specific event occurs, maintaining precise control over automation logic.
 

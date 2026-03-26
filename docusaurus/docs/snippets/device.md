@@ -7,7 +7,7 @@ A device is a physical Shelly product that connects to your network and can be m
 
 ---
 
-## Device as a Variable
+## Device as a variable
 
 Each Shelly device should be represented by a variable. Declare it at the beginning or use the device interface to set it up:
 
@@ -36,7 +36,7 @@ In this script, each device is first declared as a variable (`dwSensor`, `device
 
 Later, these variables are used to configure triggers and perform actions:
 
-`dwSensor.setTriggerOnce("open")` - is used to define the event that starts the scene, and sets the door sensor to trigger once.
+`setTriggerOnce(dwSensor, "open")` - is used to define the event that starts the scene, and sets the door sensor to trigger once.
 
 `device` and `rgbLight` are used to execute the scene’s actions:
 

@@ -19,7 +19,7 @@ _Simple triggers are ideal for straightforward event‑based automations where y
 This code defines the trigger that activates the automation.
 
 ```js
-device.setTriggerOnce("event");
+Shelly.setTriggerOnce(device, "event");
 ```
 
 Because triggers are event‑based, there is no condition.
@@ -35,7 +35,7 @@ The script does not continuously evaluate conditions. Instead, it waits for the 
 
 ```
 
-`smokeSensor.setTriggerOnce("smoke")` registers a single‑fire trigger.
+`setTriggerOnce(smokeSensor, "smoke")` registers a single‑fire trigger.
 
 When the smoke sensor reports a **smoke** event, the automation activates.
 When the trigger fires, actions execute:

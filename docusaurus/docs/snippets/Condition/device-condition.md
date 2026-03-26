@@ -30,7 +30,7 @@ Trigger is the event that starts an automation running. You can choose one of th
 - DeviceTrigger once with hold off (check, holdOff).
 - Repeated DeviceTrigger (check).
 
-The trigger is initialized in the _init()_ function. _when()_ checks whether the condition is met and returns _true/false_.
+The trigger is initialized. A variable checks whether the condition is met and returns _true/false_. Then, the condition is used in **if/else blocks**
 
 ---
 
