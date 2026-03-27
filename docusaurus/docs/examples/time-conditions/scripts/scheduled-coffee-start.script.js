@@ -1,6 +1,6 @@
 var device = Shelly.getDevice("x"); // Coffee
 
-var condition = Shelly.checkSchedule("10:00", 6, 7);
+var condition = Shelly.checkSchedule("10:00", [6, 7]);
 
 if (condition) {
   device.on = true;

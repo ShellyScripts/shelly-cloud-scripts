@@ -1,7 +1,7 @@
 var device = Shelly.getDevice("x"); // Light
 var rgbLight = Shelly.getDevice("y"); // Color Light
 
-device.setTriggerOnce("on");
+Shelly.setTriggerOnce(device, "on");
 global.counter = 1;
 
 if (global.counter == 1) {

@@ -9,8 +9,8 @@ const params = {
 
 var powerMeter = Shelly.getDevice("x"); // Emeter
 
-powerMeter.setRepeatedTrigger("powerConsumption < " + params.lowThreshold);
-powerMeter.setRepeatedTrigger("powerConsumption > " + params.highThreshold);
+Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption < " + params.lowThreshold));
+Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption > " + params.highThreshold));
 
 var condition = powerMeter.powerConsumption < params.lowThreshold ||
                 powerMeter.powerConsumption > params.highThreshold;

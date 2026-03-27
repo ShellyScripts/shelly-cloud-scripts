@@ -3,7 +3,7 @@ var coffee = Shelly.getDevice("y"); // Coffee
 var light = Shelly.getDevice("z"); // Light
 
 global.counter = 0; // global variable
-button.setTriggerOnce("pressedOnce");
+Shelly.setTriggerOnce(button, "pressedOnce");
 
 if(button.pressedOnce) {
   global.counter++;

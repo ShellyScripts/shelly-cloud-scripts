@@ -5,8 +5,9 @@ const params = {
   illuminanceValue: 50.0,
 };
 
-motionSensor.setTriggerOnAnyChange("motion");
-motionSensor.setRepeatedTrigger("illuminance < " + params.illuminanceValue);
+Shelly.setTriggerOnAnyChange(motionSensor, "motion");
+Shelly.setRepeatedTrigger(motionSensor, ("illuminance < " + params.illuminanceValue));
+
 Shelly.setActiveTime({
   start: "18:00",
   duration: "720",

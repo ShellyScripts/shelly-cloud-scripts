@@ -14,8 +14,8 @@ Shelly.setActiveTime({
 });
 
 Shelly.setTriggerOnAnyChange(homeaway, "on");
-Shelly.setRepeatedTrigger(tempSensor, "temperature", "<", params.minTemp);
-Shelly.setRepeatedTrigger(tempSensor, "temperature", ">", params.maxTemp);
+Shelly.setRepeatedTrigger(tempSensor, ("temperature <" + params.minTemp));
+Shelly.setRepeatedTrigger(tempSensor, ("temperature >" + params.maxTemp));
 
 var isHomeAwayOff = !homeaway.on;
 var isHomeAwayOn  = homeaway.on;

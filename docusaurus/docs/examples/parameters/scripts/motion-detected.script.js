@@ -7,7 +7,8 @@ var light = Shelly.getDevice("x"); // Color Light
 var motionSensor = Shelly.getDevice("y"); // Motion Sensor
 
 Shelly.setTriggerOnAnyChange(motionSensor, "motion");
-Shelly.setRepeatedTrigger(motionSensor, "illuminance", "<", params.illuminanceValue);
+Shelly.setRepeatedTrigger(motionSensor, ("illuminance <" + params.illuminanceValue));
+
 Shelly.setActiveTime({
   start: "18:00",
   duration: "720",

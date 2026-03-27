@@ -1,7 +1,7 @@
 const params = {
-  delay1: 5.0,
-  delay2: 12.0,
-  delay3: 23.0,
+  delay1: "5s",
+  delay2: "12s",
+  delay3: "23s",
 };
 
 var light1 = Shelly.getDevice("x"); // Light 1
@@ -11,7 +11,7 @@ var light3 = Shelly.getDevice("z"); // Light 3
 var condition = Shelly.checkSchedule("19:00", [1,2,3,4,5,6,7]);
 
 if (condition) {
-    light1.on = { value: true, delay: "5s" };
-    light2.on = { value: true, delay: "12s" };
-    light3.on = { value: true, delay: "23s" };
+    light1.on = { value: true, delay: params.delay1 };
+    light2.on = { value: true, delay: params.delay2 };
+    light3.on = { value: true, delay: params.delay3 };
 }

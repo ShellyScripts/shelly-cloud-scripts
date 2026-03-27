@@ -2,8 +2,8 @@ var livingroomTemperature = Shelly.getDevice("x"); // Livingroom Temperature
 var motionSensor = Shelly.getDevice("y"); // Motion Sensor
 var device = Shelly.getDevice("z"); // Coffee
 
-motionSensor.setTriggerOnce("motion");
-livingroomTemperature.setTriggerOnce("temperature == 25");
+Shelly.setTriggerOnce(motionSensor, "motion");
+Shelly.setTriggerOnce(livingroomTemperature, "temperature == 25");
 
 var condition = motionSensor.motion &&
                 motionSensor.illuminance < 5.0 &&
