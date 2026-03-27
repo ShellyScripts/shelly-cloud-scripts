@@ -28,7 +28,7 @@ The initialization prepares the automation logic:
 - A global variable is set to 2, representing the timeout duration in minutes.
 
 ```js
-motionSensor.setTriggerOnce("motion");
+Shelly.setTriggerOnce(motionSensor, "motion");
 global.timer = 2; // global variable
 ```
 

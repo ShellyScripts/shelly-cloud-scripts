@@ -121,7 +121,7 @@ Defines when the scene is allowed to run. If the current time is outside the def
 
 `Shelly.setActiveTime(params)` - Defines an active time window during which triggers are allowed to execute.
 
-- **options** - object, required. Contains the active time configuration:
+- **params** - object, required. Contains the active time configuration:
 - **start** - string, required. Start time in "HH:mm" format;
   - Example: "00:00";
 - **duration** - string, required. Duration in minutes (as a string);

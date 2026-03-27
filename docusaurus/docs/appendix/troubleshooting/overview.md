@@ -75,7 +75,7 @@ Shelly.setActiveTimes(...)  // typo; method name wrong; should be setActiveTime
 **9. ("DeviceTrigger declaration `'${deviceName}.${method}'` does not exist.")** - Trigger method is invalid/unknown.
 
 ```javascript
-Shelly.setTriggerOnce(tempSensor, "temperature" ">", 25); // method not supported on that object
+Shelly.setTriggerOnce(tempSensor, "temperature > 25"); // method not supported on that object
 ```
 
 ---
@@ -83,7 +83,7 @@ Shelly.setTriggerOnce(tempSensor, "temperature" ">", 25); // method not supporte
 **10. ("Invalid check `'${field}'` in trigger declaration `'${deviceName}.${method}'`.")** - Trigger references an invalid field for that trigger type.
 
 ```javascript
-Shelly.setRepeatedTrigger(tempSensor, "on", "==", true); // temp sensor has no “on”
+Shelly.setRepeatedTrigger(tempSensor, "on == true"); // temp sensor has no “on”
 ```
 
 ---
@@ -117,7 +117,7 @@ Scene uses UI-only features (some notifications/solar logic) that can’t map to
 Initialize a trigger
 
 ```javascript
-setTriggerOnce(device, "temperature", ">", 30);
+setTriggerOnce(device, "temperature > 30");
 ```
 
 The condition check is different

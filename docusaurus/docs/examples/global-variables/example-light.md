@@ -16,7 +16,7 @@ This script ensures that a color light (RGB light) **turns ON** only the first t
 ### 1. Initialization
 
 ```js
-device.setTriggerOnce("on");
+Shelly.setTriggerOnce(device, "on");
 global.counter = 1;
 ```
 

@@ -23,7 +23,7 @@ The script retrieves three devices using `Shelly.getDevice()`:
 
 ```js
 global.counter = 0; // global variable
-button.setTriggerOnce("pressedOnce");
+Shelly.setTriggerOnce(button, "pressedOnce");
 ```
 
 - A global counter is initialized.
@@ -35,7 +35,7 @@ global.counter = 0;
 - A trigger is registered, which ensures the script runs whenever the button is pressed once:
 
 ```js
-button.setTriggerOnce("pressedOnce");
+Shelly.setTriggerOnce(button, "pressedOnce");
 ```
 
 ### 2. Condition evaluation and execution

@@ -1,6 +1,3 @@
-// Generated Parameters
-const params = {};
-
 var mainDoor = Shelly.getDevice("x"); // Stove
 var houseLights = Shelly.getDevice("y"); // Color Light
 var ac = Shelly.getDevice("z"); // Air conditioner

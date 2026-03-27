@@ -19,7 +19,7 @@ This Script sends a phone alert notification when certain security-related event
 
 #### Initialization
 
-- **button.setTriggerOnce("o1PressedTwice")** - Registers the trigger event. The script will be evaluated when the button is double-pressed.
+- **Shelly.setTriggerOnce(button, "o1PressedTwice")** - Registers the trigger event. The script will be evaluated when the button is double-pressed.
 
 #### Condition evaluation
 
