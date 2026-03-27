@@ -55,7 +55,7 @@ These functions evaluate conditions and return true or false. They are used insi
 
 - **time** - string, required. Time of day in "HH:mm" format;
   - Example: "09:30";
-- **days** - int, optional, repeatable. Weekday numbers (1–7);
+- **days** - int, optional, repeatable. Weekday numbers (1 - 7);
   - Example: Shelly.checkSchedule("09:30", [1, 2, 3]);
 - Returns: Boolean;
 
@@ -115,19 +115,78 @@ These commands perform actions such as logging or sending notifications.
 
 ---
 
-## 4. Scene Triggers
+## 4. Active time
+
+Defines when the scene is allowed to run. If the current time is outside the defined active window, no triggers will fire, even if their conditions are true.
+
+`Shelly.setActiveTime(params)` - Defines an active time window during which triggers are allowed to execute.
+
+- **options** - object, required. Contains the active time configuration:
+- **start** - string, required. Start time in "HH:mm" format;
+  - Example: "00:00";
+- **duration** - string, required. Duration in minutes (as a string);
+  - Example: "1439";
+- **days** - array of numbers, required. List of weekdays when the active time applies.
+  - Values: 1 - 7 (1 = Monday,.., 7 = Sunday)
+
+```js
+Shelly.setActiveTime({
+  start: "00:00",
+  duration: "1439",
+  days: [1, 2, 3, 4, 5, 6, 7],
+});
+```
+
+---
+
+## 5. Global variables
+
+Global variables allow scripts to store and share values across executions.
+They persist between runs and are accessed through the **global** object.
+
+**Reading a global variable** - Retrieves the current value of a global variable.
+
+```js
+global.counter;
+```
+
+If the variable does not exist, the result is undefined.
+
+**Setting a global variable** - Assigns a new value to an existing global variable.
+
+```js
+global.counter = 9;
+```
+
+**Creating a new global variable** - A new variable is created automatically when assigned for the first time.
+
+```js
+global.myvariable = 10;
+```
+
+:::note
+**There is no separate create function**
+
+Assignment creates or updates the variable.
+:::
+
+Global variables are shared across all scenes. Values can be numbers, strings or booleans. Global variables are used for counters, state tracking, timers, or cross‑script communication.
+
+---
+
+## 6. Scene Triggers
 
 - `scene.isFulfilled()` - Returns true if the scene’s trigger conditions are currently met.
 
 ---
 
-## 5. Alarm Triggers
+## 7. Alarm Triggers
 
 - `alarm.isFulfilled()` - Returns true if the alarm’s trigger conditions are met.
 
 ---
 
-## 6. Scene commands
+## 8. Scene commands
 
 Commands that control scene behavior.
 
@@ -139,7 +198,7 @@ Commands that control scene behavior.
 
 ---
 
-## 7. Device Group commands
+## 9. Device Group commands
 
 Commands available for groups of devices.
 
@@ -152,7 +211,7 @@ Commands available for groups of devices.
 
 ---
 
-## 8. Alarm commands
+## 10. Alarm commands
 
 - `alarm.enable()` - Enables the alarm.
 - `alarm.disable()` - Disables the alarm.
@@ -160,7 +219,7 @@ Commands available for groups of devices.
 
 ---
 
-## 9. Device Triggers
+## 11. Device Triggers
 
 These methods define how a device triggers script execution. Each trigger monitors a device property or condition and determines when the script should run. All triggers require a device object and a property name, and some accept comparison operators, values, or hold‑off periods.
 
