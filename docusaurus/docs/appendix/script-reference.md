@@ -9,11 +9,31 @@ sidebar_label: Script reference
 
 Used for device, scene, device group and alarm initialization. These methods return references to existing elements.
 
-- `Shelly.getDevice()` - Returns a device object by its identifier.
-- `Shelly.getGroup()` - Returns a device group object.
-- `Shelly.getAlarm()` - Returns an alarm object.
-- `Shelly.getScene()` - Returns a scene object.
-- `Virtual.getDevice()` - Returns a virtual device object.
+`Shelly.getDevice(id)` - Retrieves a Shelly device by its unique identifier.
+
+- **id** - string, required - the device ID;
+- Returns: Device object;
+
+`Shelly.getGroup(id)` - Retrieves a group of devices by its numeric identifier.
+
+- **id** - number, required - the group ID;
+- Returns: Group object;
+
+`Shelly.getAlarm(id)` - Retrieves an alarm object by its identifier.
+
+- **id** - string, required - the alarm ID;
+- Returns: Alarm object;
+
+`Shelly.getScene(id)` - Retrieves a Shelly scene by its unique identifier.
+
+- **id** - string, required - the scene ID;
+- Returns: Scene object;
+
+`Virtual.getDevice(id)` - Retrieves a virtual device object by its virtual component group ID.
+
+- **id** - string, required - the virtual component group ID;
+  - Example: "deviceId_200";
+- Returns: Virtual device object;
 
 :::note
 **Virtual** is used only when the device is virtual.
@@ -25,10 +45,34 @@ Used for device, scene, device group and alarm initialization. These methods ret
 
 These functions evaluate conditions and return true or false. They are used inside conditional logic.
 
-- `Shelly.checkDateTime()` - Checks whether the current date and time match the specified conditions.
-- `Shelly.checkSchedule()` - Checks whether the current time matches a scheduled time on specific days.
-- `Shelly.checkTimer()` - Checks whether a timer has expired or is currently active.
-- `Shelly.checkSolarCondition(condition)` - Evaluates solar‑related conditions such as sunrise, sunset, or solar elevation.
+`Shelly.checkDateTime(dateTime)` - Checks whether the current date and time match the specified value.
+
+- **dateTime** - string, required. Exact date and time in the format "YYYY-MM-DD HH:mm";
+  - Example: "2024-12-25 14:30";
+- Returns: Boolean;
+
+`Shelly.checkSchedule(time, ...days)` - Checks whether the current time matches a scheduled time on specific weekdays.
+
+- **time** - string, required. Time of day in "HH:mm" format;
+  - Example: "09:30";
+- **days** - int, optional, repeatable. Weekday numbers (1–7);
+  - Example: Shelly.checkSchedule("09:30", [1, 2, 3]);
+- Returns: Boolean;
+
+`Shelly.checkTimer(minutes)` - Checks whether a timer has expired or is currently active.
+
+- **minutes** - int, required. Repeat interval in minutes;
+- Returns: Boolean;
+
+`Shelly.checkSolarCondition(params)` - Evaluates solar‑related conditions such as sunrise, sunset, or solar offsets.
+
+- **params** - object, required;
+- **event** - string, required - "sunrise" or "sunset";
+- **direction** - string, required - "before" or "after";
+- **time** - string, required - offset from the solar event;
+- Format: "HH:mm";
+  - Example: "00:30" (30 minutes);
+- Returns: Boolean;
 
 ---
 
@@ -36,11 +80,38 @@ These functions evaluate conditions and return true or false. They are used insi
 
 These commands perform actions such as logging or sending notifications.
 
-- `Shelly.logActivity()` - Writes an entry to the activity log.
-- `Shelly.sendAlexaNotification()` - Sends a notification to Alexa devices.
-- `Shelly.sendPhoneAlertNotification()` - Sends a high‑priority alert notification to the user’s phone.
-- `Shelly.sendEmailNotification()` - Sends an email notification.
-- `Shelly.sendPhoneStandardNotification()` - Sends a standard push notification to the user’s phone.
+`Shelly.logActivity(delay?)` - Writes an entry to the activity log.
+
+- **delay** - string, optional. Delay before executing the action;
+- Format: "5s" (seconds) or "2m" (minutes);
+- Returns: void;
+
+`Shelly.sendAlexaNotification(delay?)` - Sends a notification to Alexa‑enabled devices.
+
+- **delay** - string, optional. Delay before executing;
+- Format: "5s" or "2m";
+- Returns: void;
+
+`Shelly.sendPhoneStandardNotification(message, delay?)` - Sends a standard push notification to the user’s phone.
+
+- **message** - string, required. The notification text;
+- **delay** - String, optional. Delay before executing;
+- Format: "5s" or "2m";
+- Returns: void;
+
+`Shelly.sendPhoneAlertNotification(message, delay?)` - Sends a high‑priority alert notification to the user’s phone.
+
+- **message** - string, required. The alert text;
+- **delay** - string, optional. Delay before executing;
+- Format: "5s" or "2m";
+- Returns: void;
+
+`Shelly.sendEmailNotification(message, delay?)` - Sends an email notification.
+
+- **message** - string, required. The email body text;
+- **delay** - string, optional. Delay before executing;
+- Format: "5s" or "2m";
+- Returns: void;
 
 ---
 
