@@ -57,7 +57,7 @@ See all of the examples with active time **[here](https://docs.sp.infn.dev/categ
 You can use four scheduling helper methods to control when a script should run:
 
 - `checkTimer(minutes)` - Repeats the action every N minutes.
-- `checkSchedule("08:00", 1, 2, 3, 4, 5)` - Weekly schedule based on time and selected weekdays.
+- `checkSchedule("08:00", [1, 2, 3, 4, 5])` - Weekly schedule based on time and selected weekdays.
 - `checkDateTime("2026-12-31", "23:59")` - One‑time trigger at a specific date and time.
 - `checkSolarCondition({...})` - Triggers based on sunrise or sunset conditions.
 

@@ -162,23 +162,50 @@ Commands available for groups of devices.
 
 ## 9. Device Triggers
 
-These methods define how a device triggers script execution.
+These methods define how a device triggers script execution. Each trigger monitors a device property or condition and determines when the script should run. All triggers require a device object and a property name, and some accept comparison operators, values, or hold‑off periods.
 
-- `Shelly.setTriggerOnAnyChange()` - Triggers whenever the specified property changes.
-- `Shelly.setTriggerOnce()` - Triggers once when the event occurs, then automatically unregisters.
-- `Shelly.setTriggerWithHoldOff()` - Triggers on the event but prevents retriggering for the specified hold‑off period.
-- `Shelly.setRepeatedTrigger()` - Triggers repeatedly while the event condition remains true.
-- `Shelly.setCondition()` - Defines a logical condition that must be true for the trigger to execute.
+`Shelly.setTriggerOnAnyChange(device, condition, handler)` - Triggers whenever the specified property changes.
+
+- **device** - object, required. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
+- **condition** - string, required. The property to monitor for any change;
+- **handler** - function;
 
 ```js
-Shelly.setTriggerOnAnyChange(device, "motion");
-Shelly.setTriggerOnce(device, "closed");
-Shelly.setTriggerOnce(device, "temperature", ">", 30);
-Shelly.setCondition(device, "noMotion");
-Shelly.setCondition(device, "temperature", ">", 30);
-Shelly.setRepeatedTrigger(device, "humidity", "<", 40);
-Shelly.setTriggerWithHoldOff(device, "motion", 5);
-Shelly.setTriggerWithHoldOff(device, "temperature", ">", 25, 10);
+Shelly.setTriggerOnAnyChange(device, "motion", handler);
+Shelly.setTriggerOnAnyChange(device, "aPower == 100", handler);
+```
+
+`Shelly.setTriggerOnce(device, condition, handler)` - Triggers once when the event or condition occurs, then automatically unregisters.
+
+- **device** - object, required. The device to monitor;
+- **condition** - string, required;
+- **handler** - function;
+
+```js
+Shelly.setTriggerOnce(device, "closed", handler);
+Shelly.setTriggerOnce(device, "temperature > 30", handler);
+```
+
+`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)` - Triggers on the event but prevents retriggering for the specified hold‑off period.
+
+- **device** - object, required. The device to monitor;
+- **condition** - string, required;
+- **holdOffSeconds** - number, required. Number of seconds during which retriggering is blocked;
+- **handler** - function;
+
+```js
+Shelly.setTriggerWithHoldOff(device, "motion", 5, handler);
+Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
+```
+
+`Shelly.setRepeatedTrigger(device, condition, handler)` - Triggers repeatedly while the condition remains true.
+
+- **device** - object, required. The device to monitor;
+- **condition** - string, required;
+
+```js
+Shelly.setRepeatedTrigger(device, "humidity < 40", handler);
+Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + params.minTemp), handler);`
 ```
 
 ---

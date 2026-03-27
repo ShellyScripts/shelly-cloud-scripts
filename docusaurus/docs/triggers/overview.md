@@ -45,7 +45,7 @@ Every time the value of the selected property changes and the condition remains 
 ```js
 var dwSensor = Shelly.getDevice("x"); // Door Sensor
 
-Shelly.setTriggerOnAnyChange(dwSensor, "temperature", "<", 24);
+Shelly.setTriggerOnAnyChange(dwSensor, "temperature < 24");
 ```
 
 The trigger fires whenever the sensor’s temperature value changes and the new value satisfies the condition. Each change - such as the temperature dropping below 24°C - causes the automation to be re‑evaluated.
