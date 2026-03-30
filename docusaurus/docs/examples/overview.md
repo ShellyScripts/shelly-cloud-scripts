@@ -1,3 +1,12 @@
+---
+sidebar_position: 1
+id: overview
+title: Sections
+sidebar_label: Examples list
+---
+
+---
+
 ## Global variables
 
 - **[Turn on RGB light](https://docs.sp.infn.dev/examples/global-variables/example-light/)**

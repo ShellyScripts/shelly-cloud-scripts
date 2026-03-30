@@ -34,7 +34,7 @@ alarm.toggle();
 
 ## More examples
 
-- **[Motion alarm in darkness](https://docs.sp.infn.dev/scripts/motion-alarm-in-darkness)**
+- **[Motion alarm in darkness](https://docs.sp.infn.dev/alarms/motion-alarm-in-darkness)**
 
 ---
 
