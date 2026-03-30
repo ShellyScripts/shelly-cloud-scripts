@@ -16,7 +16,7 @@ Parameters are designed to support users who prefer not to edit code directly. A
 When creating a scene using a template, the parameters are **optional**
 :::
 
-Here is an **[example](https://docs.sp.infn.dev/examples/templates/car-charge-status)** with using parameters.
+Here is an **[example](https://docs.sp.infn.dev/examples/parameters/car-charge-status)** with using parameters.
 
 ---
 
