@@ -26,7 +26,7 @@ This event is added to the _init_ block with its parameters
 
 ## Example
 
-```js title="sunset-light-routine.script.js" file=scripts/sunset-light-routine.script.js
+```js title="sunset-light-routine.script.js" file=../../scripts/sunset-light-routine.script.js
 
 ```
 
