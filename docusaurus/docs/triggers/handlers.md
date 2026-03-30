@@ -18,7 +18,6 @@ Handlers make scripts easier to read, maintain, and reuse.
 **Handlers follow a few simple rules:**
 
 - They must be named functions.
-- Anonymous functions are not supported.
 - They do not accept arguments.
 - Handlers access devices and variables directly from the script’s scope.
 - They fully replace `when()` and `doBlock()`.
@@ -78,3 +77,9 @@ Handlers make scripts easier to read, maintain, and reuse.
 - Keep handler logic short.
 - Avoid complex conditions inside handlers.
 - Use handlers consistently across all scripts.
+
+---
+
+## More examples
+
+- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
