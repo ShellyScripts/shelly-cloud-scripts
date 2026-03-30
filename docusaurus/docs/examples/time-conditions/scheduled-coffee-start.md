@@ -5,7 +5,7 @@ title: Scheduled coffee start
 sidebar_label: Scheduled coffee start
 ---
 
-```js title="scheduled-coffee-start.script.js" file=./scripts/scheduled-coffee-start.script.js
+```js title="scheduled-coffee-start.script.js" file=../scripts/scheduled-coffee-start.script.js
 
 ```
 

@@ -7,7 +7,7 @@ sidebar_label: Every other wednesday
 
 Turns on a device every other wednesday at 13:40 using a global toggle to track even and odd weeks.
 
-```js title="every-other-wednesday.script.js" file=./scripts/every-other-wednesday.script.js
+```js title="every-other-wednesday.script.js" file=../scripts/every-other-wednesday.script.js
 
 ```
 

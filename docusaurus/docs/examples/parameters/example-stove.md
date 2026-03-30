@@ -7,7 +7,7 @@ sidebar_label: Stove activation
 
 <!-- prettier-ignore-start -->
 
-```js title="example-stove.script.js" file=./scripts/example-stove.script.js
+```js title="example-stove.script.js" file=../scripts/example-stove.script.js
 
 ```
 

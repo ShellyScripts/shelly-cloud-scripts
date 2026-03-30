@@ -7,7 +7,7 @@ sidebar_label: Lights staggered on
 
 Turns on lights at staggered intervals to simulate presence.
 
-```js title="lights-staggered-on.script.js" file=./scripts/lights-staggered-on.script.js
+```js title="lights-staggered-on.script.js" file=../scripts/lights-staggered-on.script.js
 
 ```
 
