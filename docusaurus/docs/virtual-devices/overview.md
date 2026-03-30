@@ -71,9 +71,9 @@ This button is used to insert new elements into your script, such as:
 
 ## More examples
 
-- **[Homeaway AC off](https://docs.sp.infn.dev/examples/scripts/homeaway-ac-off)**
-- **[Automatically control AC](https://docs.sp.infn.dev/examples/scripts/ac-temp-home-mode)**
-- **[Virtual conditions check](https://docs.sp.infn.dev/examples/scripts/virtual-conditions-check)**
+- **[Homeaway AC off](https://docs.sp.infn.dev/scripts/homeaway-ac-off)**
+- **[Automatically control AC](https://docs.sp.infn.dev/scripts/ac-temp-home-mode)**
+- **[Virtual conditions check](https://docs.sp.infn.dev/scripts/virtual-conditions-check)**
 
 ---
 
