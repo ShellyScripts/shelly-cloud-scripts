@@ -17,7 +17,7 @@ To use virtual components, they must first be created and placed inside a group.
 var button = Virtual.getDevice("x_201"); // x is your ID
 ```
 
-For more details about how virtual components work, see this **[documentation](https://shelly-api-docs.shelly.cloud/gen2/DynamicComponents/Virtual/)**.
+For more details about how virtual components work, see this <a href="https://shelly-api-docs.shelly.cloud/gen2/DynamicComponents/Virtual/" target="blank"><strong>documentation</strong></a>.
 
 :::note
 **Virtual properties** make it possible to store custom states, trigger actions, or pass information between different parts of your automation logic.
