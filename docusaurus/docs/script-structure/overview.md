@@ -32,7 +32,7 @@ Scripts begin with the following elements, which define the behavior, logic, and
 
 ## Example
 
-```js title="alert-on-motion.script.js" file=./scripts/alert-on-motion.script.js
+```js title="alert-on-motion.script.js" file=../../scripts/alert-on-motion.script.js
 
 ```
 

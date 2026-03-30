@@ -43,7 +43,7 @@ You can add an unlimited number of conditions to a Scene. However, conditions al
 
 ## Example
 
-```js title="power-limit.script.js" file=./scripts/power-limit.script.js
+```js title="power-limit.script.js" file=../../scripts/power-limit.script.js
 
 ```
 

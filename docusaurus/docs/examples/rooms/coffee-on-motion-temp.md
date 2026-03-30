@@ -5,7 +5,7 @@ title: Coffee on motion & temp
 sidebar_label: Coffee on motion & temp
 ---
 
-```js title="coffee-on-motion-temp.script.js" file=../../scripts/coffee-on-motion-temp.script.js
+```js title="coffee-on-motion-temp.script.js" file=../.../../scripts/coffee-on-motion-temp.script.js
 
 ```
 

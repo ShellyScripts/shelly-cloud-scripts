@@ -1,10 +1,10 @@
 var device = Shelly.getDevice("x"); // Coffee
 
-var condition = Shelly.checkSchedule("10:00", [6, 7]);
-
-if (condition) {
+if (Shelly.checkSchedule("10:00", 6, 7)) {
   device.on = true;
+
   Shelly.sendPhoneStandardNotification("Coffee machine is ON");
+  
   device.o1On = { 
     value: false, 
     delay: "90s"

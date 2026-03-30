@@ -7,7 +7,7 @@ sidebar_label: Relay toggle
 
 Turns on all relays one by one with a 1 second interval, then turns them off in the same order and interval.
 
-```js title="sequential-relay-toggle.script.js" file=../../scripts/sequential-relay-toggle.script.js
+```js title="sequential-relay-toggle.script.js" file=../.../../scripts/sequential-relay-toggle.script.js
 
 ```
 

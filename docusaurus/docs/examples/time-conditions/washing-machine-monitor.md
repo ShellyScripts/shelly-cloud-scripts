@@ -7,7 +7,7 @@ sidebar_label: Washing machine monitor
 
 Monitors if the washing machine has been consuming over 200W in the last 20 minutes and sends a notification.
 
-```js title="washing-machine-monitor.script.js" file=../../scripts/washing-machine-monitor.script.js
+```js title="washing-machine-monitor.script.js" file=../.../../scripts/washing-machine-monitor.script.js
 
 ```
 

@@ -22,7 +22,7 @@ All Scene Scripts are written in **JavaScript**, allowing you to use familiar sy
 
 The following script demonstrates the basic structure of a Scene Script.
 
-```js title="hello-world.script.js" file=./scripts/hello-world.script.js
+```js title="hello-world.script.js" file=../../scripts/hello-world.script.js
 
 ```
 

@@ -7,7 +7,7 @@ sidebar_label: Air condition heating
 
 <!-- prettier-ignore-start -->
 
-```js title="air-condition.script.js" file=../../../scripts/air-condition.script.js
+```js title="air-condition.script.js" file=../../.../../scripts/air-condition.script.js
 
 ```
 

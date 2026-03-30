@@ -5,7 +5,7 @@ title: Door status alert
 sidebar_label: Door status alert
 ---
 
-```js title="door-status.script.js" file=../../scripts/door-status.script.js
+```js title="door-status.script.js" file=../.../../scripts/door-status.script.js
 
 ```
 

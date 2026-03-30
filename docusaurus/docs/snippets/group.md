@@ -25,7 +25,7 @@ Adds a group (multiple devices combined together) variable.
 
 <!-- prettier-ignore-start -->
 
-```js title="motion-light-control.script.js" file=./scripts/motion-light-control.script.js
+```js title="motion-light-control.script.js" file=../../scripts/motion-light-control.script.js
 
 ```
 
