@@ -7,7 +7,7 @@ sidebar_label: Device Group light on motion
 
 <!-- prettier-ignore-start -->
 
-```js title="group-light-on-motion.script.js" file=../.../../scripts/group-light-on-motion.script.js
+```js title="group-light-on-motion.script.js" file=../../scripts/group-light-on-motion.script.js
 
 ```
 

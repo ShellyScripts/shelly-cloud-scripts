@@ -5,7 +5,7 @@ title: Button press increments counter
 sidebar_label: Press to increment
 ---
 
-```js title="example-button-press.script.js" file=../.../../scripts/example-button-press.script.js
+```js title="example-button-press.script.js" file=../../scripts/example-button-press.script.js
 
 ```
 

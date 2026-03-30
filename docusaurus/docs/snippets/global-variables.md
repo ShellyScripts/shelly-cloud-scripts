@@ -14,7 +14,7 @@ Global Variables are shared across all **Scripts**, allowing different automatio
 
 ## Example
 
-```js title="tv-microwave-global-var.script.js" file=../../scripts/tv-microwave-global-var.script.js
+```js title="tv-microwave-global-var.script.js" file=../scripts/tv-microwave-global-var.script.js
 
 ```
 

@@ -28,7 +28,7 @@ All devices used in a Scene must have their **own variables** defined at the beg
 
 #### Example
 
-```js title="one-time-door-trigger.script.js" file=../../scripts/one-time-door-trigger.script.js
+```js title="one-time-door-trigger.script.js" file=../scripts/one-time-door-trigger.script.js
 
 ```
 
@@ -135,7 +135,7 @@ For single-phase devices, use `power` and `voltage`.
 
 ### Power meter
 
-```js title="coffee-machine-power.script.js" file=../../scripts/coffee-machine-power.script.js
+```js title="coffee-machine-power.script.js" file=../scripts/coffee-machine-power.script.js
 
 ```
 
@@ -145,7 +145,7 @@ This script monitors the device's power consumption and sends a phone notificati
 
 ### Button
 
-```js title="button-press-light-off.script.js" file=../../scripts/button-press-light-off.script.js
+```js title="button-press-light-off.script.js" file=../scripts/button-press-light-off.script.js
 
 ```
 
@@ -155,7 +155,7 @@ This script listens for a single‑press event on a specific button. During init
 
 ### Light
 
-```js title="low-brightness-alert.script.js" file=../../scripts/low-brightness-alert.script.js
+```js title="low-brightness-alert.script.js" file=../scripts/low-brightness-alert.script.js
 
 ```
 
@@ -165,7 +165,7 @@ In this automation, the device continuously monitors the brightness level of a c
 
 ### Relay
 
-```js title="scheduled-coffee-start.script.js" file=../../scripts/scheduled-coffee-start.script.js
+```js title="scheduled-coffee-start.script.js" file=../scripts/scheduled-coffee-start.script.js
 
 ```
 
@@ -175,7 +175,7 @@ This script automatically **turns ON** the coffee machine at a scheduled time an
 
 ### Sensor
 
-```js title="low-batery-alert.script.js" file=../../scripts/low-batery-alert.script.js
+```js title="low-batery-alert.script.js" file=../scripts/low-batery-alert.script.js
 
 ```
 
@@ -187,7 +187,7 @@ The automation keeps track of the regular sensor's battery level by monitoring i
 
 ### Sensor for illuminance
 
-```js title="low-light-alert.script.js" file=../../scripts/low-light-alert.script.js
+```js title="low-light-alert.script.js" file=../scripts/low-light-alert.script.js
 
 ```
 
@@ -199,7 +199,7 @@ The script monitors the motion sensor's illuminance value and reacts whenever th
 
 ### Motion sensor
 
-```js title="motion-detection-alert.script.js" file=../../scripts/motion-detection-alert.script.js
+```js title="motion-detection-alert.script.js" file=../scripts/motion-detection-alert.script.js
 
 ```
 
@@ -209,7 +209,7 @@ The logic monitors the motion sensor’s motion property and reacts the moment m
 
 ### Door sensor
 
-```js title="door-tilt-alert.script.js" file=../../scripts/door-tilt-alert.script.js
+```js title="door-tilt-alert.script.js" file=../scripts/door-tilt-alert.script.js
 
 ```
 

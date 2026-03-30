@@ -5,7 +5,7 @@ title: Motion in darkness with timer
 sidebar_label: Motion in darkness
 ---
 
-```js title="example-motion.script.js" file=../.../../scripts/example-motion.script.js
+```js title="example-motion.script.js" file=../../scripts/example-motion.script.js
 
 ```
 

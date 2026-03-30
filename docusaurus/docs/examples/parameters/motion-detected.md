@@ -9,7 +9,7 @@ Automatically turns the light on when motion is detected in low light conditions
 
 <!-- prettier-ignore-start -->
 
-```js title="motion-detected.script.js" file=../.../../scripts/motion-detected.script.js
+```js title="motion-detected.script.js" file=../../scripts/motion-detected.script.js
 
 ```
 

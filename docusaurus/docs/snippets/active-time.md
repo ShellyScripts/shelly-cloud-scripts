@@ -21,7 +21,7 @@ You should specify a time interval; otherwise, the default one will be used: (00
 
 ## Example
 
-```js title="low-batery-active-time.script.js" file=../../scripts/low-batery-active-time.script.js
+```js title="low-batery-active-time.script.js" file=../scripts/low-batery-active-time.script.js
 
 ```
 

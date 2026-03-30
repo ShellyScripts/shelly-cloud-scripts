@@ -7,7 +7,7 @@ sidebar_label: Homeaway AC off
 
 Turns the AC off whenever Home/Away mode is disabled.
 
-```js title="homeaway-ac-off.script.js" file=../.../../scripts/homeaway-ac-off.script.js
+```js title="homeaway-ac-off.script.js" file=../../scripts/homeaway-ac-off.script.js
 
 ```
 
