@@ -1,8 +1,8 @@
-// - Morning routine at 07:00 on weekdays                                                                            
-// - Night mode at 22:00 every day                                                                                   
-// - Motion-based lighting only at night                                                                             
-// - AC control based on temperature at any time                                                                     
-// - Door security alert only at night with cooldown                                                                 
+// Morning routine at 07:00 on weekdays                                                                            
+// Night mode at 22:00 every day                                                                                   
+// Motion-based lighting only at night                                                                             
+// AC control based on temperature at any time                                                                     
+// Door security alert only at night with cooldown                                                                 
                                                                                                                        
 var motionSensor  = Shelly.getDevice("x");                                    
 var tempSensor    = Shelly.getDevice("y");                                       
