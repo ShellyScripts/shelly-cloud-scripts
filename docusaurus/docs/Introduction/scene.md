@@ -92,7 +92,7 @@ These configuration options allow you to control not only the logic of a scene, 
 
 For additional guidance and reference materials about Shelly, devices, and How to work with Shelly Smart Control, you can consult the following resources:
 
-[**Shelly Knowledge Base**](https://kb.shelly.cloud/knowledge-base/) - Official documentation for Shelly devices, firmware, Shelly Smart Control Guides.
+<a href="https://kb.shelly.cloud/knowledge-base/" target="_blank"><strong>Shelly Knowledge Base</strong></a> - Official documentation for Shelly devices, firmware, Shelly Smart Control Guides.
 
 ---
 
