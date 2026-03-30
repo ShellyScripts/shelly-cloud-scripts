@@ -18,6 +18,8 @@ The following limitations apply to all scripts:
 - **No direct device access** - Scripts cannot control devices while running; all actions are applied only after the script finishes.
 - **Resource limits** - CPU time, memory usage, and execution behavior are restricted to keep scripts safe and predictable.
 - **No dynamic code loading** - Scripts cannot load or generate code at runtime; features like import or runtime evaluation are not allowed.
+- **No timers** - Script‑level timing functions are not supported.
+- **No Promises** - Asynchronous features like Promise or async/await are not supported; scripts must run only in simple, synchronous mode.
 
 ---
 
