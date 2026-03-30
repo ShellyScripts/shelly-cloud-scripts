@@ -40,44 +40,24 @@ Handlers make scripts easier to read, maintain, and reuse.
 
 **1. Trigger on any change**
 
-```js
-function handleMotion() {
-  if (motionSensor.motion == true) {
-    light.turnOn();
-  }
-}
+```js title="handler-on-any-change.script.js" file=../scripts/handler-on-any-change.script.js
 
-function init() {
-  Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleMotion);
-}
 ```
 
 ---
 
 **2. Trigger once**
 
-```js
-function handleDoorClosed() {
-  alarmSystem.enable();
-}
+```js title="handler-trigger-once.script.js" file=../scripts/handler-trigger-once.script.js
 
-function init() {
-  Shelly.setTriggerOnce(mainDoor, "closed == true", handleDoorClosed);
-}
 ```
 
 **3. Trigger with hold‑off**
 
 <!-- prettier-ignore-start -->
 
-```js
-function handleHighTemp() {
-  ac.turnOn();
-}
+```js title="handler-hold-off.script.js" file=../scripts/handler-hold-off.script.js
 
-function init() {
-  Shelly.setTriggerWithHoldOff(tempSensor, "temperature > 25", 300, handleHighTemp);
-}
 ```
 
 <!-- prettier-ignore-end -->
@@ -86,14 +66,8 @@ function init() {
 
 **4. Repeated trigger**
 
-```js
-function handleHighPower() {
-  sendPhoneAlertNotification("Power overload detected");
-}
+```js title="handler-repeated.script.js" file=../scripts/handler-repeated.script.js
 
-function init() {
-  Shelly.setRepeatedTrigger(device, "powerConsumption > 3000", handleHighPower);
-}
 ```
 
 ---
