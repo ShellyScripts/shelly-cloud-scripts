@@ -1,97 +1,88 @@
----
-sidebar_position: 1
-id: overview
-title: Sections
-sidebar_label: Examples list
----
-
----
-
 ## Global variables
 
-- **[Turn on RGB light](https://docs.sp.infn.dev/scripts/example-light/)**
-- **[Motion in darkness](https://docs.sp.infn.dev/scripts/example-motion)**
-- **[Increment counter](https://docs.sp.infn.dev/scripts/example-button-press)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/scripts/washing-machine-monitor)**
-- **[Every other wednesday](https://docs.sp.infn.dev/scripts/every-other-wednesday)**
+- **[Turn on RGB light](https://docs.sp.infn.dev/examples/global-variables/example-light/)**
+- **[Motion in darkness](https://docs.sp.infn.dev/examples/global-variables/example-motion)**
+- **[Increment counter](https://docs.sp.infn.dev/examples/global-variables/example-button-press)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
+- **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
 
 ---
 
 ## Device Groups
 
-- **[Device Group light on motion](https://docs.sp.infn.dev/scripts/group-light-on-motion)**
+- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
 
 ---
 
 ## Virtual devices
 
-- **[Homeaway AC off](https://docs.sp.infn.dev/scripts/homeaway-ac-off)**
-- **[Automatically control AC](https://docs.sp.infn.dev/scripts/ac-temp-home-mode)**
-- **[Virtual conditions check](https://docs.sp.infn.dev/scripts/virtual-conditions-check)**
+- **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
+- **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
 
 ---
 
 ## Rooms
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/scripts/kitchen-light)**
-- **[Coffee on motion & temp](https://docs.sp.infn.dev/scripts/coffee-on-motion-temp)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**
+- **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/rooms/coffee-on-motion-temp)**
 
 ---
 
 ## Notifications
 
-- **[Car charge status](https://docs.sp.infn.dev/scripts/car-charge-status)**
-- **[Combined sensor alert](https://docs.sp.infn.dev/scripts/combined-sensor-alert)**
-- **[Door status alert](https://docs.sp.infn.dev/scripts/door-status)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/scripts/washing-machine-monitor)**
+- **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
+- **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
+- **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/notifications/washing-machine-monitor)**
 
 ---
 
 ## Alarms
 
-- **[Motion alarm in darkness](https://docs.sp.infn.dev/scripts/motion-alarm-in-darkness)**
+- **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**
 
 ---
 
 ## Active time
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/scripts/kitchen-light)**
-- **[Turn off light and AC](https://docs.sp.infn.dev/scripts/turn-off-lights)**
-- **[Turn on light when motion is detected](https://docs.sp.infn.dev/scripts/motion-detected)**
-- **[Motion and illuminance](https://docs.sp.infn.dev/scripts/example-stove)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/scripts/washing-machine-monitor)**
-- **[Sequential relay toggle](https://docs.sp.infn.dev/scripts/sequential-relay-toggle)**
-- **[Kitchen lights hourly off](https://docs.sp.infn.dev/scripts/kitchen-lights-hourly-off)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**
+- **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
+- **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
+- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/active-time/washing-machine-monitor)**
+- **[Sequential relay toggle](https://docs.sp.infn.dev/examples/active-time/sequential-relay-toggle)**
+- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
 
 ---
 
 ## Time conditions
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/scripts/kitchen-light)**
-- **[Scheduled coffee start](https://docs.sp.infn.dev/scripts/scheduled-coffee-start)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/scripts/washing-machine-monitor)**
-- **[Sequential relay toggle](https://docs.sp.infn.dev/scripts/sequential-relay-toggle)**
-- **[Blinds staggered close](https://docs.sp.infn.dev/scripts/blinds-staggered-close)**
-- **[Kitchen lights hourly off](https://docs.sp.infn.dev/scripts/kitchen-lights-hourly-off)**
-- **[Lights staggered on](https://docs.sp.infn.dev/scripts/lights-staggered-on)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**
+- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/time-conditions/scheduled-coffee-start)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/time-conditions/washing-machine-monitor)**
+- **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
+- **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
+- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/time-conditions/kitchen-lights-hourly-off)**
+- **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 
 ---
 
 ## Parameters
 
-- **[Turn off light and AC](https://docs.sp.infn.dev/scripts/turn-off-lights)**
-- **[Turn on light when motion is detected](https://docs.sp.infn.dev/scripts/motion-detected)**
-- **[Air condition heating](https://docs.sp.infn.dev/scripts/air-condition)**
-- **[Car charge status](https://docs.sp.infn.dev/scripts/car-charge-status)**
-- **[Motion and illuminance](https://docs.sp.infn.dev/scripts/example-stove)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/scripts/washing-machine-monitor)**
-- **[Blinds staggered close](https://docs.sp.infn.dev/scripts/blinds-staggered-close)**
-- **[Lights staggered on](https://docs.sp.infn.dev/scripts/lights-staggered-on)**
+- **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
+- **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition)**
+- **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
+- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/parameters/washing-machine-monitor)**
+- **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
+- **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)**
 
 ---
 
 ## Nested scenes
 
-- **[Motion and illuminance](https://docs.sp.infn.dev/scripts/example-stove)**
+- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 
 ---
