@@ -261,6 +261,7 @@ Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
 
 - **device** - object, required. The device to monitor;
 - **condition** - string, required;
+- **handler** - function;
 
 ```js
 Shelly.setRepeatedTrigger(device, "humidity < 40", handler);

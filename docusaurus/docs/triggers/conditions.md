@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-id: trigger
+id: conditions
 title: What is a Condition?
 sidebar_label: Conditions
 ---
