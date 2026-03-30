@@ -9,7 +9,7 @@ Automatically controls AC based on room temperature when Home/Away mode is activ
 
 <!-- prettier-ignore-start -->
 
-```js title="ac-temp-home-mode.script.js" file=../scripts/ac-temp-home-mode.script.js
+```js title="ac-temp-home-mode.script.js" file=../../scripts/ac-temp-home-mode.script.js
 
 ```
 

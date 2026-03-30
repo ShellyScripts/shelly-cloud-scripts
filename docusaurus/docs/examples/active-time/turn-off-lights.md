@@ -7,7 +7,7 @@ sidebar_label: Lights & AC off when door closes
 
 Turns off house lights and AC automatically when the main door is closed.
 
-```js title="turn-off-lights.script.js" file=../scripts/turn-off-lights.script.js
+```js title="turn-off-lights.script.js" file=../../scripts/turn-off-lights.script.js
 
 ```
 

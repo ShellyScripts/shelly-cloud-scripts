@@ -7,7 +7,7 @@ sidebar_label: Kitchen lights hourly off
 
 Turns off the kitchen lights every hour between 19:00 and 23:00.
 
-```js title="kitchen-lights-hourly-off.script.js" file=../scripts/kitchen-lights-hourly-off.script.js
+```js title="kitchen-lights-hourly-off.script.js" file=../../scripts/kitchen-lights-hourly-off.script.js
 
 ```
 

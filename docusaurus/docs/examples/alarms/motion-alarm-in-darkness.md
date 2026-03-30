@@ -5,7 +5,7 @@ title: Motion alarm in darkness
 sidebar_label: Motion alarm in darkness
 ---
 
-```js title="motion-alarm-in-darkness.script.js" file=../scripts/motion-alarm-in-darkness.script.js
+```js title="motion-alarm-in-darkness.script.js" file=../../scripts/motion-alarm-in-darkness.script.js
 
 ```
 
