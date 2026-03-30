@@ -1,0 +1,10 @@
+{
+  "label": "Scripts",
+  "position": 13,
+  "link": {
+    "type": "generated-index",
+    "title": "All examples",
+    "description": "All examples."
+  },
+  "className": "hidden"
+}
