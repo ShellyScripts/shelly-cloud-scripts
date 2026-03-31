@@ -83,11 +83,7 @@ Initialization sets up a trigger for device events.
 setTriggerOnce(relay, "o1On");
 ```
 
-In this example, a one-time trigger is used for the **o1On** event.
-
-When the output **o1** turns **ON**, the script will execute the actions.
-
-This trigger ensures that the script runs **_only once per ON_** event, preventing repeated execution until it is reinitialized.
+In this example, a one-time trigger is used for the **o1On** event. When the output **o1** turns **ON**, the script will execute the actions. This trigger ensures that the script runs **_only once per ON_** event.
 
 ### Action execution
 

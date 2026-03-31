@@ -11,7 +11,7 @@ Sets a time window when an action is allowed to run. Outside the window, the act
 - First, select a day(s) of the week using a checkbox (at least 1 day must be selected).
 - Then a start and end time interval is selected (at least 1 minute).
 
-Active time is initialized in the `init()` function.
+Active time is initialized in the `init()` function. `init()` is part of the older scripting syntax. With the new script syntax, initialization works differently. For reference, here is the link to the older syntax **[documentation](https://docs.sp.infn.dev/appendix/script-structure-syntax#3-inline-condition-syntax)**
 
 :::important
 You should specify a time interval; otherwise, the default one will be used: (00:00 - 23:59), (Monday - Sunday).
@@ -47,10 +47,6 @@ This Script is a low-battery email alert for your motion sensor.
 #### Actions
 
 - Sends the email only if the condition returns true.
-
----
-
-See all of the examples with active time **[here](https://docs.sp.infn.dev/category/active-time)**.
 
 ---
 

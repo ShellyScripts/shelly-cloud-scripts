@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 2
 id: description
 title: Description of Scene triggering
 sidebar_label: Scene triggering
@@ -27,6 +27,26 @@ When an event occurs, the script evaluates the scene’s condition logic and dec
 
 ---
 
+## What is an event
+
+An **event** is a change that happens and can be detected. Scenes react only when such an event occurs.
+
+Events are generated when something changes, such as:
+
+- **A sensor reports a new value**
+  - motion goes from false to true;
+  - door goes from closed to open;
+- **A numeric value crosses a threshold**
+  - temperature rises above 30°C;
+- **A scheduled time is reached**
+  - every day at 08:00;
+- **A device action happens**
+  - relay toggles ON or OFF;
+
+Events are the starting point for every scene. If no new event occurs, the scene will not run.
+
+---
+
 ## Preventing repeated executions
 
 **Scenes** do not continuously loop just because a condition remains true. They are event-driven: if the condition stays unchanged, the scene will not re-trigger until a new event occurs.
@@ -46,12 +66,8 @@ Here is a simple example: a motion sensor triggers a scene when motion becomes d
 
 ## Runtime flow and trigger lifecycle
 
-**1. Initialization** - Scene registers triggers and prepares state.
-
-**2. Event occurs** - A registered trigger fires (state change, threshold, schedule).
-
-**3. Condition evaluation** - Scene checks its conditions; if true, it proceeds.
-
-**4. Action execution** - Scene performs commands, updates state.
-
-**5. Post-action** - Update last-run timestamps, set cooldowns, or schedule follow-ups.
+- **Initialization** - Scene registers triggers and prepares state.
+- **Event occurs** - A registered trigger fires (state change, threshold, schedule).
+- **Condition evaluation** - Scene checks its conditions; if true, it proceeds.
+- **Action execution** - Scene performs commands, updates state.
+- **Post-action** - Update last-run timestamps, set cooldowns, or schedule follow-ups.
