@@ -4,6 +4,8 @@ const params = {
 
 var powerMeter = Shelly.getDevice("x"); // Power meter
 
+Shelly.setTriggerOnce(powerMeter, ("power > " + params.limitW));
+
 var condition = powerMeter.power > params.limitW;
 
 if (condition){

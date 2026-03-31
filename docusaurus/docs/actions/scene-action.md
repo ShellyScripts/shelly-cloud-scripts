@@ -18,14 +18,15 @@ Scene Actions turn your automation system into a flexible, programmable environm
 
 ## Where Scene Actions are used
 
-Scene actions are added inside the **doBlock** function.
-This allows one Scene to manage another Scene’s behavior.
+When a scene reference is stored in a variable, it can be accessed and controled directly from other scripts. This allows to enable, disable, or modify the scene.
 
 ```js
 var weekendCoffeeRoutine = Shelly.getScene("x");
 
 weekendCoffeeRoutine.enable();
 ```
+
+In this case, **weekendCoffeeRoutine** becomes a direct reference to a scene.
 
 ---
 
@@ -91,7 +92,7 @@ It executes the Scene exactly as if the trigger happened naturally.
 
 #### 5. Run Do
 
-**Purpose** - `runDo()` executes only the **doBlock** of the Scene, ignoring triggers and conditions entirely.
+**Purpose** - `runDo()` ignores triggers and conditions entirely.
 
 This is different from **trigger()**:
 

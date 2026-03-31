@@ -33,7 +33,7 @@ The trigger is still registered at the top, but the script avoids separate logic
 ```
 
 A simple style where the script uses only the required parts - a trigger and the main logic blocks.
-The trigger is set directly at the top of the script instead of inside an `init()` function, which keeps the structure short and easy to read.
+The trigger is set directly at the top of the script instead of inside an `init()` function. The `init()` is used for initializing triggers and active times but. Ommiting the `init()` keeps the structure short and easy to read.
 This style works well for small automations where only one or two triggers are needed and no additional setup is required.
 
 ---
@@ -44,7 +44,7 @@ This style works well for small automations where only one or two triggers are n
 
 ```
 
-A style where the trigger is registered inside `init()`, but the condition and action are written directly in the main script flow instead of using `when()` and `doBlock()`.
+A style where the trigger is registered inside `init()`, but the condition and action are written directly in the main script flow instead of using `when()` and `doBlock()`. The `when()` checks a conditions and returns true/false. `doBlock()` executes the actions if the result of `when()` is true.
 This keeps the script short and easy to follow, especially when the logic is simple and does not require separate blocks.
 
 ---
