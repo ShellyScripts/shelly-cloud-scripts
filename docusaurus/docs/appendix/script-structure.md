@@ -22,11 +22,7 @@ This structure ensures that configuration and actions remain cleanly separated.
 
 ### Initialization
 
-The initialization phase prepares the script environment so that logic runs consistently after startup or code changes.
-
-:::important
-**init()** must not create duplicates.
-:::
+The initialization phase prepares the script environment so that logic runs consistently after startup or code changes. Duplicate values ​​should not be created.
 
 ### Condition evaluation
 
@@ -38,9 +34,7 @@ The `when()` function determines whether the automation should run at a given mo
 - Use it only to read state and compute a boolean result.
 
 :::info
-You don’t need to check the trigger conditions again inside **when()**.
-
-The trigger(s) already fired.
+You don’t need to check the trigger conditions again inside `if()` or `else()` blocks. The trigger has already fired, so the condition is guaranteed to be true. This applies both inside handlers and inside `when()` in the older syntax - there is no need to repeat the same checks.
 :::
 
 ### Action execution
