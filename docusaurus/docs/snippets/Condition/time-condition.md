@@ -26,7 +26,7 @@ var condition = Shelly.checkDateTime("2026-02-13 10:30");
 **Check Schedule**
 
 ```js
-var condition = Shelly.checkSchedule("10:00", 6, 7);
+var condition = Shelly.checkSchedule("10:00", [6, 7]);
 ```
 
 **Check SolarCondition**
@@ -64,13 +64,13 @@ var device = Shelly.getDevice("x");
 #### Condition evaluation
 
 ```js
-if (Shelly.checkSchedule("10:00", 6, 7)) {
+if (Shelly.checkSchedule("10:00", [6, 7])) {
   // ...
 }
 ```
 
 - Defines the condition under which the scene should run.
-- Uses `Shelly.checkSchedule("10:00", 6, 7)` to trigger the scene at 10:00 AM on Saturday (6) and Sunday (7).
+- Uses `Shelly.checkSchedule("10:00", [6, 7])` to trigger the scene at 10:00 AM on Saturday (6) and Sunday (7).
 - When the schedule matches, the actions are executed.
 
 #### Actions

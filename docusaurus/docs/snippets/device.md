@@ -55,7 +55,7 @@ The different Shelly devices could have multiple output and/or input channels.
   Each channel corresponds to a separate relay or logical output that can be controlled independently.
 - **i1**, **i2** - represent the input channels of Shelly devices.
 
-These channels appear in scripts as properties of the device object, allowing you to read states, control outputs, and react to button events.
+These channels appear in scripts as properties of the device object, allowing you to read states, control outputs, and react to button event properties.
 :::warning
 Channels are specifically and different for relays and buttons.
 :::
@@ -100,7 +100,7 @@ Each output channel has:
 
 - `device.oXPowerConsumption` - returns power consumption state of channel X.
 
-### Buttons ‑ Event properties
+### Buttons ‑ event properties
 
 Each input channel also has event properties that scripts can react to:
 
@@ -156,7 +156,7 @@ This script monitors the device's power consumption and sends a phone notificati
 
 ```
 
-This script listens for a single‑press event on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event occurs, the condition becomes **true**, and the script executes its action - it turns the selected light **OFF** and logs the activity.
+This script listens for a single‑press event property on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event property occurs, the condition becomes **true**, and the script executes its action - it turns the selected light **OFF** and logs the activity.
 
 ---
 
@@ -176,7 +176,12 @@ In this automation, the device continuously monitors the brightness level of a c
 
 ```
 
-This script automatically **turns ON** the coffee machine at a scheduled time and sends a phone notification when it starts. After powering ON, the script also schedules the output to **turn OFF** after 90 seconds, ensuring the coffee machine does not stay ON longer than intended.
+This script **turns ON** the coffee machine at the scheduled time and sends a phone notification when it starts. After switching it ON, the script also schedules the output to **turn OFF** after 90 seconds.
+
+The example uses two different assignments because the two properties expect different types of values:
+
+- `device.on = true` - Sets the state immediately, so it uses only a boolean value.
+- `device.o1On = { value: false, delay: "90s" }` - Schedules a delayed action, so it uses an object that includes both the value and the delay.
 
 ---
 

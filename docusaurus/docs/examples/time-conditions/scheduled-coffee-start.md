@@ -24,11 +24,11 @@ var device = Shelly.getDevice("x");
 ### Condition evaluation
 
 ```js
-var condition = Shelly.checkSchedule("10:00", 6, 7);
+var condition = Shelly.checkSchedule("10:00", [6, 7]);
 ```
 
 - Defines the condition under which the scene should run.
-- Uses `Shelly.checkSchedule("10:00", 6, 7)` to trigger the scene at 10:00 AM on Saturday (6) and Sunday (7).
+- Uses `Shelly.checkSchedule("10:00", [6, 7])` to trigger the scene at 10:00 AM on Saturday (6) and Sunday (7).
 - When the schedule matches, the scene proceeds to execute the actions.
 
 ### Actions
