@@ -54,36 +54,37 @@ When creating a notification in the script editor, you can choose from several p
 | ------------------------ | --------------------------------------------------------------------------------- |
 | **_Activity log_**       | Adds an entry to the app's Activity log. Useful for silent informational events   |
 | **_Alexa notification_** | Sends a notification to Amazon Alexa                                              |
-| **_Email notification_** | Sends an email to the configured address. Ideal for detailed or persistent alerts |
 | **_Alert notification_** | Displays an alert inside the app. Used for warnings                               |
+| **_Email notification_** | Sends an email to the configured address. Ideal for detailed or persistent alerts |
 | **_Push notification_**  | Sends a push message to your mobile device. Best for real-time alerts             |
 
 Each notification type includes configurable parameters such as title and message text.
 
 ```js
+// --- Activity log
+Shelly.logActivity(); // no delay
+Shelly.logActivity("2s"); // 2 seconds delay
+Shelly.logActivity("6m"); // 6 minutes delay
+
+// --- Alexa notification
+Shelly.sendAlexaNotification();
+
+// --- Alert notification
+Shelly.sendPhoneAlertNotification("My scene triggered!"); // message
+
+// --- Email notification
+Shelly.sendEmailNotification("My scene triggered!", "1m"); // message and 1 minute delay
+
+// --- Push notification
 Shelly.sendPhoneStandardNotification("My scene triggered!");
 Shelly.sendPhoneStandardNotification("My scene triggered!", "5s");
-Shelly.sendPhoneAlertNotification("My scene triggered!");
-Shelly.sendEmailNotification("My scene triggered!", "1m");
-Shelly.sendPhoneStandardNotification("My scene triggered!", "3s");
-Shelly.logActivity();
-Shelly.logActivity("2s");
-Shelly.logActivity("6m");
-Shelly.sendAlexaNotification();
 ```
 
-This example demonstrates how to trigger every available notification type:
+This example demonstrates how to trigger every available notification type. The script performs the following actions:
 
-- Phone notifications.
-- Email notifications.
-- Activity logs.
-- Alexa notifications.
-
-This shows how they can be combined in a single script. The script performs the following actions:
-
-- Sends immediate and delayed notifications
-- Schedules an email notification
-- Logs the script activity
+- Sends immediate and delayed notifications.
+- Schedules an email notification.
+- Logs the script activity.
 - Triggers an Alexa notification.
 
 ---
