@@ -112,6 +112,18 @@ The script is repeatedly evaluated as long as the sensor's illuminance value rem
 
 ---
 
+## Time conditions
+
+These functions evaluate conditions and return true or false. They are used inside conditional logic.
+
+- `checkTimer(minutes)` - Repeats the action every N minutes.
+- `checkSchedule("08:00", [1, 2, 3, 4, 5])` - Weekly schedule based on time and selected weekdays.
+- `checkDateTime("2026-12-31", "23:59")` - One‑time trigger at a specific date and time.
+- `checkSolarCondition({ event: "sunset", direction: "after",  time: "00:05" })` - Triggers based on sunrise or sunset conditions.
+- `checkActiveTime({ start: "22:00", duration: "480", days: [1, 2 , 3, 4, 5, 6, 7] })` - It does a real check of the current time against the given window - the day of the week and the time interval. It works anywhere in the script.
+
+---
+
 ## Trigger behavior
 
 Triggers determine when a scene or script begins execution. Their behavior depends on the trigger type:
