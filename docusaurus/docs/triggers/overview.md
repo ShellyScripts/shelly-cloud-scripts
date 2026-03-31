@@ -65,7 +65,7 @@ When it reaches the desired state, the script is triggered.
 ```js
 var dwSensor = Shelly.getDevice("x"); // Pool door
 
-Shelly.setTriggerOnce(dwSensor, "open");
+Shelly.setTriggerOnce(dwSensor, "open == true");
 ```
 
 It is used an one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
@@ -105,7 +105,7 @@ When it reaches the desired state, the script is triggered, and every minute it 
 ```js
 var dwSensor = Shelly.getDevice("x"); // Door Sensor
 
-Shelly.setRepeatedTrigger(dwSensor, "illuminance", ">", 1.0);
+Shelly.setRepeatedTrigger(dwSensor, "illuminance > 1.0");
 ```
 
 The script is repeatedly evaluated as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.

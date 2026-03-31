@@ -20,16 +20,16 @@ Global Variables are shared across all **Scripts**, allowing different automatio
 
 #### Initialization
 
-During initialization, two devices are retrieved. The script then configures the TV to trigger once on the **o1On** event and sets a `global.counter` to 3.
+During initialization, two devices are retrieved. The script then configures the TV to trigger once on the **o1On** event and sets a `global.counter` to 1.
 
 #### Condition Evaluation
 
-The script checks whether `global.counter` is equal to 3. This condition determines whether the microwave should be activated.
+The script checks whether `global.counter` is equal to 1. This condition determines whether the microwave should be activated.
 
 #### Actions
 
 If the condition is met, the script turns on the microwave - `microwave.o1On = true`.
-After executing the action, the `global.counter` is updated to 4, preventing the same action from running again under the same condition.
+After executing the action, the `global.counter` is incremented by 1, preventing the same action from running again under the same condition.
 
 ---
 
@@ -122,6 +122,8 @@ Used to prevent rapid or repeated actions, for example:
 
 ## Creation through the UI
 
-This dialog lets you create a global variable and choose how it will be used in the script. You select whether you want to retrieve the value, set a value or initialize it. You give it a name, and choose in which block it should appear. The code preview shows how the variable will look in the generated code.
+This dialog lets you create a global variable and choose how it will be used in the script. You select whether you want to retrieve the value, set a value or initialize it. The code preview shows how the variable will look in the generated code.
 
 <img src="/img/global-variables/global-variable-get.png" alt="Get the global variable" width="600" />
+<img src="/img/global-variables/global-variable-set.png" alt="Set the global variable" width="600" />
+<img src="/img/global-variables/global-variable-new.png" alt="Create a new global variable" width="600" />

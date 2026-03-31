@@ -1,6 +1,6 @@
 var doorSensor = Shelly.getDevice("x"); // Door Sensor
 
-Shelly.setTriggerOnAnyChange(doorSensor, "open");
+Shelly.setTriggerOnAnyChange(doorSensor, "open == true");
 
 if (doorSensor.open == true || doorSensor.tilt != 60) {
   if (doorSensor.open == true) {
