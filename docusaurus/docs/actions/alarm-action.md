@@ -10,8 +10,6 @@ It provides a simple way to integrate alarm states into your automations, making
 
 Alarm Actions are typically used when you want your automation logic to interact directly with the alarm in a fast and consistent way.
 
----
-
 ```js
 var alarm = Shelly.getAlarm("x");
 
@@ -35,8 +33,6 @@ alarm.toggle();
 ## More examples
 
 - **[Motion alarm in darkness](https://docs.sp.infn.dev/alarms/motion-alarm-in-darkness)**
-
----
 
 ## Creation through the UI
 

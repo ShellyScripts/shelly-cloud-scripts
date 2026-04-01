@@ -18,15 +18,11 @@ if (temp > 25   // closing bracket is missing
 }
 ```
 
----
-
 **2. ("A required device with id `'${deviceId}'` is missing.")** - A referenced deviceId isn’t found/paired/accessible; automation can’t bind to it.
 
 ```javascript
 Shelly.getDevice("BAD_ID_123");
 ```
-
----
 
 **3. ("Device command `'${deviceName}.${field}'` is invalid.")** - You tried to write a non-existent/unsupported field (e.g., deviceName.field).
 
@@ -34,15 +30,11 @@ Shelly.getDevice("BAD_ID_123");
 ac.power = 1; // trying to command a field that doesn’t exist
 ```
 
----
-
 **4. ("Device check `'${deviceName}.${field}'` is invalid.")** - You tried to read/check a non-existent/unsupported field.
 
 ```javascript
 return tempSensor.tempC > 25; // field name wrong; should be temperature
 ```
-
----
 
 **5. ("Field `'${deviceName}.${field}'` is read-only and cannot be used in a command.")** - Field is status-only; can’t be assigned (command).
 
@@ -50,11 +42,7 @@ return tempSensor.tempC > 25; // field name wrong; should be temperature
 ac.temperature = 23; // status field, not commandable
 ```
 
----
-
 **6. ("Field `'${deviceName}.${field}'` is write-only and cannot be used in a check.")** - Field can be set but not read back; can’t be used in conditions.
-
----
 
 **7. ("Type mismatch for assignment `'${deviceName}.${field}'`: expected `${expectedType}` but got `${actualType}`.")** - Wrong data type assigned (e.g., string instead of boolean/number).
 
@@ -62,15 +50,11 @@ ac.temperature = 23; // status field, not commandable
 ac.on = "true"; // string - expected boolean
 ```
 
----
-
 **8. ("Utility command `'${method}'` does not exist.")** - Utility method name doesn’t exist (typo/unsupported).
 
 ```javascript
 Shelly.setActiveTimes(...)  // typo; method name wrong; should be setActiveTime
 ```
-
----
 
 **9. ("DeviceTrigger declaration `'${deviceName}.${method}'` does not exist.")** - Trigger method is invalid/unknown.
 
@@ -78,15 +62,11 @@ Shelly.setActiveTimes(...)  // typo; method name wrong; should be setActiveTime
 Shelly.setTriggerOnce(tempSensor, "temperature > 25"); // method not supported on that object
 ```
 
----
-
 **10. ("Invalid check `'${field}'` in trigger declaration `'${deviceName}.${method}'`.")** - Trigger references an invalid field for that trigger type.
 
 ```javascript
 Shelly.setRepeatedTrigger(tempSensor, "on == true"); // temp sensor has no “on”
 ```
-
----
 
 **11. ("Scene device commands exceed the max limit: `${commands}/${limit}`")** - You exceeded the max allowed device commands in one scene/script.
 
@@ -94,23 +74,17 @@ Shelly.setRepeatedTrigger(tempSensor, "on == true"); // temp sensor has no “on
 One scene sets On/Off/brightness for too many devices (e.g., 60+) in one run.
 :::
 
----
-
 **12. ("Error during js run: ")** - Runtime error while executing (undefined, null, exception). Script stops/fails.
 
 ```javascript
 return tempSensor.temperature.toFixed(1) > 25; // when temperature is null -> exception
 ```
 
----
-
 **13. ("Failed to convert scene")** - Scene -> script conversion couldn’t map something unsupported.
 
 :::note
 Scene uses UI-only features (some notifications/solar logic) that can’t map to script.
 :::
-
----
 
 **14. ("Initialized DeviceTrigger is different from condition check")** - Trigger doesn’t match logic expected in a condition check.
 
@@ -129,8 +103,6 @@ if (condition) {
   Shelly.sendPhoneStandardNotification("alert");
 }
 ```
-
----
 
 **15. ("Sunrise and sunset conditions are available only with a premium subscription. Please upgrade your account to use them.")** - Sunrise/sunset (solar) conditions require Premium.
 

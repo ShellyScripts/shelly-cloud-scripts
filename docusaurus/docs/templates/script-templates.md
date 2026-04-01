@@ -23,12 +23,8 @@ Templates serve as both a learning tool and a productivity booster
 This allows users of all skill levels to create proper automations.
 :::
 
----
-
 ## Suggested Templates
 
 Here are included templates for the most commonly created Scenes, allowing users to quickly select and use them without having to build everything from scratch. These templates simplify the setup process and help users get started faster by providing ready‑made examples that can be customized. See the **[suggested templates](https://docs.sp.infn.dev/appendix/templates)**
 
 <img src="/img/script-creation/add-template-scene.png" alt="Template scene dialog" width="600" />
-
----

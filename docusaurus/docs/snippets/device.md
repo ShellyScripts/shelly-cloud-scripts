@@ -5,8 +5,6 @@ sidebar_position: 1
 
 A device is a physical Shelly product that connects to your network and can be monitored and controlled through the editor. They provide controls (on/off, brightness, open/close), states (current status), and measurements (power, energy, temperature, humidity, etc., depending on the device model).
 
----
-
 ## Device as a variable
 
 Each Shelly device should be represented by a variable. Declare it at the beginning or use the device interface to set it up:
@@ -84,8 +82,6 @@ Device objects in a script mirror the properties of the physical devices. These 
 :::info
 Property changes take effect only after the script completes, when the command is sent to the device.
 :::
-
----
 
 ### Control and state properties
 

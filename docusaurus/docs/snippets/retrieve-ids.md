@@ -26,13 +26,9 @@ Shelly.getGroup(1);
 Shelly.getScene("x");
 ```
 
----
-
 ## Device ID
 
 To interact with a specific device, you must first obtain its unique identifier, known as the **Device ID**. This ID is required for all device-specific operations.
-
----
 
 ### Access via web interface
 
@@ -48,8 +44,6 @@ To interact with a specific device, you must first obtain its unique identifier,
 - The Device ID is globally unique within your account.
 - It remains constant unless the device is removed and re-added.
 - Device IDs are case-sensitive and must be used exactly as returned.
-
----
 
 ## Device ID from a Group
 
@@ -82,13 +76,9 @@ In the settings panel, locate the field labeled Device ID. This field contains t
 - The Device ID remains constant unless the device is removed and re-added to the system.
 - Devices may also display additional identifiers such as MAC address, IP address, and model number, which can be useful for diagnostics.
 
----
-
 ## Scene ID
 
 To perform operations on a specific Scene you must first obtain its unique identifier, referred to as the **Scene ID**. This identifier is required for all scene-related interactions.
-
----
 
 ### Access via UI
 

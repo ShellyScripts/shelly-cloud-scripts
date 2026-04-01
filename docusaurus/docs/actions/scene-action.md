@@ -14,8 +14,6 @@ They let you:
 
 Scene Actions turn your automation system into a flexible, programmable environment where Scenes can coordinate with each other.
 
----
-
 ## Where Scene Actions are used
 
 When a scene reference is stored in a variable, it can be accessed and controled directly from other scripts. This allows to enable, disable, or modify the scene.
@@ -27,8 +25,6 @@ weekendCoffeeRoutine.enable();
 ```
 
 In this case, **weekendCoffeeRoutine** becomes a direct reference to a scene.
-
----
 
 ## Available Scene Actions
 
@@ -114,8 +110,6 @@ The returned result is **true** or **false**.
 
 - Conditional logic inside scripts.
 - Running a Scene only if another Scene’s conditions are met.
-
----
 
 ## Creation through the UI
 

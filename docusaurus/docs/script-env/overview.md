@@ -12,8 +12,6 @@ In Shelly Control, scripts don’t run on the actual devices. They run in a secu
 
 This setup keeps everything predictable, safe, and isolated, because scripts can’t directly control devices or access the system while they are running.
 
----
-
 ## Execution model
 
 The execution process follows a strict and predictable sequence:
@@ -24,8 +22,6 @@ The execution process follows a strict and predictable sequence:
 - When the script finishes, the system takes these generated commands and sends them to the appropriate devices.
 
 Scripts never run on the devices themselves. They cannot request live data from devices while running, and they cannot directly change any device state. All interactions with devices happen only after the script has completed and the platform has processed the resulting command file.
-
----
 
 ## Controlled еxecution еnvironment
 

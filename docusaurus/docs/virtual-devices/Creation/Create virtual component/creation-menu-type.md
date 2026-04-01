@@ -32,8 +32,6 @@ For a button virtual component, the following configuration options are availabl
   - **Automations**.
   - **Dashboards**.
 
----
-
 <img src="/img/virtual-devices/creation-menu-types.png" alt="Creation menu - type" width="600" />
 
 <img src="/img/virtual-devices/creation-menu-settings.png" alt="Creation menu - settings" width="600" />

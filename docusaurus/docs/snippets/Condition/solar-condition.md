@@ -12,8 +12,6 @@ Solar Condition is a **premium feature**.
 It is a sun event-based trigger using your location.
 :::
 
----
-
 ## Fields
 
 - `Event` - What solar moment triggers it (sunrise or sunset).
@@ -80,8 +78,6 @@ The result is a smooth evening lighting routine:
 - Full brightness after sunset.
 - Gradual dimming.
 - Automatic shutdown later at night.
-
----
 
 ## Creation through the UI
 

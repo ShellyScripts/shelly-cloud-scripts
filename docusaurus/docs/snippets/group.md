@@ -47,8 +47,6 @@ When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they
 
 - **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
 
----
-
 ## Creation through the UI
 
 In the **Snippets** menu you select the **Group** option. On this dialog you select a group. On the code preview you can see how it looks.

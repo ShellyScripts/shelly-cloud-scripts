@@ -18,8 +18,6 @@ When creating a scene using a template, the parameters are **optional**
 
 Here is an **[example](https://docs.sp.infn.dev/examples/parameters/car-charge-status)** with using parameters.
 
----
-
 ## Why Parameters are essential
 
 Parameters provide information for all configurable values. Updating a parameter in one place immediately affects the entire Script logic.
@@ -30,8 +28,6 @@ Parameters provide information for all configurable values. Updating a parameter
 - **Cleaner logic** - Conditions and actions read directly from params.
 - **User-friendly editing** - Non‑technical users can modify behavior through the UI without touching the code.
 - **Reduced errors** - Avoids mismatched values or forgotten updates in multiple places.
-
----
 
 ## Best practices
 
@@ -52,8 +48,6 @@ Parameters provide information for all configurable values. Updating a parameter
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/parameters/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)**
-
----
 
 ## Add and change parameters
 

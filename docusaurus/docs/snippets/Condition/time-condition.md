@@ -13,8 +13,6 @@ A Time Condition is a built-in check that becomes true only when the current dat
 | **_Check SolarCondition (params)_** | Returns true when a configured solar/PV condition is met (used for PV surplus/self-consumption automations)                                  |
 | **_Check Timer (minutes)_**         | Returns true after the specified minutes have elapsed (useful for delays/cooldowns)                                                          |
 
----
-
 ## Usage
 
 **Check DateTime**
@@ -99,8 +97,6 @@ device.o1On = {
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/time-conditions/kitchen-lights-hourly-off)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
-
----
 
 ## Creation through the UI
 

@@ -6,8 +6,6 @@ sidebar_position: 2
 
 All scripts run inside a controlled Sandbox that ensures security, stability, and fair use of system resources. The Sandbox keeps scripts isolated from the system and applies strict rules that limit what a script can access or do.
 
----
-
 ## Environment restrictions
 
 The following limitations apply to all scripts:
@@ -20,8 +18,6 @@ The following limitations apply to all scripts:
 - **No dynamic code loading** - Scripts cannot load or generate code at runtime; features like import or runtime evaluation are not allowed.
 - **No timers** - Script‑level timing functions are not supported.
 - **No Promises** - Asynchronous features like Promise or async/await are not supported; scripts must run only in simple, synchronous mode.
-
----
 
 ## Automatic termination conditions
 

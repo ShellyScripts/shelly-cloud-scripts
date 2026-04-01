@@ -7,8 +7,6 @@ sidebar_position: 5
 Device Group Аctions target an entire group. Group is a collection of devices of the same type (relays, lights, plugs, dimmers, covers, etc.). Instead of controlling each device individually, a Device group action applies a single command to all members at once, ensuring synchronized and consistent behavior.
 They are essential for building clean, scalable automations where multiple devices must act together.
 
----
-
 ## How to use them?
 
 You can select a group and apply an action such as turning all relays **ON** or **OFF**.
@@ -25,8 +23,6 @@ var relays = Shelly.getGroup(1);
 
 relays.turnOff();
 ```
-
----
 
 ## Available Device Group Actions
 
@@ -60,8 +56,6 @@ relays.turnOff();
 - Turning **OFF** all lights when leaving home.
 - Cutting power to all appliances at night.
 - Disabling all relays in a workshop or garage.
-
----
 
 ## Creation through the UI
 

@@ -55,8 +55,6 @@ SOLAR_TRIGGER_PREMIUM_FEATURE("Sunrise and sunset conditions are available only 
 
 When an error occurs, the UI shows an error dialog with the stack trace and line number to help debugging.
 
----
-
 ## How to prevent script errors
 
 - **Validate device IDs** - Confirm each ID exists and the device is reachable.

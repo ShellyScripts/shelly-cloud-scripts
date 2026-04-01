@@ -38,8 +38,6 @@ First, you select the **Snippets**. Then, condition. In the dialog you choose th
 
 <img src="/img/device-properties/add-condition.png" alt="Add condition" width="600" />
 
----
-
 ## Property as a Condition
 
 Checks a specific device parameter and triggers an action only if it matches a rule.

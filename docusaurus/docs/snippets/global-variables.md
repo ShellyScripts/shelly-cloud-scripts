@@ -31,8 +31,6 @@ The script checks whether `global.counter` is equal to 1. This condition determi
 If the condition is met, the script turns on the microwave - `microwave.o1On = true`.
 After executing the action, the `global.counter` is incremented by 1, preventing the same action from running again under the same condition.
 
----
-
 ## How Global Variables work
 
 Global Variables support two fundamental operations:
@@ -69,8 +67,6 @@ Once a global variable has been created, it can be freely used in the script. Yo
 They are always referenced directly via the `global` object (`global.<name>`).
 :::
 
----
-
 ## Initialization behavior
 
 When a global variable is first created, it is initialized directly at the top level of the script. This ensures the script starts with a predictable and safe default state.
@@ -78,8 +74,6 @@ A common best practice is to check whether the variable is undefined and assign 
 
 - `global.armed = false`.
 - `global.lastRun = 0`.
-
----
 
 ## When to use Global Variables
 
@@ -117,8 +111,6 @@ Used to prevent rapid or repeated actions, for example:
 - **[Increment counter](https://docs.sp.infn.dev/examples/global-variables/example-button-press)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
-
----
 
 ## Creation through the UI
 

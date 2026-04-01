@@ -15,8 +15,6 @@ Conditions are expressed inline, and actions follow immediately, making the scri
 If you want to see how the function‑based structure looks like, you can visit this **[page](https://docs.sp.infn.dev/appendix/script-structure)**.
 :::
 
----
-
 ## Configuration
 
 Scripts begin with the following elements, which define the behavior, logic, and execution conditions:

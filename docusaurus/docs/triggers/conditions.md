@@ -33,8 +33,6 @@ When a condition is checked, the last value received from the device is used. Th
 You can add an unlimited number of conditions to a Scene. However, conditions alone cannot start an automation - a trigger is always required to initiate the evaluation. For more details about triggers, see this **[page](https://docs.sp.infn.dev/triggers/overview/)**.
 :::
 
----
-
 ## How Triggers and Conditions drive automated actions
 
 <img src="/img/triggers-and-conditions/trigger-and-condition.png" alt="How triggers and conditions work" width="600" />

@@ -24,8 +24,6 @@ var bedtimeLightsOff = Shelly.getScene("x");
 
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 
----
-
 ## Creation through the UI
 
 In the **Snippets** menu you select the **Nested scene** option. A dialog appears and you choose the scene you want to use.

@@ -13,8 +13,6 @@ A Scene in Shelly Smart Control is an automation workflow that executes one or m
 
 Scenes run in the Shelly ecosystem and can coordinate multiple devices, even across different rooms or locations, depending on your setup.
 
----
-
 ## Creating Scenes
 
 Scenes are created in Shelly Cloud or the Shelly Smart Control App using these methods:
@@ -24,8 +22,6 @@ Scenes are created in Shelly Cloud or the Shelly Smart Control App using these m
 - Scene with AI (AI): Describes desired automation in natural language to generate the scene structure.
 
 - **[Scene Scripting](https://docs.sp.infn.dev/Introduction/script)** (JS): A code-based editor for developers requiring full control over logic. Includes [**templates**](https://docs.sp.infn.dev/category/templates) and [**snippets**](https://docs.sp.infn.dev/category/script-elements).
-
----
 
 ## Scene components
 

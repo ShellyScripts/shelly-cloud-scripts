@@ -74,8 +74,6 @@ These functions evaluate conditions and return true or false. They are used insi
   - Example: "00:30" (30 minutes);
 - Returns: Boolean;
 
----
-
 ## 3. Utility commands (Actions)
 
 These commands perform actions such as logging or sending notifications.
@@ -113,8 +111,6 @@ These commands perform actions such as logging or sending notifications.
 - Format: "5s" or "2m";
 - Returns: void;
 
----
-
 ## 4. Active time
 
 Defines when the scene is allowed to run. If the current time is outside the defined active window, no triggers will fire, even if their conditions are true.
@@ -136,8 +132,6 @@ Shelly.setActiveTime({
   days: [1, 2, 3, 4, 5, 6, 7],
 });
 ```
-
----
 
 ## 5. Global variables
 
@@ -172,19 +166,13 @@ Assignment creates or updates the variable.
 
 Global variables are shared across all scenes. Values can be numbers, strings or booleans. Global variables are used for counters, state tracking, timers, or cross‑script communication.
 
----
-
 ## 6. Scene Triggers
 
 - `scene.isFulfilled()` - Returns true if the scene’s trigger conditions are currently met.
 
----
-
 ## 7. Alarm Triggers
 
 - `alarm.isFulfilled()` - Returns true if the alarm’s trigger conditions are met.
-
----
 
 ## 8. Scene commands
 
@@ -195,8 +183,6 @@ Commands that control scene behavior.
 - `scene.runDo()` - Executes the scene’s action block.
 - `scene.toggle()` - Toggles the scene between enabled and disabled.
 - `scene.trigger()` - Manually triggers the scene as if its conditions were fulfilled.
-
----
 
 ## 9. Device Group commands
 
@@ -209,15 +195,11 @@ Commands available for groups of devices.
 - `group.stopRoller()` - Stops all roller devices in the group.
 - `group.setPositionRoller()` - Sets the roller position for all devices in the group.
 
----
-
 ## 10. Alarm commands
 
 - `alarm.enable()` - Enables the alarm.
 - `alarm.disable()` - Disables the alarm.
 - `alarm.toggle()` - Toggles the alarm state.
-
----
 
 ## 11. Device Triggers
 
@@ -267,5 +249,3 @@ Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
 Shelly.setRepeatedTrigger(device, "humidity < 40", handler);
 Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + params.minTemp), handler);`
 ```
-
----

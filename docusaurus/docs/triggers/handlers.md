@@ -11,8 +11,6 @@ A handler is a named JavaScript function that runs when a trigger activates. Han
 Handlers are optional, but they are very useful in larger or more complex scripts.
 :::
 
----
-
 ## Why Handlers are used
 
 **They are used for the following reasons:**
@@ -64,8 +62,6 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 
 ```
 
----
-
 ## How Handlers work
 
 - They must be named functions.
@@ -74,8 +70,6 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 - They can be used together with `when()` and `doBlock()` or replace them in simple scripts.
 
 A handler is a function that the trigger calls when it fires.
-
----
 
 ## When to use when() and doBlock()
 
@@ -95,8 +89,6 @@ In these cases, all of the three can be combined:
 - **when()** - Checks the condition.
 - **doBlock()** - Defines the action block.
 - **handler** - Contains the actual logic you want to run.
-
----
 
 ## Best practices
 

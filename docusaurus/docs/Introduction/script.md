@@ -15,8 +15,6 @@ To understand the difference between Device Script and Scene Script, check **[he
 Scene Scripts can execute commands only on devices that are currently **online**.
 :::
 
----
-
 ## Use cases and key features
 
 1. **Cloud execution -** Scene Scripts run in the cloud and do not consume device resources. They operate only with devices that are currently online.
@@ -27,8 +25,6 @@ Scene Scripts can execute commands only on devices that are currently **online**
 6. **Cross-device event handling -** Scripts can react to events from multiple devices and evaluate complex multi-device conditions, enabling whole-home automation logic.
 
 Scene Scripts can evaluate complex mathematical formulas using values chosen by the user or retrieved from any device. This allows implementing advanced conditions such as calculated thresholds, dynamic limits, proportional logic, or multi‑sensor computations that are not possible with standard Scenes.
-
----
 
 ## Create a new Scene Script
 

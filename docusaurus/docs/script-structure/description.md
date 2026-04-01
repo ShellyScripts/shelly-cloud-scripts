@@ -7,8 +7,6 @@ sidebar_label: Scene triggering
 
 A **Scene** is an event-driven automation that executes when a trigger event occurs, typically a device state change (motion detected, door opened/closed, relay toggled, temperature crossing a threshold, or a time condition is met). This page explains how **Scene Triggering** works, how to avoid unwanted repetitions, common error types, and practical strategies to make scene scripts stable.
 
----
-
 ## How scenes are triggered
 
 Scenes run in response to events registered during initialization or by the trigger configuration.
@@ -24,8 +22,6 @@ Scenes run in response to events registered during initialization or by the trig
 :::info
 When an event occurs, the script evaluates the scene’s condition logic and decides whether to execute the action block.
 :::
-
----
 
 ## What is an event
 
@@ -45,8 +41,6 @@ Events are generated when something changes, such as:
 
 Events are the starting point for every scene. If no new event occurs, the scene will not run.
 
----
-
 ## Preventing repeated executions
 
 **Scenes** do not continuously loop just because a condition remains true. They are event-driven: if the condition stays unchanged, the scene will not re-trigger until a new event occurs.
@@ -61,8 +55,6 @@ Continuous true state does not cause repeated triggers.
 - **Cooldowns** - Implement time-based guards to avoid rapid re-triggering.
 
 Here is a simple example: a motion sensor triggers a scene when motion becomes detected. While motion remains detected, the scene will not re-run until motion changes state again `(true -> false -> true)`.
-
----
 
 ## Runtime flow and trigger lifecycle
 

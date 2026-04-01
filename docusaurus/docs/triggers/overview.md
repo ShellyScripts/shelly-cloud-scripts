@@ -14,8 +14,6 @@ Triggers enable event‑driven behavior such as responding to device activity, m
 A scene needs at least **one trigger**. If no trigger is set, the scene will never run because nothing can start it.
 :::
 
----
-
 ## Trigger types
 
 There are several trigger types that determine how and when a script is activated. These trigger types differ in how they evaluate device states, conditions, and timing.
@@ -29,8 +27,6 @@ The parameter used in trigger creation functions can be either a property name o
 :::warning
 Complex expressions or multiple conditions are **not allowed**.
 :::
-
----
 
 ### Trigger on any change
 
@@ -122,8 +118,6 @@ These functions evaluate conditions and return true or false. They are used insi
 - `checkSolarCondition({ event: "sunset", direction: "after",  time: "00:05" })` - Triggers based on sunrise or sunset conditions.
 - `checkActiveTime({ start: "22:00", duration: "480", days: [1, 2 , 3, 4, 5, 6, 7] })` - It does a real check of the current time against the given window - the day of the week and the time interval. It works anywhere in the script.
 
----
-
 ## Trigger behavior
 
 Triggers determine when a scene or script begins execution. Their behavior depends on the trigger type:
@@ -136,8 +130,6 @@ Triggers determine when a scene or script begins execution. Their behavior depen
 
 Triggers are evaluated independently. If a scene contains multiple triggers, the scene will run when any one of them activates unless additional conditions are configured.
 
----
-
 ## Best practices
 
 - Choose the simplest trigger type that matches the automation requirement.
@@ -145,8 +137,6 @@ Triggers are evaluated independently. If a scene contains multiple triggers, the
 - Avoid unnecessary repeated triggers to reduce processing load.
 - Combine triggers with scene conditions for more precise control.
 - Use descriptive device names and property identifiers to maintain clarity in scripts.
-
----
 
 ## Adding triggers
 

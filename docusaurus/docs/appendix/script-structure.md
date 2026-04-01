@@ -18,8 +18,6 @@ Optionally, you may include:
 
 This structure ensures that configuration and actions remain cleanly separated.
 
----
-
 ### Initialization
 
 The initialization phase prepares the script environment so that logic runs consistently after startup or code changes. Duplicate values ​​should not be created.
@@ -59,8 +57,6 @@ When `when()` returns **true**, the script enters the action phase.
 
 If something is already done, don’t do it again.
 :::
-
----
 
 ## Runtime flow
 

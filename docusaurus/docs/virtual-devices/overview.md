@@ -40,8 +40,6 @@ Virtual devices are used to:
 
 This script listens for any change in the **homeAway** virtual device. When the device’s on state becomes false (meaning the home is set to “away”), the script automatically turns the AC off. The script ensures that the AC is disabled whenever the home is not in “home” mode.
 
----
-
 ## Adding a device in the Script editor
 
 **1. Open the Script editor**
@@ -67,16 +65,6 @@ This button is used to insert new elements into your script, such as:
 - Solar conditions.
 - Nested scenes.
 
----
-
-## More examples
-
-- **[Homeaway AC off](https://docs.sp.infn.dev/virtual-devices/homeaway-ac-off)**
-- **[Automatically control AC](https://docs.sp.infn.dev/virtual-devices/ac-temp-home-mode)**
-- **[Virtual conditions check](https://docs.sp.infn.dev/virtual-devices/virtual-conditions-check)**
-
----
-
 **3. Select a device**
 
 From the dropdown list that appears, choose Device.
@@ -93,3 +81,11 @@ Virtual devices can be bound to a room, just like physical devices.
 Selecting a room filters the list of devices so that you only see devices assigned to that location.
 
 <img src="/img/virtual-devices/add-virtual-device.png" alt="Add virtual device" width="600" />
+
+---
+
+## More examples
+
+- **[Homeaway AC off](https://docs.sp.infn.dev/virtual-devices/homeaway-ac-off)**
+- **[Automatically control AC](https://docs.sp.infn.dev/virtual-devices/ac-temp-home-mode)**
+- **[Virtual conditions check](https://docs.sp.infn.dev/virtual-devices/virtual-conditions-check)**

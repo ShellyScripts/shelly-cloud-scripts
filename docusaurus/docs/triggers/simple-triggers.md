@@ -12,8 +12,6 @@ This works because the automation reacts only when a trigger happens, without co
 
 _Simple triggers are ideal for straightforward event‑based automations where you only need to react when a device emits a specific event (e.g., smoke detected, motion detected, button pressed)._
 
----
-
 ## How Simple Triggers work
 
 This code defines the trigger that activates the automation.
@@ -43,8 +41,6 @@ When the trigger fires, actions execute:
 - The kitchen energy meter is switched off.
 - A phone notification is sent.
 - An email alert is sent.
-
----
 
 ## Summary
 
