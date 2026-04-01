@@ -14,7 +14,7 @@ Shelly.setActiveTime({
     start: "10:00",
     duration: "500",
     days: [6, 7],
-  });
+});
 
 var condition = tempSensor.temperature < params.minTemp ||
                 tempSensor.temperature > params.maxTemp;
