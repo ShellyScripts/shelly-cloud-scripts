@@ -34,7 +34,7 @@ sidebar_label: Examples list
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
 - **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/notifications/washing-machine-monitor)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/group-light-on-motion)**
+- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
 
 ## Alarms
 
@@ -60,7 +60,7 @@ sidebar_label: Examples list
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/time-conditions/kitchen-lights-hourly-off)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/group-light-on-motion)**
+- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
 
 ## Parameters
 
@@ -74,7 +74,7 @@ sidebar_label: Examples list
 
 ## Handlers
 
-- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/group-light-on-motion)**
+- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
 
 ## Nested scenes
 

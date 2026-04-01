@@ -6,9 +6,9 @@ const params = {
 
 var washingMachine = Shelly.getDevice("x"); // Emeter
 
-Shelly.setActiveTime({ start: "00:00", duration: "1439", days: [1, 2, 3, 4, 5, 6, 7] });
-Shelly.setRepeatedTrigger(washingMachine, ("powerConsumption > " + params.powerThreshold));
-Shelly.checkTimer(20);
+Shelly.setActiveTime({ start: "11:00", duration: "200", days: [5, 6, 7] });
+Shelly.setTriggerWithHoldOff(washingMachine, ("powerConsumption > " + params.powerThreshold), 1);
+Shelly.checkTimer(1);
 
 var condition = washingMachine.powerConsumption > params.powerThreshold;
 
