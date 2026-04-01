@@ -63,21 +63,19 @@ function init() {
     Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", handleTemperature);                                    
     Shelly.setTriggerWithHoldOff(door, "open == true", 30, handleDoor);                                              
 }                                                                                                                    
-                                                                                                                    
-// Schedules share when()/doBlock()                                          
-function when() {                                         
-    if (Shelly.checkSchedule("07:00", [1,2,3,4,5])) {                                                                
-        activeSchedule = "morning";                       
-        return true;                                                                                                 
-    }                                                                                                                
-    if (Shelly.checkSchedule("22:00", [1,2,3,4,5,6,7])) {
-        activeSchedule = "night";                                                                                    
-        return true;                                      
-    }
-    return false;                                                                                                    
+                  
+var condition = false;
+
+if (Shelly.checkSchedule("07:00", [1,2,3,4,5])) {                                                                
+    activeSchedule = "morning";                       
+    condition = true;                                                                                                 
+}                                                                                                                
+if (Shelly.checkSchedule("22:00", [1,2,3,4,5,6,7])) {
+    activeSchedule = "night";                                                                                    
+    condition = true;                                       
 }
                                                                                                                     
-function doBlock() {                                      
+if (condition) {                                      
     if (activeSchedule === "morning") {
         handleMorningRoutine();
     } else if (activeSchedule === "night") {

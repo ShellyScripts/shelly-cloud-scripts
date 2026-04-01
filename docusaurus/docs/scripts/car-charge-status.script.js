@@ -12,13 +12,8 @@ var powerMeter = Shelly.getDevice("x"); // Emeter
 Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption < " + params.lowThreshold));
 Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption > " + params.highThreshold));
 
-var condition = powerMeter.powerConsumption < params.lowThreshold ||
-                powerMeter.powerConsumption > params.highThreshold;
-
-if (condition) {
-  if (powerMeter.powerConsumption < params.lowThreshold) {
+if (powerMeter.powerConsumption < params.lowThreshold) {
     Shelly.sendPhoneStandardNotification(params.carChargingNotification);
-  } else if (powerMeter.powerConsumption > params.highThreshold) {
+} else if (powerMeter.powerConsumption > params.highThreshold) {
     Shelly.sendPhoneStandardNotification(params.carChargedNotification);
-  }
 }

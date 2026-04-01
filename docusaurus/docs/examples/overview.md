@@ -61,7 +61,7 @@ sidebar_label: Examples list
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/active-time/washing-machine-monitor)**
-- **[Sequential relay toggle](https://docs.sp.infn.dev/examples/active-time/sequential-relay-toggle)**
+- **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
 
 ---
@@ -88,7 +88,7 @@ sidebar_label: Examples list
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/parameters/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
-- **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)**
+- **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 
 ---
 

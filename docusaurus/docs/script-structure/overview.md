@@ -40,9 +40,7 @@ The script begins by initializing three device variables:
 - Motion sensor.
 - Button.
 
-After that, a trigger is configured so the button can detect a double press event. The main condition is then defined and stored in a separate variable.
-
-Finally, the script checks the value of this condition, and if it evaluates to true, a standard phone notification is sent.
+After that, a trigger is configured so the button can detect a double press event. If the condition is true, a standard phone notification is sent.
 
 ---
 

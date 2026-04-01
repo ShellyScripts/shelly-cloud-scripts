@@ -5,9 +5,7 @@ var relay4 = Shelly.getDevice("m"); // Humidity sensor
 
 Shelly.setActiveTime({ start: "05:00", duration: "240", days: [1, 2, 3, 4, 5] });
 
-var condition = Shelly.checkSchedule("08:00", [1,2,3,4,5]);
-
-if (condition) {
+if (Shelly.checkSchedule("08:00", [1,2,3,4,5])) {
     relay1.on = { value: true, delay: "0s" };
     relay2.on = { value: true, delay: "1s" };
     relay3.on = { value: true, delay: "2s" };

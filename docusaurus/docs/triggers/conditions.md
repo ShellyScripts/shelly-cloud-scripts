@@ -45,6 +45,4 @@ You can add an unlimited number of conditions to a Scene. However, conditions al
 
 ```
 
-It is defined a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `Shelly.getDevice("x")` and assigns it to powerMeter.
-
-This comparison **powerMeter.power > params.limitW** is assigned to the variable **condition**. The condition becomes true when the meter reports power above 2000 W.
+It is defined a parameter object containing `limitW = 2000`, which represents a power threshold in watts. It then retrieves the power‑meter device using `Shelly.getDevice("x")` and assigns it to powerMeter. When the powerMeter consumption is higher than 2000W, a standard phone notification is sent.

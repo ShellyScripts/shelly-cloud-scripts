@@ -13,7 +13,7 @@ Shelly.setActiveTime({
     days: [1, 2, 3, 4, 5, 6, 7],
 });
 
-Shelly.setTriggerOnAnyChange(homeaway, "on");
+Shelly.setTriggerOnAnyChange(homeaway, "on == true");
 Shelly.setRepeatedTrigger(tempSensor, ("temperature <" + params.minTemp));
 Shelly.setRepeatedTrigger(tempSensor, ("temperature >" + params.maxTemp));
 

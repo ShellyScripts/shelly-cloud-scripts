@@ -23,4 +23,4 @@ The script automatically sends notifications based on car charging status using 
   - Notification texts are reused via `params.carChargingNotification` and `params.carChargedNotification`.
 - **Initialization** - Registers two repeated triggers, so the script is re-evaluated whenever consumption is below/above the thresholds.
 - **condition** - Becomes **true** if power is outside the normal band (below low OR above high).
-- **if() block** - Decides which notification to send based on which threshold is currently met.
+- **if() and else() block** - Decides which notification to send based on which threshold is currently met.

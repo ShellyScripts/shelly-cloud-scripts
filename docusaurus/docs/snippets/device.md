@@ -142,7 +142,7 @@ The following triggers are used in the examples:
 
 ```
 
-This script monitors the device's power consumption and sends a phone notification when the measured power reaches exactly **100 W**. **if()** checks for the power threshold, and once it is met, the script sends a notification indicating that the coffee machine is on and reports the current power usage.
+This script monitors the device's power consumption and sends a phone notification when the measured power reaches exactly **100 W**.
 
 ---
 
@@ -152,7 +152,7 @@ This script monitors the device's power consumption and sends a phone notificati
 
 ```
 
-This script listens for a single‑press event property on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event property occurs, the condition becomes **true**, and the script executes its action - it turns the selected light **OFF** and logs the activity.
+This script listens for a single‑press event property on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event property occurs, the script executes its action - it turns the selected light **OFF** and logs the activity.
 
 ---
 
@@ -162,7 +162,7 @@ This script listens for a single‑press event property on a specific button. Du
 
 ```
 
-In this automation, the device continuously monitors the brightness level of a color light. A repeated trigger is configured to activate whenever the brightness drops below **30%**. When that condition becomes **true**, the script function sends a notification indicating the problem.
+In this automation, the device continuously monitors the brightness level of a color light. A repeated trigger is configured to activate whenever the brightness drops below **30%**. When that condition becomes **true**, the script sends a notification.
 
 ---
 
@@ -187,7 +187,7 @@ The example uses two different assignments because the two properties expect dif
 
 ```
 
-The automation keeps track of the regular sensor's battery level by monitoring its battery property. When the threshold of **20%** is met, the action block sends a phone notification informing the user that the sensor's battery is **low**, including the exact percentage. This provides a simple way to receive timely alerts before the device stops functioning.
+The automation keeps track of the sensor's battery level by monitoring its battery property. When the threshold of **20%** is met, the action block sends a phone notification informing the user that the sensor's battery is **low**, including the exact percentage. This provides a simple way to receive timely alerts before the device stops functioning.
 
 ---
 
@@ -211,7 +211,7 @@ The script monitors the motion sensor's illuminance value and reacts whenever th
 
 ```
 
-The logic monitors the motion sensor’s motion property and reacts the moment movement is detected. The condition is evaluated in **if()**, which allows the script to trigger as soon as the sensor reports motion. Once the condition becomes true, the script sends a phone notification informing the user that motion has been detected, providing immediate awareness of activity in the monitored area.
+The logic monitors the motion sensor’s motion property and reacts the moment movement is detected. If a motion is detected, the script sends a phone notification informing the user that motion has been detected, providing immediate awareness of activity in the monitored area.
 
 ---
 

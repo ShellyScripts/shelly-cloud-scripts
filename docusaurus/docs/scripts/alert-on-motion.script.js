@@ -4,8 +4,6 @@ var button = Shelly.getDevice("z"); // Button
 
 Shelly.setTriggerOnce(button, "o1PressedTwice");
 
-var condition = (dwSensor.open && motionSensor.motion) || button.o1PressedTwice;
-
-if (condition) {
+if ((dwSensor.open && motionSensor.motion) || button.o1PressedTwice) {
   Shelly.sendPhoneStandardNotification("alert");
 }

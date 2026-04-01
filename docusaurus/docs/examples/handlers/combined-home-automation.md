@@ -22,7 +22,6 @@ The script includes:
 - Motion‑based lighting that works only during the night.
 - AC temperature control that works at any time.
 - A door security alert that triggers only at night and includes a cooldown.
-- Shared schedules using `when()` and `doBlock()`.
 - Real‑time time checks using `checkActiveTime()` and `checkSchedule()` inside handlers.
 
 ---
@@ -53,20 +52,18 @@ If the door opens at night, the lights turn on and a phone alert is sent.
 
 ## Morning and night schedules
 
-Time‑based routines are handled through `when()` and `doBlock()`, because `checkSchedule()` is the correct way to define scheduled triggers.
+Time‑based routines are handled with `checkSchedule()` is the correct way to define scheduled triggers.
 
 - At 07:00 on weekdays, the script activates the morning routine.
 - At 22:00 every day, the script activates night mode.
 
-The variable **activeSchedule** stores which schedule fired so that `doBlock()` knows which routine to run.
+The variable **activeSchedule** stores which schedule fired so that the correct routine can be runned.
 
 ---
 
 ## Time‑checking methods
 
-- `checkSchedule()` - This method behaves differently depending on where it is called:
-  - Inside **when()** - it registers a schedule with the backend.
-  - Inside a **handler** - it performs a real‑time check and returns true or false.
+- `checkSchedule()` - It performs a real‑time check and returns true or false.
 
 This allows schedules to be used both for automation triggers and for conditional checks inside handlers.
 
@@ -78,8 +75,6 @@ Shelly.checkActiveTime({ start, duration, days });
 
 It checks:
 
-- Tthe current day of the week.
+- The current day of the week.
 - The current time.
 - Whether the time falls inside the defined window.
-
-It works anywhere in the script - inside **handlers**, **when()**, or **doBlock()**. In this example, it is used to restrict motion lighting and door alerts to night hours.

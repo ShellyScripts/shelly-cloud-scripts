@@ -10,6 +10,6 @@ if(condition) {
   device.on = {
     value: true,
     delay: "1s",
-    timeout: "2m" // global.timer
+    timeout: global.timer + "m"
   };
 }
