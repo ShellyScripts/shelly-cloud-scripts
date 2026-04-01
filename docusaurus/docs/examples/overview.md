@@ -1,10 +1,8 @@
 ---
 sidebar_position: 1
 id: overview
-title: Sections
+title: Automation examples overview
 sidebar_label: Examples list
----
-
 ---
 
 ## Global variables
@@ -15,13 +13,9 @@ sidebar_label: Examples list
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
 
----
-
 ## Device Groups
 
 - **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
-
----
 
 ## Virtual devices
 
@@ -29,14 +23,10 @@ sidebar_label: Examples list
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
 - **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
 
----
+## Combined automations
 
-## Rooms
-
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**
-- **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/rooms/coffee-on-motion-temp)**
-
----
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
+- **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)**
 
 ## Notifications
 
@@ -46,17 +36,14 @@ sidebar_label: Examples list
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/notifications/washing-machine-monitor)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/group-light-on-motion)**
 
----
-
 ## Alarms
 
 - **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**
 
----
-
 ## Active time
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
 - **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
@@ -64,11 +51,9 @@ sidebar_label: Examples list
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
 
----
-
 ## Time conditions
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
 - **[Scheduled coffee start](https://docs.sp.infn.dev/examples/time-conditions/scheduled-coffee-start)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/time-conditions/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
@@ -77,29 +62,20 @@ sidebar_label: Examples list
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/group-light-on-motion)**
 
----
-
 ## Parameters
 
-- **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
-- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/parameters/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 
----
-
 ## Handlers
 
 - **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/group-light-on-motion)**
 
----
-
 ## Nested scenes
 
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
-
----

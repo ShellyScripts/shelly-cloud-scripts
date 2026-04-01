@@ -16,7 +16,7 @@ A Device Condition is a rule based on a device’s property (sensor value/state)
 
 ---
 
-See this **[example](https://docs.sp.infn.dev/examples/rooms/coffee-on-motion-temp)** for better understanding.
+See this **[example](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)** for better understanding.
 
 ---
 

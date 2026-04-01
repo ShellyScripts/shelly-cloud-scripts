@@ -29,6 +29,17 @@ Parameters provide information for all configurable values. Updating a parameter
 - **User-friendly editing** - Non‑technical users can modify behavior through the UI without touching the code.
 - **Reduced errors** - Avoids mismatched values or forgotten updates in multiple places.
 
+#### Example
+
+```js
+const params = {
+  maxTemp: 25,
+  minTemp: 22,
+};
+```
+
+Each parameter defines a specific behavior or limit that the script relies on. Adjust these values to customize how the script operates.
+
 ## Best practices
 
 - Group related parameters to make the configuration intuitive.
@@ -36,11 +47,8 @@ Parameters provide information for all configurable values. Updating a parameter
 - Avoid hard‑coded values - Always reference params where appropriate.
 - Document your parameters via comments.
 
----
-
 ## More examples
 
-- **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
@@ -49,7 +57,7 @@ Parameters provide information for all configurable values. Updating a parameter
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)**
 
-## Add and change parameters
+## Change parameters
 
 The **Parameters section** allows to define the temperature thresholds that control the behavior of the automated heating scene. These values determine when the air conditioner should turn on or off based on the measured room temperature.
 

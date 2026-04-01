@@ -24,8 +24,6 @@ The script includes:
 - A door security alert that triggers only at night and includes a cooldown.
 - Real‑time time checks using `checkActiveTime()` and `checkSchedule()` inside handlers.
 
----
-
 ## Motion handler
 
 The motion trigger fires on every motion change, but the handler uses `Shelly.checkActiveTime()` to ensure the lights are controlled only during the night window (22:00 - 06:00).
@@ -33,22 +31,16 @@ The motion trigger fires on every motion change, but the handler uses `Shelly.ch
 - If motion is detected, the lights turn on;
 - If motion stops, the lights turn off.
 
----
-
 ## Temperature handler
 
 This handler runs at any time, without time restrictions.
 Whenever the temperature rises above 27°C, the AC turns on. Otherwise, it turns off.
-
----
 
 ## Door handler
 
 The door trigger uses a 30‑second hold‑off to prevent repeated alerts.
 Inside the handler, `Shelly.checkActiveTime()` ensures that alerts are sent only during the night.
 If the door opens at night, the lights turn on and a phone alert is sent.
-
----
 
 ## Morning and night schedules
 
@@ -58,8 +50,6 @@ Time‑based routines are handled with `checkSchedule()` is the correct way to d
 - At 22:00 every day, the script activates night mode.
 
 The variable **activeSchedule** stores which schedule fired so that the correct routine can be runned.
-
----
 
 ## Time‑checking methods
 

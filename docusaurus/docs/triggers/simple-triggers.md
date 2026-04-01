@@ -25,8 +25,6 @@ The script does not continuously evaluate conditions. Instead, it waits for the 
 
 - Using configuration logic (e.g., setting active time windows) does not change the script type.
 
----
-
 ## Example
 
 ```js title="kitchen-smoke-alert.script.js" file=../scripts/kitchen-smoke-alert.script.js

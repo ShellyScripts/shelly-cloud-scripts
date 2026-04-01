@@ -17,7 +17,7 @@ The following limitations apply to all scripts:
 - **Resource limits** - CPU time, memory usage, and execution behavior are restricted to keep scripts safe and predictable.
 - **No dynamic code loading** - Scripts cannot load or generate code at runtime; features like import or runtime evaluation are not allowed.
 - **No timers** - Script‑level timing functions are not supported.
-- **No Promises** - Asynchronous features like Promise or async/await are not supported; scripts must run only in simple, synchronous mode.
+- Asynchronous JavaScript features are not supported. Scripts must run in a synchronous model, without using mechanisms that rely on delayed or parallel execution. The only exception is the event handlers of triggers, which are executed when their events occur.
 
 ## Automatic termination conditions
 

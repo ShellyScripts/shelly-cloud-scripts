@@ -46,8 +46,6 @@ Shelly.setTriggerOnAnyChange(dwSensor, "temperature < 24");
 
 The trigger fires whenever the sensor’s temperature value changes and the new value satisfies the condition. Each change - such as the temperature dropping below 24°C - causes the automation to be re‑evaluated.
 
----
-
 ### Set Trigger once with value
 
 When it reaches the desired state, the script is triggered.
@@ -65,8 +63,6 @@ Shelly.setTriggerOnce(dwSensor, "open == true");
 ```
 
 It is used an one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
-
----
 
 ### Trigger with timer
 
@@ -86,8 +82,6 @@ Shelly.setTriggerWithHoldOff(device, "o1Off", 1); // 1 minute
 
 When the **o1Off** event occurs, the script is executed. After the trigger fires, a timer (hold-off) period of 1 time unit is applied, during which any additional o1Off events are ignored. This prevents rapid or repeated triggering and ensures the script is evaluated no more than once within the defined timer window.
 
----
-
 ### Repeated Trigger
 
 When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
@@ -105,8 +99,6 @@ Shelly.setRepeatedTrigger(dwSensor, "illuminance > 1.0");
 ```
 
 The script is repeatedly evaluated as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.
-
----
 
 ## Time conditions
 
@@ -129,6 +121,10 @@ Triggers determine when a scene or script begins execution. Their behavior depen
 - Hold-off triggers enforce a minimum time between activations.
 
 Triggers are evaluated independently. If a scene contains multiple triggers, the scene will run when any one of them activates unless additional conditions are configured.
+
+## How Triggers and Conditions drive automated actions
+
+<img src="/img/triggers-and-conditions/trigger-and-condition.png" alt="How triggers and conditions work" width="600" />
 
 ## Best practices
 

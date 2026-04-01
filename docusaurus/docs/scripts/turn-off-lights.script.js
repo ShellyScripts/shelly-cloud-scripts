@@ -5,9 +5,9 @@ var ac = Shelly.getDevice("z"); // Air conditioner
 Shelly.setTriggerOnce(mainDoor, "closed");
 
 Shelly.setActiveTime({
-  start: "00:00",
-  duration: "1439",
-  days: [1, 2, 3, 4, 5, 6, 7],
+  start: "06:00",
+  duration: "300",
+  days: [1, 2, 3, 4, 5],
 });
 
 if (houseLights.on || ac.on) {

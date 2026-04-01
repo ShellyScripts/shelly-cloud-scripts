@@ -5,10 +5,10 @@ title: What is a Handler?
 sidebar_label: Trigger Handlers
 ---
 
-A handler is a named JavaScript function that runs when a trigger activates. Handlers help with organizing the automation logic into separate blocks instead of placing everything directly inside `when()` or `doBlock()`.
+A handler is a named JavaScript function that runs when a trigger activates. Handlers help with organizing the automation logic into separate blocks.
 
 :::note
-Handlers are optional, but they are very useful in larger or more complex scripts.
+If the script has no trigger handler, the whole script will run when the trigger activates. Only trigger event handlers run separately from the main script.
 :::
 
 ## Why Handlers are used
@@ -18,15 +18,12 @@ Handlers are optional, but they are very useful in larger or more complex script
 - Combine several different automations inside one script.
 - Keep logic separated and easier to understand.
 - Reuse the same function for multiple triggers.
-- Avoid long `when()` / `doBlock()` functions.
 - Build more advanced logic without repeating code.
 
 Handlers are especially useful when a script contains multiple triggers, multiple devices, or more complex conditions.
 
 - For simple automations, handlers can be skipped.
 - For more advanced scripts, handlers make the structure cleaner and easier to maintain.
-
----
 
 ## Examples
 
@@ -35,8 +32,6 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 ```js title="handler-on-any-change.script.js" file=../scripts/handler-on-any-change.script.js
 
 ```
-
----
 
 **2. Trigger once**
 
@@ -54,11 +49,15 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 
 <!-- prettier-ignore-end -->
 
----
-
 **4. Repeated trigger**
 
 ```js title="handler-repeated.script.js" file=../scripts/handler-repeated.script.js
+
+```
+
+**5. Many triggers**
+
+```js title="handler-many-triggers.script.js" file=../scripts/handler-many-triggers.script.js
 
 ```
 
@@ -67,28 +66,8 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 - They must be named functions.
 - They do not accept arguments.
 - They can access devices, variables, and state directly.
-- They can be used together with `when()` and `doBlock()` or replace them in simple scripts.
 
 A handler is a function that the trigger calls when it fires.
-
-## When to use when() and doBlock()
-
-`when()` and `doBlock()` are the basic building blocks of a trigger:
-
-- **when()** - Evaluates a condition and returns true or false.
-- **doBlock()** - Runs the actions if `when()` returns true.
-
-In more complex scripts, there are:
-
-- Multiple triggers;
-- Shared logic reused by several triggers;
-- Cleaner separation between conditions and actions;
-
-In these cases, all of the three can be combined:
-
-- **when()** - Checks the condition.
-- **doBlock()** - Defines the action block.
-- **handler** - Contains the actual logic you want to run.
 
 ## Best practices
 
@@ -96,8 +75,6 @@ In these cases, all of the three can be combined:
 - Keep handler logic short.
 - Avoid complex conditions inside handlers.
 - Use handlers consistently across all scripts.
-
----
 
 ## More examples
 

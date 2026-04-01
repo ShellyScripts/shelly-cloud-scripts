@@ -17,7 +17,7 @@ sidebar_label: Air condition heating
 
 This script controls an air conditioner based on temperature readings from a sensor. Two parameters define the allowed temperature range: **minTemp** and **maxTemp**.
 
-The script activates for the entire day using `Shelly.setActiveTime()`, and the temperature sensor registers repeated triggers whenever the temperature goes below the minimum or above the maximum threshold.
+The script activates from 10:00 for 500 minutes using `Shelly.setActiveTime()`, and the temperature sensor registers repeated triggers whenever the temperature goes below the minimum or above the maximum threshold.
 Each time the script runs, it checks whether the current temperature is outside the defined range.
 
 - If the temperature is below **minTemp**, the air conditioner is turned **on**.

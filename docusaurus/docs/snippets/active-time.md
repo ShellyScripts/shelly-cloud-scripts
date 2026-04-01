@@ -62,7 +62,7 @@ You can use four scheduling helper methods to control when a script should run:
 
 ## More examples
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
 - **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**

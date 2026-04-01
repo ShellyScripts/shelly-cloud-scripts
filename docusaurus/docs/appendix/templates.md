@@ -11,7 +11,7 @@ sidebar_label: Script templates
 
 **Motion light** - Turns the light on when motion is detected. See the **[example](https://docs.sp.infn.dev/examples/active-time/motion-detected/)**.
 
-**Mourning routine starter** - Turns on the kitchen light and coffee machine at 7:00 AM on weekdays. See the **[example](https://docs.sp.infn.dev/examples/rooms/kitchen-light/)**.
+**Mourning routine starter** - Turns on the kitchen light and coffee machine at 7:00 AM on weekdays. See the **[example](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light/)**.
 
 **Car charge status** - Sends notifications based on car charging status using power meter. See the **[example](https://docs.sp.infn.dev/examples/notifications/car-charge-status/)**.
 

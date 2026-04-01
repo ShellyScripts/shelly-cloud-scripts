@@ -90,7 +90,7 @@ device.o1On = {
 
 ## More examples
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/rooms/kitchen-light)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
 - **[Scheduled coffee start](https://docs.sp.infn.dev/examples/time-conditions/scheduled-coffee-start)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/time-conditions/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**

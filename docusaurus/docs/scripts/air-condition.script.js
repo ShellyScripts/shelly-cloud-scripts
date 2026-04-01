@@ -11,9 +11,9 @@ Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + params.minTemp));
 Shelly.setRepeatedTrigger(tempSensor, ("temperature > " + params.maxTemp));
 
 Shelly.setActiveTime({
-    start: "00:00",
-    duration: "1439",
-    days: [1, 2, 3, 4, 5, 6, 7],
+    start: "10:00",
+    duration: "500",
+    days: [6, 7],
   });
 
 var condition = tempSensor.temperature < params.minTemp ||
