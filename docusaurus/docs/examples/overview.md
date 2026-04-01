@@ -61,6 +61,7 @@ sidebar_label: Examples list
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/time-conditions/kitchen-lights-hourly-off)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
+- **[Turn off devices on a specific day](https://docs.sp.infn.dev/examples/time-conditions/turn-off-devices-on-specific-day)**
 
 ## Parameters
 
