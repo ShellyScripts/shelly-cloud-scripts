@@ -13,8 +13,6 @@ To convert a Scene into a Script, you must start with a Manual Scene. Scenes cre
 Only Manual Scenes can be converted. You can learn more about them here: **[Manual Scenes](https://docs.sp.infn.dev/appendix/manual-scene)**.
 :::
 
----
-
 1. Select the Scene you want to convert.
 
 <img src="/img/script-creation/scene-before-conversion.png" alt="Select a Scene" width="250" />
