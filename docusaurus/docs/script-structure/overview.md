@@ -5,8 +5,6 @@ title: How Scripts are structured?
 sidebar_label: Script structure
 ---
 
----
-
 You begin by declaring devices, thresholds, time windows, and any custom state you need. Triggers are registered at the top as well, keeping all configuration in one place.
 
 Conditions are expressed inline, and actions follow immediately, making the script easier to understand. This structure helps you focus on the actual automation logic rather than on specific functions.
@@ -26,7 +24,9 @@ Scripts begin with the following elements, which define the behavior, logic, and
 - **Global variables** - Shared values accessible from all scripts for consistent configuration.
 - **Triggers** - Events that initiate script execution.
 
----
+:::important
+Triggers cannot be used inside actions or handler functions.
+:::
 
 ## Example
 
@@ -42,8 +42,6 @@ The script begins by initializing three device variables:
 
 After that, a trigger is configured so the button can detect a double press event. If the condition is true, a standard phone notification is sent.
 
----
-
 ### Initialization
 
 The initialization phase sets up the script’s basic environment, ensuring everything is ready before the main logic starts running.
@@ -56,8 +54,6 @@ The initialization phase sets up the script’s basic environment, ensuring ever
 - Start timers or intervals for periodic checks.
 - Perform initial reads to ensure the script starts in a known state.
 
----
-
 ### Condition evaluation
 
 Conditions determine whether the automation should run at a given moment. It is evaluated whenever a trigger fires.
@@ -69,8 +65,6 @@ Conditions determine whether the automation should run at a given moment. It is 
 - Cooldown logic.
 - Device states or flags.
 
----
-
 ### Action execution
 
 Action execution handles the operations the script performs once all conditions are met.
@@ -80,9 +74,3 @@ Action execution handles the operations the script performs once all conditions 
 - Changing device states (turn on/off, adjust levels, switch modes).
 - Updating variables or flags to track progress or prevent repeated triggers.
 - Sending notifications or logging events.
-
----
-
-See the different types of syntax for the script structure **[here](https://docs.sp.infn.dev/appendix/script-structure-syntax)**.
-
----

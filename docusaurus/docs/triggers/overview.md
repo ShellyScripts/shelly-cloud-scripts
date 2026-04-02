@@ -64,7 +64,7 @@ Shelly.setTriggerOnce(dwSensor, "open == true");
 
 It is used an one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
 
-### Trigger with timer
+### Trigger with timer (hold off)
 
 When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state
 
