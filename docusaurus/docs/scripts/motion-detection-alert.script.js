@@ -1,5 +1,7 @@
 var motionSensor = Shelly.getDevice("x"); // Motion Sensor
 
-Shelly.setTriggerOnce(motionSensor, "motion");
+function handleMotion(){
+    Shelly.sendPhoneStandardNotification("Motion detected");
+}
 
-Shelly.sendPhoneStandardNotification("Motion detected");
+Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);

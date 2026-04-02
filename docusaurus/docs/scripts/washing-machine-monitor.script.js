@@ -7,13 +7,13 @@ const params = {
 var washingMachine = Shelly.getDevice("x"); // Emeter
 global.highPowerCount = 0;  // global variable
 
-Shelly.setActiveTime({ start: "11:00", duration: "200", days: [5, 6, 7] });
-Shelly.setTriggerWithHoldOff(washingMachine, ("powerConsumption > " + params.powerThreshold), 20);
-
-if (washingMachine.powerConsumption > params.powerThreshold) {
+function handlePowerCount(){
     global.highPowerCount = global.highPowerCount + 1;
     if (global.highPowerCount == 1) {
         Shelly.sendPhoneStandardNotification(params.notification);
         global.highPowerCount = 0;
     }
 }
+
+Shelly.setActiveTime({ start: "11:00", duration: "200", days: [5, 6, 7] });
+Shelly.setTriggerWithHoldOff(washingMachine, ("powerConsumption > " + params.powerThreshold), 20, handlePowerCount);
