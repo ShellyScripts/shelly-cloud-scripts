@@ -58,11 +58,9 @@ function handleNightMode() {
 
 // --- Triggers ---
 
-function init() {                                                                                                    
-    Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleMotion);
-    Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", handleTemperature);                                    
-    Shelly.setTriggerWithHoldOff(door, "open == true", 30, handleDoor);                                              
-}                                                                                                                    
+Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleMotion);
+Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", handleTemperature);                                    
+Shelly.setTriggerWithHoldOff(door, "open == true", 30, handleDoor);                                                                                                                     
                   
 var condition = false;
 

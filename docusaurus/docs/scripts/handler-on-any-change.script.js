@@ -4,6 +4,4 @@ function handleMotion() {
   }
 }
 
-function init() {
-  Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleMotion);
-}
+Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleMotion);

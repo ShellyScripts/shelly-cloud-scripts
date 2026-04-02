@@ -8,8 +8,8 @@ var tempSensor = Shelly.getDevice("y"); //Livingroom Temperature
 var homeaway = Virtual.getDevice("z_200"); // Home Away - virtual variable
 
 Shelly.setActiveTime({
-    start: "00:00",
-    duration: "1439",
+    start: "10:00",
+    duration: "600",
     days: [1, 2, 3, 4, 5, 6, 7],
 });
 
