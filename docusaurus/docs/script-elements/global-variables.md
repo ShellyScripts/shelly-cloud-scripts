@@ -7,7 +7,7 @@ sidebar_position: 10
 Global Variables are named, persistent values that scripts use to store state and reuse information. They allow automation logic to remember data across script runs which makes them essential for maintaining context, tracking history, and implementing logic that depends on previous states.
 
 :::info
-Global Variables are shared across all **Scripts**, allowing different automations to read and update the same state throughout execution.
+Global Variables are shared across all scripts and are stored in the cloud, allowing different automations to read and update the same state consistently.
 :::
 
 ---
@@ -116,6 +116,6 @@ Used to prevent rapid or repeated actions, for example:
 
 This dialog lets you create a global variable and choose how it will be used in the script. You select whether you want to retrieve the value, set a value or initialize it. The code preview shows how the variable will look in the generated code.
 
-<img src="/img/global-variables/global-variable-get.png" alt="Get the global variable" width="600" />
+<!-- <img src="/img/global-variables/global-variable-get.png" alt="Get the global variable" width="600" />
 <img src="/img/global-variables/global-variable-set.png" alt="Set the global variable" width="600" />
-<img src="/img/global-variables/global-variable-new.png" alt="Create a new global variable" width="600" />
+<img src="/img/global-variables/global-variable-new.png" alt="Create a new global variable" width="600" /> -->

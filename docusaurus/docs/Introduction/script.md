@@ -61,7 +61,7 @@ var relay = Shelly.getDevice("x");
 :::important
 Declare a different variable for each device.
 
-The value **x** must be the **[Device ID](https://docs.sp.infn.dev/snippets/Retrieve%20IDs%20Manually/device-id)** of the specific device you want to access.
+The value **x** must be the **[Device ID](https://docs.sp.infn.dev/script-elements/Retrieve%20IDs%20Manually/device-id)** of the specific device you want to access.
 :::
 
 Once you have a device reference, you can:

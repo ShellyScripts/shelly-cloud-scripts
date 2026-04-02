@@ -41,8 +41,6 @@ When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they
 - **condition** - Condition check -> (motion + dark).
 - **if/else if** - Sends the actual commands to the group.
 
----
-
 ## More examples
 
 - **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
@@ -51,4 +49,5 @@ When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they
 
 In the **Snippets** menu you select the **Group** option. On this dialog you select a group. On the code preview you can see how it looks.
 
-<img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />
+<!--
+<img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" /> -->

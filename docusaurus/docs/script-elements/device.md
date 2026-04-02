@@ -22,8 +22,6 @@ The device is now linked to the variable and can be used in scripts.
 All devices used in a Scene must have their **own variables** defined at the beginning of every Script. This makes the device easy to access and control in the Script, and ensures the automation can always use its current state.
 :::
 
----
-
 #### Example
 
 ```js title="one-time-door-trigger.script.js" file=../scripts/one-time-door-trigger.script.js
@@ -41,9 +39,7 @@ Later, these variables are used to configure triggers and perform actions:
 - `device.on = true` - turns the standard light on.
 - `rgbLight.on = true` - turns the color light on.
 
----
-
-<img src="/img/script-editor/script-page-add-device.png" alt="Script page add nested scene" width="600" />
+<!-- <img src="/img/script-editor/script-page-add-device.png" alt="Script page add nested scene" width="600" /> -->
 
 ## Device's channels
 
@@ -144,8 +140,6 @@ The following triggers are used in the examples:
 
 This script monitors the device's power consumption and sends a phone notification when the measured power reaches exactly **100 W**.
 
----
-
 ### Button
 
 ```js title="button-press-light-off.script.js" file=../scripts/button-press-light-off.script.js
@@ -154,8 +148,6 @@ This script monitors the device's power consumption and sends a phone notificati
 
 This script listens for a single‑press event property on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event property occurs, the script executes its action - it turns the selected light **OFF** and logs the activity.
 
----
-
 ### Light
 
 ```js title="low-brightness-alert.script.js" file=../scripts/low-brightness-alert.script.js
@@ -163,8 +155,6 @@ This script listens for a single‑press event property on a specific button. Du
 ```
 
 In this automation, the device continuously monitors the brightness level of a color light. A repeated trigger is configured to activate whenever the brightness drops below **30%**. When that condition becomes **true**, the script sends a notification.
-
----
 
 ### Relay
 
@@ -179,8 +169,6 @@ The example uses two different assignments because the two properties expect dif
 - `device.on = true` - Sets the state immediately, so it uses only a boolean value.
 - `device.o1On = { value: false, delay: "90s" }` - Schedules a delayed action, so it uses an object that includes both the value and the delay.
 
----
-
 ### Sensor
 
 ```js title="low-batery-alert.script.js" file=../scripts/low-batery-alert.script.js
@@ -188,8 +176,6 @@ The example uses two different assignments because the two properties expect dif
 ```
 
 The automation keeps track of the sensor's battery level by monitoring its battery property. When the threshold of **20%** is met, the action block sends a phone notification informing the user that the sensor's battery is **low**, including the exact percentage. This provides a simple way to receive timely alerts before the device stops functioning.
-
----
 
 <!-- prettier-ignore-start -->
 
@@ -203,8 +189,6 @@ The automation keeps track of the sensor's battery level by monitoring its batte
 
 The script monitors the motion sensor's illuminance value and reacts whenever the light level drops below **50 lx**. Once the threshold is crossed, the action block sends a phone notification that reports the current light level, ensuring the user is alerted whenever the environment becomes too dark.
 
----
-
 ### Motion sensor
 
 ```js title="motion-detection-alert.script.js" file=../scripts/motion-detection-alert.script.js
@@ -212,8 +196,6 @@ The script monitors the motion sensor's illuminance value and reacts whenever th
 ```
 
 The logic monitors the motion sensor’s motion property and reacts the moment movement is detected. If a motion is detected, the script sends a phone notification informing the user that motion has been detected, providing immediate awareness of activity in the monitored area.
-
----
 
 ### Door sensor
 

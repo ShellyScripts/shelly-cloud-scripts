@@ -102,4 +102,4 @@ You select **Snippets**, then **Condition**. When the dialog appers you select t
 
 These options allow to define when an automation should trigger based on time‑related rules.
 
-<img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" />
+<!-- <img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" /> -->
