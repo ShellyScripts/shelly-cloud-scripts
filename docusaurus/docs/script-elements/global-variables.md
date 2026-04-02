@@ -10,8 +10,6 @@ Global Variables are named, persistent values that scripts use to store state an
 Global Variables are shared across all scripts and are stored in the cloud, allowing different automations to read and update the same state consistently.
 :::
 
----
-
 ## Example
 
 ```js title="tv-microwave-global-var.script.js" file=../scripts/tv-microwave-global-var.script.js
@@ -60,8 +58,6 @@ In the dialog for adding a global variable, you can choose how the variable will
 
 Once a global variable has been created, it can be freely used in the script. You can retrieve its current value, or assign a new value. Initialization occurs only once and cannot be repeated during script execution.
 
----
-
 :::note
 **Global Variables** are not accessed through `Shelly.getDevice()` like regular devices.  
 They are always referenced directly via the `global` object (`global.<name>`).
@@ -102,8 +98,6 @@ Used to prevent rapid or repeated actions, for example:
 
 - Ensuring an AC cannot be toggled again for 10 minutes.
 
----
-
 ## More examples
 
 - **[Turn on RGB light](https://docs.sp.infn.dev/examples/global-variables/example-light/)**
@@ -114,7 +108,7 @@ Used to prevent rapid or repeated actions, for example:
 
 ## Creation through the UI
 
-This dialog lets you create a global variable and choose how it will be used in the script. You select whether you want to retrieve the value, set a value or initialize it. The code preview shows how the variable will look in the generated code.
+See this **[page](https://docs.sp.infn.dev/snippets/#global-variables)**.
 
 <!-- <img src="/img/global-variables/global-variable-get.png" alt="Get the global variable" width="600" />
 <img src="/img/global-variables/global-variable-set.png" alt="Set the global variable" width="600" />

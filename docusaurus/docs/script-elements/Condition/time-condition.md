@@ -32,8 +32,6 @@ var condition = Shelly.checkSchedule("10:00", [6, 7]);
 var condition = Shelly.checkTimer(15);
 ```
 
----
-
 ## Example
 
 ```js title="scheduled-coffee-start.script.js" file=../../scripts/scheduled-coffee-start.script.js
@@ -79,8 +77,6 @@ device.o1On = {
 - Sends an immediate phone notification - "Coffee machine is ON".
 - Schedules the machine to turn OFF after 90 seconds using.
 
----
-
 ## More examples
 
 - **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
@@ -93,13 +89,6 @@ device.o1On = {
 
 ## Creation through the UI
 
-You select **Snippets**, then **Condition**. When the dialog appers you select the **Time** tab and a dropdown menu displays the available condition types:
-
-- Check DateTime.
-- Check Schedule.
-- Check SolarCondition.
-- Check Timer.
-
-These options allow to define when an automation should trigger based on time‑related rules.
+See this **[page](https://docs.sp.infn.dev/snippets/#time-conditions)**.
 
 <!-- <img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" /> -->

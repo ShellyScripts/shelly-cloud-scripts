@@ -15,8 +15,6 @@ Sets a time window when an action is allowed to run. Outside the window, the act
 You should specify a time interval; otherwise, the default one will be used: (00:00 - 23:59), (Monday - Sunday).
 :::
 
----
-
 ## Example
 
 ```js title="low-batery-active-time.script.js" file=../scripts/low-batery-active-time.script.js
@@ -58,6 +56,6 @@ This Script is a low-battery email alert for your motion sensor.
 
 ## Creation through the UI
 
-You select **Snippets**, after than **Active Time**. In the dialog you select specific weekdays and define a start and end time during which a script is permitted to run. All days are enabled, and the time range spans the full day, with options to adjust hours and minutes before saving the interval.
+See this **[page](https://docs.sp.infn.dev/snippets/#active-time)**.
 
 <!-- <img src="/img/script-creation/time-interval.png" alt="Active time" width="600" /> -->

@@ -19,8 +19,6 @@ Adds a group (multiple devices combined together) variable.
 - A group contains devices of the same type (switches/relays), so one command (ON/OFF) applies consistently to all members.
 - Use groups to avoid repeating the same action across many devices and keep scripts simpler.
 
----
-
 ## Example
 
 <!-- prettier-ignore-start -->
@@ -47,7 +45,7 @@ When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they
 
 ## Creation through the UI
 
-In the **Snippets** menu you select the **Group** option. On this dialog you select a group. On the code preview you can see how it looks.
+See this **[page](https://docs.sp.infn.dev/snippets/#groups)**.
 
 <!--
 <img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" /> -->

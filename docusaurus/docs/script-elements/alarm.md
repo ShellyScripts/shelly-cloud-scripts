@@ -16,8 +16,6 @@ An alarm is a security automation that monitors one or more sensors in an Alarm 
 
 To use an alarm in the editor, you must have created it.
 
----
-
 ## Example
 
 ```js title="motion-alarm-in-darkness.script.js" file=../scripts/motion-alarm-in-darkness.script.js
@@ -37,14 +35,12 @@ This automation sets up a motion‑triggered alarm based on a motion sensor's st
   - When the alarm is enabled, it sends a message:
     **"Motion detected in bedroom!"**
 
----
-
 ## More examples
 
 - **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**
 
 ## Creation through the UI
 
-In the **Snippets** menu you select the **Alarm** option. A dialog appears and you choose the alarm you want to use.
+See this **[page](https://docs.sp.infn.dev/snippets/#alarms)**.
 
 <!-- <img src="/img/script-editor/script-page-add-alarm.png" alt="Script page add alarm" width="600" /> -->

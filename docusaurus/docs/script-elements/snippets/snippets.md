@@ -21,29 +21,51 @@ The event that starts an automation running is called trigger. You can choose on
 
 ### Nested scenes
 
+In the **Snippets** menu you select the **Nested scene** option. A dialog appears and you choose the scene you want to use.
+
 <img src="/img/script-editor/script-page-add-nested-scene.png" alt="Script page add nested scene" width="600" />
 
-### Alarm
+### Alarms
+
+From the **Snippets** select the **Alarm** option. A dialog appears and you choose the alarm you want to use.
 
 <img src="/img/script-editor/script-page-add-alarm.png" alt="Script page add alarm" width="600" />
 
 ### Device groups
 
+In the **Snippets** menu you select the **Group** option. On this dialog you select a group. On the code preview you can see how it looks.
+
 <img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />
 
-### Time condition
+### Time conditions
 
-<img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" />
+You select **Snippets**, then **Trigger**. When the dialog appers you select the **Time** tab and a dropdown menu displays the available condition types:
+
+- Check DateTime (dateTime).
+- Check Schedule (time, days).
+- Check SolarCondition (params).
+- Check Timer (minutes).
+- Check Active Time (params).
+
+These options allow to define when an automation should trigger based on time‑related rules.
+
+<img src="/img/triggers-and-conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" />
 
 ### Solar condition
 
-<img src="/img/conditions/script-page-add-solar-condition.png" alt="Script page add solar condition" width="600" />
+Select **Snippets**, after than **Trigger**. When the dialog appers you select the **Sunrise/Sunset** tab. You can choose between sunrise or sunset, specify whether the trigger occurs before or after the event, and set a time offset.
+
+<img src="/img/triggers-and-conditions/script-page-add-solar-condition.png" alt="Script page add solar condition" width="600" />
 
 ### Active time
+
+You select **Snippets**, after than **Active Time**. In the dialog you select specific weekdays and define a start and end time during which a script is permitted to run. All days are enabled, and the time range spans the full day, with options to adjust hours and minutes before saving the interval.
 
 <img src="/img/script-creation/time-interval.png" alt="Active time" width="600" />
 
 ### Global variables
+
+This dialog lets you create a global variable and choose how it will be used in the script. You select whether you want to retrieve the value, set a value or initialize it. The code preview shows how the variable will look in the generated code.
 
 <img src="/img/global-variables/global-variable-get.png" alt="Get the global variable" width="600" />
 <img src="/img/global-variables/global-variable-set.png" alt="Set the global variable" width="600" />
