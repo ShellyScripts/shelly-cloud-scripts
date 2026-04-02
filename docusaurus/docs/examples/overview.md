@@ -34,6 +34,10 @@ sidebar_label: Examples list
 - **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/handle-temperature)**
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
 - **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)**
+- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
+- **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
+- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
 
 ## Notifications
 
