@@ -227,7 +227,7 @@ Shelly.setTriggerOnce(device, "closed", handler);
 Shelly.setTriggerOnce(device, "temperature > 30", handler);
 ```
 
-`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)` - Triggers on the event but prevents retriggering for the specified hold‑off period.
+`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state.
 
 - **device** - object, required. The device to monitor;
 - **condition** - string, required;
@@ -239,7 +239,7 @@ Shelly.setTriggerWithHoldOff(device, "motion", 5, handler);
 Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
 ```
 
-`Shelly.setRepeatedTrigger(device, condition, handler)` - Triggers repeatedly while the condition remains true.
+`Shelly.setRepeatedTrigger(device, condition, handler)` - When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
 
 - **device** - object, required. The device to monitor;
 - **condition** - string, required;

@@ -37,15 +37,3 @@ First, you select the **Snippets**. Then, condition. In the dialog you choose th
 <img src="/img/script-editor/script-page-add-device.png" alt="Script page add device" width="600" />
 
 <img src="/img/device-properties/add-condition.png" alt="Add condition" width="600" />
-
-## Property as a Condition
-
-Checks a specific device parameter and triggers an action only if it matches a rule.
-
-```js
-var bedroomTemperature = Shelly.getDevice("x"); // Coffee
-```
-
-To add a condition you select a device. After that, a property. The property is watched as a _trigger_ or a _condition_. Then a comparator (comparison operator) is used to check whether the condition meets a specified value in a certain format (in оur case is Celsius °C).
-
-<img src="/img/conditions/script-page-add-device-condition.png" alt="Script page add device condition" width="600" />

@@ -5,25 +5,15 @@ const params = {
 };
 
 var washingMachine = Shelly.getDevice("x"); // Emeter
+global.highPowerCount = 0;  // global variable
 
 Shelly.setActiveTime({ start: "11:00", duration: "200", days: [5, 6, 7] });
-Shelly.setTriggerWithHoldOff(washingMachine, ("powerConsumption > " + params.powerThreshold), 1);
-Shelly.checkTimer(1);
+Shelly.setTriggerWithHoldOff(washingMachine, ("powerConsumption > " + params.powerThreshold), 20);
 
-var condition = washingMachine.powerConsumption > params.powerThreshold;
-
-if (condition) {
-    if (washingMachine.powerConsumption > params.powerThreshold) {
-        if (!global.highPowerCount) {
-            global.highPowerCount = 0;
-        }
-        global.highPowerCount = global.highPowerCount + 1;
-        if (global.highPowerCount >= 20) {
-            Shelly.sendPhoneStandardNotification(params.notification);
-            global.highPowerCount = 0;
-        }
+if (washingMachine.powerConsumption > params.powerThreshold) {
+    global.highPowerCount = global.highPowerCount + 1;
+    if (global.highPowerCount == 1) {
+        Shelly.sendPhoneStandardNotification(params.notification);
+        global.highPowerCount = 0;
     }
-}
-else {
-    global.highPowerCount = 0;
 }
