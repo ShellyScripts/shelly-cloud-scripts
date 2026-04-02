@@ -1,7 +1,7 @@
-var lights = Shelly.GetDevice("x"); // Lights
-var tempSensor = Shelly.GetDevice("y"); // Temperature Sensor
-var motionSensor = Shelly.GetDevice("z"); // Motion Sensor
-var ac = Shelly.GetDevice("m"); // Air Conditioner
+var lights = Shelly.getDevice("x"); // Lights
+var tempSensor = Shelly.getDevice("y"); // Temperature Sensor
+var motionSensor = Shelly.getDevice("z"); // Motion Sensor
+var ac = Shelly.getDevice("m"); // Air Conditioner
 
 function handleTemperature() {
   ac.on = true;

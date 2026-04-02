@@ -1,10 +1,10 @@
-var lights = Shelly.GetDevice("x"); // Lights
-var motionSensor = Shelly.GetDevice("y"); // Motion Sensor
-var tempSensor = Shelly.GetDevice("z"); // Temperature Sensor
-var ac = Shelly.GetDevice("m"); // Air Conditioner
-var door = Shelly.GetDevice("n"); // Door
-var mainDoor = Shelly.GetDevice("o"); // Main Door
-var coffeeMachine = Shelly.GetDevice("q"); // Coffee
+var lights = Shelly.getDevice("x"); // Lights
+var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var tempSensor = Shelly.getDevice("z"); // Temperature Sensor
+var ac = Shelly.getDevice("m"); // Air Conditioner
+var door = Shelly.getDevice("n"); // Door
+var mainDoor = Shelly.getDevice("o"); // Main Door
+var coffeeMachine = Shelly.getDevice("q"); // Coffee
 
 Shelly.setTriggerOnAnyChange(motionSensor, "motion", () => {
   if (motionSensor.motion) {
