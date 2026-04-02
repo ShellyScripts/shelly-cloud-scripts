@@ -13,24 +13,19 @@ Shelly.setActiveTime({
     days: [1, 2, 3, 4, 5, 6, 7],
 });
 
-Shelly.setTriggerOnAnyChange(homeaway, "on == true");
-Shelly.setRepeatedTrigger(tempSensor, ("temperature <" + params.minTemp));
-Shelly.setRepeatedTrigger(tempSensor, ("temperature >" + params.maxTemp));
-
-var isHomeAwayOff = !homeaway.on;
-var isHomeAwayOn  = homeaway.on;
-var isTempTooLow  = tempSensor.temperature < params.minTemp;
-var isTempTooHigh = tempSensor.temperature > params.maxTemp;
-var isTempOutOfRange = isTempTooLow || isTempTooHigh;
-
-var condition = isHomeAwayOff || (isHomeAwayOn && isTempOutOfRange);
-
-if (condition) {
-  if (isHomeAwayOff) {
-    ac.off = true;
-  } else if (isTempTooLow) {
-    ac.on = true;
-  } else if (isTempTooHigh) {
-    ac.on = false;
-  }
+function handleHomeAway(){
+  ac.off = true;
 }
+
+function handleTempLow(){
+  ac.on = true;
+}
+
+function handleTempHigh(){
+  ac.on = false;
+}
+
+Shelly.setTriggerOnAnyChange(homeaway, "on == true", handleHomeAway);
+Shelly.setRepeatedTrigger(tempSensor, ("temperature <" + params.minTemp), handleTempLow);
+Shelly.setRepeatedTrigger(tempSensor, ("temperature >" + params.maxTemp), handleTempHigh);
+
