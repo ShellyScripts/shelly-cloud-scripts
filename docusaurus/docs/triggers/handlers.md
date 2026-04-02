@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 3
 id: handlers
 title: What is a Handler?
 sidebar_label: Trigger Handlers
