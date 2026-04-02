@@ -199,7 +199,7 @@ The logic monitors the motion sensor’s motion property and reacts the moment m
 
 ### Door sensor
 
-```js title="door-tilt-alert.script.js" file=../scripts/door-tilt-alert.script.js
+```js title="door-status.script.js" file=../scripts/door-status.script.js
 
 ```
 

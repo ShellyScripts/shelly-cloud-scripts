@@ -16,8 +16,6 @@ The scripting transforms the scenes from static configurations into flexible, pr
 All Scene Scripts are written in **JavaScript**, allowing you to use familiar syntax and logic structures to build powerful automations.
 :::
 
----
-
 #### Example
 
 The following script demonstrates the basic structure of a Scene Script.

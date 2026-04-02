@@ -28,6 +28,11 @@ sidebar_label: Examples list
 - **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
 - **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)**
 
+## Multiple Triggers
+
+- **[Motion triggered lights and door alert](https://docs.sp.infn.dev/examples/multiple-triggers/motion‑triggered-lights-door-alert)**
+- **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/handle-temperature)**
+
 ## Notifications
 
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
