@@ -12,6 +12,7 @@ sidebar_label: Examples list
 - **[Increment counter](https://docs.sp.infn.dev/examples/global-variables/example-button-press)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
+- **[TV and microwave activation](https://docs.sp.infn.dev/examples/global-variables/tv-microwave-global-var)**
 
 ## Device Groups
 
