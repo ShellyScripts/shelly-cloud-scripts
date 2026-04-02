@@ -14,4 +14,3 @@ function handleTimer(){
 }
 
 Shelly.setTriggerOnce(motionSensor, "motion", handleTimer);
-

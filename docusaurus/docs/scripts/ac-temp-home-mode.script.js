@@ -28,4 +28,3 @@ function handleTempHigh(){
 Shelly.setTriggerOnAnyChange(homeaway, "on == true", handleHomeAway);
 Shelly.setRepeatedTrigger(tempSensor, ("temperature <" + params.minTemp), handleTempLow);
 Shelly.setRepeatedTrigger(tempSensor, ("temperature >" + params.maxTemp), handleTempHigh);
-

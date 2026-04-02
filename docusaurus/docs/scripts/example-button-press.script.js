@@ -17,5 +17,3 @@ function handleCounter(){
 }
 
 Shelly.setTriggerOnce(button, "pressedOnce", handleCounter);
-
-

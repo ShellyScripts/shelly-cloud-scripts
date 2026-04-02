@@ -11,4 +11,3 @@ function handleCounter(){
 }
 
 Shelly.setTriggerOnce(device, "on == true", handleCounter);
-

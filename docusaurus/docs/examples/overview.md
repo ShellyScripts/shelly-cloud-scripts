@@ -32,6 +32,8 @@ sidebar_label: Examples list
 
 - **[Motion triggered lights and door alert](https://docs.sp.infn.dev/examples/multiple-triggers/motion‑triggered-lights-door-alert)**
 - **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/handle-temperature)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
+- **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)**
 
 ## Notifications
 

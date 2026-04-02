@@ -8,4 +8,3 @@ function handleAlarm(){
 }
 
 Shelly.setTriggerOnce(motionSensor, "motion", handleAlarm);
-

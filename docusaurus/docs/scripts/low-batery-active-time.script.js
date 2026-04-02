@@ -9,4 +9,3 @@ Shelly.setActiveTime({
 Shelly.setTriggerOnAnyChange(motionSensor, "battery < 20.0", () => {
     Shelly.sendEmailNotification("Low battery!");
 });
-
