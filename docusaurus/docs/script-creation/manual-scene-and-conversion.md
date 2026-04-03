@@ -20,7 +20,7 @@ Only Manual Scenes can be converted. You can learn more about them here: **[Manu
 2. Open the right-hand menu and press the `<>` button.  
    A conversion option will appear.
 
-<img src="/img/script-creation/convert-scene-to-script-button.png" alt="Convert a Scene to a Script" width="600" />
+<img src="/img/script-creation/convert-scene-to-script-button.png" alt="Convert a Scene to a Script" width="400" />
 
 When you confirm the conversion, a notification appears at the top of the screen:
 
