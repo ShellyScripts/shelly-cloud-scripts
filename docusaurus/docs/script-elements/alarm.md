@@ -41,6 +41,6 @@ This automation sets up a motion‑triggered alarm based on a motion sensor's st
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/snippets/#alarms)**.
+See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#alarms)**.
 
 <!-- <img src="/img/script-editor/script-page-add-alarm.png" alt="Script page add alarm" width="600" /> -->

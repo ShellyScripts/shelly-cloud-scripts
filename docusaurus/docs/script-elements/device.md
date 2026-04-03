@@ -209,4 +209,4 @@ The script monitors two independent states of the door sensor: whether the door 
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/snippets/#devices)**.
+See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#devices)**.
