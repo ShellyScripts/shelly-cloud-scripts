@@ -20,13 +20,17 @@ sidebar_label: Examples list
 
 ## Devices
 
-### Power meter
+#### Power meter
 
 - **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
 
-### Button
+#### Button
 
-- **[Button press](https://docs.sp.infn.dev/examples/devices/button/button-press-light-off)**
+- **[Button press light](https://docs.sp.infn.dev/examples/devices/button/button-press-light-off)**
+
+#### Light
+
+- **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
 
 ## Virtual devices
 
@@ -51,6 +55,7 @@ sidebar_label: Examples list
 
 ## Notifications
 
+- **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
 - **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**

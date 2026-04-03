@@ -142,11 +142,7 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/button/button-pre
 
 ### Light
 
-```js title="low-brightness-alert.script.js" file=../scripts/low-brightness-alert.script.js
-
-```
-
-In this automation, the device continuously monitors the brightness level of a color light. A repeated trigger is configured to activate whenever the brightness drops below **30%**. When that condition becomes **true**, the script sends a notification.
+See this **[example](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
 
 ### Relay
 
