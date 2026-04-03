@@ -150,11 +150,7 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/relay/scheduled-c
 
 ### Sensor
 
-```js title="low-batery-alert.script.js" file=../scripts/low-batery-alert.script.js
-
-```
-
-The automation keeps track of the sensor's battery level by monitoring its battery property. When the threshold of **20%** is met, the action block sends a phone notification informing the user that the sensor's battery is **low**, including the exact percentage. This provides a simple way to receive timely alerts before the device stops functioning.
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
 
 <!-- prettier-ignore-start -->
 

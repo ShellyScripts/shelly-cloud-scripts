@@ -36,6 +36,10 @@ sidebar_label: Examples list
 
 - **[Scheduled coffee start](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**
 
+#### Sensor
+
+- **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
+
 ## Virtual devices
 
 - **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
@@ -61,6 +65,7 @@ sidebar_label: Examples list
 
 - **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
 - **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
+- **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
 - **[Scheduled coffee start](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
