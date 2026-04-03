@@ -6,5 +6,5 @@ function handleLight(){
     }
 }
 
-Shelly.setTriggerOnAnyChange(light, "on == true", handleLight);
+Shelly.setTriggerOnce(light, "on == true", handleLight);
 Shelly.setRepeatedTrigger(light, "brightness < 30", handleLight);
