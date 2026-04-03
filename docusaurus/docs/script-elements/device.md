@@ -152,17 +152,9 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/relay/scheduled-c
 
 See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
 
-<!-- prettier-ignore-start -->
-
 ### Sensor for illuminance
 
-```js title="low-light-alert.script.js" file=../scripts/low-light-alert.script.js
-
-```
-
-<!-- prettier-ignore-end -->
-
-The script monitors the motion sensor's illuminance value and reacts whenever the light level drops below **50 lx**. Once the threshold is crossed, the action block sends a phone notification that reports the current light level, ensuring the user is alerted whenever the environment becomes too dark.
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 
 ### Motion sensor
 
