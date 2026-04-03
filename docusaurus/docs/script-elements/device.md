@@ -103,7 +103,7 @@ Each input channel also has event properties that scripts can react to:
 
 _Where X = 1, 2, 3, 4 and represents the device channel._
 
-### Monitoring:
+### Monitoring
 
 Each device phase is monitored independently, allowing the device to report voltage and power values per phase.
 
