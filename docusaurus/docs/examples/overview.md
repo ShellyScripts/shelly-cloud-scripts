@@ -41,6 +41,7 @@ sidebar_label: Examples list
 - **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
+- **[Door status](https://docs.sp.infn.dev/examples/devices/sensor/door-status)**
 
 ## Virtual devices
 

@@ -162,13 +162,7 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/motion-det
 
 ### Door sensor
 
-```js title="door-status.script.js" file=../scripts/door-status.script.js
-
-```
-
-<!-- prettier-ignore-end -->
-
-The script monitors two independent states of the door sensor: whether the door is open and whether the tilt angle changes from its normal value. It registers a trigger that reacts to any change in the open property and also checks the tilt value directly. When the door opens or the tilt angle shifts, the script immediately sends a phone notification, providing an alert for door activity.
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/door-status)**
 
 ## Creation through the UI
 
