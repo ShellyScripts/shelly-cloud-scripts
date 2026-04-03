@@ -37,6 +37,22 @@ In the **Snippets** menu you select the **Group** option. On this dialog you sel
 
 <img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />
 
+### Triggers
+
+This screen shows the configuration of adding a trigger in the Script editor. You select the device, choose which property to monitor, set a comparison operator, and enter the value that will be used for the condition. In this case, no value is set and the trigger will activate whenever the temperature changes.
+
+<img src="/img/triggers-and-conditions/add-trigger.png" alt="Add trigger in the editor" width="600" />
+
+This screen is used for adding a trigger through the UI. It lets you choose how a device property should be monitored and how to react when the property changes. Additional options allow you to define how the trigger behaves:
+
+- Whether it should fire on any change.
+- Only once when the condition becomes true.
+- Repeatedly at fixed intervals.
+
+You can also configure how long the condition remains valid (in minutes).
+
+<img src="/img/triggers-and-conditions/add-trigger-ui.png" alt="Add trigger using UI" width="600" />
+
 ### Time conditions
 
 You select **Snippets**, then **Trigger**. When the dialog appers you select the **Time** tab and a dropdown menu displays the available condition types:

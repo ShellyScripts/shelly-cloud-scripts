@@ -39,9 +39,9 @@ Every time the value of the selected property changes and the condition remains 
 - Relay switched on or off.
 
 ```js
-var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var tempSensor = Shelly.getDevice("x"); // Temperature sensor
 
-Shelly.setTriggerOnAnyChange(dwSensor, "temperature < 24");
+Shelly.setTriggerOnAnyChange(tempSensor, "temperature < 24");
 ```
 
 The trigger fires whenever the sensor’s temperature value changes and the new value satisfies the condition. Each change - such as the temperature dropping below 24°C - causes the automation to be re‑evaluated.
@@ -57,9 +57,9 @@ When it reaches the desired state, the script is triggered.
 - A device reports a particular state.
 
 ```js
-var dwSensor = Shelly.getDevice("x"); // Pool door
+var poolDoor = Shelly.getDevice("x"); // Pool door
 
-Shelly.setTriggerOnce(dwSensor, "open == true");
+Shelly.setTriggerOnce(poolDoor, "open == true");
 ```
 
 It is used an one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
@@ -75,9 +75,9 @@ When it transitions to the desired state, a timer is started during which the co
 - Rate‑limiting automation execution.
 
 ```js
-var device = Shelly.getDevice("x"); // Pool Temperature
+var relay = Shelly.getDevice("x"); // Relay
 
-Shelly.setTriggerWithHoldOff(device, "o1Off", 1); // 1 minute
+Shelly.setTriggerWithHoldOff(relay, "o1Off", 1); // 1 minute
 ```
 
 When the **o1Off** event occurs, the script is executed. After the trigger fires, a timer (hold-off) period of 1 time unit is applied, during which any additional o1Off events are ignored. This prevents rapid or repeated triggering and ensures the script is evaluated no more than once within the defined timer window.
@@ -93,9 +93,9 @@ When it reaches the desired state, the script is triggered, and every minute it 
 - Running logic repeatedly while a sensor value stays above or below a threshold.
 
 ```js
-var dwSensor = Shelly.getDevice("x"); // Door Sensor
+var motionSensor = Shelly.getDevice("x"); // Motion sensor
 
-Shelly.setRepeatedTrigger(dwSensor, "illuminance > 1.0");
+Shelly.setRepeatedTrigger(motionSensor, "illuminance > 1.0");
 ```
 
 The script is repeatedly evaluated as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.
@@ -134,18 +134,6 @@ Triggers are evaluated independently. If a scene contains multiple triggers, the
 - Combine triggers with scene conditions for more precise control.
 - Use descriptive device names and property identifiers to maintain clarity in scripts.
 
-## Adding triggers
+## Creation through the UI
 
-This screen shows the configuration of adding a trigger in the Script editor. You select the device, choose which property to monitor, set a comparison operator, and enter the value that will be used for the condition. In this case, no value is set and the trigger will activate whenever the temperature changes.
-
-<img src="/img/device-properties/add-condition.png" alt="Add trigger in the editor" width="600" />
-
-This screen is used for adding a trigger through the UI. It lets you choose how a device property should be monitored and how to react when the property changes. Additional options allow you to define how the trigger behaves:
-
-- Whether it should fire on any change.
-- Only once when the condition becomes true.
-- Repeatedly at fixed intervals.
-
-You can also configure how long the condition remains valid (in minutes).
-
-<img src="/img/triggers-and-conditions/add-trigger-ui.png" alt="Add trigger using UI" width="600" />
+See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#triggers)**.
