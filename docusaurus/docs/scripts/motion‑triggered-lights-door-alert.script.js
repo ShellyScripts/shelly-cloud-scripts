@@ -6,12 +6,8 @@ var door = Shelly.getDevice("n"); // Door
 var mainDoor = Shelly.getDevice("o"); // Main Door
 var coffeeMachine = Shelly.getDevice("q"); // Coffee
 
-Shelly.setTriggerOnAnyChange(motionSensor, "motion", () => {
-  if (motionSensor.motion) {
-    lights.on = true;
-  } else {
-    lights.off = true;
-  }
+Shelly.setTriggerOnce(motionSensor, "motion", () => {
+  lights.on = true;
 });
 
 Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", () => {

@@ -22,5 +22,5 @@ function handleLight(){
   }
 }
 
-Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleLight);
+Shelly.setTriggerOnce(motionSensor, "motion", handleLight);
 Shelly.setRepeatedTrigger(motionSensor, ("illuminance <" + params.illuminanceValue), handleLight);

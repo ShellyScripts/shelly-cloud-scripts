@@ -4,11 +4,7 @@ var lights = Shelly.getDevice("z");
 var ac = Shelly.getDevice("m");                                                        
                                                                                                                                                             
 function handleMotion() {
-    if (motionSensor.motion) {                                                                                       
-        lights.on = true;                                                                                            
-    } else if (motionSensor.noMotion) {
-        lights.off = true;                                                                                           
-    }                                                     
+    lights.on = true;                                                        
 }                                                                                                                    
                                                             
 function handleTemperature() {
@@ -19,6 +15,6 @@ function handleTemperature() {
     }                                                                                                                
 }
 
-Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleMotion);
+Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);
 Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", handleTemperature);                                                                                                                     
                 

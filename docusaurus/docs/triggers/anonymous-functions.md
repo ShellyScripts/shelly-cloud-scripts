@@ -12,10 +12,8 @@ Anonymous functions are useful when the logic is short, used only once, and does
 ## Example
 
 ```js
-Shelly.setTriggerOnAnyChange(motionSensor, "motion", function () {
-  if (motionSensor.motion) {
-    lights.on = true;
-  }
+Shelly.setTriggerOnce(motionSensor, "motion", function () {
+  lights.on = true;
 });
 ```
 

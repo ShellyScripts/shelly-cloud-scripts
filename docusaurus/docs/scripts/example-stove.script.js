@@ -17,5 +17,5 @@ function handleRunScene(){
   }
 }
 
-Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleRunScene);
+Shelly.setTriggerOnce(motionSensor, "motion", handleRunScene);
 Shelly.setRepeatedTrigger(motionSensor, ("illuminance <" + params.illuminanceValue), handleRunScene);
