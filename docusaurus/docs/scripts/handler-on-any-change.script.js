@@ -1,7 +1,5 @@
 function handleMotion() {
-  if (motionSensor.motion == true) {
-    light.turnOn();
-  }
+  light.turnOn();
 }
 
-Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleMotion);
+Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);

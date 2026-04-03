@@ -5,7 +5,7 @@ const params = {
 };
 
 var ac = Shelly.getDevice("x"); // Air conditioner
-var tempSensor = Shelly.getDevice("y"); //Livingroom Temperature
+var tempSensor = Shelly.getDevice("y"); // Temperature sensor
 
 Shelly.setActiveTime({
     start: "10:00",
@@ -13,9 +13,5 @@ Shelly.setActiveTime({
     days: [6, 7],
 });
 
-Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + params.minTemp), () => {
-  ac.on = true;
-});
-Shelly.setRepeatedTrigger(tempSensor, ("temperature > " + params.maxTemp), () => {
-  ac.on = false;
-});
+Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + params.minTemp), () => ac.on = true);
+Shelly.setRepeatedTrigger(tempSensor, ("temperature > " + params.maxTemp), () => ac.on = false);

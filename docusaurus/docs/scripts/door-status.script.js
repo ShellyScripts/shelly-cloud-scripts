@@ -8,4 +8,4 @@ function handleDoorStatus(){
   }
 }
 
-Shelly.setTriggerOnAnyChange(doorSensor, "open == true", handleDoorStatus);
+Shelly.setTriggerOnce(doorSensor, "open == true", handleDoorStatus);

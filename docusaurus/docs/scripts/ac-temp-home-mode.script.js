@@ -3,8 +3,8 @@ const params = {
   minTemp: 22,
 };
 
-var ac = Shelly.getDevice("x"); // Light
-var tempSensor = Shelly.getDevice("y"); //Livingroom Temperature
+var ac = Shelly.getDevice("x"); // Air conditioner
+var tempSensor = Shelly.getDevice("y"); // Temperature sensor
 var homeaway = Virtual.getDevice("z_200"); // Home Away - virtual variable
 
 Shelly.setActiveTime({

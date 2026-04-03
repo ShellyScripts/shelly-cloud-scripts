@@ -1,11 +1,10 @@
 // --- initialization ---
-var dwSensor = Shelly.getDevice("x"); // Door Sensor
-var motionSensor = Shelly.getDevice("y"); // Motion Sensor
-var button = Shelly.getDevice("z"); // Button
+var motionSensor = Shelly.getDevice("x"); // Motion Sensor
+var button = Shelly.getDevice("y"); // Button
 
 // --- register a trigger ---
 Shelly.setTriggerOnce(button, "o1PressedTwice", () => {
-  if (dwSensor.open && motionSensor.motion){
+  if (motionSensor.motion){
     Shelly.sendPhoneStandardNotification("alert");
   }
 });

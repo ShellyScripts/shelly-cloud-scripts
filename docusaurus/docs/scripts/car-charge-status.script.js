@@ -9,9 +9,9 @@ const params = {
 
 var powerMeter = Shelly.getDevice("x"); // Emeter
 
-Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption < " + params.lowThreshold), () => {
+Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption <" + params.lowThreshold), () => {
     Shelly.sendPhoneStandardNotification(params.carChargingNotification);
 });
-Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption > " + params.highThreshold), () => {
+Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption >" + params.highThreshold), () => {
     Shelly.sendPhoneStandardNotification(params.carChargedNotification);
 });

@@ -19,11 +19,8 @@ function handleMotion() {
     if (!Shelly.checkActiveTime({ start: "22:00", duration: "480", days: [1,2,3,4,5,6,7] })) {
         return;                                                                                                      
     }
-    if (motionSensor.motion) {                                                                                       
-        lights.on = true;                                                                                            
-    } else if (motionSensor.noMotion) {
-        lights.off = true;                                                                                           
-    }                                                     
+    
+    lights.on = true;                                                    
 }                                                                                                                    
                                                             
 function handleTemperature() {
@@ -58,7 +55,7 @@ function handleNightMode() {
 
 // --- Triggers ---
 
-Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleMotion);
+Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);
 Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", handleTemperature);                                    
 Shelly.setTriggerWithHoldOff(door, "open == true", 30, handleDoor);                                                                                                                     
                   
