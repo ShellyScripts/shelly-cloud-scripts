@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 id: coffee-power-notification
-title: Sends a notification for coffee power consumption
+title: Notification for coffee power consumption
 sidebar_label: Coffee power consumption
 ---
 
@@ -10,5 +10,3 @@ This script monitors the coffee's power consumption and sends a phone notificati
 ```js title="coffee-machine-power.script.js" file=../../../scripts/coffee-machine-power.script.js
 
 ```
-
----

@@ -24,6 +24,10 @@ sidebar_label: Examples list
 
 - **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
 
+### Button
+
+- **[Button press](https://docs.sp.infn.dev/examples/devices/button/button-press-light-off)**
+
 ## Virtual devices
 
 - **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**

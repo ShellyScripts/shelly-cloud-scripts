@@ -134,19 +134,11 @@ The following triggers are used in the examples:
 
 ### Power meter
 
-```js title="coffee-machine-power.script.js" file=../scripts/coffee-machine-power.script.js
-
-```
-
-This script monitors the device's power consumption and sends a phone notification when the measured power reaches exactly **100 W**.
+See this **[example](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
 
 ### Button
 
-```js title="button-press-light-off.script.js" file=../scripts/button-press-light-off.script.js
-
-```
-
-This script listens for a single‑press event property on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event property occurs, the script executes its action - it turns the selected light **OFF** and logs the activity.
+See this **[example](https://docs.sp.infn.dev/examples/devices/button/button-press-light-off)**
 
 ### Light
 
