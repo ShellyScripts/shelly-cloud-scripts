@@ -40,6 +40,7 @@ sidebar_label: Examples list
 
 - **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
+- **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 
 ## Virtual devices
 
@@ -65,6 +66,7 @@ sidebar_label: Examples list
 ## Notifications
 
 - **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
+- **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
 - **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**

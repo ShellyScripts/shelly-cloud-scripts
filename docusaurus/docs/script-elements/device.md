@@ -158,11 +158,7 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-light-
 
 ### Motion sensor
 
-```js title="motion-detection-alert.script.js" file=../scripts/motion-detection-alert.script.js
-
-```
-
-The logic monitors the motion sensor’s motion property and reacts the moment movement is detected. If a motion is detected, the script sends a phone notification informing the user that motion has been detected, providing immediate awareness of activity in the monitored area.
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 
 ### Door sensor
 
