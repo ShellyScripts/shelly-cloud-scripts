@@ -18,6 +18,12 @@ sidebar_label: Examples list
 
 - **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
 
+## Devices
+
+### Power meter
+
+- **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
+
 ## Virtual devices
 
 - **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**

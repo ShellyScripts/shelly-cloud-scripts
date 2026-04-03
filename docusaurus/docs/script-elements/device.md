@@ -123,7 +123,7 @@ Use for phase imbalance detection, voltage drop analysis, and supply stability m
 For single-phase devices, use `power` and `voltage`.
 :::
 
-## Examples for common properties:
+## Examples for common properties
 
 The following triggers are used in the examples:
 
