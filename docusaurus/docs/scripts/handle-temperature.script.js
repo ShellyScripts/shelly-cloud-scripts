@@ -9,6 +9,6 @@ function handleTemperature() {
 
 Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", handleTemperature);
 
-Shelly.setTriggerOnAnyChange(motionSensor, "motion", () => {
+Shelly.setTriggerOnce(motionSensor, "motion", () => {
   lights.on = true;
 });

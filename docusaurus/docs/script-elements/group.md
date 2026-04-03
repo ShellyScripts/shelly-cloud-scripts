@@ -21,6 +21,15 @@ Adds a group (multiple devices combined together) variable.
 
 ## Example
 
+This script is a group motion-light automation. It controls a group based on motion and low light.
+
+If the illuminance is under 50 -> turns the relays **ON**.
+When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they were on).
+
+- **params.illuminanceValue** - The darkness threshold.
+- **Initialization** - Sets a trigger and repeats evaluation while it stays dark.
+- **if/else if** - Sends the actual commands to the group.
+
 <!-- prettier-ignore-start -->
 
 ```js title="group-light-on-motion.script.js" file=../scripts/group-light-on-motion.script.js
@@ -28,16 +37,6 @@ Adds a group (multiple devices combined together) variable.
 ```
 
 <!-- prettier-ignore-end -->
-
-This script is a group motion-light automation. It controls a group based on motion and low light.
-
-If motion is detected AND it is dark (illuminance < 50) -> turns the relays **ON**.
-When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they were on).
-
-- **params.illuminanceValue** - The darkness threshold.
-- **Initialization** - Sets triggers on motion changes and repeats evaluation while it stays dark.
-- **condition** - Condition check -> (motion + dark).
-- **if/else if** - Sends the actual commands to the group.
 
 ## More examples
 

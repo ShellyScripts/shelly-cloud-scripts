@@ -76,6 +76,26 @@ A handler is a function that the trigger calls when it fires.
 - Avoid complex conditions inside handlers.
 - Use handlers consistently across all scripts.
 
+## Anonymous functions
+
+Anonymous functions are functions without a name. They are defined inline and used directly where they are needed - most commonly inside triggers. Instead of declaring a separate function and referencing it, you write the function body directly in place.
+
+Anonymous functions are useful when the logic is short, used only once, and does not need to be reused elsewhere in the script. They help keep the code compact and make the trigger’s behavior easy to read.
+
+## Example
+
+<!-- prettier-ignore-start -->
+
+```js
+Shelly.setTriggerOnce(motionSensor, "motion", () => (lights.on = true));
+```
+
+<!-- prettier-ignore-end -->
+
+The trigger runs the function whenever the sensor value changes, and the function contains the logic that turns on the lights when motion is detected.
+
 ## More examples
 
 - **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
+- **[Motion triggered lights and door alert](https://docs.sp.infn.dev/examples/multiple-triggers/motion‑triggered-lights-door-alert)**
+- **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/handle-temperature)**
