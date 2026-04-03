@@ -146,16 +146,7 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/light/low-brightn
 
 ### Relay
 
-```js title="scheduled-coffee-start.script.js" file=../scripts/scheduled-coffee-start.script.js
-
-```
-
-This script **turns ON** the coffee machine at the scheduled time and sends a phone notification when it starts. After switching it ON, the script also schedules the output to **turn OFF** after 90 seconds.
-
-The example uses two different assignments because the two properties expect different types of values:
-
-- `device.on = true` - Sets the state immediately, so it uses only a boolean value.
-- `device.o1On = { value: false, delay: "90s" }` - Schedules a delayed action, so it uses an object that includes both the value and the delay.
+See this **[example](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**
 
 ### Sensor
 
