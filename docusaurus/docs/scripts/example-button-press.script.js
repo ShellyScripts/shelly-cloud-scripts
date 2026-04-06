@@ -2,7 +2,7 @@ var button = Shelly.getDevice("x"); // Button
 var coffee = Shelly.getDevice("y"); // Coffee
 var light = Shelly.getDevice("z"); // Light
 
-global.counter = 0; // global variable
+global.counter = 0;
 
 function handleCounter(){
   global.counter++;
