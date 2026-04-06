@@ -66,7 +66,7 @@ Handler functions contain the logic that should run when a trigger fires. They a
 - Timers.
 - Logging or state updates.
 
-## 4. Triggers
+## Triggers
 
 Triggers are placed after all handler functions. They define when the script should run and can call either:
 
