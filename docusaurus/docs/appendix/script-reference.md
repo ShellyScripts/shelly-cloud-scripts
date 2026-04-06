@@ -67,12 +67,30 @@ These functions evaluate conditions and return true or false. They are used insi
 `Shelly.checkSolarCondition(params)` - Evaluates solar‑related conditions such as sunrise, sunset, or solar offsets.
 
 - **params** - object, required;
-- **event** - string, required - "sunrise" or "sunset";
-- **direction** - string, required - "before" or "after";
-- **time** - string, required - offset from the solar event;
+  - **event** - string, required - "sunrise" or "sunset";
+  - **direction** - string, required - "before" or "after";
+  - **time** - string, required - offset from the solar event;
 - Format: "HH:mm";
   - Example: "00:30" (30 minutes);
 - Returns: Boolean;
+
+`Shelly.checkActiveTime(params)` - The method returns true if the current time matches the specified time.
+
+- **params** - object, required;
+  - **start** - string, required. Time of day in "HH:mm" format;
+    - Example: "22:00";
+  - **duration** - string, required. Specifies for how long the active time is valid;
+    - Examle: "400";
+  - **days** - int, optional, repeatable. Weekday numbers (1 - 7);
+    - Example:
+
+```js
+Shelly.checkActiveTime({
+  start: "22:00",
+  duration: "400",
+  days: [1, 2, 3, 4, 5, 6, 7],
+});
+```
 
 ## 3. Utility commands (Actions)
 
@@ -119,11 +137,11 @@ Defines when the scene is allowed to run. If the current time is outside the def
 
 - **params** - object, required. Contains the active time configuration:
 - **start** - string, required. Start time in "HH:mm" format;
-  - Example: "00:00";
+- Example: "00:00";
 - **duration** - string, required. Duration in minutes (as a string);
-  - Example: "1439";
+- Example: "1439";
 - **days** - array of numbers, required. List of weekdays when the active time applies.
-  - Values: 1 - 7 (1 = Monday,.., 7 = Sunday)
+- Values: 1 - 7 (1 = Monday,.., 7 = Sunday)
 
 ```js
 Shelly.setActiveTime({
