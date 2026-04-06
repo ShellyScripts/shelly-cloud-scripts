@@ -4,6 +4,4 @@ const params = {
 
 var powerMeter = Shelly.getDevice("x"); // Power meter
 
-Shelly.setTriggerOnce(powerMeter, ("power > " + params.limitW), () => {
-  Shelly.sendPhoneStandardNotification("Consumption is over the limit of: " + params.limitW);
-});
+Shelly.setTriggerOnce(powerMeter, ("power > " + params.limitW), () => Shelly.sendPhoneStandardNotification("Consumption is over the limit of: " + params.limitW));

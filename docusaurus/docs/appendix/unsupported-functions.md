@@ -18,7 +18,7 @@ var light = Shelly.getDevice("abc123");
 
 Shelly.setTriggerOnAnyChange(light, "input", function () {
   setTimeout(function () {
-    light.turnOn();
+    light.on = true;
   }, 5000);
 });
 ```
@@ -29,7 +29,7 @@ Shelly.setTriggerOnAnyChange(light, "input", function () {
 var light = Shelly.getDevice("abc123");
 
 Shelly.setTriggerWithHoldOff(light, "input", 5, function () {
-  light.turnOn();
+  light.on = true;
 });
 ```
 
@@ -67,7 +67,7 @@ Use `setTriggerOnce` for one‑time actions.
 var light = Shelly.getDevice("abc123");
 
 var t = setTimeout(() => {
-  light.turnOn();
+  light.on = true;
 }, 3000);
 
 clearTimeout(t);
@@ -80,7 +80,7 @@ var light = Shelly.getDevice("abc123");
 var motion = Shelly.getDevice("def456");
 
 Shelly.setTriggerOnce(motion, "motion", function () {
-  light.turnOn();
+  light.on = true;
 });
 ```
 
@@ -94,7 +94,7 @@ Shelly commands are always synchronous, so promises are unnecessary.
 var light = Shelly.getDevice("abc123");
 
 new Promise((resolve) => {
-  light.turnOn();
+  light.on = true;
   resolve();
 });
 ```
@@ -106,7 +106,7 @@ var light = Shelly.getDevice("abc123");
 var motion = Shelly.getDevice("def456");
 
 Shelly.setTriggerOnAnyChange(motion, "motion", function () {
-  light.turnOn();
+  light.on = true;
 });
 ```
 
@@ -121,9 +121,9 @@ var motion = Shelly.getDevice("abc123");
 var light = Shelly.getDevice("def456");
 
 async function handleMotion() {
-  await light.turnOn();
+  await light.on = true;
   await light.delay(2);
-  light.turnOff();
+  light.off = true;
 }
 
 Shelly.setTriggerOnAnyChange(motion, "motion", handleMotion);
@@ -137,7 +137,7 @@ var light = Shelly.getDevice("def456");
 
 function handleMotion() {
   if (Shelly.checkActiveTime({ start: "08:00", duration: 60 })) {
-    light.turnOn();
+    light.on = true;
   }
 }
 
