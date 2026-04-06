@@ -1,93 +1,105 @@
 ---
 sidebar_position: 4
 id: script-structure
-title: Script structure with functions
+title: Script structure
 sidebar_label: Script structure
 ---
 
-Script structure consists of three main functional blocks:
+Shelly scripts follow a clear and modular structure that keeps configuration, logic, and triggers well separated. A typical script consists of four main parts:
 
-- `init()` - One-time initialization and trigger registration.
-- `when()` - Condition evaluator that returns **true** or **false**.
-- `doBlock()` - Actions executed when `when()` returns **true**.
+- Device declarations;
+- Global variables, virtual devices and optional active time ranges;
+- Handler functions;
+- Triggers that execute the handlers;
 
-Optionally, you may include:
+This structure ensures predictable behavior and easy maintenance.
 
-- `elseBlock()` - Actions executed when `when()` returns **false**.
-- Helper or utility functions for modular logic.
+## Device declarations
 
-This structure ensures that configuration and actions remain cleanly separated.
-
-### Initialization
-
-The initialization phase prepares the script environment so that logic runs consistently after startup or code changes. Duplicate values ​​should not be created.
-
-### Condition evaluation
-
-The `when()` function determines whether the automation should run at a given moment. It is evaluated whenever a trigger fires.
-
-**Guidelines:**
-
-- Return true when the required conditions are met.
-- Use it only to read state and compute a boolean result.
-
-:::info
-You don’t need to check the trigger conditions again inside `if()` or `else()` blocks. The trigger has already fired, so the condition is guaranteed to be true. This applies both inside handlers and inside `when()` in the older syntax - there is no need to repeat the same checks.
-:::
-
-### Action execution
-
-When `when()` returns **true**, the script enters the action phase.
-
-**doBlock():**
-
-- Sends commands to devices.
-- Starts delayed actions or timers.
-- Updates persistent state (counters, timestamps).
-- Sends notifications or logs events.
-
-**elseBlock() is optional and may:**
-
-- Revert temporary states.
-- Perform cleanup.
-- Log inactivity or failures.
-
-:::important
-**Actions** should not cause repeated effects.
-
-If something is already done, don’t do it again.
-:::
-
-## Runtime flow
-
-- `init()` runs once at script start or after edits.
-- Triggers fire based on events, timers, or schedules.
-- `when()` evaluates the current conditions.
-- `doBlock()` runs if `when()` returns **true**.
-- `elseBlock()` runs if defined and `when()` returns **false**.
-
-This flow ensures stable and maintainable automation behavior.
+At the top of the script are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights, and other components. To access a device, its ID must be written as an argument to the `getDevice()`. Scripts sometimes include generated parameters. These parameters are used to configure thresholds, limits, or other values that the script will use during execution.
 
 ```js
-// init devices
+const params = {
+  maxTemp: 25,
+  minTemp: 22,
+};
+```
 
-function init() {
-  // ...
-}
-function when() {
-  // ...
-}
-function doBlock() {
-  // ...
-}
-function elseBlock() {
-  // ...
+```js
+var light = Shelly.getDevice("x"); // Light
+var tempSensor = Shelly.getDevice("y"); // Temperature sensor
+```
+
+## Global variables, virtual devices and active time
+
+Global variables store state that must persist during script execution, such as counters, timestamps, or flags.
+
+```js
+global.counter = 1;
+global.isEnabled = true;
+```
+
+A virtual device is a software‑based device that lives inside a physical Shelly device. It behaves like a normal device, but all of its states and controls exist only in software. Its definition differs from that of physical devices by using **Virtual** instead of **Shelly**.
+
+```js
+var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
+```
+
+If the automation should run only during specific hours, an active time range is used
+
+```js
+Shelly.setActiveTime({
+  start: "10:00",
+  duration: "500",
+  days: [6, 7],
+});
+```
+
+## Handler functions
+
+Handler functions contain the logic that should run when a trigger fires. They are defined before the triggers. Use a named handler when the logic is longer. For short logic, an anonymous function can be used directly inside the trigger.
+
+**Handler functions may include:**
+
+- Additional condition checks (if, else).
+- Device commands.
+- Timers.
+- Logging or state updates.
+
+## 4. Triggers
+
+Triggers are placed after all handler functions. They define when the script should run and can call either:
+
+- Named handler function.
+- Anonymous inline function for short actions.
+
+**Handler**
+
+<!-- prettier-ignore-start -->
+
+```js
+var light = Shelly.getDevice("x");
+
+function handleMotion() {
+  if (!Shelly.checkActiveTime({start: "22:00", duration: "480", days: [1, 2, 3, 4, 5, 6, 7]})) {
+    return;
+  }
+
+  light.on = true;
 }
 
-// main
-if (when()) {
-  doBlock();
-} else {
-  elseBlock();
-}
+Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);
+```
+
+<!-- prettier-ignore-end -->
+
+**Anonymous function**
+
+```js
+var motionSensor = Shelly.getDevice("x"); // Living room motion sensor
+var light = Shelly.getDevice("y"); // Living room light
+
+Shelly.setTriggerOnce(motionSensor, "motion", () => {
+  light.on = true;
+});
 ```

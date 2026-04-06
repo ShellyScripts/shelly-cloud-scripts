@@ -61,7 +61,7 @@ sidebar_label: Examples list
 - **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)**
 - **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
+- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
 - **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
 
 ## Notifications
@@ -76,7 +76,7 @@ sidebar_label: Examples list
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
 - **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/notifications/washing-machine-monitor)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
+- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
 
 ## Alarms
 
@@ -103,7 +103,7 @@ sidebar_label: Examples list
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/time-conditions/kitchen-lights-hourly-off)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
+- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
 - **[Turn off devices on a specific day](https://docs.sp.infn.dev/examples/time-conditions/turn-off-devices-on-specific-day)**
 
 ## Parameters
@@ -115,10 +115,6 @@ sidebar_label: Examples list
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/parameters/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
-
-## Handlers
-
-- **[Combined home automation](https://docs.sp.infn.dev/examples/handlers/combined-home-automation)**
 
 ## Nested scenes
 
