@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 11
 id: parameters
 title: Using Parameters
 sidebar_label: Parameters
