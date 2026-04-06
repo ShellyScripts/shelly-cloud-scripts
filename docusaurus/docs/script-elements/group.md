@@ -44,7 +44,7 @@ When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#groups)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#groups)**.
 
 <!--
 <img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" /> -->

@@ -36,4 +36,4 @@ alarm.toggle();
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#alarm-action)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#alarm-action)**.

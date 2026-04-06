@@ -1,0 +1,9 @@
+{
+  "label": "UI",
+  "position": 11,
+  "link": {
+    "type": "generated-index",
+    "title": "UI overview",
+    "description": "This section provides information about available snippets and templates used for building scripts and automations."
+  }
+}

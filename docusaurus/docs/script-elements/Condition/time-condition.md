@@ -89,6 +89,6 @@ device.o1On = {
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#time-conditions)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#time-conditions)**.
 
 <!-- <img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" /> -->

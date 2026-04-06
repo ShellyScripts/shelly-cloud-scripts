@@ -59,4 +59,4 @@ relays.turnOff();
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#device-group-action)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#device-group-action)**.

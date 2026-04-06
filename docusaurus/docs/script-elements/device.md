@@ -166,4 +166,4 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/door-statu
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#devices)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#devices)**.

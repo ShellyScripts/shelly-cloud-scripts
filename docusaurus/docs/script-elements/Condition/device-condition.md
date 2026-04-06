@@ -18,7 +18,7 @@ See this **[example](https://docs.sp.infn.dev/examples/combined-automations/coff
 
 ## Property as a Trigger
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#devices)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#devices)**.
 
 <!-- <img src="/img/script-editor/script-page-add-device.png" alt="Script page add device" width="600" />
 

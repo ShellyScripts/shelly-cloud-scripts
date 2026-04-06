@@ -79,6 +79,6 @@ The result is a smooth evening lighting routine:
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#solar-conditions)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#solar-conditions)**.
 
 <!-- <img src="/img/conditions/script-page-add-solar-condition.png" alt="Script page add solar condition" width="600" /> -->

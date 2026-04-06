@@ -24,6 +24,6 @@ var bedtimeLightsOff = Shelly.getScene("x");
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#nested-scenes)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#nested-scenes)**.
 
 <!-- <img src="/img/script-editor/script-page-add-nested-scene.png" alt="Script page add nested scene" width="600" /> -->

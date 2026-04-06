@@ -56,6 +56,6 @@ This Script is a low-battery email alert for your motion sensor.
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#active-time)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#active-time)**.
 
 <!-- <img src="/img/script-creation/time-interval.png" alt="Active time" width="600" /> -->

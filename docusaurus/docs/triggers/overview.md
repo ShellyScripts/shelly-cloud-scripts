@@ -136,4 +136,4 @@ Triggers are evaluated independently. If a scene contains multiple triggers, the
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#triggers)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#triggers)**.
