@@ -27,4 +27,10 @@ This allows users of all skill levels to create proper automations.
 
 Here are included templates for the most commonly created Scenes, allowing users to quickly select and use them without having to build everything from scratch. These templates simplify the setup process and help users get started faster by providing ready‑made examples that can be customized. See the **[suggested templates](https://docs.sp.infn.dev/appendix/templates)**
 
-<img src="/img/script-creation/add-template-scene.png" alt="Template scene dialog" width="600" />
+## Creation through the UI
+
+First, select a ready-made template, then configure the devices and parameters it uses, and finally choose the specific days and time interval during which the automation should run.
+
+<img src="/img/script-creation/add-template-scene.png" alt="Add a Template Scene" width="600" />
+<img src="/img/script-creation/template-scene-parts.png" alt="Template Scene parts" width="600" />
+<img src="/img/script-creation/time-interval.png" alt="Active time" width="600" />
