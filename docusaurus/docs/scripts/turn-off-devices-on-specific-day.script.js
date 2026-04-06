@@ -17,3 +17,4 @@ function handleTVAndPC(){
 }
 
 Shelly.setTriggerOnce(tv, "on == true", handleTVAndPC)
+
