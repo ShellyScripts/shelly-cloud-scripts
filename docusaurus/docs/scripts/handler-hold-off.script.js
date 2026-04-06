@@ -1,7 +1,6 @@
-function handleHighTemp() {
-  ac.turnOn();
-}
+var ac = Shelly.getDevice("x"); // Living room air conditioner
+var tempSensor = Shelly.getDevice("y"); // Living room temperature sensor
 
-function init() {
-  Shelly.setTriggerWithHoldOff(tempSensor, "temperature > 25", 300, handleHighTemp);
-}
+Shelly.setTriggerWithHoldOff(tempSensor, "temperature > 25", 300, () => {
+    ac.turnOn()
+});
