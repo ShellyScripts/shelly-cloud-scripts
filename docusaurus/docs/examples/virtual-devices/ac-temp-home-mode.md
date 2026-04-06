@@ -21,7 +21,6 @@ The script continuously monitors the Home/Away virtual switch and the room tempe
 
 ### Initialization
 
-- `setActiveTime()` - Enables the automation all day, every day.
 - `setTriggerOnAnyChange(homeaway, "on")` - Reacts immediately when Home/Away mode changes.
 - `setRepeatedTrigger(tempSensor, ("temperature <" + params.minTemp))` - Repeatedly checks for temperatures below the minimum threshold.
 - `setRepeatedTrigger(tempSensor, (temperature >" + params.maxTemp))` - Repeatedly checks for temperatures above the maximum threshold.

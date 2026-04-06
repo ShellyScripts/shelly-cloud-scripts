@@ -102,14 +102,10 @@ This is different from **trigger()**:
 
 #### 6. Is fulfilled
 
-**Purpose** - `isFulfilled()` checks whether the Scene's conditions are currently satisfied.
+**Purpose** - `isFulfilled()` evaluates whether the Scene’s conditions are currently met. This method is not an action because it does not start, modify, or affect the Scene. Instead, it performs a logical check and returns:
 
-The returned result is **true** or **false**.
-
-**Use cases:**
-
-- Conditional logic inside scripts.
-- Running a Scene only if another Scene’s conditions are met.
+- **true** - If all conditions of the Scene are satisfied at this moment.
+- **false** - If one or more conditions are not satisfied.
 
 ## Creation through the UI
 

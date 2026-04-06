@@ -13,11 +13,10 @@ Turns on all relays one by one with a 1 second interval, then turns them off in 
 
 ---
 
-At 08:00, Monday - Friday, the script turns ON four devices one after another, each with a 1‑second delay. After all devices are activated, they are turned OFF again in the same sequence, also with delays. The script is active only in the morning window 05:00 - 09:00.
+At 08:00, Monday - Friday, the script turns ON four devices one after another, each with a 1‑second delay. After all devices are activated, they are turned OFF again in the same sequence, also with delays.
 
 ### Initialization
 
-- `setActiveTime()` - Enables the script between 05:00 and 09:00 (240 minutes), Monday - Friday.
 - `checkSchedule("08:00")` - Runs the automation exactly at 08:00 on weekdays.
 
 ### Condition evaluation

@@ -7,11 +7,12 @@ const params = {
 var ac = Shelly.getDevice("x"); // Air conditioner
 var tempSensor = Shelly.getDevice("y"); // Temperature sensor
 
-Shelly.setActiveTime({
-    start: "10:00",
-    duration: "500",
-    days: [6, 7],
-});
+function handleAcOn(){
+  if (Shelly.checkActiveTime({ start: "10:00", duration: "500", days: [6, 7] })){
+    ac.on = true;
+  }
+}
 
-Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + params.minTemp), () => ac.on = true);
+
+Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + params.minTemp), handleAcOn);
 Shelly.setRepeatedTrigger(tempSensor, ("temperature > " + params.maxTemp), () => ac.on = false);

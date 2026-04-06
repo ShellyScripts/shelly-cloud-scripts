@@ -45,15 +45,17 @@ A virtual device is a software‑based device that lives inside a physical Shell
 var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
 ```
 
-If the automation should run only during specific hours, an active time range is used
+If the automation should run only during specific hours, an active time range is used inside **if()** or **else()** block.
+
+<!-- prettier-ignore-start -->
 
 ```js
-Shelly.setActiveTime({
-  start: "10:00",
-  duration: "500",
-  days: [6, 7],
-});
+if (Shelly.checkActiveTime({ start: "17:00", duration: "180", days: [1, 2, 3, 4, 5]})){
+  // ..
+}
 ```
+
+<!-- prettier-ignore-end -->
 
 ## Handler functions
 
