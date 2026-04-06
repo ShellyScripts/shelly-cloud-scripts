@@ -82,7 +82,7 @@ Triggers are placed after all handler functions. They define when the script sho
 ```js
 var light = Shelly.getDevice("x");
 
-function handleMotion() {
+function turnOnLightOnMotion() {
   if (!Shelly.checkActiveTime({start: "22:00", duration: "480", days: [1, 2, 3, 4, 5, 6, 7]})) {
     return;
   }
@@ -90,16 +90,20 @@ function handleMotion() {
   light.on = true;
 }
 
-Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);
+Shelly.setTriggerOnce(motionSensor, "motion", turnOnLightOnMotion);
 ```
 
 <!-- prettier-ignore-end -->
 
 **Anonymous function**
 
+<!-- prettier-ignore-start -->
+
 ```js
 var motionSensor = Shelly.getDevice("x"); // Living room motion sensor
 var light = Shelly.getDevice("y"); // Living room light
 
-Shelly.setTriggerOnce(motionSensor, "motion", () => (light.on = true));
+Shelly.setTriggerOnce(motionSensor, "motion", () => light.on = true);
 ```
+
+<!-- prettier-ignore-end -->
