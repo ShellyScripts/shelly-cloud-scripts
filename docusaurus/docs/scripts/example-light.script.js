@@ -1,7 +1,7 @@
 var device = Shelly.getDevice("x"); // Light
 var rgbLight = Shelly.getDevice("y"); // Color Light
 
-global.counter = 0; // global variable
+global.counter = 0;
 
 function handleCounter(){
   global.counter++;

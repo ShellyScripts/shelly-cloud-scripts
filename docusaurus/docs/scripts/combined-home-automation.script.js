@@ -13,7 +13,6 @@ var coffeeMachine = Shelly.getDevice("f");
                                                                                                                        
 var activeSchedule = null;                                                                                           
                                                                                                                        
-// --- Handlers ---                                       
 function handleMotion() {
     // Only control lights at night
     if (!Shelly.checkActiveTime({ start: "22:00", duration: "480", days: [1,2,3,4,5,6,7] })) {
@@ -52,8 +51,6 @@ function handleNightMode() {
     ac.off = true;                                                                                                   
     lights.off = true;                                    
 }
-
-// --- Triggers ---
 
 Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);
 Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", handleTemperature);                                    

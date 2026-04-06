@@ -1,5 +1,5 @@
-function handleHighPower() {
-  sendPhoneAlertNotification("Power overload detected");
-}
+var emeter = Shelly.getDevice("x"); // Kitchen Power
 
-Shelly.setRepeatedTrigger(device, "powerConsumption > 3000", handleHighPower);
+Shelly.setRepeatedTrigger(emeter, "powerConsumption > 3000", () => {
+    sendPhoneAlertNotification("Power overload detected");
+});

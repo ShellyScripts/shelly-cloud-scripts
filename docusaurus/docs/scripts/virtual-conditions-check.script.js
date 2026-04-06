@@ -10,7 +10,7 @@ function handleActivity(){
                   button.pressedThreeTimes;
 
   if(condition) {
-    Shelly.logActivity("1s");
+    Shelly.logActivity();
   }
 }
 

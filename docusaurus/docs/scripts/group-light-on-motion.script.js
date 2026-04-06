@@ -6,11 +6,8 @@ var relays = Shelly.getGroup(1);  // Group
 var motionSensor = Shelly.getDevice("x"); // Motion Sensor
 
 function handleGroup(){
-  if (relays.off) {
+  if (motionSensor.illuminance < params.illuminanceValue) {
       relays.on = true;
-  } else if (motionSensor.noMotion) {
-      relays.off = true;
-  }
 }
 
-Shelly.setRepeatedTrigger(motionSensor, ("illuminance <" + params.illuminanceValue), handleGroup);
+Shelly.setRepeatedTrigger(motionSensor, "motion", handleGroup);
