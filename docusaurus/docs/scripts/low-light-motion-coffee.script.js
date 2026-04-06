@@ -11,4 +11,4 @@ function handleMotion(){
   }
 }
 
-Shelly.setTriggerOnce(motionSensor, "motion");
+Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);
