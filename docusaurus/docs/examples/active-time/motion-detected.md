@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 2
 id: motion-detected
 title: Turn the light on when motion is detected
 sidebar_label: Motion‑activated light

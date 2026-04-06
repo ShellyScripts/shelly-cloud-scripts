@@ -16,4 +16,4 @@ function handleRelays(){
     }
 }
 
-Shelly.setTriggerOnce(relay1, "o1On == false", handleRelays);
+Shelly.setTriggerOnce(relay1, "o1Off", handleRelays);

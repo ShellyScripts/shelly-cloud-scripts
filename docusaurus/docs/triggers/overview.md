@@ -41,7 +41,7 @@ Every time the value of the selected property changes and the condition remains 
 ```js
 var tempSensor = Shelly.getDevice("x"); // Temperature sensor
 
-Shelly.setTriggerOnAnyChange(tempSensor, "temperature < 24");
+Shelly.setTriggerOnAnyChange(tempSensor, "temperature < 24", handler);
 ```
 
 The trigger fires whenever the sensor’s temperature value changes and the new value satisfies the condition. Each change - such as the temperature dropping below 24°C - causes the automation to be re‑evaluated.
@@ -59,7 +59,7 @@ When it reaches the desired state, the script is triggered.
 ```js
 var poolDoor = Shelly.getDevice("x"); // Pool door
 
-Shelly.setTriggerOnce(poolDoor, "open == true");
+Shelly.setTriggerOnce(poolDoor, "open == true", handler);
 ```
 
 It is used an one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
@@ -77,7 +77,7 @@ When it transitions to the desired state, a timer is started during which the co
 ```js
 var relay = Shelly.getDevice("x"); // Relay
 
-Shelly.setTriggerWithHoldOff(relay, "o1Off", 1); // 1 minute
+Shelly.setTriggerWithHoldOff(relay, "o1Off", 1, handler); // 1 minute
 ```
 
 When the **o1Off** event occurs, the script is executed. After the trigger fires, a timer (hold-off) period of 1 time unit is applied, during which any additional o1Off events are ignored. This prevents rapid or repeated triggering and ensures the script is evaluated no more than once within the defined timer window.
@@ -95,7 +95,7 @@ When it reaches the desired state, the script is triggered, and every minute it 
 ```js
 var motionSensor = Shelly.getDevice("x"); // Motion sensor
 
-Shelly.setRepeatedTrigger(motionSensor, "illuminance > 1.0");
+Shelly.setRepeatedTrigger(motionSensor, "illuminance > 1.0", handler);
 ```
 
 The script is repeatedly evaluated as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.
@@ -108,7 +108,7 @@ These functions evaluate conditions and return true or false. They are used insi
 - `checkSchedule("08:00", [1, 2, 3, 4, 5])` - Weekly schedule based on time and selected weekdays.
 - `checkDateTime("2026-12-31", "23:59")` - One‑time trigger at a specific date and time.
 - `checkSolarCondition({ event: "sunset", direction: "after",  time: "00:05" })` - Triggers based on sunrise or sunset conditions.
-- `checkActiveTime({ start: "22:00", duration: "480", days: [1, 2 , 3, 4, 5, 6, 7] })` - It does a real check of the current time against the given window - the day of the week and the time interval. It works anywhere in the script.
+- `checkActiveTime({ start: "22:00", duration: "480", days: [1, 2 , 3, 4, 5, 6, 7] })` - It does a real check of the current time against the given window - the day of the week and the time interval. It works anywhere in the script. Returns **true** if the current time matches the set time.
 
 ## Trigger behavior
 

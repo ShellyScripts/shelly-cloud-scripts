@@ -86,6 +86,7 @@ sidebar_label: Examples list
 
 - **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
 - **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
+- **[Change TV status](https://docs.sp.infn.dev/examples/active-time/door-status-turns-off-tv)**
 - **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**

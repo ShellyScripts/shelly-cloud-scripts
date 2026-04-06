@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 1
 id: turn-off-lights
 title: Turn off lights and AC when the door is closed
 sidebar_label: Lights & AC off when door closes
