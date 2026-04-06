@@ -16,7 +16,7 @@ This structure ensures predictable behavior and easy maintenance.
 
 ## Device declarations
 
-At the top of the script are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights, and other components. To access a device, its ID must be written as an argument to the `getDevice()`. Scripts sometimes include generated parameters. These parameters are used to configure thresholds, limits, or other values that the script will use during execution.
+At the top of the script are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights, and other components. To access a device, its ID must be written as an argument to the `getDevice()`. Scripts sometimes include parameters. These parameters are used to configure thresholds, limits, or other values that the script will use during execution.
 
 ```js
 const params = {
@@ -32,7 +32,7 @@ var tempSensor = Shelly.getDevice("y"); // Temperature sensor
 
 ## Global variables, virtual devices and active time
 
-Global variables store state that must persist during script execution, such as counters, timestamps, or flags.
+Global variables store state that must persist during script execution. They can be used as counters, timestamps, or flags.
 
 ```js
 global.counter = 1;
@@ -83,11 +83,9 @@ Triggers are placed after all handler functions. They define when the script sho
 var light = Shelly.getDevice("x");
 
 function turnOnLightOnMotion() {
-  if (!Shelly.checkActiveTime({start: "22:00", duration: "480", days: [1, 2, 3, 4, 5, 6, 7]})) {
-    return;
+  if (Shelly.checkActiveTime({start: "22:00", duration: "480", days: [1, 2, 3, 4, 5, 6, 7]})) {
+    light.on = true;
   }
-
-  light.on = true;
 }
 
 Shelly.setTriggerOnce(motionSensor, "motion", turnOnLightOnMotion);
