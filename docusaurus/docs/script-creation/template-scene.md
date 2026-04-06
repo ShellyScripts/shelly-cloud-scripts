@@ -13,9 +13,7 @@ For more information about the templates, check **[here](https://docs.sp.infn.de
 
 Next, using the interface, **configure** the template by selecting the **room**, assigning the **devices** that will participate in the automation, and defining the required **parameters** for the script logic. Finally, set the **active time schedule** to control when the script is allowed to run. This configuration ensures the script operates only with the specified devices and within the defined time window.
 
-If you want to see how a template is represented in a script, take a look at this **[example](https://docs.sp.infn.dev/examples/parameters/air-condition)**.
-
----
+If you want to see how a template is represented in a script, take a look at this **[example](https://docs.sp.infn.dev/examples/active-time/air-condition)**.
 
 <img src="/img/script-creation/add-template-scene.png" alt="Add a Template Scene" width="600" />
 <img src="/img/script-creation/template-scene-parts.png" alt="Template Scene parts" width="600" />
