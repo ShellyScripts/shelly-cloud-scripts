@@ -87,7 +87,7 @@ Anonymous functions are useful when the logic is short, used only once, and does
 <!-- prettier-ignore-start -->
 
 ```js
-Shelly.setTriggerOnce(motionSensor, "motion", () => (lights.on = true));
+Shelly.setTriggerOnce(motionSensor, "motion", () => lights.on = true);
 ```
 
 <!-- prettier-ignore-end -->

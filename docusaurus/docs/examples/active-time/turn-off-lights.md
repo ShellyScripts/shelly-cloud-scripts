@@ -17,5 +17,4 @@ A trigger is set when the door is closed. This turns OFF the house lights and th
 
 - **Initialization**:
   - **setTriggerOnce("closed")** - Runs the automation once each time the door reports “closed”.
-  - **setActiveTime** - Enables it 00:00-23:59 (1439 minutes), Monday-Sunday.
 - **if() block** - Only proceeds if either lights or ac are currently ON (avoids pointless actions). Forces both devices to OFF.

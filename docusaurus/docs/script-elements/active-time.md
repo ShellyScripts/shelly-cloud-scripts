@@ -34,7 +34,6 @@ This Script is a low-battery email alert for your motion sensor.
 #### Initialization
 
 - `setTriggerOnAnyChange(motionSensor, "battery")` makes the script re-evaluate whenever the battery property updates.
-- `setActiveTime` ensures it is allowed to run all day, every day.
 
 #### Condition evaluation
 

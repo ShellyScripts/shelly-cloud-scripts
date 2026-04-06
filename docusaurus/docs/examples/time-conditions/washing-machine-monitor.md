@@ -17,7 +17,6 @@ A trigger is set to monitor the washing machine’s power consumption. If the de
 
 ### Initialization
 
-- `setActiveTime()` - Enables the script 24/7, Monday-Sunday.
 - `setRepeatedTrigger("powerConsumption > threshold")` - Continuously checks whether the washing machine exceeds the defined power threshold (200W).
 - `checkTimer(20)` - Evaluates the condition every minute and counts up to 20 minutes.
 

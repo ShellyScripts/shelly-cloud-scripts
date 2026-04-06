@@ -17,7 +17,6 @@ The script runs in the evening, between 19:00 and 23:00, and turns off the kitch
 
 ### Initialization
 
-- `setActiveTime()` - Enables the script from 19:00 to 23:00, Monday-Sunday.
 - `checkTimer(60)` - Triggers the script every 60 minutes within the active time window.
 
 ### Condition evaluation

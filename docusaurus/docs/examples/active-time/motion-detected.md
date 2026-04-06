@@ -23,7 +23,6 @@ The script is active between 18:00 and 06:00 (720 min), every day. If motion is 
 - **Initialization**:
   - **setTriggerOnAnyChange("motion")** - Reacts to motion state changes.
   - **setRepeatedTrigger("illuminance < 50")** - Keeps triggering while it is dark.
-  - **setActiveTime** - Limits execution to 18:00-06:00 daily.
 - **if() block** - Checks the result from:
   - motion == true AND illuminance < 50.
 - **Actions** - Turns ON if currently off; otherwise, if noMotion, turns OFF.

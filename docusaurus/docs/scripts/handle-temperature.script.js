@@ -3,12 +3,10 @@ var tempSensor = Shelly.getDevice("y"); // Temperature Sensor
 var motionSensor = Shelly.getDevice("z"); // Motion Sensor
 var ac = Shelly.getDevice("m"); // Air Conditioner
 
-function handleTemperature() {
+function turnOnAcOnMotion() {
   ac.on = true;
 }
 
-Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", handleTemperature);
+Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", turnOnAcOnMotion);
 
-Shelly.setTriggerOnce(motionSensor, "motion", () => {
-  lights.on = true;
-});
+Shelly.setTriggerOnce(motionSensor, "motion", () => lights.on = true);
