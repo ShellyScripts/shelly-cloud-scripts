@@ -134,35 +134,35 @@ The following triggers are used in the examples:
 
 ### Power meter
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
+See this **[example](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**.
 
 ### Button
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/button/button-press-light-off)**
+See this **[example](https://docs.sp.infn.dev/examples/devices/button/button-press-light-off)**.
 
 ### Light
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
+See this **[example](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**.
 
 ### Relay
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**
+See this **[example](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**.
 
 ### Sensor
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**.
 
 ### Sensor for illuminance
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**.
 
 ### Motion sensor
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**.
 
 ### Door sensor
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/door-status)**
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/door-status)**.
 
 ## Creation through the UI
 

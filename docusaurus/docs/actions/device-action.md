@@ -39,7 +39,6 @@ This script assigns the devices to variables at the beginning. When the door sen
 This script initializes the devices and sets a one‑time trigger that activates when motion is detected. It is used an additional condition, requiring both motion to be present and the illuminance to be below 5.0. When these requirements are met, the coffee device turns on with a 1‑second delay and automatically switches it off after 2 minutes.
 
 **Delay** and **Timeout** serve different purposes. The delay is handled in the cloud and waits before the action is sent to the device. In contrast, the timeout runs directly on the device itself. Once triggered, the device executes the timeout action independently and only needs power to complete it.
-:::
 
 :::tip
 **Only relay devices support timeout.**
@@ -49,6 +48,4 @@ Lights, sensors, and other device types ignore this field.
 
 ## Creation through the UI
 
-Choose **Snippets**, then select the **Action**. When the script runs actions configure how a device should behave. In the dialog a property (such as o1On) can be assigned a value, along with optional delay and timeout parameters. A code preview displays the resulting action.
-
-<img src="/img/actions/script-add-device-action.png" alt="Script page add device action" width="600" />
+See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#device-action)**.

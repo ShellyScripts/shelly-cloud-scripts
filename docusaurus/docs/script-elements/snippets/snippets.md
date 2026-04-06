@@ -6,6 +6,8 @@ sidebar_position: 1
 
 Snippets are predefined script elements you can quickly insert to speed up development. They provide ready‑made structures, such as device references, conditions, actions, and many others. You don’t have to write them manually. Snippets can be added using the 'Snippets' button in the editor.
 
+## Components
+
 ### Devices
 
 To add a device from the **Snippets**, select **Device**. In the dialog you choose the device you want to use. Then, select **Trigger**.
@@ -86,3 +88,35 @@ This dialog lets you create a global variable and choose how it will be used in 
 <img src="/img/global-variables/global-variable-get.png" alt="Get the global variable" width="600" />
 <img src="/img/global-variables/global-variable-set.png" alt="Set the global variable" width="600" />
 <img src="/img/global-variables/global-variable-new.png" alt="Create a new global variable" width="600" />
+
+## Actions
+
+### Device action
+
+Choose **Snippets**, then select the **Action**. When the script runs actions configure how a device should behave. In the dialog a property (such as o1On) can be assigned a value, along with optional delay and timeout parameters. A code preview displays the resulting action.
+
+<img src="/img/actions/script-add-device-action.png" alt="Script page add device action" width="600" />
+
+### Notification action
+
+You press **Snippets**, then choose the **Action**, and from there select the **Notification** tab. The dialog displays the available notification types you can add to your script, allowing you to define how to be notified you when the action is executed.
+
+<img src="/img/actions/script-page-notifications.png" alt="Script page notifications" width="600" />
+
+### Scene action
+
+You press **Snippets**, then choose **Action**, and select the **Scene** tab. The interface displays the available operations, allowing you to enable, disable, trigger, or otherwise control another scene. In this example, the scene **weekendCoffeeRoutine** is selected, and the preview shows how the chosen action looks like.
+
+<img src="/img/actions/script-page-add-scene-action.png" alt="Script page add scene action" width="600" />
+
+### Device group action
+
+Choose **Snippets**, then **Action**, and select the **Group** tab. In the dialog you pick a device group such as relays, lights, or plugs. Then, you apply a command to all devices inside it.
+
+<img src="/img/actions/script-add-group-action.png" alt="Script page add group action" width="600" />
+
+### Alarm action
+
+Select **Snippets**, after that **Action**. Then, switch to the **Alarm** tab, where you can pick a specific alarm and define how the script should control it.
+
+<img src="/img/actions/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />

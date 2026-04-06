@@ -59,6 +59,4 @@ relays.turnOff();
 
 ## Creation through the UI
 
-You press **Snippets**, then **Action**, and select the **Group** tab. In the dialog you pick a device group such as relays, lights, or plugs. Then, you apply a command to all devices inside it.
-
-<img src="/img/actions/script-add-group-action.png" alt="Script page add group action" width="600" />
+See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#device-group-action)**.

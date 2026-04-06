@@ -36,6 +36,4 @@ alarm.toggle();
 
 ## Creation through the UI
 
-Select **Snippets**, the **Action**. Then, switch to the **Alarm** tab, where you can pick a specific alarm and define how the script should control it.
-
-<img src="/img/actions/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />
+See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#alarm-action)**.

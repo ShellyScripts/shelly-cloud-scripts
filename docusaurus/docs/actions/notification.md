@@ -94,6 +94,4 @@ This example demonstrates how to trigger every available notification type. The 
 
 ## Creation through the UI
 
-You press **Snippets**, then choose the **Action**, and from there select the **Notification** tab. The dialog displays the available notification types you can add to your script, allowing you to define how to be notified you when the action is executed.
-
-<img src="/img/actions/script-page-notifications.png" alt="Script page notifications" width="600" />
+See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#notification-action)**.

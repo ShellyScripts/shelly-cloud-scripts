@@ -109,6 +109,4 @@ This is different from **trigger()**:
 
 ## Creation through the UI
 
-You press **Snippets**, then choose **Action**, and select the **Scene** tab. The interface displays the available operations, allowing you to enable, disable, trigger, or otherwise control another scene. In this example, the scene **weekendCoffeeRoutine** is selected, and the preview shows how the chosen action looks like.
-
-<img src="/img/actions/script-page-add-scene-action.png" alt="Script page add scene action" width="600" />
+See this **[page](https://docs.sp.infn.dev/script-elements/snippets/#scene-action)**.
