@@ -275,3 +275,7 @@ Assignment creates or updates the variable.
 :::
 
 Global variables are shared across all scenes. Values can be numbers, strings or booleans. Global variables are used for counters, state tracking, timers, or cross‑script communication.
+
+## Troubleshooting
+
+This **[page](https://docs.sp.infn.dev/appendix/troubleshooting/errors)** provides information about possible errors that a function can return.

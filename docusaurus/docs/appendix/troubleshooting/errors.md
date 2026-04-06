@@ -13,7 +13,7 @@ sidebar_label: Errors
 - **Logic errors** - Conditions or boolean logic (AND/OR) are incorrect, producing unexpected behavior.
 - **Timer / event issues** - Duplicated handlers, infinite loops, or overly frequent triggers cause instability.
 
-Here are the errors that can occur if the Script is invalid:
+Here are the errors that can occur if the script is invalid:
 
 <!-- prettier-ignore-start -->
 
@@ -49,6 +49,16 @@ FAILED_TO_CONVERT_SCENE("Failed to convert scene");
 TRIGGER_MISMATCH("DeviceTrigger set in init is different from when block");
 
 SOLAR_TRIGGER_PREMIUM_FEATURE("Sunrise and sunset conditions are available only with a premium subscription. Please upgrade your account to use them.");
+
+SCRIPT_HAS_NO_TRIGGERS_OR_ACTIONS("The script must have at least one trigger and one action.");
+
+SCRIPT_HAS_NO_TRIGGERS("The script has actions but is missing triggers. Please add at least one trigger.");
+
+SCRIPT_HAS_NO_ACTIONS("The script has triggers but is missing actions. Please add at least one action.");
+
+UNSUPPORTED_SYNTAX("'${feature}' is not allowed in scripts. Use Shelly triggers and scheduling methods instead.");
+
+UNINITIALIZED_GLOBAL("Global variable '${variableName}' is used but never initialized. Add 'global.${variableName} = <value>;' before using it.");
 ```
 
 <!-- prettier-ignore-end -->
