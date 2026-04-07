@@ -1,4 +1,4 @@
-var motionSensor = Shelly.getDevice("x"); // Living room motion sensor
-var light = Shelly.getDevice("y"); // Living room light
+var motionSensor = Shelly.getDevice("x");
+var light = Shelly.getDevice("y");
 
-Shelly.setTriggerOnce(motionSensor, "motion", () => light.on = true);
+Shelly.setTriggerOnAnyChange(motionSensor, "illuminance < 50", () => light.on = true);

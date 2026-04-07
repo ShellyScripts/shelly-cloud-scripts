@@ -1,21 +1,4 @@
-const params = {
-    illuminanceValue: 50.0,
-};
+var everyDayExtractorHood = Shelly.getScene("x");
+var stove = Shelly.getDevice("y");
 
-var motionSensorStoveActivation = Shelly.getScene("x");
-var motionSensor = Shelly.getDevice("y");
-
-function runScene() {
-    if (Shelly.checkActiveTime({
-            start: "18:00",
-            duration: "720",
-            days: [1, 2, 3, 4, 5, 6, 7]
-        })) {
-        if (motionSensor.motion && motionSensor.illuminance < params.illuminanceValue) {
-            motionSensorStoveActivation.runDo();
-        }
-    }
-}
-
-Shelly.setTriggerOnce(motionSensor, "motion", runScene);
-Shelly.setRepeatedTrigger(motionSensor, ("illuminance <" + params.illuminanceValue), runScene);
+Shelly.setTriggerOnce(stove, "on", () => everyDayExtractorHood.runDo());
