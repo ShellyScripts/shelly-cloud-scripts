@@ -29,17 +29,23 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 
 **1. Trigger on any change**
 
+This script turns on the light whenever the motion sensor’s illuminance value changes and becomes lower than 50. The trigger reacts to every illuminance update, and the action runs each time the condition is valid.
+
 ```js title="handler-on-any-change.js" file=../scripts/handler-on-any-change.js
 
 ```
 
 **2. Trigger once**
 
+This script triggers once when the main door becomes closed. When the condition is met, the alarm is enabled.
+
 ```js title="handler-trigger-once.js" file=../scripts/handler-trigger-once.js
 
 ```
 
 **3. Trigger with hold‑off**
+
+This script turns on the ac only if the temperature stays above 25°C for 10 seconds without dropping.
 
 <!-- prettier-ignore-start -->
 
@@ -51,11 +57,15 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 
 **4. Repeated trigger**
 
+This script checks the power consumption and sends an alert whenever it goes above 3000 W. As long as the condition stays true, the script will run again every minute and keep sending alerts.
+
 ```js title="handler-repeated.js" file=../scripts/handler-repeated.js
 
 ```
 
 **5. Many triggers**
+
+This script turns on the lights when motion is detected. It also checks the temperature repeatedly, and if it stays above 27°C, it turns on the AC.
 
 ```js title="handler-many-triggers.js" file=../scripts/handler-many-triggers.js
 

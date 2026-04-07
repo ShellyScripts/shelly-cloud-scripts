@@ -27,19 +27,12 @@ The script does not continuously evaluate conditions. Instead, it waits for the 
 
 ## Example
 
-```js title="kitchen-smoke-alert.js" file=../scripts/kitchen-smoke-alert.js
-
-```
-
-`setTriggerOnce` registers a single‑fire trigger.
-
-When the smoke sensor reports a **smoke** event, the automation activates.
-When the trigger fires, actions execute:
+When the smoke sensor reports a **smoke** event, the automation activates. The trigger fires and the following actions execute:
 
 - The kitchen energy meter is switched off.
 - A phone notification is sent.
 - An email alert is sent.
 
-## Summary
+```js title="kitchen-smoke-alert.js" file=../scripts/kitchen-smoke-alert.js
 
-A **Simple trigger** automation does not use a condition, and runs the actions immediately when the trigger event occurs. This type of automation is best suited for direct, event‑driven scenarios such as smoke alerts, button presses, or motion detection.
+```

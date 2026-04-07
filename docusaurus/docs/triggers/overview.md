@@ -30,9 +30,9 @@ Every time the value of the selected property changes and the condition remains 
 
 **Typical use cases:**
 
-- Motion detected or motion cleared.
-- Door opened or closed.
-- Relay switched on or off.
+- Illuminance rises above a threshold.
+- The temperature is within a certain range.
+- A device reports a particular state.
 
 ### Set Trigger once with value
 
@@ -40,9 +40,9 @@ When it reaches the desired state, the script is triggered.
 
 **Typical use cases:**
 
-- Illuminance rises above a threshold.
-- Temperature reaches a specific value.
-- A device reports a particular state.
+- Motion detected or motion cleared.
+- Door opened or closed.
+- Relay switched on or off.
 
 ### Trigger with timer (hold off)
 
