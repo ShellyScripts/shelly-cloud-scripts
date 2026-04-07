@@ -7,7 +7,7 @@ sidebar_label: Errors
 
 ## Error categories
 
-**Here are the errors that can occur if the script is invalid.**
+Here are the errors that appear when a script is invalid. All errors are shown when the scene is saved.
 
 ### Syntax / parse errors
 

@@ -112,6 +112,4 @@ Declare virtual devices -> Initialize triggers -> Evaluate conditions -> Execute
 
 ## Adding a property
 
-The process of assigning a property to a virtual component is performed through a dialog window. This dialog provides an interface that allows you to select the component, choose a property for it, and define the value that should be applied when the action is executed.
-
-<img src="/img/virtual-devices/add-action-properties.png" alt="Add condition" width="600" />
+See this **[page](https://docs.sp.infn.dev/ui/script-editor/virtual-device#adding-a-property)**.

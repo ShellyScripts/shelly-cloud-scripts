@@ -30,8 +30,6 @@ Virtual devices are used to:
 - Expose script‑controlled values (booleans, numbers, buttons) as if they were real devices.
 - Interact with Scenes, Groups, and Scripts just like physical devices.
 
----
-
 ## Example
 
 ```js title="homeaway-ac-off.js" file=../scripts/homeaway-ac-off.js
@@ -40,52 +38,12 @@ Virtual devices are used to:
 
 This script listens for any change in the **homeAway** virtual device. When the device’s on state becomes false (meaning the home is set to “away”), the script automatically turns the AC off. The script ensures that the AC is disabled whenever the home is not in “home” mode.
 
-## Adding a device in the Script editor
-
-**1. Open the Script editor**
-
-Navigate to the Script editor and open the script where you want to use the virtual device.
-
-**2. Click the Snippets button**
-
-Inside the right‑side panel of the Script editor, locate the _Snippets_ button.
-
-<img src="/img/virtual-devices/virtual-device-add-menu.png" alt="Script editor - Snippets" width="auto" height="500"/>
-
-<!-- ![Script editor - Add](images/virtual-device-add-menu.png) -->
-
-This button is used to insert new elements into your script, such as:
-
-- Devices.
-- Conditions.
-- Actions.
-- Groups.
-- Global variables.
-- Time conditions.
-- Solar conditions.
-- Nested scenes.
-
-**3. Select a device**
-
-From the dropdown list that appears, choose Device.
-This option allows you to insert a reference to any device available in your Shelly account - including virtual devices.
-
-<!-- ![Add virtual device](images/add-virtual-device.png) -->
-
-A selection window will open, listing all devices associated with your account.
-Virtual devices appear in this list alongside physical devices.
-Select the virtual device you want to use.
-Once selected, the Script Editor will automatically insert the device reference into your script.
-
-Virtual devices can be bound to a room, just like physical devices.
-Selecting a room filters the list of devices so that you only see devices assigned to that location.
-
-<img src="/img/virtual-devices/add-virtual-device.png" alt="Add virtual device" width="600" />
-
----
-
 ## More examples
 
 - **[Homeaway AC off](https://docs.sp.infn.dev/virtual-devices/homeaway-ac-off)**
 - **[Automatically control AC](https://docs.sp.infn.dev/virtual-devices/ac-temp-home-mode)**
 - **[Virtual conditions check](https://docs.sp.infn.dev/virtual-devices/virtual-conditions-check)**
+
+## Creation through the UI
+
+See this **[page](https://docs.sp.infn.dev/ui/script-editor/virtual-device)**.
