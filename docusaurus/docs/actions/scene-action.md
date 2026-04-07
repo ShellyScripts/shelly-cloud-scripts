@@ -88,7 +88,7 @@ It executes the Scene exactly as if the trigger happened naturally.
 
 #### 5. Run Do
 
-**Purpose** - `runDo()` ignores triggers and conditions entirely.
+**Purpose** - `runDo()` ignores triggers entirely.
 
 This is different from **trigger()**:
 

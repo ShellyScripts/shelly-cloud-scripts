@@ -17,7 +17,7 @@ Scenes run in the Shelly ecosystem and can coordinate multiple devices, even acr
 
 Scenes are created in Shelly Cloud or the Shelly Smart Control App using these methods:
 
-**Manual Scene (+):** A visual UI for building scenes by selecting triggers, conditions, and actions.
+**Manual Scene (+):** A visual UI for building scenes by selecting triggers and actions.
 
 **Scene with AI (AI):** Describes desired automation in natural language to generate the scene structure.
 
@@ -27,15 +27,11 @@ Scenes are created in Shelly Cloud or the Shelly Smart Control App using these m
 
 A scene in Shelly Smart Control is composed of these core components: **Triggers and Conditions** (WHEN & IF), **Actions** (DO), and other **Settings** (active time, rooms, details etc.). These elements work together to define when and how automation is executed.
 
-### Triggers and Conditions
+### Triggers
 
 **Triggers** define what starts a scene. They are the events that initiate the evaluation of conditions and determine whether the scene should run.
 
-**Conditions** act as filters that must evaluate to true for the scene to execute. Even if a trigger occurs, the scene will run only when all defined conditions are satisfied.
-
-_Conditions can be combined using **AND / OR** logic for complex evaluation rules._
-
-**Common trigger and condition types include:**
+**Common trigger types include:**
 
 - Time‑based triggers (specific time - e.g., only between 18:00-23:00, sunrise/sunset, weekdays/weekends).
 - Motion detection.
@@ -49,7 +45,7 @@ _Conditions can be combined using **AND / OR** logic for complex evaluation rule
 
 ### Actions
 
-Actions define what happens when triggers occur and conditions are met. A scene can execute one or multiple actions in sequence.
+Actions define what happens when triggers occur. A scene can execute one or multiple actions in sequence.
 
 **Typical actions include:**
 
@@ -61,19 +57,19 @@ Actions define what happens when triggers occur and conditions are met. A scene 
 - Controlling multiple devices simultaneously.
 
 :::tip
-A scene can include one or **multiple triggers**, and conditions ensure that the automation runs only when the specified criteria are met, enabling precise control.
+A scene can include one or **multiple triggers**, and the automation runs only when the specified criteria are met, enabling precise control.
 
 Each scene can execute **one or many actions** in sequence.
 :::
 
 ### Settings and details
 
-In addition to triggers, conditions, and actions, each scene includes configuration settings that define how and when it operates within the system.
+In addition to triggers and actions, each scene includes configuration settings that define how and when it operates within the system.
 
 **These settings include:**
 
-- **Active Time** - Defines a schedule during which the scene is allowed to execute. Outside this time window, the scene will not run even if its triggers and conditions are met.
-- **More Options** - Additional parameters that control how the scene behaves at runtime, independent of its triggers and conditions.
+- **Active Time** - Defines a schedule during which the scene is allowed to execute. Outside this time window, the scene will not run even if its triggers are met.
+- **More Options** - Additional parameters that control how the scene behaves at runtime, independent of its triggers.
 - **Select room** - Associates the scene with a specific room for organizational and UI grouping purposes.
 - **Details** - Includes the scene name and layout preferences used for user interface display and organization.
 

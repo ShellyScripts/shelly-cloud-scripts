@@ -32,9 +32,9 @@ After logging into <a href="https://control.shelly.cloud/" target="_blank"><stro
 
 You can start from either a predefined **template** or a fully **custom** configuration.
 
-- **_Template_** - Provides a list with predefined automation logic covering common use cases. The templates include preconfigured triggers, conditions, and actions, making them suitable for quick setup or as a starting point for further customization.
+- **_Template_** - Provides a list with predefined automation logic covering common use cases. The templates include preconfigured triggers and actions, making them suitable for quick setup or as a starting point for further customization.
 
-- **_Custom_** - Opens a blank script page in the editor where you define all triggers, conditions, and actions manually. This option is recommended when predefined templates do not match your specific automation requirements or when implementing advanced scripting logic.
+- **_Custom_** - Opens a blank script page in the editor where you define all triggers and actions manually. This option is recommended when predefined templates do not match your specific automation requirements or when implementing advanced scripting logic.
 
 :::note
 When scripting a scene with the **_JS Editor_**, whether starting from a **[Template](https://docs.sp.infn.dev/script-creation/template-scene/)** or a **[Custom Scene](https://docs.sp.infn.dev/script-creation/custom-script-scene)**, you can use **[Script elements](https://docs.sp.infn.dev/category/script-elements)** to quickly add ready-to-use components to your script.

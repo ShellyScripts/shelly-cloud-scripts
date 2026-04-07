@@ -17,7 +17,7 @@ The process begins by selecting the `+` button in the Scenes section. This opens
 
 <img src="/img/script-creation/open-scene-modal.png" alt="Open Scene modal" width="600" />
 
-#### 2. Defining the Trigger Condition
+#### 2. Defining the Trigger
 
 This step determines when the Scene should activate. The user must add at least one condition that serves as the trigger logic for the automation. A condition can be based on a device state, a specific time, another Scene, an alarm event, a mathematical expression, weather data, or sunrise/sunset. The Scene will activate only when the defined condition becomes **true**.
 
