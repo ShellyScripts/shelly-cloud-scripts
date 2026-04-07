@@ -26,7 +26,7 @@ When you confirm the conversion, a notification appears at the top of the screen
 
 <img src="/img/script-creation/converted-scene.png" alt="Converted Scene to a Script" width="600" />
 
-After conversion, the scene becomes a script where you can freely edit and extend the logic using JavaScript. Find more details here **[Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-scene)**. Read about the script structure here **[Script Structure](https://docs.sp.infn.dev/appendix/script-structure)**.
+After conversion, the scene becomes a script where you can freely edit and extend the logic using JavaScript. Find more details here **[Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-scene)**. Read about the script structure here **[Script Structure](https://docs.sp.infn.dev/script-structure/overview)**.
 
 :::warning
 Once converted, the **Scene** cannot be reverted back to a **Regular UI Scene**.

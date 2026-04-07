@@ -7,7 +7,7 @@ sidebar_label: Script reference
 
 ## Shelly
 
-### Object access methods
+### Access methods
 
 Used for device, scene, device group and alarm initialization. These methods return references to existing elements.
 
@@ -90,11 +90,11 @@ These functions evaluate conditions and return true or false. They are used insi
   - Example: "2024-12-25 14:30";
 - Returns: Boolean;
 
-`Shelly.checkSchedule(time, ...days)` - Checks whether the current time matches a scheduled time on specific weekdays.
+`Shelly.checkSchedule(time, days)` - Checks whether the current time matches a scheduled time on specific weekdays.
 
 - **time** - string, required. Time of day in "HH:mm" format;
   - Example: "09:30";
-- **days** - int, optional, repeatable. Weekday numbers (1 - 7);
+- **days** - array of numbers, optional. Weekday numbers (1 - 7);
   - Example: Shelly.checkSchedule("09:30", [1, 2, 3]);
 - Returns: Boolean;
 
@@ -196,27 +196,21 @@ Shelly.checkActiveTime({
 
 Commands that control scene behavior.
 
-- `scene.disable()` - Disables the scene.
-- `scene.enable()` - Enables the scene.
-- `scene.runDo()` - Executes the scene’s action block.
-- `scene.toggle()` - Toggles the scene between enabled and disabled.
-- `scene.trigger()` - Manually triggers the scene as if its conditions were fulfilled.
-
-### Scene Triggers
-
-- `scene.isFulfilled()` - Returns true if the scene’s trigger conditions are currently met.
+- `Scene.disable()` - Disables the scene.
+- `Scene.enable()` - Enables the scene.
+- `Scene.runDo()` - Executes the scene’s action block.
+- `Scene.toggle()` - Toggles the scene between enabled and disabled.
+- `Scene.trigger()` - Manually triggers the scene as if its conditions were fulfilled.
+- `Scene.isFulfilled()` - Returns true if the scene’s trigger conditions are currently met.
 
 ## Alarm
 
 ### Alarm commands
 
-- `alarm.enable()` - Enables the alarm.
-- `alarm.disable()` - Disables the alarm.
-- `alarm.toggle()` - Toggles the alarm state.
-
-### Alarm Triggers
-
-- `alarm.isFulfilled()` - Returns true if the alarm’s trigger conditions are met.
+- `Alarm.enable()` - Enables the alarm.
+- `Alarm.disable()` - Disables the alarm.
+- `Alarm.toggle()` - Toggles the alarm state.
+- `Alarm.isFulfilled()` - Returns true if the alarm’s trigger conditions are met.
 
 ## Group
 
@@ -224,12 +218,12 @@ Commands that control scene behavior.
 
 Commands available for groups of devices.
 
-- `group.turnOn()` - Turns on all devices in the group.
-- `group.turnOff()` - Turns off all devices in the group.
-- `group.openRoller()` - Opens all roller devices in the group.
-- `group.closeRoller()` - Closes all roller devices in the group.
-- `group.stopRoller()` - Stops all roller devices in the group.
-- `group.setPositionRoller()` - Sets the roller position for all devices in the group.
+- `Group.turnOn()` - Turns on all devices in the group.
+- `Group.turnOff()` - Turns off all devices in the group.
+- `Group.openRoller()` - Opens all roller devices in the group.
+- `Group.closeRoller()` - Closes all roller devices in the group.
+- `Group.stopRoller()` - Stops all roller devices in the group.
+- `Group.setPositionRoller()` - Sets the roller position for all devices in the group.
 
 ## Virtual
 
