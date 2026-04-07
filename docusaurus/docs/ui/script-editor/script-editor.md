@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 1
 id: script-editor
 title: Write your Script
 sidebar_label: Script еditor
