@@ -1,6 +1,6 @@
 var doorSensor = Shelly.getDevice("x"); // Door Sensor
 
-function handleDoorStatus(){
+function doorStatus(){
   Shelly.sendPhoneStandardNotification("Door opened!");
 
   if (doorSensor.tilt != 60) {
@@ -8,4 +8,4 @@ function handleDoorStatus(){
   }
 }
 
-Shelly.setTriggerOnce(doorSensor, "open == true", handleDoorStatus);
+Shelly.setTriggerOnce(doorSensor, "open == true", doorStatus);

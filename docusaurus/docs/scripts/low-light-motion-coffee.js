@@ -1,7 +1,7 @@
 var motionSensor = Shelly.getDevice("x");
 var coffee = Shelly.getDevice("y");
 
-function handleMotion(){
+function changeCoffeeStatusOnMotion(){
   if (motionSensor.illuminance < 5.0){
     coffee.o1On = {
       value: true,
@@ -11,4 +11,4 @@ function handleMotion(){
   }
 }
 
-Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);
+Shelly.setTriggerOnce(motionSensor, "motion", changeCoffeeStatusOnMotion);

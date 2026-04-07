@@ -1,6 +1,6 @@
 var kitchenLight = Shelly.getDevice("x");
 
-function handleKitchenLight(){
+function kitchenLight(){
     if (Shelly.checkActiveTime({ start: "19:00", duration: "240", days: [1, 2, 3, 4, 5, 6, 7] })){
         kitchenLight.on = false;
     }
@@ -8,5 +8,5 @@ function handleKitchenLight(){
     Shelly.checkTimer(60);
 }
 
-Shelly.setTriggerOnce(kitchenLight, "on == true", handleKitchenLight);
+Shelly.setTriggerOnce(kitchenLight, "on == true", kitchenLight);
 

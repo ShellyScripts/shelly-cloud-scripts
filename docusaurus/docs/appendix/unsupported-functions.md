@@ -120,13 +120,13 @@ Use synchronous logic with `checkActiveTime` or other built‑in helpers.
 var motion = Shelly.getDevice("abc123");
 var light = Shelly.getDevice("def456");
 
-async function handleMotion() {
+async function toggleLightOnMotion() {
   await light.on = true;
   await light.delay(2);
   light.off = true;
 }
 
-Shelly.setTriggerOnAnyChange(motion, "motion", handleMotion);
+Shelly.setTriggerOnAnyChange(motion, "motion", toggleLightOnMotion);
 ```
 
 **Supported**
@@ -135,11 +135,11 @@ Shelly.setTriggerOnAnyChange(motion, "motion", handleMotion);
 var motion = Shelly.getDevice("abc123");
 var light = Shelly.getDevice("def456");
 
-function handleMotion() {
+function turnOnLightOnMotion() {
   if (Shelly.checkActiveTime({ start: "08:00", duration: 60 })) {
     light.on = true;
   }
 }
 
-Shelly.setTriggerOnAnyChange(motion, "motion", handleMotion);
+Shelly.setTriggerOnAnyChange(motion, "motion", turnOnLightOnMotion);
 ```

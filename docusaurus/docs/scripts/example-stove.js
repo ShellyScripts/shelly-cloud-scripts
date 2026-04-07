@@ -5,7 +5,7 @@ const params = {
 var motionSensorStoveActivation = Shelly.getScene("x");
 var motionSensor = Shelly.getDevice("y");
 
-function handleRunScene() {
+function runScene() {
     if (Shelly.checkActiveTime({
             start: "18:00",
             duration: "720",
@@ -17,5 +17,5 @@ function handleRunScene() {
     }
 }
 
-Shelly.setTriggerOnce(motionSensor, "motion", handleRunScene);
-Shelly.setRepeatedTrigger(motionSensor, ("illuminance <" + params.illuminanceValue), handleRunScene);
+Shelly.setTriggerOnce(motionSensor, "motion", runScene);
+Shelly.setRepeatedTrigger(motionSensor, ("illuminance <" + params.illuminanceValue), runScene);

@@ -1,10 +1,10 @@
 var light = Shelly.getDevice("x");
 
-function handleLight(){
+function lowLightNotification(){
     if (light.on && light.brightness < 30){
         Shelly.sendPhoneStandardNotification("Low light!");
     }
 }
 
-Shelly.setTriggerOnce(light, "on == true", handleLight);
-Shelly.setRepeatedTrigger(light, "brightness < 30", handleLight);
+Shelly.setTriggerOnce(light, "on == true", lowLightNotification);
+Shelly.setRepeatedTrigger(light, "brightness < 30", lowLightNotification);

@@ -4,7 +4,7 @@ var light = Shelly.getDevice("z"); // Light
 
 global.counter = 0;
 
-function handleCounter(){
+function turnOnDevices(){
   global.counter++;
 
   if (global.counter == 2) {
@@ -16,4 +16,4 @@ function handleCounter(){
   }
 }
 
-Shelly.setTriggerOnce(button, "pressedOnce", handleCounter);
+Shelly.setTriggerOnce(button, "pressedOnce", turnOnDevices);

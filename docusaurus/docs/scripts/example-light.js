@@ -1,13 +1,13 @@
-var device = Shelly.getDevice("x"); // Light
+var light = Shelly.getDevice("x"); // Light
 var rgbLight = Shelly.getDevice("y"); // Color Light
 
 global.counter = 0;
 
-function handleCounter(){
+function turnOnRgbLight(){
   global.counter++;
   if (global.counter == 1) {
     rgbLight.on = true;
   }
 }
 
-Shelly.setTriggerOnce(device, "on == true", handleCounter);
+Shelly.setTriggerOnce(light, "on == true", turnOnRgbLight);

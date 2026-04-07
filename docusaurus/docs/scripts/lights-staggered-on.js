@@ -8,7 +8,7 @@ var light1 = Shelly.getDevice("x"); // Light 1
 var light2 = Shelly.getDevice("y"); // Light 2
 var light3 = Shelly.getDevice("z"); // Light 3
 
-function handleLights(){
+function turnOnLights(){
     if (Shelly.checkSchedule("19:00", [1,2,3,4,5,6,7])) {
         light1.on = { value: true, delay: params.delay1 };
         light2.on = { value: true, delay: params.delay2 };
@@ -16,4 +16,4 @@ function handleLights(){
     }
 }
 
-Shelly.setTriggerOnce(light1, "on == false", handleLights);
+Shelly.setTriggerOnce(light1, "on == false", turnOnLights);

@@ -13,16 +13,14 @@ var coffeeMachine = Shelly.getDevice("f");
                                                                                                                        
 var activeSchedule = null;                                                                                           
                                                                                                                        
-function handleMotion() {
+function turnOnLightOnMotion() {
     // Only control lights at night
-    if (!Shelly.checkActiveTime({ start: "22:00", duration: "480", days: [1,2,3,4,5,6,7] })) {
-        return;                                                                                                      
-    }
-    
-    lights.on = true;                                                    
+    if (Shelly.checkActiveTime({ start: "22:00", duration: "480", days: [1,2,3,4,5,6,7] })) {
+        lights.on = true;                                                                                                        
+    }                                               
 }                                                                                                                    
                                                             
-function handleTemperature() {
+function toggleACState() {
     // AC runs at any time based on temperature
     if (tempSensor.temperature > 27) {                                                                               
         ac.on = true;
@@ -31,30 +29,30 @@ function handleTemperature() {
     }                                                                                                                
 }
                                                                                                                        
-function handleDoor() {                                   
+function doorStatus() {                                   
     // Security alert only at night, 30s cooldown between alerts
-    if (!Shelly.checkActiveTime({ start: "22:00", duration: "480", days: [1,2,3,4,5,6,7] })) {                       
-        return;
+    if (Shelly.checkActiveTime({ start: "22:00", duration: "480", days: [1,2,3,4,5,6,7] })) {                       
+        lights.on = true;                                     
+        Shelly.sendPhoneAlertNotification("Door opened at night");
     }                                                                                                                
-    lights.on = true;                                     
-    Shelly.sendPhoneAlertNotification("Door opened at night");
+    
 }                                                                                                                    
   
-function handleMorningRoutine() {                                                                                    
+function morningRoutine() {                                                                                    
     lights.on = true;                                     
     coffeeMachine.on = true;                                                                                         
     ac.off = true;                                        
 }
 
-function handleNightMode() {                                                                                         
+function nightMode() {                                                                                         
     coffeeMachine.off = true;
     ac.off = true;                                                                                                   
     lights.off = true;                                    
 }
 
-Shelly.setTriggerOnce(motionSensor, "motion", handleMotion);
-Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", handleTemperature);                                    
-Shelly.setTriggerWithHoldOff(door, "open == true", 30, handleDoor);                                                                                                                     
+Shelly.setTriggerOnce(motionSensor, "motion", turnOnLightOnMotion);
+Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", toggleACState);                                    
+Shelly.setTriggerWithHoldOff(door, "open == true", 30, doorStatus);                                                                                                                     
                   
 var condition = false;
 
@@ -69,9 +67,9 @@ if (Shelly.checkSchedule("22:00", [1,2,3,4,5,6,7])) {
                                                                                                                     
 if (condition) {                                      
     if (activeSchedule === "morning") {
-        handleMorningRoutine();
+        morningRoutine();
     } else if (activeSchedule === "night") {
-        handleNightMode();
+        nightMode();
     }
     activeSchedule = null;
 }
