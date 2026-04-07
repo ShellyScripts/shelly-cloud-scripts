@@ -1,8 +1,4 @@
 {
   "label": "Script editor",
-  "position": 2,
-  "link": {
-    "type": "doc",
-    "id": "script-editor"
-  }
+  "position": 2
 }

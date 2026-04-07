@@ -1,11 +1,9 @@
 ---
 sidebar_position: 3
-id: virtual-device
-title: Virtual device
+id: virtual-device-editor
+title: Using Virtual devices
 sidebar_label: Virtual device
 ---
-
-## Virtual device creation
 
 Navigate to the Script editor and open the script where you want to use the virtual device. Inside the right‑side panel of the Script editor, locate the **Snippets** button.
 

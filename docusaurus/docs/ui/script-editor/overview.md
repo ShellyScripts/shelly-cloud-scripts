@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-id: script-editor
+id: overview
 title: Write your Script
 sidebar_label: Script еditor
 ---
