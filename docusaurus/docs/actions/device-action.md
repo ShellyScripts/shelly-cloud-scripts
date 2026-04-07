@@ -11,11 +11,16 @@ Device actions can control individual devices, device groups, scenes, alarms, or
 
 ## Examples
 
+<<<<<<< HEAD
 ```js title="scheduled-light-activation.js" file=../scripts/scheduled-light-activation.js
+=======
+This script will turn on the Color light every dat ay 7:30 p.m.
+
+```js title="scheduled-light-activation.script.js" file=../scripts/scheduled-light-activation.script.js
+>>>>>>> 6db97d8fc6d78e5770d40437f8c630ce18f94830
 
 ```
 
-The `if()` checks whether the current time matches the configured schedule - **19:30** on any day of the week. When the schedule condition is met the color light turns on.
 
 ---
 

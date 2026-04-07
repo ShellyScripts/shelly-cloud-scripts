@@ -1,5 +1,5 @@
-var motionAlarm = Shelly.getAlarm("x"); // Motion Alarm
-var motionSensor = Shelly.getDevice("y"); // Motion Sensor
+var motionAlarm = Shelly.getAlarm("x");
+var motionSensor = Shelly.getDevice("y");
 
 Shelly.setTriggerOnce(motionSensor, "motion", () => {
     if (motionSensor.illuminance < 5.0) {

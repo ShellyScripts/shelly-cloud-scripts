@@ -1,6 +1,4 @@
-var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
-var ac = Shelly.getDevice("y"); // Living room Air Conditioner
+var homeaway = Virtual.getDevice("x_200");
+var ac = Shelly.getDevice("y"); 
 
-Shelly.setTriggerOnAnyChange(homeaway, "on == false", () => {
-    ac.off = true;
-});
+Shelly.setTriggerOnAnyChange(homeaway, "atHome == false", () => ac.off = true);

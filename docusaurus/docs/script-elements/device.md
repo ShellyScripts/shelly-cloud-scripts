@@ -23,6 +23,7 @@ All devices used in a Scene must have their **own variables** defined at the beg
 :::
 
 #### Example
+This script turns on two different lights in the house when the door opens between 5 p.m. and 3 a.m.
 
 ```js title="one-time-door-trigger.js" file=../scripts/one-time-door-trigger.js
 

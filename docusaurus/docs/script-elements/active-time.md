@@ -16,6 +16,7 @@ You should specify a time interval; otherwise, the default one will be used: (00
 :::
 
 ## Example
+This script sends a notification when the Motion sensor battery is below 20% on weekdays between 5 p.m. and 8 p.m.
 
 ```js title="low-battery-active-time.js" file=../scripts/low-battery-active-time.js
 
@@ -25,11 +26,6 @@ You should specify a time interval; otherwise, the default one will be used: (00
 You should not include an Active Time check in **if() blocks**.
 :::
 
-This Script is a low-battery email alert for your motion sensor.
-
-- Runs from monday to friday. It starts at 17:00 and the duration is 180 minutes.
-- When the sensor's battery value changes, it checks if battery is < 20%.
-- If yes, it sends an email notification: **"Low battery!"**.
 
 #### Initialization
 
