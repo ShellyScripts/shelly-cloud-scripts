@@ -1,5 +1,5 @@
-var motionSensor = Shelly.getDevice("x"); // Motion Sensor
-var coffee = Shelly.getDevice("y"); // Coffee
+var motionSensor = Shelly.getDevice("x");
+var coffee = Shelly.getDevice("y");
 
 function handleMotion(){
   if (motionSensor.illuminance < 5.0){
