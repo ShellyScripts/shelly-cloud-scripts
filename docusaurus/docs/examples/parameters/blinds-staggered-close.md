@@ -7,7 +7,7 @@ sidebar_label: Blinds staggered close
 
 Closes each blind at a different time and to a different position to simulate a natural look.
 
-```js title="blinds-staggered-close.script.js" file=../../scripts/blinds-staggered-close.script.js
+```js title="blinds-staggered-close.js" file=../../scripts/blinds-staggered-close.js
 
 ```
 

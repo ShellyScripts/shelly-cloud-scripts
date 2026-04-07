@@ -7,7 +7,7 @@ sidebar_label: Turn on lights & coffee machine
 
 Automatically turns on the kitchen light and coffee machine at 7:00 AM on weekdays.
 
-```js title="kitchen-light.script.js" file=../../scripts/kitchen-light.script.js
+```js title="kitchen-light.js" file=../../scripts/kitchen-light.js
 
 ```
 

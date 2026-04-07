@@ -89,7 +89,7 @@ Each property becomes **true** only at the moment the corresponding press patter
 
 <!-- prettier-ignore-start -->
 
-```js title="virtual-conditions-check.script.js" file=../scripts/virtual-conditions-check.script.js
+```js title="virtual-conditions-check.js" file=../scripts/virtual-conditions-check.js
 
 ```
 

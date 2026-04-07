@@ -32,7 +32,7 @@ When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they
 
 <!-- prettier-ignore-start -->
 
-```js title="group-light-on-motion.script.js" file=../scripts/group-light-on-motion.script.js
+```js title="group-light-on-motion.js" file=../scripts/group-light-on-motion.js
 
 ```
 

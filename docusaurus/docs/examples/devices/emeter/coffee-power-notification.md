@@ -7,6 +7,6 @@ sidebar_label: Coffee power consumption
 
 This script monitors the coffee's power consumption and sends a phone notification when the measured power reaches exactly **100 W**.
 
-```js title="coffee-machine-power.script.js" file=../../../scripts/coffee-machine-power.script.js
+```js title="coffee-machine-power.js" file=../../../scripts/coffee-machine-power.js
 
 ```

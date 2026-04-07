@@ -18,7 +18,7 @@ To use an alarm in the editor, you must have created it.
 
 ## Example
 
-```js title="motion-alarm-in-darkness.script.js" file=../scripts/motion-alarm-in-darkness.script.js
+```js title="motion-alarm-in-darkness.js" file=../scripts/motion-alarm-in-darkness.js
 
 ```
 

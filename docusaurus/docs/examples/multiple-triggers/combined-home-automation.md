@@ -9,7 +9,7 @@ This example demonstrates how several different automations can be combined into
 
 <!-- prettier-ignore-start -->
 
-```js title="combined-home-automation.script.js" file=../../scripts/combined-home-automation.script.js
+```js title="combined-home-automation.js" file=../../scripts/combined-home-automation.js
 
 ```
 

@@ -12,6 +12,6 @@ The example uses two different assignments because the two properties expect dif
 - `coffee.on = true` - Sets the state immediately, so it uses only a boolean value.
 - `coffee.o1On = { value: false, delay: "90s" }` - Schedules a delayed action, so it uses an object that includes both the value and the delay.
 
-```js title="scheduled-coffee-start.script.js" file=../../../scripts/scheduled-coffee-start.script.js
+```js title="scheduled-coffee-start.js" file=../../../scripts/scheduled-coffee-start.js
 
 ```

@@ -11,7 +11,7 @@ Device actions can control individual devices, device groups, scenes, alarms, or
 
 ## Examples
 
-```js title="scheduled-light-activation.script.js" file=../scripts/scheduled-light-activation.script.js
+```js title="scheduled-light-activation.js" file=../scripts/scheduled-light-activation.js
 
 ```
 
@@ -19,7 +19,7 @@ The `if()` checks whether the current time matches the configured schedule - **1
 
 ---
 
-```js title="coffee-door-sensor.script.js" file=../scripts/coffee-door-sensor.script.js
+```js title="coffee-door-sensor.js" file=../scripts/coffee-door-sensor.js
 
 ```
 
@@ -32,7 +32,7 @@ This script assigns the devices to variables at the beginning. When the door sen
 
 ---
 
-```js title="low-light-motion-coffee.script.js" file=../scripts/low-light-motion-coffee.script.js
+```js title="low-light-motion-coffee.js" file=../scripts/low-light-motion-coffee.js
 
 ```
 

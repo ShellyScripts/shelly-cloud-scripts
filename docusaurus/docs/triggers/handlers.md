@@ -29,13 +29,13 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 
 **1. Trigger on any change**
 
-```js title="handler-on-any-change.script.js" file=../scripts/handler-on-any-change.script.js
+```js title="handler-on-any-change.js" file=../scripts/handler-on-any-change.js
 
 ```
 
 **2. Trigger once**
 
-```js title="handler-trigger-once.script.js" file=../scripts/handler-trigger-once.script.js
+```js title="handler-trigger-once.js" file=../scripts/handler-trigger-once.js
 
 ```
 
@@ -43,7 +43,7 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 
 <!-- prettier-ignore-start -->
 
-```js title="handler-hold-off.script.js" file=../scripts/handler-hold-off.script.js
+```js title="handler-hold-off.js" file=../scripts/handler-hold-off.js
 
 ```
 
@@ -51,13 +51,13 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 
 **4. Repeated trigger**
 
-```js title="handler-repeated.script.js" file=../scripts/handler-repeated.script.js
+```js title="handler-repeated.js" file=../scripts/handler-repeated.js
 
 ```
 
 **5. Many triggers**
 
-```js title="handler-many-triggers.script.js" file=../scripts/handler-many-triggers.script.js
+```js title="handler-many-triggers.js" file=../scripts/handler-many-triggers.js
 
 ```
 

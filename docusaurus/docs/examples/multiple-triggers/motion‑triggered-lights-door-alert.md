@@ -7,7 +7,7 @@ sidebar_label: Motion triggered lights and door alert
 
 <!-- prettier-ignore-start -->
 
-```js title="motion‑triggered-lights-door-alert.script.js" file=../../scripts/motion‑triggered-lights-door-alert.script.js
+```js title="motion‑triggered-lights-door-alert.js" file=../../scripts/motion‑triggered-lights-door-alert.js
 
 ```
 

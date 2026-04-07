@@ -7,7 +7,7 @@ sidebar_label: Virtual Conditions check
 
 Executes an action only when all virtual inputs meet their required values.
 
-```js title="virtual-conditions-check.script.js" file=../../scripts/virtual-conditions-check.script.js
+```js title="virtual-conditions-check.js" file=../../scripts/virtual-conditions-check.js
 
 ```
 

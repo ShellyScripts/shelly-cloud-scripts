@@ -34,7 +34,7 @@ Virtual devices are used to:
 
 ## Example
 
-```js title="homeaway-ac-off.script.js" file=../scripts/homeaway-ac-off.script.js
+```js title="homeaway-ac-off.js" file=../scripts/homeaway-ac-off.js
 
 ```
 

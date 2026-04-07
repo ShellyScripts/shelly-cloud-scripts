@@ -30,7 +30,7 @@ Triggers cannot be used inside actions or handler functions.
 
 ## Example
 
-```js title="alert-on-motion-comments.script.js" file=../scripts/alert-on-motion-comments.script.js
+```js title="alert-on-motion-comments.js" file=../scripts/alert-on-motion-comments.js
 
 ```
 

@@ -5,7 +5,7 @@ title: Turn on RGB light
 sidebar_label: RBG light
 ---
 
-```js title="example-light.script.js" file=../../scripts/example-light.script.js
+```js title="example-light.js" file=../../scripts/example-light.js
 
 ```
 

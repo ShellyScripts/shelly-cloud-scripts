@@ -27,7 +27,7 @@ The script does not continuously evaluate conditions. Instead, it waits for the 
 
 ## Example
 
-```js title="kitchen-smoke-alert.script.js" file=../scripts/kitchen-smoke-alert.script.js
+```js title="kitchen-smoke-alert.js" file=../scripts/kitchen-smoke-alert.js
 
 ```
 

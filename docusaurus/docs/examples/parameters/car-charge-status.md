@@ -7,7 +7,7 @@ sidebar_label: Car charge status
 
 <!-- prettier-ignore-start -->
 
-```js title="car-charge-status.script.js" file=../../scripts/car-charge-status.script.js
+```js title="car-charge-status.js" file=../../scripts/car-charge-status.js
 
 ```
 

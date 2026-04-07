@@ -7,7 +7,7 @@ sidebar_label: Specific day
 
 Turns off two devices - tv and a computer. Then sends a phone notification.
 
-```js title="turn-off-devices-on-specific-day.script.js" file=../../scripts/turn-off-devices-on-specific-day.script.js
+```js title="turn-off-devices-on-specific-day.js" file=../../scripts/turn-off-devices-on-specific-day.js
 
 ```
 

@@ -12,7 +12,7 @@ Global Variables are shared across all scripts and are stored in the cloud, allo
 
 ## Example
 
-```js title="tv-microwave-global-var.script.js" file=../scripts/tv-microwave-global-var.script.js
+```js title="tv-microwave-global-var.js" file=../scripts/tv-microwave-global-var.js
 
 ```
 

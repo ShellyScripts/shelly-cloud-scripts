@@ -34,7 +34,7 @@ var condition = Shelly.checkTimer(15);
 
 ## Example
 
-```js title="scheduled-coffee-start.script.js" file=../../scripts/scheduled-coffee-start.script.js
+```js title="scheduled-coffee-start.js" file=../../scripts/scheduled-coffee-start.js
 
 ```
 

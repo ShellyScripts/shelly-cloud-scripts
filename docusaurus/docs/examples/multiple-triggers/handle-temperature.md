@@ -7,7 +7,7 @@ sidebar_label: Handle temperature
 
 <!-- prettier-ignore-start -->
 
-```js title="handle-temperature.script.js" file=../../scripts/handle-temperature.script.js
+```js title="handle-temperature.js" file=../../scripts/handle-temperature.js
 
 ```
 

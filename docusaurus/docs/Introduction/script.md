@@ -44,7 +44,7 @@ When scripting a scene with the **_JS Editor_**, whether starting from a **[Temp
 
 ## Example
 
-```js title="light-trigger.script.js" file=../scripts/light-trigger.script.js
+```js title="light-trigger.js" file=../scripts/light-trigger.js
 
 ```
 
