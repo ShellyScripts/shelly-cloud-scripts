@@ -20,6 +20,8 @@ It is a sun event-based trigger using your location.
 
 ## Example
 
+This script reacts when the RGB light’s brightness drops below 30. After the trigger fires, it checks whether sunset has passed by at least five minutes. If the condition is met, the light is set to full brightness, then automatically dimmed after a delay, and finally turned off later in the evening.
+
 <!-- prettier-ignore-start -->
 
 ```js title="sunset-light-routine.js" file=../../scripts/sunset-light-routine.js
@@ -27,57 +29,6 @@ It is a sun event-based trigger using your location.
 ```
 
 <!-- prettier-ignore-end -->
-
-This script turns on a color light shortly after sunset and then gradually reduces its brightness over time. It uses a solar‑based condition to detect when sunset has passed, increases the brightness to full, dims it after a set period, and finally turns the light off later in the evening.
-
-#### Condition evaluation
-
-- Uses a solar‑based condition to determine when the scene should run.
-
-```js
-var condition = Shelly.checkSolarCondition({
-  event: "sunset",
-  direction: "after",
-  time: "00:05",
-});
-```
-
-- Returns **true** five minutes after sunset.
-- Once this condition is met, actions are executed.
-
-#### Actions
-
-```js
-if (condition) {
-  rgbLight.brightness = 100.0;
-  rgbLight.brightness = { value: 50.0, delay: "210m" };
-  rgbLight.on = { value: false, delay: "360m" };
-}
-```
-
-Immediately sets the RGB light brightness to 100%.
-
-```js
-rgbLight.brightness = 100.0;
-```
-
-Schedules a dimming action that reduces brightness to 50% after 210 minutes.
-
-```js
-rgbLight.brightness = { value: 50.0, delay: "210m" };
-```
-
-Schedules the light to turn OFF. This turns the light off after 360 minutes.
-
-```js
-rgbLight.on = { value: false, delay: "360m" };
-```
-
-The result is a smooth evening lighting routine:
-
-- Full brightness after sunset.
-- Gradual dimming.
-- Automatic shutdown later at night.
 
 ## Creation through the UI
 
