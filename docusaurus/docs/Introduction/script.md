@@ -44,11 +44,11 @@ When scripting a scene with the **_JS Editor_**, whether starting from a **[Temp
 
 ## Example
 
+The script **turns OFF** the relay output (o1) whenever the output is switched **ON**. It uses a one‑time trigger bound to the o1On event, so the action executes automatically when the relay output becomes active.
+
 ```js title="light-trigger.js" file=../scripts/light-trigger.js
 
 ```
-
-The script **turns OFF** the relay output (o1) whenever the output is switched **ON**. It uses a one‑time trigger bound to the o1On event, so the action executes automatically when the relay output becomes active.
 
 ### Device
 
@@ -73,30 +73,20 @@ This allows scripts to control the device dynamically and react to changes in it
 
 ### Initialization
 
-Initialization sets up a trigger for device events.
+Initialization sets up a trigger for device events. In this example, a one-time trigger is used for the **o1On** event. When the output **o1** turns **ON**, the script will execute the actions from the handler function. This trigger ensures that the script runs **_only once per ON_** event.
 
 ```js
-setTriggerOnce(relay, "o1On");
+setTriggerOnce(relay, "o1On", handler);
 ```
-
-In this example, a one-time trigger is used for the **o1On** event. When the output **o1** turns **ON**, the script will execute the actions. This trigger ensures that the script runs **_only once per ON_** event.
 
 ### Action execution
 
-When a device event occurs the actions are executed.
+When a device event occurs the actions are executed. Assigning **false** to **relay.o1On** turns the output **OFF**.
 
 ```js
 relay.o1On = false;
 ```
 
-Assigning **false** to **relay.o1On** turns the output **OFF**.
-
-This function is triggered by the one-time **o1On** event set during initialization.
-
 Device actions are performed only when the specific event occurs, maintaining precise control over automation logic.
 
----
-
 View another example **[here](https://docs.sp.infn.dev/script-structure/overview#example)**.
-
----

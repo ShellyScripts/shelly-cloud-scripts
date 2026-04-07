@@ -3,7 +3,7 @@ var myNumberGroup = Virtual.getDevice("y"); // my number group
 var myboolean = Virtual.getDevice("z"); // myBoolean
 var button = Virtual.getDevice("m"); // Button
 
-function handleActivity(){
+function virtualDevicesActivity(){
   var condition = myTextGroup.mytext == "Test" &&
                   myNumberGroup.mynumber > 17.0 &&
                   myboolean.trueFalse == true &&
@@ -14,7 +14,7 @@ function handleActivity(){
   }
 }
 
-Shelly.setTriggerOnce(myTextGroup, "mytext == Test", handleActivity);
-Shelly.setTriggerOnce(myNumberGroup, "mynumber > 17.0", handleActivity);
-Shelly.setTriggerOnce(myboolean, "trueFalse == true", handleActivity);
-Shelly.setTriggerOnce(button, "testVirtualButton", pressedThreeTimes, handleActivity);
+Shelly.setTriggerOnce(myTextGroup, "mytext == Test", virtualDevicesActivity);
+Shelly.setTriggerOnce(myNumberGroup, "mynumber > 17.0", virtualDevicesActivity);
+Shelly.setTriggerOnce(myboolean, "trueFalse == true", virtualDevicesActivity);
+Shelly.setTriggerOnce(button, "testVirtualButton", pressedThreeTimes, virtualDevicesActivity);

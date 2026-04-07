@@ -23,22 +23,12 @@ All devices used in a Scene must have their **own variables** defined at the beg
 :::
 
 #### Example
-This script turns on two different lights in the house when the door opens between 5 p.m. and 3 a.m.
+
+This script turns on two different lights in the house when the door opens between 5 p.m. and 3 a.m. The trigger is used to define the event that starts the scene, and sets the door sensor to trigger once. Then the active time condition is checked. If it is true, the lights turn on.
 
 ```js title="one-time-door-trigger.js" file=../scripts/one-time-door-trigger.js
 
 ```
-
-In this script, each device is first declared as a variable (`dwSensor`, `device`, `rgbLight`) to represent a physical device in the system, where `Shelly.getDevice("id")` retrieves the device by its unique identifier (_x, y, z_).
-
-Later, these variables are used to configure triggers and perform actions:
-
-`setTriggerOnce(dwSensor, "open == true")` - is used to define the event that starts the scene, and sets the door sensor to trigger once.
-
-`device` and `rgbLight` are used to execute the scene’s actions:
-
-- `device.on = true` - turns the standard light on.
-- `rgbLight.on = true` - turns the color light on.
 
 <!-- <img src="/img/script-editor/script-page-add-device.png" alt="Script page add nested scene" width="600" /> -->
 

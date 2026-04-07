@@ -18,12 +18,10 @@ All Scene Scripts are written in **JavaScript**, allowing you to use familiar sy
 
 #### Example
 
-The following script demonstrates the basic structure of a Scene Script.
+The following script demonstrates the basic structure of a Scene Script. It controls a **Shelly smart device**.
+
+First, it gets a device using its ID and stores it in the variable **light**. Then it sets a trigger so that an action happens only once when the light turns on. After that, it sends a standard phone notification saying **“Hello World! The light has been turned on.”**
 
 ```js title="hello-world.js" file=../scripts/hello-world.js
 
 ```
-
-This script controls a **Shelly smart device**.
-
-First, it gets a device using its ID and stores it in the variable **light**. Then it sets a trigger so that an action happens only once when the light turns on. After that, it sends a standard phone notification saying **“Hello World! The light has been turned on.”**

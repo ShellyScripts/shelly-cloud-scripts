@@ -38,14 +38,6 @@ Every time the value of the selected property changes and the condition remains 
 - Door opened or closed.
 - Relay switched on or off.
 
-```js
-var tempSensor = Shelly.getDevice("x"); // Temperature sensor
-
-Shelly.setTriggerOnAnyChange(tempSensor, "temperature < 24", handler);
-```
-
-The trigger fires whenever the sensor’s temperature value changes and the new value satisfies the condition. Each change - such as the temperature dropping below 24°C - causes the automation to be re‑evaluated.
-
 ### Set Trigger once with value
 
 When it reaches the desired state, the script is triggered.
@@ -55,14 +47,6 @@ When it reaches the desired state, the script is triggered.
 - Illuminance rises above a threshold.
 - Temperature reaches a specific value.
 - A device reports a particular state.
-
-```js
-var poolDoor = Shelly.getDevice("x"); // Pool door
-
-Shelly.setTriggerOnce(poolDoor, "open == true", handler);
-```
-
-It is used an one‑time trigger that activates the script the first time the sensor reports an open event. After this single trigger fires, it will not activate again unless re‑initialized.
 
 ### Trigger with timer (hold off)
 
@@ -74,14 +58,6 @@ When it transitions to the desired state, a timer is started during which the co
 - Avoiding repeated notifications.
 - Rate‑limiting automation execution.
 
-```js
-var relay = Shelly.getDevice("x"); // Relay
-
-Shelly.setTriggerWithHoldOff(relay, "o1Off", 1, handler); // 1 minute
-```
-
-When the **o1Off** event occurs, the script is executed. After the trigger fires, a timer (hold-off) period of 1 time unit is applied, during which any additional o1Off events are ignored. This prevents rapid or repeated triggering and ensures the script is evaluated no more than once within the defined timer window.
-
 ### Repeated Trigger
 
 When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
@@ -91,14 +67,6 @@ When it reaches the desired state, the script is triggered, and every minute it 
 - Continuously adjusting lighting based on illuminance.
 - Monitoring temperature for active regulation.
 - Running logic repeatedly while a sensor value stays above or below a threshold.
-
-```js
-var motionSensor = Shelly.getDevice("x"); // Motion sensor
-
-Shelly.setRepeatedTrigger(motionSensor, "illuminance > 1.0", handler);
-```
-
-The script is repeatedly evaluated as long as the sensor's illuminance value remains above 1.0. The trigger keeps scheduling evaluations according to its internal repeat logic for as long as the condition stays true.
 
 ## Time conditions
 

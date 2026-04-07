@@ -1,6 +1,3 @@
-var relay = Shelly.getDevice("x"); // Light
+var relayLight = Shelly.getDevice("x"); // Light
 
-Shelly.setTriggerOnce(relay, "o1On", () => {
-    relay.o1On = false;
-});
-
+Shelly.setTriggerOnce(relayLight, "o1On", () => relayLight.o1On = false);

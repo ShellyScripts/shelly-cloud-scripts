@@ -18,13 +18,15 @@ It is a sun event-based trigger using your location.
 - `Direction` - Wheter it is _before_ or _after_ a given position of the sun.
 - `Time` - An offset from the event.
 
-This event is added to the _init_ block with its parameters
-
 ## Example
+
+<!-- prettier-ignore-start -->
 
 ```js title="sunset-light-routine.js" file=../../scripts/sunset-light-routine.js
 
 ```
+
+<!-- prettier-ignore-end -->
 
 This script turns on a color light shortly after sunset and then gradually reduces its brightness over time. It uses a solar‑based condition to detect when sunset has passed, increases the brightness to full, dims it after a set period, and finally turns the light off later in the evening.
 

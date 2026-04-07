@@ -21,14 +21,7 @@ Adds a group (multiple devices combined together) variable.
 
 ## Example
 
-This script turns on a group of lights when motion is detected, but only if the room is dark.
-
-If the illuminance is under 50 -> turns the relays **ON**.
-When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they were on).
-
-- **params.illuminanceValue** - The darkness threshold.
-- **Initialization** - Sets a trigger and repeats evaluation while it stays dark.
-- **if/else if** - Sends the actual commands to the group.
+This script turns on a group of lights when motion is detected, but only if the room is dark. When the motion sensor detects motion, a parameter is used as a darkness threshold and if the condition is true, lights turn on.
 
 <!-- prettier-ignore-start -->
 

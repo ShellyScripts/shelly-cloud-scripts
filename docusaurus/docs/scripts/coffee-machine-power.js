@@ -1,3 +1,4 @@
 var powerMeter = Shelly.getDevice("x"); // Power Meter
+var coffee = Shelly.getDevice("y");
 
-Shelly.setRepeatedTrigger(powerMeter, "aPower == 100", () => Shelly.sendPhoneStandardNotification("Coffee machine is ON. Current power: " + powerMeter.aPower + " W"));
+Shelly.setRepeatedTrigger(powerMeter, "aPower == 300", () => coffee.off = true);

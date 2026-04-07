@@ -1,10 +1,6 @@
   var rgbLight = Shelly.getDevice("x");
 
-  Shelly.setSolarTrigger({
-      event: "sunset",
-      direction: "after",
-      time: "00:05"
-  }, () => {
+  Shelly.setSolarTrigger({ event: "sunset", direction: "after", time: "00:05"}, () => {
       rgbLight.brightness = 100.0;
       rgbLight.brightness = {
           value: 50.0,

@@ -7,7 +7,7 @@ const params = {
 var tv = Shelly.getDevice("x");
 var computer = Shelly.getDevice("y");
 
-function handleTVAndPC(){
+function turnOffTVAndPC(){
     if (Shelly.checkDateTime(`${params.year}-${params.month}-${params.day} 22:30`)){
         tv.on = false;
         computer.on = false;
@@ -16,5 +16,5 @@ function handleTVAndPC(){
     }
 }
 
-Shelly.setTriggerOnce(tv, "on == true", handleTVAndPC)
+Shelly.setTriggerOnce(tv, "on == true", turnOffTVAndPC)
 

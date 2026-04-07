@@ -17,11 +17,11 @@ Scenes run in the Shelly ecosystem and can coordinate multiple devices, even acr
 
 Scenes are created in Shelly Cloud or the Shelly Smart Control App using these methods:
 
-- Manual Scene (+): A visual UI for building scenes by selecting triggers, conditions, and actions.
+**Manual Scene (+):** A visual UI for building scenes by selecting triggers, conditions, and actions.
 
-- Scene with AI (AI): Describes desired automation in natural language to generate the scene structure.
+**Scene with AI (AI):** Describes desired automation in natural language to generate the scene structure.
 
-- **[Scene Scripting](https://docs.sp.infn.dev/Introduction/script)** (JS): A code-based editor for developers requiring full control over logic. Includes [**templates**](https://docs.sp.infn.dev/category/templates) and [**snippets**](https://docs.sp.infn.dev/category/script-elements).
+**[Scene Scripting (JS):](https://docs.sp.infn.dev/Introduction/script)** A code-based editor for developers requiring full control over logic. Includes [**templates**](https://docs.sp.infn.dev/category/templates) and [**snippets**](https://docs.sp.infn.dev/category/script-elements).
 
 ## Scene components
 
@@ -72,24 +72,17 @@ In addition to triggers, conditions, and actions, each scene includes configurat
 
 **These settings include:**
 
-**Active Time** - Defines a schedule during which the scene is allowed to execute. Outside this time window, the scene will not run even if its triggers and conditions are met.
-
-**More Options** - Additional parameters that control how the scene behaves at runtime, independent of its triggers and conditions.
-
-**Select room** - Associates the scene with a specific room for organizational and UI grouping purposes.
-
-**Details** - Includes the scene name and layout preferences used for user interface display and organization.
+- **Active Time** - Defines a schedule during which the scene is allowed to execute. Outside this time window, the scene will not run even if its triggers and conditions are met.
+- **More Options** - Additional parameters that control how the scene behaves at runtime, independent of its triggers and conditions.
+- **Select room** - Associates the scene with a specific room for organizational and UI grouping purposes.
+- **Details** - Includes the scene name and layout preferences used for user interface display and organization.
 
 These configuration options allow you to control not only the logic of a scene, but also its operational context and presentation within the system.
-
----
 
 ## Other resources
 
 For additional guidance and reference materials about Shelly, devices, and How to work with Shelly Smart Control, you can consult the following resources:
 
 <a href="https://kb.shelly.cloud/knowledge-base/" target="_blank"><strong>Shelly Knowledge Base</strong></a> - Official documentation for Shelly devices, firmware, Shelly Smart Control Guides.
-
----
 
 _These external resources provide further examples, best practices, and reference material to complement this guide and help you implement complex automation scenarios._

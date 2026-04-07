@@ -34,48 +34,11 @@ var condition = Shelly.checkTimer(15);
 
 ## Example
 
+This Script automatically **turns ON** the coffee machine at a scheduled time and sends a phone notification when it starts. After powering ON, the script also schedules the output to **turn OFF** after 90 seconds, ensuring the coffee machine does not stay ON longer than intended.
+
 ```js title="scheduled-coffee-start.js" file=../../scripts/scheduled-coffee-start.js
 
 ```
-
-This Script automatically **turns ON** the coffee machine at a scheduled time and sends a phone notification when it starts. After powering ON, the script also schedules the output to **turn OFF** after 90 seconds, ensuring the coffee machine does not stay ON longer than intended.
-
-#### Device
-
-- This variable references the **Coffee machine device** obtained through.
-
-```js
-var device = Shelly.getDevice("x");
-```
-
-- It provides access to the device's main power (ON) and its output (o1On), allowing the script to control the machine and schedule delayed actions.
-
-#### Condition evaluation
-
-```js
-if (Shelly.checkSchedule("10:00", [6, 7])) {
-  // ...
-}
-```
-
-- Defines the condition under which the scene should run.
-- Uses `Shelly.checkSchedule("10:00", [6, 7])` to trigger the scene at 10:00 AM on Saturday (6) and Sunday (7).
-- When the schedule matches, the actions are executed.
-
-#### Actions
-
-```js
-device.on = true;
-Shelly.sendPhoneStandardNotification("Coffee machine is ON");
-device.o1On = {
-  value: false,
-  delay: "90s",
-};
-```
-
-- Turns the coffee machine ON by setting `device.on = true`.
-- Sends an immediate phone notification - "Coffee machine is ON".
-- Schedules the machine to turn OFF after 90 seconds using.
 
 ## More examples
 
