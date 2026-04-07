@@ -1,4 +1,4 @@
-var ac = Shelly.getDevice("x"); // Living room air conditioner
-var tempSensor = Shelly.getDevice("y"); // Living room temperature sensor
+var ac = Shelly.getDevice("x");
+var tempSensor = Shelly.getDevice("y");
 
-Shelly.setTriggerWithHoldOff(tempSensor, "temperature > 25", 300, () => ac.o1On = true);
+Shelly.setTriggerWithHoldOff(tempSensor, "temperature > 25", 10, () => ac.o1On = true);
