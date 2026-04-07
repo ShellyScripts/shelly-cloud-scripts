@@ -13,21 +13,6 @@ To convert a Scene into a Script, you must start with a Manual Scene. Scenes cre
 Only Manual Scenes can be converted. You can learn more about them here: **[Manual Scenes](https://docs.sp.infn.dev/appendix/manual-scene)**.
 :::
 
-1. Select the Scene you want to convert.
+## Creation through the UI
 
-<img src="/img/script-creation/scene-before-conversion.png" alt="Select a Scene" width="250" />
-
-2. Open the right-hand menu and press the `<>` button.  
-   A conversion option will appear.
-
-<img src="/img/script-creation/convert-scene-to-script-button.png" alt="Convert a Scene to a Script" width="400" />
-
-When you confirm the conversion, a notification appears at the top of the screen:
-
-<img src="/img/script-creation/converted-scene.png" alt="Converted Scene to a Script" width="600" />
-
-After conversion, the scene becomes a script where you can freely edit and extend the logic using JavaScript. Find more details here **[Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-scene)**. Read about the script structure here **[Script Structure](https://docs.sp.infn.dev/script-structure/overview)**.
-
-:::warning
-Once converted, the **Scene** cannot be reverted back to a **Regular UI Scene**.
-:::
+See this **[page](https://docs.sp.infn.dev/ui/scene-script-creation/script-converted)**.
