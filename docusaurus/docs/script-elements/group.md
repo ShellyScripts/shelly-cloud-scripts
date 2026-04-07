@@ -21,7 +21,7 @@ Adds a group (multiple devices combined together) variable.
 
 ## Example
 
-This script is a group motion-light automation. It controls a group based on motion and low light.
+This script turns on a group of lights when motion is detected, but only if the room is dark.
 
 If the illuminance is under 50 -> turns the relays **ON**.
 When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they were on).
