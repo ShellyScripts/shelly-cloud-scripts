@@ -12,30 +12,23 @@ Global Variables are shared across all scripts and are stored in the cloud, allo
 
 ## Example
 
+The script registers a one‑time trigger that fires when the TV’s o1On property becomes true. Each time this event occurs, a global counter is incremented. On the first activation, the microwave is turned on. On the second activation, the microwave is turned off and the counter is reset to 0. This creates a simple toggle behavior.
+
 ```js title="tv-microwave-global-var.js" file=../scripts/tv-microwave-global-var.js
 
 ```
 
-#### Initialization
-
-During initialization, two devices are retrieved. The script then configures the TV to trigger once on the **o1On** event and sets a `global.counter` to 1.
-
-#### Condition Evaluation
-
-The script checks whether `global.counter` is equal to 1. This condition determines whether the microwave should be activated.
-
-#### Actions
-
-If the condition is met, the script turns on the microwave - `microwave.o1On = true`.
-After executing the action, the `global.counter` is incremented by 1, preventing the same action from running again under the same condition.
-
 ## How Global Variables work
 
-Global Variables support two fundamental operations:
+Global Variables support 2 fundamental operations:
 
 ### Reading (Get)
 
 Retrieves the stored value so it can be used in script logic.
+
+```js
+var condition = global.test <= 17; // read the value
+```
 
 ### Writing (Set)
 
@@ -43,10 +36,6 @@ Creates, updates, or clears the stored value.
 
 ```js
 global.test = 17; // set a value
-```
-
-```js
-var condition = global.test <= 17; // read the value
 ```
 
 Global Variables are typically used to initialize values or update state as events occur.

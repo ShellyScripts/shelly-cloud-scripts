@@ -24,10 +24,6 @@ The parameter used in trigger creation functions can be either a property name o
 - If you provide a comparison expression, the trigger activates only when the condition becomes true.
 - Only basic comparison operators are supported: `==`, `!=`, `<`, `>`, `<=`, `>=`.
 
-:::warning
-Complex expressions or multiple conditions are **not allowed**.
-:::
-
 ### Trigger on any change
 
 Every time the value of the selected property changes and the condition remains valid, the script is re-run.

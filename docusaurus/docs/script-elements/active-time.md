@@ -16,28 +16,12 @@ You should specify a time interval; otherwise, the default one will be used: (00
 :::
 
 ## Example
-This script sends a notification when the Motion sensor battery is below 20% on weekdays between 5 p.m. and 8 p.m.
+
+This script sends a notification when the motion sensor battery is below 20% on weekdays between 17:00 and 20:00 (180 minutes). The trigger makes the script re-evaluate whenever the battery property updates. Then, the active time is checked and if the condition is true, an email is sended.
 
 ```js title="low-battery-active-time.js" file=../scripts/low-battery-active-time.js
 
 ```
-
-:::warning
-You should not include an Active Time check in **if() blocks**.
-:::
-
-
-#### Initialization
-
-- `setTriggerOnAnyChange(motionSensor, "battery")` makes the script re-evaluate whenever the battery property updates.
-
-#### Condition evaluation
-
-- Checks the condition (battery below 20%).
-
-#### Actions
-
-- Sends the email only if the condition returns true.
 
 ## More examples
 

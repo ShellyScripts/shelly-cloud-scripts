@@ -1,5 +1,5 @@
 var smokeSensor = Shelly.getDevice("x"); // Smoke Kitchen
-var emeter = Shelly.getDevice("y"); // Kitchen
+var emeter = Shelly.getDevice("y"); // Kitchen emeter
 
 function turnOffEmeterAndSendAlert(){
     emeter.off = true;
