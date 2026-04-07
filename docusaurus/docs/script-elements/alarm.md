@@ -17,12 +17,12 @@ An alarm is a security automation that monitors one or more sensors in an Alarm 
 To use an alarm in the editor, you must have created it.
 
 ## Example
+In this script, the alarm named Motion Alarm will be enabled when motion is detected in the dark.
 
 ```js title="motion-alarm-in-darkness.script.js" file=../scripts/motion-alarm-in-darkness.script.js
 
 ```
 
-This automation sets up a motion‑triggered alarm based on a motion sensor's state.
 
 - **Initialization**
   - The motion sensor is configured to trigger only once when it detects motion.
