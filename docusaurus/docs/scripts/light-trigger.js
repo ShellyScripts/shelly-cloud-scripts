@@ -1,3 +1,4 @@
-var relayLight = Shelly.getDevice("x"); // Light
+var livingroomLight = Shelly.getDevice("x");
+var bedroomLight = Shelly.getDevice("x");
 
-Shelly.setTriggerOnce(relayLight, "o1On", () => relayLight.o1On = false);
+Shelly.setTriggerOnce(bedroomLight, "o1On", () => livingroomLight.o1On = false);
