@@ -3,7 +3,7 @@ var tv = Shelly.getDevice("y");
 
 function tvOn(){
     if (Shelly.checkActiveTime({ start: "22:00", duration: "480", days: [1,2,3,4,5,6,7] })) {
-        tv.on = false;
+        tv.on = true;
     }
 }
 
