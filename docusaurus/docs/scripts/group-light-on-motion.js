@@ -5,7 +5,7 @@ const params = {
 var lights = Shelly.getGroup(1);
 var motionSensor = Shelly.getDevice("x");
 
-function turnOnLights(){
+function turnOnLights() {
   if (motionSensor.illuminance < params.illuminanceValue) {
       lights.turnOn();
   } 

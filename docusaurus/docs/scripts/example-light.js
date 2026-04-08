@@ -3,7 +3,7 @@ var rgbLight = Shelly.getDevice("y"); // Color Light
 
 global.counter = 0;
 
-function turnOnRgbLight(){
+function turnOnRgbLight() {
   global.counter++;
   if (global.counter == 1) {
     rgbLight.on = true;
