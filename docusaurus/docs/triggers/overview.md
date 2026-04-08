@@ -166,10 +166,6 @@ Triggers are evaluated independently. If a scene contains multiple triggers, the
 
 A handler is a named JavaScript function that runs when a trigger activates. Handlers help with organizing the automation logic into separate blocks.
 
-:::note
-If the script has no trigger handler, the whole script will run when the trigger activates. Only trigger event handlers run separately from the main script.
-:::
-
 ### Why Handlers are used
 
 **They are used for the following reasons:**
@@ -215,15 +211,26 @@ Anonymous functions are useful when the logic is short, used only once, and does
 
 #### Example
 
+The trigger runs the function whenever the sensor value changes, and the function contains the logic that turns on the lights when motion is detected.
+
 <!-- prettier-ignore-start -->
 
 ```js
-Shelly.setTriggerOnce(motionSensor, "motion", () => lights.on = true);
+var motionSensor = Shelly.getDevice("x");
+var light = Shelly.getDevice("y");
+
+Shelly.setTriggerOnce(motionSensor, "motion", () => light.on = true);
 ```
 
 <!-- prettier-ignore-end -->
 
-The trigger runs the function whenever the sensor value changes, and the function contains the logic that turns on the lights when motion is detected.
+```js
+var mainDoor = Shelly.getDevice("x");
+
+Shelly.setTriggerOnce(mainDoor, "open == true", () => {
+  Shelly.sendPhoneAlertNotification("Door opened");
+});
+```
 
 ## Best practices
 
