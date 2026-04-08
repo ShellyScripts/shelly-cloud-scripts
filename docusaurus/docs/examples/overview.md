@@ -73,7 +73,7 @@ sidebar_label: Examples list
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
 - **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/notifications/washing-machine-monitor)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
 
 ## Alarms
@@ -88,7 +88,7 @@ sidebar_label: Examples list
 - **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/active-time/washing-machine-monitor)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
@@ -97,7 +97,7 @@ sidebar_label: Examples list
 
 - **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
 - **[Scheduled coffee start](https://docs.sp.infn.dev/examples/time-conditions/scheduled-coffee-start)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/time-conditions/washing-machine-monitor)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/time-conditions/kitchen-lights-hourly-off)**
@@ -111,7 +111,7 @@ sidebar_label: Examples list
 - **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/parameters/washing-machine-monitor)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 

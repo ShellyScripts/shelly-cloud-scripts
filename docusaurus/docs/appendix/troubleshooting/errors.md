@@ -115,7 +115,7 @@ When an error occurs, the UI shows an error dialog with the stack trace and line
 
 - **Validate device IDs** - Confirm each ID exists and the device is reachable.
 - **Guard against undefined** - Check objects and properties before use.
-- **Keep logic explicit** - Prefer clear comparisons and named boolean variables over nested expressions.
+- **Keep logic simple** - Prefer clear comparisons and named boolean variables over nested expressions.
 - **Avoid duplicated listeners** - Ensure that the same handler is not registered multiple times.
 - **Test incrementally** - Add logging and verify each step before adding complexity.
 

@@ -53,7 +53,7 @@ Each parameter defines a specific behavior or limit that the script relies on. A
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/parameters/washing-machine-monitor)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)**
 

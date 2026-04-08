@@ -29,7 +29,7 @@ This script sends a notification when the motion sensor battery is below 20% on 
 - **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/active-time/washing-machine-monitor)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/active-time/sequential-relay-toggle)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
 

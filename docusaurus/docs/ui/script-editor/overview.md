@@ -2,7 +2,7 @@
 sidebar_position: 1
 id: overview
 title: Write your Script
-sidebar_label: Script еditor
+sidebar_label: Script editor
 ---
 
 The **Script editor** is the workspace where Script Scenes are written, modified, and executed. It provides a clean JavaScript environment that allows you to build fully customized automation logic, extending far beyond what predefined templates or UI‑based Scenes can achieve.

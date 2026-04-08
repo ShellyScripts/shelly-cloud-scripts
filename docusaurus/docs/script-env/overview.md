@@ -23,6 +23,6 @@ The execution process follows a strict and predictable sequence:
 
 Scripts never run on the devices themselves. They cannot request live data from devices while running, and they cannot directly change any device state. All interactions with devices happen only after the script has completed and the platform has processed the resulting command file.
 
-## Controlled еxecution еnvironment
+## Controlled execution environment
 
 The scripting engine is built to make sure every script runs in a predictable, isolated, and secure environment. The Sandbox strictly controls what scripts are allowed to do, how long they can run, and how many system resources they can use. These limitations ensure that user‑created scripts cannot disrupt system processes, affect device performance, or compromise the stability of the platform.

@@ -90,7 +90,7 @@ This example demonstrates how to trigger every available notification type. The 
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
 - **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/notifications/washing-machine-monitor)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 
 ## Creation through the UI
 

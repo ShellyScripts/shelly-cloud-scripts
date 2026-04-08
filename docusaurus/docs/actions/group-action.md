@@ -4,7 +4,7 @@ sidebar_position: 5
 
 # Device Group Action
 
-Device Group Аctions target an entire group. Group is a collection of devices of the same type (relays, lights, plugs, dimmers, covers, etc.). Instead of controlling each device individually, a Device group action applies a single command to all members at once, ensuring synchronized and consistent behavior.
+Device Group Actions target an entire group. Group is a collection of devices of the same type (relays, lights, plugs, dimmers, covers, etc.). Instead of controlling each device individually, a Device group action applies a single command to all members at once, ensuring synchronized and consistent behavior.
 They are essential for building clean, scalable automations where multiple devices must act together.
 
 ## How to use them?

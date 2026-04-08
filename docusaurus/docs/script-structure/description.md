@@ -51,7 +51,7 @@ Events are the starting point for every scene. If no new event occurs, the scene
 Continuous true state does not cause repeated triggers.
 :::
 
-- **Repeated triggers** - Use explicit repeated triggers or timers when continuous execution is required.
+- **Repeated triggers** - Use repeated triggers or timers when continuous execution is required.
 - **Cooldowns** - Implement time-based guards to avoid rapid re-triggering.
 
 Here is a simple example: a motion sensor triggers a scene when motion becomes detected. While motion remains detected, the scene will not re-run until motion changes state again `(true -> false -> true)`.
