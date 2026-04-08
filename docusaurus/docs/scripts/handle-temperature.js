@@ -12,5 +12,5 @@ function turnOnAc() {
     }
 }
 
-Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", turnOnAc);
+Shelly.setTriggerOnce(tempSensor, "temperature > 27", turnOnAc);
 Shelly.setTriggerOnce(motionSensor, "motion", () => lights.on = true);
