@@ -1,16 +1,16 @@
-var coffee = Shelly.getDevice("x");
+var humidifier = Shelly.getDevice("x");
 
-global.everyOtherToggle = 0;
+global.everyOtherWednesday = 0;
 
-function turnOnCoffee() {
+function turnOnHumidifier() {
     if (Shelly.checkSchedule("13:40", [3])) {
-        global.everyOtherToggle++;
+        global.everyOtherWednesday++;
 
-        if (global.everyOtherToggle == 2) {
-            coffee.on = true;
-            global.everyOtherToggle = 0;
+        if (global.everyOtherWednesday == 2) {
+            humidifier.on = true;
+            global.everyOtherWednesday = 0;
         }
     }
 }
 
-Shelly.setTriggerOnce(coffee, "off == true", turnOnCoffee);
+Shelly.setTriggerOnce(humidifier, "off == true", turnOnHumidifier);

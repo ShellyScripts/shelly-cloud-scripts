@@ -1,12 +1,16 @@
-var lights = Shelly.getDevice("x"); // Lights
-var tempSensor = Shelly.getDevice("y"); // Temperature Sensor
-var motionSensor = Shelly.getDevice("z"); // Motion Sensor
-var ac = Shelly.getDevice("m"); // Air Conditioner
+var lights = Shelly.getDevice("x");
+var tempSensor = Shelly.getDevice("y");
+var motionSensor = Shelly.getDevice("z");
+var ac = Shelly.getDevice("m");
+var window = Shelly.getDevice("n");
 
-function turnOnAcOnMotion() {
-  ac.on = true;
+function turnOnAc() {
+    if (window.closed) {
+        ac.on = true;
+    } else {
+        Shelly.sendPhoneStandardNotification("Cannot turn on AC while window is open.");
+    }
 }
 
-Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", turnOnAcOnMotion);
-
+Shelly.setTriggerOnce(tempSensor, "temperature > 27", turnOnAc);
 Shelly.setTriggerOnce(motionSensor, "motion", () => lights.on = true);

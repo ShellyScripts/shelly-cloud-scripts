@@ -1,17 +1,16 @@
-// Generated Parameters
 const params = {
   carChargedNotification: "Car is fully charged",
   carChargingNotification: "Car is currently charging",
-  lowDuration: 10.0,
+  duration: 10.0,
   highThreshold: 1000.0,
   lowThreshold: 100.0,
 };
 
-var powerMeter = Shelly.getDevice("x"); // Emeter
+var carCharger = Shelly.getDevice("x");
 
-Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption <" + params.lowThreshold), () => {
-  Shelly.sendPhoneStandardNotification(params.carChargingNotification)
+Shelly.setTriggerWithHoldOff(carCharger, "powerConsumption <" + params.lowThreshold, params.duration, () => {
+  Shelly.sendPhoneStandardNotification(params.carChargedNotification);
 });
-Shelly.setRepeatedTrigger(powerMeter, ("powerConsumption >" + params.highThreshold), () => {
-  Shelly.sendPhoneStandardNotification(params.carChargedNotification)
+Shelly.setTriggerWithHoldOff(carCharger, "powerConsumption >" + params.highThreshold, params.duration, () => {
+  Shelly.sendPhoneStandardNotification(params.carChargingNotification);
 });

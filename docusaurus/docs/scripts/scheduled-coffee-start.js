@@ -1,15 +1,14 @@
 var coffee = Shelly.getDevice("x");
 var motionSensor = Shelly.getDevice("y");
 
-function turnOnCoffee(){
-    if (Shelly.checkSchedule("10:00", [6, 7])) {
-        coffee.on = true;
+function turnOnCoffee() {
+    if (motionSensor.motion) {
         Shelly.sendPhoneStandardNotification("Coffee machine is ON");
         coffee.o1On = {
-            value: false,
-            delay: "90s"
+            value: true,
+            timeout: "10m"
         };
     }
 }
 
-Shelly.setTriggerOnce(motionSensor, "motion", turnOnCoffee);
+Shelly.setScheduleTrigger("10:00", [6, 7], turnOnCoffee);

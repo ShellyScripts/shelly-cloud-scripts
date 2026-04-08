@@ -5,7 +5,7 @@ title: Combined sensor alert
 sidebar_label: Combined sensor alert
 ---
 
-```js title="alert-on-motion.js" file=../../scripts/alert-on-motion.js
+```js title="alert-on-button-pressed.js" file=../../scripts/alert-on-button-pressed.js
 
 ```
 

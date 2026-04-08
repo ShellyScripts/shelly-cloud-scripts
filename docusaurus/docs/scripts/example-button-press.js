@@ -1,18 +1,20 @@
-var button = Shelly.getDevice("x"); // Button
-var coffee = Shelly.getDevice("y"); // Coffee
-var light = Shelly.getDevice("z"); // Light
+var button = Shelly.getDevice("x");
+var coffee = Shelly.getDevice("y");
+var light = Shelly.getDevice("z");
 
-global.counter = 0;
+global.buttonSinglePresses = 0;
 
 function turnOnDevices(){
-  global.counter++;
+  global.buttonSinglePresses++;
 
-  if (global.counter == 2) {
-    coffee.on = true;
-  } else if (global.counter == 1) {
+  if (global.buttonSinglePresses == 1) {
     light.on = true;
+  } else if (global.buttonSinglePresses == 2) {
+    coffee.on = true;   
   } else {
-    global.counter = 0;
+    global.buttonSinglePresses = 0;
+    coffee.on = false;
+    light.on = false;
   }
 }
 
