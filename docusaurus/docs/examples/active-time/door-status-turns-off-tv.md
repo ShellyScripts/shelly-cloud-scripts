@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-id: movie-night
+id: door-status-turns-off-tv
 title: Door opening turns on the TV
 sidebar_label: Turn on TV
 ---

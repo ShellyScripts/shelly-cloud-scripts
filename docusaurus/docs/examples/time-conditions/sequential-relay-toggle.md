@@ -1,6 +1,6 @@
 ---
 sidebar_position: 6
-id: scheduled-light-activation
+id: sequential-relay-toggle
 title: Sequential relay toggle with interval
 sidebar_label: Relay toggle
 ---
