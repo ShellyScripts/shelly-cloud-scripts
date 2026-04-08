@@ -4,16 +4,14 @@ const params = {
   delay3: "23s",
 };
 
-var light1 = Shelly.getDevice("x"); // Light 1
-var light2 = Shelly.getDevice("y"); // Light 2
-var light3 = Shelly.getDevice("z"); // Light 3
+var light1 = Shelly.getDevice("x");
+var light2 = Shelly.getDevice("y");
+var light3 = Shelly.getDevice("z"); 
 
-function turnOnLights(){
-    if (Shelly.checkSchedule("19:00", [1,2,3,4,5,6,7])) {
-        light1.on = { value: true, delay: params.delay1 };
-        light2.on = { value: true, delay: params.delay2 };
-        light3.on = { value: true, delay: params.delay3 };
-    }
+function turnOnLights() {
+    light1.on = { value: true, delay: params.delay1 };
+    light2.on = { value: true, delay: params.delay2 };
+    light3.on = { value: true, delay: params.delay3 };
 }
 
-Shelly.setTriggerOnce(light1, "on == false", turnOnLights);
+Shelly.setScheduleTrigger("19:00", [1,2,3,4,5,6,7], turnOnLights);
