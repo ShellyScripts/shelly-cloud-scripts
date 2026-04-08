@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 2
 id: creation-menu
 title: Creation menu - groups
 sidebar_label: Creation menu

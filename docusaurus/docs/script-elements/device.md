@@ -141,7 +141,7 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/relay/scheduled-c
 
 ### Sensor
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**.
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)**.
 
 ### Sensor for illuminance
 

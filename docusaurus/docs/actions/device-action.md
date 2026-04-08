@@ -28,14 +28,6 @@ This script assigns the devices to variables at the beginning. When the door sen
 
 ---
 
-```js title="low-light-motion-coffee.js" file=../scripts/low-light-motion-coffee.js
-
-```
-
-This script initializes the devices and sets a one‑time trigger that activates when motion is detected. It is used an additional condition, requiring both motion to be present and the illuminance to be below 5.0. When these requirements are met, the coffee device turns on with a 1‑second delay and automatically switches it off after 2 minutes.
-
-**Delay** and **Timeout** serve different purposes. The delay is handled in the cloud and waits before the action is sent to the device. In contrast, the timeout runs directly on the device itself. Once triggered, the device executes the timeout action independently and only needs power to complete it.
-
 :::tip
 **Only relay devices support timeout.**
 

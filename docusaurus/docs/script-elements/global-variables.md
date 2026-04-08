@@ -12,11 +12,7 @@ Global Variables are shared across all scripts and are stored in the cloud, allo
 
 ## Example
 
-The script registers a one‑time trigger that fires when the TV’s o1On property becomes true. Each time this event occurs, a global counter is incremented. On the first activation, the microwave is turned on. On the second activation, the microwave is turned off and the counter is reset to 0. This creates a simple toggle behavior.
-
-```js title="tv-microwave-global-var.js" file=../scripts/tv-microwave-global-var.js
-
-```
+<!-- TODO: tv and computer example from Triggers/DateTime Trigger -->
 
 ## How Global Variables work
 
@@ -89,9 +85,8 @@ Used to prevent rapid or repeated actions, for example:
 
 ## More examples
 
-- **[Turn on RGB light](https://docs.sp.infn.dev/examples/global-variables/example-light/)**
+- **[Turn ON coffee and light](https://docs.sp.infn.dev/examples/global-variables/example-button-press/)**
 - **[Motion in darkness](https://docs.sp.infn.dev/examples/global-variables/example-motion)**
-- **[Increment counter](https://docs.sp.infn.dev/examples/global-variables/example-button-press)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
 

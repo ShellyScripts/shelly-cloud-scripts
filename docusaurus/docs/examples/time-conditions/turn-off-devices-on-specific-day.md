@@ -1,27 +1,12 @@
 ---
 sidebar_position: 6
-id: turn-off-devices-on-specific-day
+id: date-time-trigger
 title: Turn off devices on a specific day
 sidebar_label: Specific day
 ---
 
-Turns off two devices - tv and a computer. Then sends a phone notification.
+This script schedules a task for a specific date and time. When that moment arrives, it turns off two devices (TV and a computer) by setting their power state to off. After switching them off, it sends a standard notification to the user’s phone to confirm that the devices have been powered down.
 
-```js title="turn-off-devices-on-specific-day.js" file=../../scripts/turn-off-devices-on-specific-day.js
+```js title="date-time-trigger.js" file=../../scripts/date-time-trigger.js
 
 ```
-
-## Initialization
-
-`Shelly.getDevice()` - Creates references to the TV and the computer.
-
-The script relies entirely on a fixed date‑and‑time check.
-
-## Condition evaluation
-
-When the current date and time match **2026‑02‑13 22:30**, the script performs the following actions:
-
-- **TV** - Turned OFF;
-- **Computer** - Turned OFF;
-
-After that, a standard phone notification is sent. This creates a simple one‑time scheduled shutdown for both devices at the specified moment.

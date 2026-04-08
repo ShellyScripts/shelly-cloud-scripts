@@ -26,7 +26,13 @@ The parameter used in trigger creation functions can be either a property name o
 
 ### Trigger on any change
 
-Every time the value of the selected property changes and the condition remains valid, the script is re-run.
+`setTriggerOnAnyChange(device, condition, handler)` - Every time the value of the selected property changes and the condition remains valid, the script is re-run.
+
+This script turns on the light whenever the motion sensor’s illuminance value changes and becomes lower than 50. The trigger reacts to every illuminance update, and the action runs each time the condition is valid.
+
+```js title="handler-on-any-change.js" file=../scripts/handler-on-any-change.js
+
+```
 
 **Typical use cases:**
 
@@ -36,7 +42,13 @@ Every time the value of the selected property changes and the condition remains 
 
 ### Set Trigger once with value
 
-When it reaches the desired state, the script is triggered.
+`setTriggerOnce(device, condition, handler)` - When it reaches the desired state, the script is triggered.
+
+This script triggers once when the main door becomes closed. When the condition is met, the alarm is enabled.
+
+```js title="handler-trigger-once.js" file=../scripts/handler-trigger-once.js
+
+```
 
 **Typical use cases:**
 
@@ -46,7 +58,17 @@ When it reaches the desired state, the script is triggered.
 
 ### Trigger with timer (hold off)
 
-When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state
+`setTriggerWithHoldOff(device, condition, holdOff, handler)` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state
+
+This script turns on the ac only if the temperature stays above 25°C for 10 seconds without dropping.
+
+<!-- prettier-ignore-start -->
+
+```js title="handler-hold-off.js" file=../scripts/handler-hold-off.js
+
+```
+
+<!-- prettier-ignore-end -->
 
 **Typical use cases:**
 
@@ -58,21 +80,67 @@ When it transitions to the desired state, a timer is started during which the co
 
 When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
 
+This script checks the power consumption and sends an alert whenever it goes above 3000 W. As long as the condition stays true, the script will run again every minute and keep sending alerts.
+
+```js title="handler-repeated.js" file=../scripts/handler-repeated.js
+
+```
+
 **Typical use cases:**
 
 - Continuously adjusting lighting based on illuminance.
 - Monitoring temperature for active regulation.
 - Running logic repeatedly while a sensor value stays above or below a threshold.
 
-## Time conditions
+## Time Triggers
 
-These functions evaluate conditions and return true or false. They are used inside conditional logic.
+### Timer Trigger
 
-- `checkTimer(minutes)` - Repeats the action every N minutes.
-- `checkSchedule("08:00", [1, 2, 3, 4, 5])` - Weekly schedule based on time and selected weekdays.
-- `checkDateTime("2026-12-31", "23:59")` - One‑time trigger at a specific date and time.
-- `checkSolarCondition({ event: "sunset", direction: "after",  time: "00:05" })` - Triggers based on sunrise or sunset conditions.
-- `checkActiveTime({ start: "22:00", duration: "480", days: [1, 2 , 3, 4, 5, 6, 7] })` - It does a real check of the current time against the given window - the day of the week and the time interval. It works anywhere in the script. Returns **true** if the current time matches the set time.
+`setTimerTrigger(minutes, handler)` - Repeats the action every N minutes.
+
+<!-- prettier-ignore-start -->
+
+```js title="timer-trigger.js" file=../scripts/timer-trigger.js
+
+```
+
+<!-- prettier-ignore-end -->
+
+### Schedule Trigger
+
+`setScheduleTrigger(minutes, days, handler)` - Weekly schedule based on time and selected weekdays.
+
+<!-- prettier-ignore-start -->
+
+```js title="schedule-trigger.js" file=../scripts/schedule-trigger.js
+
+```
+
+<!-- prettier-ignore-end -->
+
+### DateTime Trigger
+
+`setDateTimeTrigger(date, hour)` - One‑time trigger at a specific date and time. Where date is in format: "YYYY-MM-DD".
+
+<!-- prettier-ignore-start -->
+
+```js title="date-time-trigger.js" file=../scripts/date-time-trigger.js
+
+```
+
+<!-- prettier-ignore-end -->
+
+### Solar Trigger
+
+`setSolarTrigger(event, direction, time)` - Triggers based on sunrise or sunset conditions. Where the event is **sunrise** or **sunset** and the direction is **before** or **after**.
+
+<!-- prettier-ignore-start -->
+
+```js title="solar-trigger.js" file=../scripts/solar-trigger.js
+
+```
+
+<!-- prettier-ignore-end -->
 
 ## Trigger behavior
 
@@ -116,45 +184,7 @@ Handlers are especially useful when a script contains multiple triggers, multipl
 
 A handler is a function that the trigger calls when it fires.
 
-### Examples
-
-**1. Trigger on any change**
-
-This script turns on the light whenever the motion sensor’s illuminance value changes and becomes lower than 50. The trigger reacts to every illuminance update, and the action runs each time the condition is valid.
-
-```js title="handler-on-any-change.js" file=../scripts/handler-on-any-change.js
-
-```
-
-**2. Trigger once**
-
-This script triggers once when the main door becomes closed. When the condition is met, the alarm is enabled.
-
-```js title="handler-trigger-once.js" file=../scripts/handler-trigger-once.js
-
-```
-
-**3. Trigger with hold‑off**
-
-This script turns on the ac only if the temperature stays above 25°C for 10 seconds without dropping.
-
-<!-- prettier-ignore-start -->
-
-```js title="handler-hold-off.js" file=../scripts/handler-hold-off.js
-
-```
-
-<!-- prettier-ignore-end -->
-
-**4. Repeated trigger**
-
-This script checks the power consumption and sends an alert whenever it goes above 3000 W. As long as the condition stays true, the script will run again every minute and keep sending alerts.
-
-```js title="handler-repeated.js" file=../scripts/handler-repeated.js
-
-```
-
-**5. Many triggers**
+#### Example
 
 This script turns on the lights when motion is detected. It also checks the temperature repeatedly, and if it stays above 27°C, it turns on the AC.
 
@@ -175,7 +205,7 @@ Anonymous functions are functions without a name. They are defined inline and us
 
 Anonymous functions are useful when the logic is short, used only once, and does not need to be reused elsewhere in the script. They help keep the code compact and make the trigger’s behavior easy to read.
 
-### Example
+#### Example
 
 <!-- prettier-ignore-start -->
 

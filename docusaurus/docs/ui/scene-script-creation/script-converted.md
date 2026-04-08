@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 id: script-converted
 title: Converted script
 sidebar_label: Converted script

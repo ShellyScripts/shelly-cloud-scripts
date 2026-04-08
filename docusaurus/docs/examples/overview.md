@@ -7,12 +7,10 @@ sidebar_label: Examples list
 
 ## Global variables
 
-- **[Turn on RGB light](https://docs.sp.infn.dev/examples/global-variables/example-light/)**
+- **[Turn ON coffee and light](https://docs.sp.infn.dev/examples/global-variables/example-button-press/)**
 - **[Motion in darkness](https://docs.sp.infn.dev/examples/global-variables/example-motion)**
-- **[Increment counter](https://docs.sp.infn.dev/examples/global-variables/example-button-press)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
-- **[TV and microwave activation](https://docs.sp.infn.dev/examples/global-variables/tv-microwave-global-var)**
 
 ## Device Groups
 
@@ -38,7 +36,7 @@ sidebar_label: Examples list
 
 #### Sensor
 
-- **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
+- **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Door status](https://docs.sp.infn.dev/examples/devices/sensor/door-status)**
@@ -69,7 +67,7 @@ sidebar_label: Examples list
 - **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
-- **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-alert)**
+- **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Scheduled coffee start](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
@@ -105,7 +103,7 @@ sidebar_label: Examples list
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/time-conditions/kitchen-lights-hourly-off)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
-- **[Turn off devices on a specific day](https://docs.sp.infn.dev/examples/time-conditions/turn-off-devices-on-specific-day)**
+- **[Turn off devices on a specific day](https://docs.sp.infn.dev/examples/time-conditions/date-time-trigger)**
 
 ## Parameters
 

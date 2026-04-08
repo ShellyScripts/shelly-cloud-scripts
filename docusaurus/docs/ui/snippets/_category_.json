@@ -1,8 +1,4 @@
 {
   "label": "Snippets",
-  "position": 3,
-  "link": {
-    "type": "doc",
-    "id": "snippets"
-  }
+  "position": 3
 }

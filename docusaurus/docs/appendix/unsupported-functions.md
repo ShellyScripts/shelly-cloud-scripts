@@ -7,7 +7,7 @@ sidebar_label: Unsupported functions
 
 Some JavaScript functions are not supported in Shelly Scripts. If any of these unsupported functions are used, the script will fail to save. Below are the unsupported features and the correct Shelly‑compatible alternatives.
 
-### 1. `setTimeout` - Not supported
+### 1. setTimeout - Not supported
 
 Use `setTriggerWithHoldOff` instead.
 
@@ -33,7 +33,7 @@ Shelly.setTriggerWithHoldOff(light, "input", 5, function () {
 });
 ```
 
-### 2. `setInterval` - Not supported
+### 2. setInterval - Not supported
 
 Use `checkSchedule` inside an if().
 
@@ -57,7 +57,7 @@ if (Shelly.checkSchedule("08:00")) {
 }
 ```
 
-### 3. `clearTimeout` / `clearInterval` - Not supported
+### 3. clearTimeout / clearInterval - Not supported
 
 Use `setTriggerOnce` for one‑time actions.
 
@@ -84,7 +84,7 @@ Shelly.setTriggerOnce(motion, "motion", function () {
 });
 ```
 
-### 4. `Promise` / `new Promise` - Not supported
+### 4. Promise / new Promise - Not supported
 
 Shelly commands are always synchronous, so promises are unnecessary.
 
@@ -110,7 +110,7 @@ Shelly.setTriggerOnAnyChange(motion, "motion", function () {
 });
 ```
 
-### 5. `async` / `await` - Not supported
+### 5. async / await - Not supported
 
 Use synchronous logic with `checkActiveTime` or other built‑in helpers.
 
