@@ -233,9 +233,11 @@ Commands available for groups of devices.
   - Example: "deviceId_200";
 - Returns: Virtual device object;
 
+<style>
 :::note
 **Virtual** is used only when the device is virtual.
 :::
+</style>
 
 ## Global variables
 
