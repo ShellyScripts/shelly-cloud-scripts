@@ -1,11 +1,11 @@
 ---
 sidebar_position: 9
 id: unsupported-functions
-title: Unsupported functions and recommended alternatives
-sidebar_label: Unsupported functions
+title: Unsupported features
+sidebar_label: Unsupported features
 ---
 
-Some JavaScript functions are not supported in Shelly Scripts. If any of these unsupported functions are used, the script will fail to save. Below are the unsupported features and the correct Shelly‑compatible alternatives.
+Some JavaScript features are not supported in Shelly Scripts. If any of these unsupported features are used, the script will fail to save. Below are the unsupported features and the correct Shelly‑compatible alternatives.
 
 ### 1. setTimeout - Not supported
 
