@@ -111,6 +111,7 @@ Shelly.setTriggerOnce(motionSensor, "motion", () => light.on = true);
 
 <!-- prettier-ignore-end -->
 
+<<<<<<< HEAD
 ## Example
 
 The script begins by initializing 2 device variables. After that, a trigger is configured so the button can detect a double press event. If the event happened and a motion is detected, a standard phone notification is sent.
@@ -118,3 +119,5 @@ The script begins by initializing 2 device variables. After that, a trigger is c
 ```js title="alert-on-button-pressed.js" file=../scripts/alert-on-button-pressed.js
 
 ```
+=======
+>>>>>>> 6231b8cac55ef58c53d15c331ff2e2cda650153e
