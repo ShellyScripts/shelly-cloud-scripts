@@ -1,12 +1,12 @@
-var dwSensor = Shelly.getDevice("x"); // Door Sensor
-var coffee = Shelly.getDevice("y"); // Coffee
+var kitchenDoor = Shelly.getDevice("x");
+var coffee = Shelly.getDevice("y"); 
 
-function changeCoffeeState(){
+function prepareCoffee(){
     coffee.o1On = {
         value: true,
-        timeout: "30s",
-        delay: "3s"
+        timeout: "15m",
+        delay: "30s"
     };
 }
 
-Shelly.setTriggerOnce(dwSensor, "open == true", changeCoffeeState);
+Shelly.setTriggerOnce(kitchenDoor, "open == true", prepareCoffee);
