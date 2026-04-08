@@ -1,26 +1,33 @@
-var lights = Shelly.getDevice("x"); // Lights
-var motionSensor = Shelly.getDevice("y"); // Motion Sensor
-var tempSensor = Shelly.getDevice("z"); // Temperature Sensor
-var ac = Shelly.getDevice("m"); // Air Conditioner
-var door = Shelly.getDevice("n"); // Door
-var mainDoor = Shelly.getDevice("o"); // Main Door
-var coffeeMachine = Shelly.getDevice("q"); // Coffee
+var livingroomLights = Shelly.getDevice("x");
+var livingroomMotionSensor = Shelly.getDevice("y");
+var tempSensor = Shelly.getDevice("z");
+var ac = Shelly.getDevice("m"); 
+var mainDoor = Shelly.getDevice("o");
+var hallwayLights = Shelly.getDevice("q"); 
 
-Shelly.setTriggerOnce(motionSensor, "motion", () => {
-  lights.on = true;
+Shelly.setActiveTime({
+    start: "18:00",
+    duration: "780",
+    days: [1, 2, 3, 4, 5]
 });
 
-Shelly.setRepeatedTrigger(tempSensor, "temperature > 27", () => {
+Shelly.setTriggerOnce(livingroomMotionSensor, "motion", () => {
+  livingroomLights.on = true;
+});
+
+Shelly.setTriggerOnce(tempSensor, "temperature > 27", () => {
   ac.on = true;
 });
 
-Shelly.setTriggerWithHoldOff(door, "open == true", 30, () => {
-  Shelly.sendPhoneAlertNotification("Door opened at night");
-  lights.on = true;
+Shelly.setTriggerOnce(mainDoor, "open == true", () => {
+  Shelly.sendPhoneAlertNotification("Door opened");
+  hallwayLights.on = true;
 });
 
-Shelly.setTriggerOnce(mainDoor, "closed == true", () => {
-  lights.off = false;
-  ac.off = true;
-  coffeeMachine.off = true;
+Shelly.setScheduleTrigger("07:00", [1,2,3,4,5], () => {
+  if (mainDoor.closed) {
+    livingroomLights.off = true;
+    ac.off = true;
+    hallwayLights.off = true;
+  }
 }); 
