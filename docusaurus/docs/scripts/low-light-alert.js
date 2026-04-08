@@ -1,3 +1,5 @@
-var lightsensor = Shelly.getDevice("x"); // Motion Sensor
+var lightSensor = Shelly.getDevice("x");
 
-Shelly.setTriggerOnAnyChange(lightsensor, "illuminance < 50", () => Shelly.sendPhoneStandardNotification("Low light detected: " + lightSensor.illuminance + " lx"));
+Shelly.setTriggerOnAnyChange(lightSensor, "illuminance < 50", () => {
+    Shelly.sendPhoneStandardNotification("Low light detected: " + lightSensor.illuminance + " lx");
+});
