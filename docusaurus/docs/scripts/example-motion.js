@@ -1,16 +1,15 @@
-var motionSensor = Shelly.getDevice("x"); // Motion Sensor
-var coffee = Shelly.getDevice("y"); // Coffee
+var motionSensor = Shelly.getDevice("x");
+var hallwayLights = Shelly.getDevice("y");
 
-global.timer = "2m";
+global.timer = "15m";
 
-function turnOnCoffee(){
-  if(motionSensor.illuminance < 5.0) {
-    coffee.on = {
+function turnOnHallwayLights() {
+  if (motionSensor.illuminance < 5.0) {
+    hallwayLights.on = {
       value: true,
-      delay: "1s",
       timeout: global.timer
     };
   }
 }
 
-Shelly.setTriggerOnce(motionSensor, "motion", turnOnCoffee);
+Shelly.setTriggerOnce(motionSensor, "motion", turnOnHallwayLights);
