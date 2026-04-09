@@ -44,49 +44,11 @@ When scripting a scene with the **_JS Editor_**, whether starting from a **[Temp
 
 ## Example
 
-The script **turns OFF** the relay output (o1) whenever the output is switched **ON**. It uses a one‑time trigger bound to the o1On event, so the action executes automatically when the relay output becomes active.
+This script will automatically turns the living room light OFF when the bedroom light turns ON.
 
 ```js title="light-trigger.js" file=../scripts/light-trigger.js
 
 ```
 
-### Device
-
-The **Device** object represents a Shelly device in your script. You can obtain a reference to a device using:
-
-```js
-var relay = Shelly.getDevice("x");
-```
-
-:::important
-Declare a different variable for each device.
-
-The value **x** must be the **[Device ID](https://docs.sp.infn.dev/script-elements/Retrieve%20IDs%20Manually/device-id)** of the specific device you want to access.
-:::
-
-Once you have a device reference, you can:
-
-- Access the device’s outputs (_for example:_ **"o1On"**).
-- Register triggers to respond to device events.
-
-This allows scripts to control the device dynamically and react to changes in its state.
-
-### Initialization
-
-Initialization sets up a trigger for device events. In this example, a one-time trigger is used for the **o1On** event. When the output **o1** turns **ON**, the script will execute the actions from the handler function. This trigger ensures that the script runs **_only once per ON_** event.
-
-```js
-setTriggerOnce(relay, "o1On", handler);
-```
-
-### Action execution
-
-When a device event occurs the actions are executed. Assigning **false** to **relay.o1On** turns the output **OFF**.
-
-```js
-relay.o1On = false;
-```
-
-Device actions are performed only when the specific event occurs, maintaining precise control over automation logic.
 
 View another example **[here](https://docs.sp.infn.dev/script-structure/overview#example)**.
