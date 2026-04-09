@@ -5,7 +5,7 @@ var light4 = Shelly.getDevice("m");
 var motionSensor = Shelly.getDevice("q");
 
 function lightsToggle(){
-    if (Shelly.checkSchedule("08:00", [1, 2, 3, 4, 5])){
+    if (motionSensor.noMotion && motionSensor.illuminance < 30) {
         light1.on = { value: true, delay: "0s" };
         light2.on = { value: true, delay: "1s" };
         light3.on = { value: true, delay: "2s" };
@@ -18,4 +18,4 @@ function lightsToggle(){
     }
 };
 
-Shelly.setTriggerOnce(motionSensor, "motion", lightsToggle);
+Shelly.setScheduleTrigger("21:00", [1, 2, 3, 4, 5], lightsToggle);

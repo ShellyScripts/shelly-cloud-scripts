@@ -1,7 +1,7 @@
 var colorLight = Shelly.getDevice("y");
 
 function turnOnLightOnEvenings() {
-    if (colorLight.off == true) {
+    if (colorLight.off) {
         colorLight.on = true;
     } 
 }
