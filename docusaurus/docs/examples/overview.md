@@ -43,6 +43,11 @@ sidebar_label: Examples list
 
 ## Virtual devices
 
+- **[Virtual boolean group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-boolean-group)**
+- **[Virtual button group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-button-group)**
+- **[Virtual enum group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-enum-group)**
+- **[Virtual number group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-number-group)**
+- **[Virtual text group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-text-group)**
 - **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
 - **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 8
 id: ac-temp-home-mode
 title: Automatically control AC
 sidebar_label: Automatically control AC

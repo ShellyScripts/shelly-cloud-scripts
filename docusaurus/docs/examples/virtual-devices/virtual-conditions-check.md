@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 7
 id: virtual-conditions-check
 title: Virtual Conditions check
 sidebar_label: Virtual Conditions check
