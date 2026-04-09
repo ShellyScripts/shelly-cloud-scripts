@@ -17,4 +17,4 @@ function blindsPosition() {
   blind3.position = { value: params.position3, delay: params.delay3 };
 }
 
-Shelly.setScheduleTrigger("20:00", [1,2,3,4,5,6,7], blindsPosition); 
+Shelly.setScheduleTrigger("20:00", [1, 2, 3, 4, 5, 6, 7], blindsPosition); 

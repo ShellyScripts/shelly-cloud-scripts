@@ -1,20 +1,19 @@
 var livingroomTemperature = Shelly.getDevice("x");
-var motionSensor = Shelly.getDevice("y");
-var coffee = Shelly.getDevice("z");
+var livingroomMotion = Shelly.getDevice("y");
+var blinds = Shelly.getDevice("z");
 
-function changeCoffeeState() {
-  var condition = motionSensor.motion &&
-                  motionSensor.illuminance < 5.0 &&
+function closeBlinds() {
+  var condition = livingroomMotion.motion &&
+                  livingroomMotion.illuminance > 100 &&
                   livingroomTemperature.temperature > 25;
 
   if (condition) {
-    coffee.off = {
-      value: false,
-      delay: "1s",
-      timeout: "2m"
+    blinds.closeRoller = {
+      value: true,
+      delay: "30s"
     };
   }
 }
 
-Shelly.setTriggerOnce(motionSensor, "motion", changeCoffeeState);
-Shelly.setTriggerOnAnyChange(livingroomTemperature, "temperature > 25", changeCoffeeState);
+Shelly.setTriggerOnce(livingroomMotion, "motion", closeBlinds);
+Shelly.setTriggerOnAnyChange(livingroomTemperature, "temperature > 25", closeBlinds);
