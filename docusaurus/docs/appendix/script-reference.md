@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 1
 id: script-reference
 title: Script API reference
 sidebar_label: Script reference
@@ -274,4 +274,4 @@ Global variables are shared across all scenes. Values can be numbers, strings or
 
 ## Troubleshooting
 
-This **[page](https://docs.sp.infn.dev/appendix/troubleshooting/errors)** provides information about possible errors that a function can return.
+This **[page](https://docs.sp.infn.dev/appendix/errors)** provides information about possible errors that a function can return.

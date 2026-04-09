@@ -18,7 +18,7 @@ Read more about all snippets **[here](https://docs.sp.infn.dev/category/script-e
 <!-- <img src="/img/script-creation/converted-scene.png" alt="Script page drop-down menu" width="700"/> -->
 <img src="/img/script-editor/editor-page.png" alt="Script editor and snippets" width="700"/>
 
-> When you are ready, press the **Save** button, and your Script will be automatically validated for both syntax and logic **[errors](https://docs.sp.infn.dev/script-env/troubleshooting/errors)**.
+> When you are ready, press the **Save** button, and your Script will be automatically validated for both syntax and logic **[errors](https://docs.sp.infn.dev/appendix/errors)**.
 >
 > If no issues are detected, the updated version will be saved successfully.
 >

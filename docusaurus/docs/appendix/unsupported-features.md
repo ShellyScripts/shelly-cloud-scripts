@@ -1,5 +1,5 @@
 ---
-sidebar_position: 9
+sidebar_position: 5
 id: unsupported-functions
 title: Unsupported features
 sidebar_label: Unsupported features
@@ -7,11 +7,9 @@ sidebar_label: Unsupported features
 
 Some JavaScript features are not supported in Shelly Scripts. If any of these unsupported features are used, the script will fail to save. Below are the unsupported features and the correct Shelly‑compatible alternatives.
 
-### 1. setTimeout - Not supported
+### 1. setTimeout
 
 Use `setTriggerWithHoldOff` instead.
-
-**Not supported**
 
 ```js
 var light = Shelly.getDevice("abc123");
@@ -23,21 +21,9 @@ Shelly.setTriggerOnAnyChange(light, "input", function () {
 });
 ```
 
-**Supported**
-
-```js
-var light = Shelly.getDevice("abc123");
-
-Shelly.setTriggerWithHoldOff(light, "input", 5, function () {
-  light.on = true;
-});
-```
-
-### 2. setInterval - Not supported
+### 2. setInterval
 
 Use `checkSchedule` inside an if().
-
-**Not supported**
 
 ```js
 var light = Shelly.getDevice("abc123");
@@ -47,21 +33,9 @@ setInterval(() => {
 }, 60000);
 ```
 
-**Supported**
-
-```js
-var light = Shelly.getDevice("abc123");
-
-if (Shelly.checkSchedule("08:00")) {
-  light.toggle();
-}
-```
-
-### 3. clearTimeout / clearInterval - Not supported
+### 3. clearTimeout / clearInterval
 
 Use `setTriggerOnce` for one‑time actions.
-
-**Not supported**
 
 ```js
 var light = Shelly.getDevice("abc123");
@@ -73,22 +47,9 @@ var t = setTimeout(() => {
 clearTimeout(t);
 ```
 
-**Supported**
-
-```js
-var light = Shelly.getDevice("abc123");
-var motion = Shelly.getDevice("def456");
-
-Shelly.setTriggerOnce(motion, "motion", function () {
-  light.on = true;
-});
-```
-
-### 4. Promise / new Promise - Not supported
+### 4. Promise / new Promise
 
 Shelly commands are always synchronous, so promises are unnecessary.
-
-**Not supported**
 
 ```js
 var light = Shelly.getDevice("abc123");
@@ -99,22 +60,9 @@ new Promise((resolve) => {
 });
 ```
 
-**Supported**
-
-```js
-var light = Shelly.getDevice("abc123");
-var motion = Shelly.getDevice("def456");
-
-Shelly.setTriggerOnAnyChange(motion, "motion", function () {
-  light.on = true;
-});
-```
-
-### 5. async / await - Not supported
+### 5. async / await
 
 Use synchronous logic with `checkActiveTime` or other built‑in helpers.
-
-**Not supported**
 
 ```js
 var motion = Shelly.getDevice("abc123");
@@ -127,19 +75,4 @@ async function toggleLightOnMotion() {
 }
 
 Shelly.setTriggerOnAnyChange(motion, "motion", toggleLightOnMotion);
-```
-
-**Supported**
-
-```js
-var motion = Shelly.getDevice("abc123");
-var light = Shelly.getDevice("def456");
-
-function turnOnLightOnMotion() {
-  if (Shelly.checkActiveTime({ start: "08:00", duration: 60 })) {
-    light.on = true;
-  }
-}
-
-Shelly.setTriggerOnAnyChange(motion, "motion", turnOnLightOnMotion);
 ```
