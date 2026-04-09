@@ -1,20 +1,13 @@
-var myTextGroup = Virtual.getDevice("x"); // my text group
-var myNumberGroup = Virtual.getDevice("y"); // my number group
-var myboolean = Virtual.getDevice("z"); // myBoolean
-var button = Virtual.getDevice("m"); // Button
+var bluetoothButton = Shelly.getDevice("h"); 
+var myTextGroup = Virtual.getDevice("x"); 
+var myNumberGroup = Virtual.getDevice("y"); 
+var myBoolean = Virtual.getDevice("z");
+var myButton = Virtual.getDevice("m");
+var myEnumGroup = Virtual.getDevice("n")
 
-function virtualDevicesActivity(){
-  var condition = myTextGroup.mytext == "Test" &&
-                  myNumberGroup.mynumber > 17.0 &&
-                  myboolean.trueFalse == true &&
-                  button.pressedThreeTimes;
 
-  if(condition) {
-    Shelly.logActivity();
-  }
-}
-
-Shelly.setTriggerOnce(myTextGroup, "mytext == Test", virtualDevicesActivity);
-Shelly.setTriggerOnce(myNumberGroup, "mynumber > 17.0", virtualDevicesActivity);
-Shelly.setTriggerOnce(myboolean, "trueFalse == true", virtualDevicesActivity);
-Shelly.setTriggerOnce(button, "testVirtualButton", pressedThreeTimes, virtualDevicesActivity);
+Shelly.setTriggerOnce(bluetoothButton, "o1PressedOnce", () => myNumberGroup.mynumber = 18);
+Shelly.setTriggerOnce(bluetoothButton, "o1PressedTwice", () => myTextGroup.mytext = "Hello");
+Shelly.setTriggerOnce(bluetoothButton, "o1PressedThreeTimes", () => myBoolean.trueFalse = true);
+Shelly.setTriggerOnce(bluetoothButton, "o1PressedLong", () => myEnumGroup.myenum = "option2");
+Shelly.setScheduleTrigger("12:00", [1], () => myButton.pressedOnce = "pressedOnce");
