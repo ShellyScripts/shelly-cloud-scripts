@@ -65,7 +65,7 @@ sidebar_label: Examples list
 - **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
-- **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
 
 ## Notifications
 
@@ -87,7 +87,7 @@ sidebar_label: Examples list
 
 ## Active time
 
-- **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
 - **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
 - **[Change TV status](https://docs.sp.infn.dev/examples/active-time/door-status-turns-off-tv)**
 - **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
@@ -113,7 +113,7 @@ sidebar_label: Examples list
 ## Parameters
 
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
-- **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**

@@ -55,7 +55,7 @@ This step determines where the Scene will appear in the interface and how it wil
 This final step completes the Scene setup by defining its identity and appearance. The user enters a Scene name and selects an image or color that will visually represent the Scene in the interface. The picture can be chosen from uploaded images, default icons, or predefined colors and gradients.
 A valid name and a selected visual style are required before saving. Once these details are set, the Scene can be saved and becomes available for use.
 
-## Creating Conditions in a Manual Scene
+## Creating conditions in a Manual Scene
 
 A **Scene Condition** defines the rule in the **when** section of a Scene. It determines _if_ and _when_ the Scene should run. Conditions can be based on device states, time, weather, or solar events, and can be combined using logical operators such as **AND** and **OR**.
 
@@ -70,3 +70,25 @@ A **Scene Condition** defines the rule in the **when** section of a Scene. It de
 | **_Sunrise/Sunset based_**   | Triggers according to sunrise or sunset times (automatically adjusted by season)                                                                        |
 
 <img src="/img/script-creation/scene-add-condition.png" alt="Scene add condition" width="600" />
+
+## Converting a Manual scene to a script
+
+#### 1. Select the Scene you want to convert.
+
+<img src="/img/script-creation/scene-before-conversion.png" alt="Select a Scene" width="250" />
+
+#### 2. Open the right-hand menu and press the `<>` button.
+
+A conversion option will appear.
+
+<img src="/img/script-creation/convert-scene-to-script-button.png" alt="Convert a Scene to a Script" width="400" />
+
+When you confirm the conversion, a notification appears at the top of the screen:
+
+<img src="/img/script-creation/converted-scene.png" alt="Converted Scene to a Script" width="600" />
+
+After conversion, the scene becomes a script where you can freely edit and extend the logic using JavaScript. Find more details here **[Custom Script](https://docs.sp.infn.dev/script-creation/custom-script-scene)**. Read about the script structure here **[Script Structure](https://docs.sp.infn.dev/script-structure/overview)**.
+
+:::warning
+Once converted, the **Scene** cannot be reverted back to a **Regular UI Scene**.
+:::

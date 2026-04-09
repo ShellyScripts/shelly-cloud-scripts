@@ -115,7 +115,7 @@ When the main door is opens, the function sends a notification.
 - **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
-- **[Air condition heating](https://docs.sp.infn.dev/examples/active-time/air-condition)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
 
 ## Creation through the UI
 

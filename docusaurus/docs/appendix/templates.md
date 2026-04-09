@@ -5,7 +5,7 @@ title: Frequently used Script templates
 sidebar_label: Script templates
 ---
 
-**Air condition heating** - Turns AC on/off based on room temperature. See the **[example](https://docs.sp.infn.dev/examples/parameters/air-condition/)**.
+**Air condition heating** - Turns AC on/off based on room temperature. See the **[example](https://docs.sp.infn.dev/examples/parameters/air-condition-heating/)**.
 
 **Auto power saver** - Turns off house lights and AC when the main door is closed. See the **[example](https://docs.sp.infn.dev/examples/active-time/turn-off-lights/)**.
 
