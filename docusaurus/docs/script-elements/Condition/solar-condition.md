@@ -32,6 +32,6 @@ This script reacts when the RGB light’s brightness drops below 30. After the t
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/ui/snippets/#solar-conditions)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#solar-condition)**.
 
 <!-- <img src="/img/conditions/script-page-add-solar-condition.png" alt="Script page add solar condition" width="600" /> -->

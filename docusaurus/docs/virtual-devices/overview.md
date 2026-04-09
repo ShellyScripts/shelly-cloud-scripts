@@ -40,10 +40,19 @@ This script listens for any change in the **homeAway** virtual device. When the 
 
 ## More examples
 
-- **[Homeaway AC off](https://docs.sp.infn.dev/virtual-devices/homeaway-ac-off)**
-- **[Automatically control AC](https://docs.sp.infn.dev/virtual-devices/ac-temp-home-mode)**
-- **[Virtual conditions check](https://docs.sp.infn.dev/virtual-devices/virtual-conditions-check)**
+:::note
+Automatically control AC - removed.
+:::
+
+- **[Virtual boolean group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-boolean-group)**
+- **[Virtual button group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-button-group)**
+- **[Virtual enum group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-enum-group)**
+- **[Virtual number group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-number-group)**
+- **[Virtual text group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-text-group)**
+- **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
+- **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/ui/script-editor/virtual-device)**.
+See this **[page](https://docs.sp.infn.dev/ui/script-editor/virtual-devices/virtual-device-editor)**.

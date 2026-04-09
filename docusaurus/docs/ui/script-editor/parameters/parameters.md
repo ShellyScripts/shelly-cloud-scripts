@@ -1,9 +1,11 @@
 ---
 sidebar_position: 2
 id: parameters
-title: Change script parameters
+title: Script parameters
 sidebar_label: Script parameters
 ---
+
+## Create a scene with parameters
 
 The **Parameters section** allows to define the temperature thresholds that control the behavior of the automated heating scene. These values determine when the air conditioner should turn on or off based on the measured room temperature.
 
@@ -18,6 +20,8 @@ The **Parameters section** allows to define the temperature thresholds that cont
 - When the room temperature rises above this value, the heating will turn off automatically.
 
 <img src="/img/script-creation/template-scene-parts.png" alt="Template scene - change parameters in UI" width="600" />
+
+## Edit parameters
 
 Once the scene has been created, its parameters can be modified directly from the UI. To edit an existing scene, the user can click the **pencil icon** associated with that scene. This action opens an editing window where all configurable parameters can be adjusted.
 

@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# Device Condition
+# Device properties
 
-A Device Condition is a rule based on a device’s property (sensor value/state) that must be met to trigger or allow an automation to run.
+A device condition is a rule based on a device’s property (sensor value/state) that must be met to trigger or allow an automation to run.
 
 | **Device**   | **Properties**                                                                                                                                                                                                                                                     |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -18,8 +18,4 @@ See this **[example](https://docs.sp.infn.dev/examples/combined-automations/coff
 
 ## Property as a Trigger
 
-See this **[page](https://docs.sp.infn.dev/ui/snippets/#devices)**.
-
-<!-- <img src="/img/script-editor/script-page-add-device.png" alt="Script page add device" width="600" />
-
-<img src="/img/device-properties/add-condition.png" alt="Add condition" width="600" /> -->
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#triggers)**.

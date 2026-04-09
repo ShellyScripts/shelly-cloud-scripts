@@ -112,4 +112,4 @@ Declare virtual devices -> Initialize triggers -> Evaluate conditions -> Execute
 
 ## Adding a property
 
-See this **[page](https://docs.sp.infn.dev/ui/script-editor/virtual-device#adding-a-property)**.
+See this **[page](https://docs.sp.infn.dev/ui/script-editor/virtual-devices/virtual-device-editor#adding-a-property)**.

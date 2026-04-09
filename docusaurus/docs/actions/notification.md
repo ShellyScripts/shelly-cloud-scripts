@@ -83,8 +83,6 @@ This example demonstrates how to trigger every available notification type. The 
 - Logs the script activity.
 - Triggers an Alexa notification.
 
----
-
 ## More examples
 
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**

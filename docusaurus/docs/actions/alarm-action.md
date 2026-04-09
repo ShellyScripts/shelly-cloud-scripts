@@ -28,11 +28,13 @@ var alarm = Shelly.getAlarm("x");
 alarm.toggle();
 ```
 
----
-
 ## More examples
 
-- **[Motion alarm in darkness](https://docs.sp.infn.dev/alarms/motion-alarm-in-darkness)**
+:::note
+Motion alarm in darkness - removed.
+:::
+
+<!-- - **[Motion alarm in darkness](https://docs.sp.infn.dev/alarms/motion-alarm-in-darkness)** -->
 
 ## Creation through the UI
 

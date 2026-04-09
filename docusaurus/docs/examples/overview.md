@@ -36,7 +36,12 @@ sidebar_label: Examples list
 
 #### Sensor
 
-- **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)**
+:::note
+Low battery alert - removed.
+:::
+
+<!-- - **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)** -->
+
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Door status](https://docs.sp.infn.dev/examples/devices/sensor/door-status)**
@@ -50,6 +55,7 @@ sidebar_label: Examples list
 - **[Virtual text group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-text-group)**
 - **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
 - **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
 
 ## Combined automations
 
@@ -72,7 +78,10 @@ sidebar_label: Examples list
 - **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
-- **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)**
+:::note
+Low battery alert - removed.
+:::
+<!-- - **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)** -->
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Scheduled coffee start](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**

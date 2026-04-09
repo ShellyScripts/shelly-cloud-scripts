@@ -5,12 +5,13 @@ title: Using Parameters
 sidebar_label: Parameters
 ---
 
-Scene **parameters** are used for configurable and reusable automation logic. They allow you to centralize user‑editable values, improve readability, and maintain consistent behavior across the entire script.
+**Scene parameters** let you define values that can be edited directly from the UI. They make the automation easier to reuse, read, and maintain. The main idea is that the parameters used in the script should be configurable by the user without touching the code. This keeps the script clean, avoids hard‑coded values, and ensures consistent behavior across the entire automation.
 
 ## Scene options
 
-Parameters are optional, but they become especially valuable when a scene is created from a **Template**. In these cases, all configurable values are automatically exposed in the UI, allowing users to adjust behavior without modifying the script.
-Parameters are designed to support users who prefer not to edit code directly. All values appear in a dedicated configuration panel, making the scene easy to customize even for non‑technical users.
+Parameters are especially useful when a scene is created from a **[Template](https://docs.sp.infn.dev/ui/script-editor/parameters/#create-a-scene-with-parameters)**, because all configurable values automatically appear in the UI. This allows users to adjust how the scene behaves without modifying the script. Parameters work the same way whether the scene is created from a template or written manually.
+
+All parameter values appear in a dedicated configuration panel, making the scene easy to customize. See how to **[edit parameters](https://docs.sp.infn.dev/ui/script-editor/parameters/#edit-parameters)**
 
 :::info
 When creating a scene using a template, the parameters are **optional**
@@ -55,8 +56,9 @@ Each parameter defines a specific behavior or limit that the script relies on. A
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
-- **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)**
 
-## Change parameters
+:::note
+Lights staggered on - removed.
+:::
 
-See this **[page](https://docs.sp.infn.dev/ui/script-editor/parameters)**.
+<!-- - **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)** -->

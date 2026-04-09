@@ -15,7 +15,7 @@ Use `setTriggerWithHoldOff` instead.
 var light = Shelly.getDevice("abc123");
 
 Shelly.setTriggerOnAnyChange(light, "input", function () {
-  setTimeout(function () {
+  setTimeout(() => {
     light.on = true;
   }, 5000);
 });

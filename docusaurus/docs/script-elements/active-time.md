@@ -4,9 +4,9 @@ sidebar_position: 9
 
 # Active time
 
-Sets a time window when an action is allowed to run. Outside the window, the action wont't execute.
+Sets a time window when a script is allowed to run. Outside the window, the script wont't execute.
 
-**You set an interval in which an action can be performed:**
+**You set an interval in which a script can be performed:**
 
 - First, select a day(s) of the week using a checkbox (at least 1 day must be selected).
 - Then a start and end time interval is selected (at least 1 minute).
@@ -30,7 +30,7 @@ This script sends a notification when the motion sensor battery is below 20% on 
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
-- **[Sequential relay toggle](https://docs.sp.infn.dev/examples/active-time/sequential-relay-toggle)**
+- **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
 
 ## Creation through the UI

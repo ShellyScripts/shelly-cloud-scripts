@@ -37,7 +37,7 @@ This script turns on a group of lights when motion is detected, but only if the 
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/ui/snippets/#groups)**.
+See this **[page](https://docs.sp.infn.dev/ui/snippets/#device-groups)**.
 
 <!--
 <img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" /> -->

@@ -36,7 +36,7 @@ Triggers are evaluated independently. If a scene contains multiple triggers, the
 
 ## Handlers
 
-A handler is a named JavaScript function that runs when a trigger activates. Handlers help with organizing the automation logic into separate blocks.
+A handler is a JavaScript function that runs when a trigger activates. Handlers help with organizing the automation logic into separate blocks.
 
 ### Why Handlers are used
 

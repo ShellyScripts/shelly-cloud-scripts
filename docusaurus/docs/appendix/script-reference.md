@@ -274,4 +274,4 @@ Global variables are shared across all scenes. Values can be numbers, strings or
 
 ## Troubleshooting
 
-This **[page](https://docs.sp.infn.dev/appendix/errors)** provides information about possible errors that a function can return.
+This **[page](https://docs.sp.infn.dev/appendix/troubleshooting)** provides information about possible errors that a function can return.

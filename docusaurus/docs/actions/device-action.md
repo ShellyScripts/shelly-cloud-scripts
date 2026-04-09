@@ -7,8 +7,6 @@ sidebar_position: 2
 Device Actions are automation rules that execute one or more operations when a specific event or condition occurs on a device. They allow you to build flexible automation logic by combining triggers and actions.
 Device actions can control individual devices, device groups, scenes, alarms, or notifications. Each action type has its own behavior and parameters.
 
----
-
 ## Examples
 
 ```js title="scheduled-light-activation.js" file=../scripts/scheduled-light-activation.js
@@ -25,8 +23,6 @@ This script assigns the devices to variables at the beginning. When the door sen
   - `value: true` -> Target state is ON.
   - `timeout: 30 seconds` -> The time before the device returns to its previous state.
   - `delay: 3 seconds` -> Wait 3s before executing.
-
----
 
 :::tip
 **Only relay devices support timeout.**
