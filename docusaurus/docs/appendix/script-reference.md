@@ -512,6 +512,13 @@ Retrieves a virtual device object by its virtual component group ID.
 **Virtual** is used only when the device is virtual.
 :::
 
+```js
+var homeaway = Virtual.getDevice("x_200"); // virtual device
+var ac = Shelly.getDevice("y");
+
+Shelly.setTriggerOnce(homeaway, "atHome == true", () => (ac.on = true));
+```
+
 ## Global variables
 
 Global variables allow scripts to store and share values across executions.
