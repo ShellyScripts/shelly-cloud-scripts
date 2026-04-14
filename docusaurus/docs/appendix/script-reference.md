@@ -38,7 +38,7 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Scene.toggle()`](https://docs.sp.infn.dev/appendix/script-reference#scenetoggle)**
   - **[`Scene.trigger()`](https://docs.sp.infn.dev/appendix/script-reference#scenetrigger)**
   - **[`Scene.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#sceneisfulfilled)**
-- **[Alarm commands](https://docs.sp.infn.dev/appendix/script-reference#scene-commands)**
+- **[Alarm commands](https://docs.sp.infn.dev/appendix/script-reference#alarm-commands)**
   - **[`Alarm.enable()`](https://docs.sp.infn.dev/appendix/script-reference#alarmenable)**
   - **[`Alarm.disable()`](https://docs.sp.infn.dev/appendix/script-reference#alarmdisable)**
   - **[`Alarm.toggle()`](https://docs.sp.infn.dev/appendix/script-reference#alarmtoggle)**
@@ -69,12 +69,20 @@ Retrieves a Shelly device by its unique identifier.
 - **id** - string, required - the device ID;
 - Returns: Device object;
 
+```js
+var temperatureSensor = Shelly.getDevice("x");
+```
+
 ### `Shelly.getGroup(id)`
 
 Retrieves a group of devices by its numeric identifier.
 
 - **id** - number, required - the group ID;
 - Returns: Group object;
+
+```js
+var relays = Shelly.getGroup(1);
+```
 
 ### `Shelly.getAlarm(id)`
 
@@ -83,12 +91,20 @@ Retrieves an alarm object by its identifier.
 - **id** - string, required - the alarm ID;
 - Returns: Alarm object;
 
+```js
+var alarm = Shelly.getAlarm("x");
+```
+
 ### `Shelly.getScene(id)`
 
 Retrieves a Shelly scene by its unique identifier.
 
 - **id** - string, required - the scene ID;
 - Returns: Scene object;
+
+```js
+var airConditionHeating = Shelly.getScene("x");
+```
 
 ## Device Triggers
 
