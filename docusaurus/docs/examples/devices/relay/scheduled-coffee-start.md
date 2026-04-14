@@ -5,13 +5,7 @@ title: Scheduled coffee start
 sidebar_label: Scheduled coffee start
 ---
 
-This script **turns ON** the coffee machine at the scheduled time and sends a phone notification when it starts. After switching it ON, the script also schedules the output to **turn OFF** after 90 seconds.
-
-The example uses two different assignments because the two properties expect different types of values:
-
-- `coffee.on = true` - Sets the state immediately, so it uses only a boolean value.
-- `coffee.o1On = { value: false, delay: "90s" }` - Schedules a delayed action, so it uses an object that includes both the value and the delay.
-
+This script turns on the coffee machine at 10 AM on Saturdays and Sundays for 10 minutes, but only if it detects someone moving around. You also receive a phone notification so you know the coffee is running.
 ```js title="scheduled-coffee-start.js" file=../../../scripts/scheduled-coffee-start.js
 
 ```
