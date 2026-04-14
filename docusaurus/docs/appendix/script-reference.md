@@ -108,14 +108,14 @@ var airConditionHeating = Shelly.getScene("x");
 
 ## Device Triggers
 
-These methods define how a device triggers script execution. Each trigger monitors a device property or condition and determines when the script should run. All triggers require a device object and a property name, and some accept comparison operators, values, or hold‑off periods.
+These methods define how a device triggers script execution. Each trigger monitors a device property and determines when the script should run. All triggers require a device object and a property name, and some accept comparison operators, or hold‑off periods.
 
 ### `Shelly.setTriggerOnAnyChange(args)`
 
-Triggers whenever the specified property changes. The trigger accepts the following arguments:
+Every time the value of the selected property changes and the condition remains valid, the script is re-run. The trigger accepts the following arguments:
 
 - **device** - object, required. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
-- **condition** - string, required. The property to monitor for any change;
+- **device property** - string, required. The property to monitor for any change;
 - **handler** - function;
 
 ```js
@@ -125,10 +125,10 @@ Shelly.setTriggerOnAnyChange(device, "aPower == 100", handler);
 
 ### `Shelly.setTriggerOnce(args)`
 
-Triggers once when the event or condition occurs, then automatically unregisters. The trigger accepts the following arguments:
+When it reaches the desired state, the script is triggered. The trigger accepts the following arguments:
 
 - **device** - object, required. The device to monitor;
-- **condition** - string, required;
+- **device property** - string, required;
 - **handler** - function;
 
 ```js
@@ -141,7 +141,7 @@ Shelly.setTriggerOnce(device, "temperature > 30", handler);
 When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state. The trigger accepts the following arguments:
 
 - **device** - object, required. The device to monitor;
-- **condition** - string, required;
+- **device condition** - string, required;
 - **holdOffSeconds** - number, required. Number of seconds during which retriggering is blocked;
 - **handler** - function;
 
@@ -155,7 +155,7 @@ Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
 When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid. The trigger accepts the following arguments:
 
 - **device** - object, required. The device to monitor;
-- **condition** - string, required;
+- **device property** - string, required;
 - **handler** - function;
 
 ```js
