@@ -276,6 +276,12 @@ Sends a notification to Alexa‑enabled devices.
   - Format: "5s" or "2m";
 - Returns: void;
 
+```js
+Shelly.sendAlexaNotification(); // no delay
+Shelly.sendAlexaNotification("5s"); // 5 seconds delay
+Shelly.sendAlexaNotification("1m"); // 1 minute delay
+```
+
 ### `Shelly.sendPhoneStandardNotification(message, delay?)`
 
 Sends a standard push notification to the user’s phone.
@@ -284,6 +290,12 @@ Sends a standard push notification to the user’s phone.
 - **delay** - String, optional. Delay before executing;
   - Format: "5s" or "2m";
 - Returns: void;
+
+```js
+Shelly.sendPhoneStandardNotification("My scene triggered!"); // message without delay
+Shelly.sendPhoneStandardNotification("My scene triggered!", "5s"); // message and 5 seconds delay
+Shelly.sendPhoneStandardNotification("My scene triggered!", "2m"); // message and 2 minutes delay
+```
 
 ### `Shelly.sendPhoneAlertNotification(message, delay?)`
 
@@ -294,6 +306,12 @@ Sends a high‑priority alert notification to the user’s phone.
   - Format: "5s" or "2m";
 - Returns: void;
 
+```js
+Shelly.sendPhoneAlertNotification("My scene triggered!"); // no delay
+Shelly.sendPhoneAlertNotification("My scene triggered!", "10s"); // message and 10 seconds delay
+Shelly.sendPhoneAlertNotification("My scene triggered!", "1m"); // message and 1 minute delay
+```
+
 ### `Shelly.sendEmailNotification(message, delay?)`
 
 Sends an email notification.
@@ -302,6 +320,12 @@ Sends an email notification.
 - **delay** - string, optional. Delay before executing;
   - Format: "5s" or "2m";
 - Returns: void;
+
+```js
+Shelly.sendEmailNotification("My scene triggered!"); // no delay
+Shelly.sendEmailNotification("My scene triggered!", "20s"); // message and 20 seconds delay
+Shelly.sendEmailNotification("My scene triggered!", "1m"); // message and 1 minute delay
+```
 
 ## Scene commands
 

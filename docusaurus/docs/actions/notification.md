@@ -59,21 +59,28 @@ Each notification type includes configurable parameters such as title and messag
 ```js
 // --- Activity log
 Shelly.logActivity(); // no delay
-Shelly.logActivity("2s"); // 2 seconds delay
-Shelly.logActivity("6m"); // 6 minutes delay
+Shelly.logActivity("2s"); // message and 2 seconds delay
+Shelly.logActivity("6m"); // message and 6 minutes delay
 
 // --- Alexa notification
-Shelly.sendAlexaNotification();
+Shelly.sendAlexaNotification(); // no delay
+Shelly.sendAlexaNotification("5s"); // message and 5 seconds delay
+Shelly.sendAlexaNotification("1m"); // message and 1 minute delay
 
 // --- Alert notification
-Shelly.sendPhoneAlertNotification("My scene triggered!"); // message
+Shelly.sendPhoneAlertNotification("My scene triggered!"); // no delay
+Shelly.sendPhoneAlertNotification("My scene triggered!", "10s"); // message and 10 seconds delay
+Shelly.sendPhoneAlertNotification("My scene triggered!", "1m"); // message and 1 minute delay
 
 // --- Email notification
+Shelly.sendEmailNotification("My scene triggered!"); // no delay
+Shelly.sendEmailNotification("My scene triggered!", "20s"); // message and 20 seconds delay
 Shelly.sendEmailNotification("My scene triggered!", "1m"); // message and 1 minute delay
 
 // --- Push notification
-Shelly.sendPhoneStandardNotification("My scene triggered!");
-Shelly.sendPhoneStandardNotification("My scene triggered!", "5s");
+Shelly.sendPhoneStandardNotification("My scene triggered!"); // no delay
+Shelly.sendPhoneStandardNotification("My scene triggered!", "5s"); // message and 5 seconds delay
+Shelly.sendPhoneStandardNotification("My scene triggered!", "2m"); // message and 2 minutes delay
 ```
 
 This example demonstrates how to trigger every available notification type. The script performs the following actions:
