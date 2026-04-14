@@ -39,6 +39,8 @@ const params = {
 };
 ```
 
+<img src="/img/script-structure/parameters.png" alt="Parameters in UI" width="400" />
+
 Each parameter defines a specific behavior or limit that the script relies on. Adjust these values to customize how the script operates.
 
 ## Best practices

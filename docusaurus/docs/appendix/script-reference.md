@@ -5,37 +5,98 @@ title: Script API reference
 sidebar_label: Script reference
 ---
 
-## Shelly
+This page provides a reference to the Shelly Script API. It explains how to access devices, create triggers, send notifications, work with scenes, alarms, groups, and manage global variables. The goal is to give you a quick and easy way to understand what each function does and how to use it in your automations.
 
-### Access methods
+## Reference
+
+- **[Access methods](https://docs.sp.infn.dev/appendix/script-reference#access-methods)**
+  - **[`Shelly.getDevice(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetdeviceid)**
+  - **[`Shelly.getGroup(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetgroupid)**
+  - **[`Shelly.getAlarm(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetalarmid)**
+  - **[`Shelly.getScene(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetsceneid)**
+- **[Device Triggers](https://docs.sp.infn.dev/appendix/script-reference#device-triggers)**
+  - **[`Shelly.setTriggerOnAnyChange(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggeronanychangeargs)**
+  - **[`Shelly.setTriggerOnce(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggeronceargs)**
+  - **[`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggerwithholdoffargs)**
+  - **[`Shelly.setRepeatedTrigger(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysetrepeatedtriggerargs)**
+- **[Utility checks (Triggers)](https://docs.sp.infn.dev/appendix/script-reference#utility-checks-triggers)**
+  - **[`Shelly.checkDateTime(dateTime)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckdatetimedatetime)**
+  - **[`Shelly.checkSchedule(time, days)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckscheduletime-days)**
+  - **[`Shelly.checkTimer(minutes)`](https://docs.sp.infn.dev/appendix/script-reference#shellychecktimerminutes)**
+  - **[`Shelly.checkSolarCondition(event, direction, time)`](https://docs.sp.infn.dev/appendix/script-reference#shellychecksolarconditionargs)**
+  - **[`Shelly.checkActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckactivetimeargs)**
+- **[Utility commands (Actions)](https://docs.sp.infn.dev/appendix/script-reference#utility-commands-actions)**
+  - **[`Shelly.logActivity(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellylogactivitydelay)**
+  - **[`Shelly.sendAlexaNotification(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendalexanotificationdelay)**
+  - **[`Shelly.sendPhoneStandardNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendphonestandardnotificationmessage-delay)**
+  - **[`Shelly.sendPhoneAlertNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendphonealertnotificationmessage-delay)**
+  - **[`Shelly.sendEmailNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendemailnotificationmessage-delay)**
+- **[Scene commands](https://docs.sp.infn.dev/appendix/script-reference#scene-commands)**
+  - **[`Scene.enable()`](https://docs.sp.infn.dev/appendix/script-reference#sceneenable)**
+  - **[`Scene.disable()`](https://docs.sp.infn.dev/appendix/script-reference#scenedisable)**
+  - **[`Scene.runDo()`](https://docs.sp.infn.dev/appendix/script-reference#scenerundo)**
+  - **[`Scene.toggle()`](https://docs.sp.infn.dev/appendix/script-reference#scenetoggle)**
+  - **[`Scene.trigger()`](https://docs.sp.infn.dev/appendix/script-reference#scenetrigger)**
+  - **[`Scene.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#sceneisfulfilled)**
+- **[Alarm commands](https://docs.sp.infn.dev/appendix/script-reference#scene-commands)**
+  - **[`Alarm.enable()`](https://docs.sp.infn.dev/appendix/script-reference#alarmenable)**
+  - **[`Alarm.disable()`](https://docs.sp.infn.dev/appendix/script-reference#alarmdisable)**
+  - **[`Alarm.toggle()`](https://docs.sp.infn.dev/appendix/script-reference#alarmtoggle)**
+  - **[`Alarm.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#alarmisfulfilled)**
+- **[Device Group commands](https://docs.sp.infn.dev/appendix/script-reference#device-group-commands)**
+  - **[`Group.turnOn()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnon)**
+  - **[`Group.turnOff()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnoff)**
+  - **[`Group.openRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupopenroller)**
+  - **[`Group.closeRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupcloseroller)**
+  - **[`Group.stopRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupstoproller)**
+  - **[`Group.setPositionRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupsetpositionroller)**
+- **[Virtual devices](https://docs.sp.infn.dev/appendix/script-reference#virtual-devices)**
+  - **[`Virtual.getDevice(id)`](https://docs.sp.infn.dev/appendix/script-reference#virtualgetdeviceid)**
+- **[Global variables](https://docs.sp.infn.dev/appendix/script-reference#global-variables)**
+  - **[`Global.Name`](https://docs.sp.infn.dev/appendix/script-reference#globalname)**
+- **[Troubleshooting](https://docs.sp.infn.dev/appendix/script-reference#troubleshooting)**
+
+---
+
+## Access methods
 
 Used for device, scene, device group and alarm initialization. These methods return references to existing elements.
 
-`Shelly.getDevice(id)` - Retrieves a Shelly device by its unique identifier.
+### `Shelly.getDevice(id)`
+
+Retrieves a Shelly device by its unique identifier.
 
 - **id** - string, required - the device ID;
 - Returns: Device object;
 
-`Shelly.getGroup(id)` - Retrieves a group of devices by its numeric identifier.
+### `Shelly.getGroup(id)`
+
+Retrieves a group of devices by its numeric identifier.
 
 - **id** - number, required - the group ID;
 - Returns: Group object;
 
-`Shelly.getAlarm(id)` - Retrieves an alarm object by its identifier.
+### `Shelly.getAlarm(id)`
+
+Retrieves an alarm object by its identifier.
 
 - **id** - string, required - the alarm ID;
 - Returns: Alarm object;
 
-`Shelly.getScene(id)` - Retrieves a Shelly scene by its unique identifier.
+### `Shelly.getScene(id)`
+
+Retrieves a Shelly scene by its unique identifier.
 
 - **id** - string, required - the scene ID;
 - Returns: Scene object;
 
-### Device Triggers
+## Device Triggers
 
 These methods define how a device triggers script execution. Each trigger monitors a device property or condition and determines when the script should run. All triggers require a device object and a property name, and some accept comparison operators, values, or hold‑off periods.
 
-`Shelly.setTriggerOnAnyChange(device, condition, handler)` - Triggers whenever the specified property changes.
+### `Shelly.setTriggerOnAnyChange(args)`
+
+Triggers whenever the specified property changes. The trigger accepts the following arguments:
 
 - **device** - object, required. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
 - **condition** - string, required. The property to monitor for any change;
@@ -46,7 +107,9 @@ Shelly.setTriggerOnAnyChange(device, "motion", handler);
 Shelly.setTriggerOnAnyChange(device, "aPower == 100", handler);
 ```
 
-`Shelly.setTriggerOnce(device, condition, handler)` - Triggers once when the event or condition occurs, then automatically unregisters.
+### `Shelly.setTriggerOnce(args)`
+
+Triggers once when the event or condition occurs, then automatically unregisters. The trigger accepts the following arguments:
 
 - **device** - object, required. The device to monitor;
 - **condition** - string, required;
@@ -57,7 +120,9 @@ Shelly.setTriggerOnce(device, "closed", handler);
 Shelly.setTriggerOnce(device, "temperature > 30", handler);
 ```
 
-`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state.
+### `Shelly.setTriggerWithHoldOff(args)`
+
+When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state. The trigger accepts the following arguments:
 
 - **device** - object, required. The device to monitor;
 - **condition** - string, required;
@@ -69,7 +134,9 @@ Shelly.setTriggerWithHoldOff(device, "motion", 5, handler);
 Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
 ```
 
-`Shelly.setRepeatedTrigger(device, condition, handler)` - When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
+### `Shelly.setRepeatedTrigger(args)`
+
+When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid. The trigger accepts the following arguments:
 
 - **device** - object, required. The device to monitor;
 - **condition** - string, required;
@@ -77,20 +144,24 @@ Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
 
 ```js
 Shelly.setRepeatedTrigger(device, "humidity < 40", handler);
-Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + params.minTemp), handler);`
+Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + args.minTemp), handler);`
 ```
 
-### Utility checks (Triggers)
+## Utility checks (Triggers)
 
 These functions evaluate conditions and return true or false. They are used inside conditional logic.
 
-`Shelly.checkDateTime(dateTime)` - Checks whether the current date and time match the specified value.
+### `Shelly.checkDateTime(dateTime)`
+
+Checks whether the current date and time match the specified value.
 
 - **dateTime** - string, required. Exact date and time in the format "YYYY-MM-DD HH:mm";
   - Example: "2024-12-25 14:30";
 - Returns: Boolean;
 
-`Shelly.checkSchedule(time, days)` - Checks whether the current time matches a scheduled time on specific weekdays.
+### `Shelly.checkSchedule(time, days)`
+
+Checks whether the current time matches a scheduled time on specific weekdays.
 
 - **time** - string, required. Time of day in "HH:mm" format;
   - Example: "09:30";
@@ -98,14 +169,18 @@ These functions evaluate conditions and return true or false. They are used insi
   - Example: Shelly.checkSchedule("09:30", [1, 2, 3]);
 - Returns: Boolean;
 
-`Shelly.checkTimer(minutes)` - Checks whether a timer has expired or is currently active.
+### `Shelly.checkTimer(minutes)`
+
+Checks whether a timer has expired or is currently active.
 
 - **minutes** - int, required. Repeat interval in minutes;
 - Returns: Boolean;
 
-`Shelly.checkSolarCondition(params)` - Evaluates solar‑related conditions such as sunrise, sunset, or solar offsets.
+### `Shelly.checkSolarCondition(args)`
 
-- **params** - object, required;
+Evaluates solar‑related conditions such as sunrise, sunset, or solar offsets.
+
+- **args** - object, required. It contains:
   - **event** - string, required - "sunrise" or "sunset";
   - **direction** - string, required - "before" or "after";
   - **time** - string, required - offset from the solar event;
@@ -113,15 +188,17 @@ These functions evaluate conditions and return true or false. They are used insi
     - Example: "00:30" (30 minutes);
 - Returns: Boolean;
 
-`Shelly.checkActiveTime(params)` - The method returns true if the current time matches the specified time.
+### `Shelly.checkActiveTime(args)`
 
-- **params** - object, required;
+The method returns true if the current time matches the specified time.
+
+- **args** - object, required. It contains:
   - **start** - string, required. Time of day in "HH:mm" format;
     - Example: "22:00";
   - **duration** - string, required. Specifies for how long the active time is valid;
     - Examle: "400";
-  - **days** - int, optional, repeatable. Weekday numbers (1 - 7);
-    - Example:
+  - **days** - array of numbers, optional. List of weekdays when the active time applies.
+    - Values: 1 - 7 (1 = Monday, .., 7 = Sunday)
 
 ```js
 Shelly.checkActiveTime({
@@ -131,118 +208,147 @@ Shelly.checkActiveTime({
 });
 ```
 
-### Utility commands (Actions)
+## Utility commands (Actions)
 
 These commands perform actions such as logging or sending notifications.
 
-`Shelly.logActivity(delay?)` - Writes an entry to the activity log.
+### `Shelly.logActivity(delay?)`
+
+Writes an entry to the activity log.
 
 - **delay** - string, optional. Delay before executing the action;
   - Format: "5s" (seconds) or "2m" (minutes);
 - Returns: void;
 
-`Shelly.sendAlexaNotification(delay?)` - Sends a notification to Alexa‑enabled devices.
+### `Shelly.sendAlexaNotification(delay?)`
+
+Sends a notification to Alexa‑enabled devices.
 
 - **delay** - string, optional. Delay before executing;
   - Format: "5s" or "2m";
 - Returns: void;
 
-`Shelly.sendPhoneStandardNotification(message, delay?)` - Sends a standard push notification to the user’s phone.
+### `Shelly.sendPhoneStandardNotification(message, delay?)`
+
+Sends a standard push notification to the user’s phone.
 
 - **message** - string, required. The notification text;
 - **delay** - String, optional. Delay before executing;
   - Format: "5s" or "2m";
 - Returns: void;
 
-`Shelly.sendPhoneAlertNotification(message, delay?)` - Sends a high‑priority alert notification to the user’s phone.
+### `Shelly.sendPhoneAlertNotification(message, delay?)`
+
+Sends a high‑priority alert notification to the user’s phone.
 
 - **message** - string, required. The alert text;
 - **delay** - string, optional. Delay before executing;
   - Format: "5s" or "2m";
 - Returns: void;
 
-`Shelly.sendEmailNotification(message, delay?)` - Sends an email notification.
+### `Shelly.sendEmailNotification(message, delay?)`
+
+Sends an email notification.
 
 - **message** - string, required. The email body text;
 - **delay** - string, optional. Delay before executing;
   - Format: "5s" or "2m";
 - Returns: void;
 
-### Active time
-
-Defines when the scene is allowed to run. If the current time is outside the defined active window, no triggers will fire, even if their conditions are true.
-
-`Shelly.checkActiveTime(params)` - Defines an active time window during which triggers are allowed to execute.
-
-- **params** - object, required. Contains the active time configuration:
-  - **start** - string, required. Start time in "HH:mm" format;
-    - Example: "10:00";
-  - **duration** - string, required. Duration in minutes (as a string);
-    - Example: "120";
-  - **days** - array of numbers, required. List of weekdays when the active time applies.
-    - Values: 1 - 5 (1 = Monday,.., 5 = Friday)
-
-```js
-Shelly.checkActiveTime({
-  start: "10:00",
-  duration: "120",
-  days: [1, 2, 3, 4, 5],
-});
-```
-
-## Scene
-
-### Scene commands
+## Scene commands
 
 Commands that control scene behavior.
 
-- `Scene.disable()` - Disables the scene.
-- `Scene.enable()` - Enables the scene.
-- `Scene.runDo()` - Executes the scene’s action block.
-- `Scene.toggle()` - Toggles the scene between enabled and disabled.
-- `Scene.trigger()` - Manually triggers the scene as if its conditions were fulfilled.
-- `Scene.isFulfilled()` - Returns true if the scene’s trigger conditions are currently met.
+### `Scene.enable()`
 
-## Alarm
+Enables the scene.
 
-### Alarm commands
+### `Scene.disable()`
 
-- `Alarm.enable()` - Enables the alarm.
-- `Alarm.disable()` - Disables the alarm.
-- `Alarm.toggle()` - Toggles the alarm state.
-- `Alarm.isFulfilled()` - Returns true if the alarm’s trigger conditions are met.
+Disables the scene.
 
-## Group
+### `Scene.runDo()`
 
-### Device Group commands
+Executes the scene’s action block.
+
+### `Scene.toggle()`
+
+Toggles the scene between enabled and disabled.
+
+### `Scene.trigger()`
+
+Manually triggers the scene as if its conditions were fulfilled.
+
+### `Scene.isFulfilled()`
+
+Returns true if the scene’s trigger conditions are currently met.
+
+## Alarm commands
+
+### `Alarm.enable()`
+
+Enables the alarm.
+
+### `Alarm.disable()`
+
+Disables the alarm.
+
+### `Alarm.toggle()`
+
+Toggles the alarm state.
+
+### `Alarm.isFulfilled()`
+
+Returns true if the alarm’s trigger conditions are met.
+
+## Device Group commands
 
 Commands available for groups of devices.
 
-- `Group.turnOn()` - Turns on all devices in the group.
-- `Group.turnOff()` - Turns off all devices in the group.
-- `Group.openRoller()` - Opens all roller devices in the group.
-- `Group.closeRoller()` - Closes all roller devices in the group.
-- `Group.stopRoller()` - Stops all roller devices in the group.
-- `Group.setPositionRoller()` - Sets the roller position for all devices in the group.
+### `Group.turnOn()`
 
-## Virtual
+Turns on all devices in the group.
 
-`Virtual.getDevice(id)` - Retrieves a virtual device object by its virtual component group ID.
+### `Group.turnOff()`
+
+Turns off all devices in the group.
+
+### `Group.openRoller()`
+
+Opens all roller devices in the group.
+
+### `Group.closeRoller()`
+
+Closes all roller devices in the group.
+
+### `Group.stopRoller()`
+
+Stops all roller devices in the group.
+
+### `Group.setPositionRoller()`
+
+Sets the roller position for all devices in the group.
+
+## Virtual devices
+
+### `Virtual.getDevice(id)`
+
+Retrieves a virtual device object by its virtual component group ID.
 
 - **id** - string, required - the virtual component group ID;
   - Example: "deviceId_200";
 - Returns: Virtual device object;
 
-<style>
 :::note
 **Virtual** is used only when the device is virtual.
 :::
-</style>
 
 ## Global variables
 
 Global variables allow scripts to store and share values across executions.
 They persist between runs and are accessed through the **global** object.
+
+### `Global.Name`
 
 **Reading a global variable** - Retrieves the current value of a global variable.
 
