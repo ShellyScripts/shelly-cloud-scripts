@@ -119,7 +119,7 @@ Every time the value of the selected property changes and the condition remains 
 - **handler** - function;
 
 ```js
-Shelly.setTriggerOnAnyChange(device, "motion", handler);
+Shelly.setTriggerOnAnyChange(device, "illuminance < 50", handler);
 Shelly.setTriggerOnAnyChange(device, "aPower == 100", handler);
 ```
 
@@ -127,7 +127,7 @@ Shelly.setTriggerOnAnyChange(device, "aPower == 100", handler);
 
 When it reaches the desired state, the script is triggered. The trigger accepts the following arguments:
 
-- **device** - object, required. The device to monitor;
+- **device** - object, required. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
 - **device property** - string, required;
 - **handler** - function;
 
@@ -140,13 +140,13 @@ Shelly.setTriggerOnce(device, "temperature > 30", handler);
 
 When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state. The trigger accepts the following arguments:
 
-- **device** - object, required. The device to monitor;
+- **device** - object, required. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
 - **device condition** - string, required;
 - **holdOffSeconds** - number, required. Number of seconds during which retriggering is blocked;
 - **handler** - function;
 
 ```js
-Shelly.setTriggerWithHoldOff(device, "motion", 5, handler);
+Shelly.setTriggerWithHoldOff(device, "powerConsumption > 1000", 20, handler);
 Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
 ```
 
@@ -154,13 +154,13 @@ Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
 
 When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid. The trigger accepts the following arguments:
 
-- **device** - object, required. The device to monitor;
+- **device** - object, required. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
 - **device property** - string, required;
 - **handler** - function;
 
 ```js
 Shelly.setRepeatedTrigger(device, "humidity < 40", handler);
-Shelly.setRepeatedTrigger(tempSensor, ("temperature < " + args.minTemp), handler);`
+Shelly.setRepeatedTrigger(tempSensor, "temperature < 20", handler);`
 ```
 
 ## Utility checks (Triggers)
@@ -287,14 +287,14 @@ Shelly.sendAlexaNotification("1m"); // 1 minute delay
 Sends a standard push notification to the user’s phone.
 
 - **message** - string, required. The notification text;
-- **delay** - String, optional. Delay before executing;
+- **delay** - string, optional. Delay before executing;
   - Format: "5s" or "2m";
 - Returns: void;
 
 ```js
-Shelly.sendPhoneStandardNotification("My scene triggered!"); // message without delay
-Shelly.sendPhoneStandardNotification("My scene triggered!", "5s"); // message and 5 seconds delay
-Shelly.sendPhoneStandardNotification("My scene triggered!", "2m"); // message and 2 minutes delay
+Shelly.sendPhoneStandardNotification("My scene triggered!"); // no delay
+Shelly.sendPhoneStandardNotification("My scene triggered!", "5s"); // 5 seconds delay
+Shelly.sendPhoneStandardNotification("My scene triggered!", "2m"); // 2 minutes delay
 ```
 
 ### `Shelly.sendPhoneAlertNotification(message, delay?)`
@@ -308,8 +308,8 @@ Sends a high‑priority alert notification to the user’s phone.
 
 ```js
 Shelly.sendPhoneAlertNotification("My scene triggered!"); // no delay
-Shelly.sendPhoneAlertNotification("My scene triggered!", "10s"); // message and 10 seconds delay
-Shelly.sendPhoneAlertNotification("My scene triggered!", "1m"); // message and 1 minute delay
+Shelly.sendPhoneAlertNotification("My scene triggered!", "10s"); // 10 seconds delay
+Shelly.sendPhoneAlertNotification("My scene triggered!", "1m"); // 1 minute delay
 ```
 
 ### `Shelly.sendEmailNotification(message, delay?)`
@@ -323,8 +323,8 @@ Sends an email notification.
 
 ```js
 Shelly.sendEmailNotification("My scene triggered!"); // no delay
-Shelly.sendEmailNotification("My scene triggered!", "20s"); // message and 20 seconds delay
-Shelly.sendEmailNotification("My scene triggered!", "1m"); // message and 1 minute delay
+Shelly.sendEmailNotification("My scene triggered!", "20s"); // 20 seconds delay
+Shelly.sendEmailNotification("My scene triggered!", "1m"); // 1 minute delay
 ```
 
 ## Scene commands
