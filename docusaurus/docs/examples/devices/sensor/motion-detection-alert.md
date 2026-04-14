@@ -5,7 +5,7 @@ title: Motion detection alert
 sidebar_label: Motion detection alert
 ---
 
-The logic monitors the motion sensor’s motion property and reacts the moment movement is detected. If a motion is detected, the script sends a phone notification informing the user that motion has been detected, providing immediate awareness of activity in the area.
+This script sends you a phone notification the moment motion is detected. It's useful as a basic security alert, for example to know when someone enters a room, your home, or your front door area.
 
 ```js title="motion-detection-alert.js" file=../../../scripts/motion-detection-alert.js
 
