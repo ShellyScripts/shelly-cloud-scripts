@@ -5,12 +5,7 @@ title: Door status notification
 sidebar_label: Door status
 ---
 
-The script monitors two independent states of the door sensor:
-
-- Whether the door is open;
-- Whether the tilt angle changes from its normal value.
-
-It registers a trigger that reacts to any change in the open property and also checks the tilt value directly. When the door opens or the tilt angle shifts, the script immediately sends a phone notification, providing an alert for door activity.
+This script sends a phone notification when a door opens, along with the exact tilt angle at that moment. It's useful for monitoring a specific door or window, like a front door, bedroom window, or gate, so you always know when it's been opened.
 
 ```js title="door-status.js" file=../../../scripts/door-status.js
 
