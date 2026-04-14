@@ -335,25 +335,62 @@ Commands that control scene behavior.
 
 Enables the scene.
 
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.enable();
+```
+
 ### `Scene.disable()`
 
 Disables the scene.
+
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.disable();
+```
 
 ### `Scene.runDo()`
 
 Executes the scene’s action block.
 
+```js
+var everyDayExtractorHood = Shelly.getScene("x");
+var stove = Shelly.getDevice("y");
+
+Shelly.setTriggerOnce(stove, "on", () => everyDayExtractorHood.runDo());
+```
+
 ### `Scene.toggle()`
 
 Toggles the scene between enabled and disabled.
+
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.toggle();
+```
 
 ### `Scene.trigger()`
 
 Manually triggers the scene as if its conditions were fulfilled.
 
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.trigger();
+```
+
 ### `Scene.isFulfilled()`
 
 Returns true if the scene’s trigger conditions are currently met.
+
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+var condition = weekendCoffeeRoutine.isFulfilled();
+```
 
 ## Alarm commands
 
