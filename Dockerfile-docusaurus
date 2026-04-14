@@ -1,4 +1,4 @@
-FROM node:25.0.0 AS build
+FROM node:20-alpine AS build
 WORKDIR /usr/src/app/
 COPY docusaurus/package.json ./
 RUN npm install --force
