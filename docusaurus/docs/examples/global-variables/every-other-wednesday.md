@@ -5,22 +5,10 @@ title: Turn on a device every other wednesday
 sidebar_label: Every other wednesday
 ---
 
-Turns on a device every other wednesday at 13:40 using a global toggle to track even and odd weeks.
+This script turns on the humidifier every other Wednesday at 1:40 PM. Once it runs, it skips the next Wednesday and starts again the one after that. It’s a great way to schedule something that doesn’t need to happen every week, so you don’t have to think about doing it manually.
 
 ```js title="every-other-wednesday.js" file=../../scripts/every-other-wednesday.js
 
 ```
 
 ---
-
-The script uses a global counter to track whether the current week is **even** or **odd**. The device is turned ON only every second time the schedule is triggered.
-
-### Initialization
-
-`checkSchedule("13:40", [3])` - Runs the automation every wednesday at 13:40.
-
-A global variable (`global.everyOtherToggle`) is created if it doesnâ€™t exist. The variable keeps track of how many times the schedule has run and its initial value is 0.
-
-### Condition evaluation
-
-Each time the scheduled time is reached the global counter increases by 1. When the counter reaches 2, the device turns ON. After activation, the counter resets to 0, ensuring the device only turns on every other wednesday.
