@@ -172,8 +172,11 @@ These functions evaluate conditions and return true or false. They are used insi
 Checks whether the current date and time match the specified value.
 
 - **dateTime** - string, required. Exact date and time in the format "YYYY-MM-DD HH:mm";
-  - Example: "2024-12-25 14:30";
 - Returns: Boolean;
+
+```js
+var condition = Shelly.checkDateTime("2026-02-13 10:30");
+```
 
 ### `Shelly.checkSchedule(time, days)`
 
@@ -182,8 +185,11 @@ Checks whether the current time matches a scheduled time on specific weekdays.
 - **time** - string, required. Time of day in "HH:mm" format;
   - Example: "09:30";
 - **days** - array of numbers, optional. Weekday numbers (1 - 7);
-  - Example: Shelly.checkSchedule("09:30", [1, 2, 3]);
 - Returns: Boolean;
+
+```js
+var condition = Shelly.checkSchedule("10:00", [5, 6, 7]);
+```
 
 ### `Shelly.checkTimer(minutes)`
 
@@ -191,6 +197,10 @@ Checks whether a timer has expired or is currently active.
 
 - **minutes** - int, required. Repeat interval in minutes;
 - Returns: Boolean;
+
+```js
+var condition = Shelly.checkTimer(15);
+```
 
 ### `Shelly.checkSolarCondition(args)`
 
@@ -204,6 +214,18 @@ Evaluates solar‑related conditions such as sunrise, sunset, or solar offsets.
     - Example: "00:30" (30 minutes);
 - Returns: Boolean;
 
+<!-- prettier-ignore-start -->
+
+```js
+var condition = Shelly.checkSolarCondition({
+  event: "sunset",
+  direction: "after",
+  time: "00:30"
+});
+```
+
+<!-- prettier-ignore-end -->
+
 ### `Shelly.checkActiveTime(args)`
 
 The method returns true if the current time matches the specified time.
@@ -216,13 +238,17 @@ The method returns true if the current time matches the specified time.
   - **days** - array of numbers, optional. List of weekdays when the active time applies.
     - Values: 1 - 7 (1 = Monday, .., 7 = Sunday)
 
+<!-- prettier-ignore-start -->
+
 ```js
 Shelly.checkActiveTime({
   start: "22:00",
   duration: "400",
-  days: [1, 2, 3, 4, 5, 6, 7],
+  days: [1, 2, 3, 4, 5, 6, 7]
 });
 ```
+
+<!-- prettier-ignore-end -->
 
 ## Utility commands (Actions)
 
@@ -235,6 +261,12 @@ Writes an entry to the activity log.
 - **delay** - string, optional. Delay before executing the action;
   - Format: "5s" (seconds) or "2m" (minutes);
 - Returns: void;
+
+```js
+Shelly.logActivity(); // no delay
+Shelly.logActivity("2s"); // 2 seconds delay
+Shelly.logActivity("6m"); // 6 minutes delay
+```
 
 ### `Shelly.sendAlexaNotification(delay?)`
 
