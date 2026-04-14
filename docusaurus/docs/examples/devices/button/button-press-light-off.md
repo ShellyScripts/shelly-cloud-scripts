@@ -1,11 +1,11 @@
 ---
 sidebar_position: 1
 id: button-press-light-off
-title: Turn off light on button press
+title: Toggle light on button press
 sidebar_label: Button press
 ---
 
-This script listens for a singleâ€‘press event property on a specific button. During initialization, it configures the script to trigger only once when the button is pressed. When that event property occurs, the script executes its action - it turns the selected light **OFF** and logs the activity.
+This script turns a light on or off with a single button press; each press switches it to the opposite state. It’s a basic toggle, useful when you want one button to handle both on and off when you are not near the light switch.
 
 ```js title="button-press-light-off.js" file=../../../scripts/button-press-light-off.js
 
