@@ -5,7 +5,7 @@ title: Low light alert
 sidebar_label: Low light alert
 ---
 
-The script monitors the motion sensor's illuminance value and reacts whenever the light level drops below **50 lx**. Once the threshold is crossed a phone notification is sent. It reports the current light level, ensuring the user is alerted whenever the environment becomes too dark.
+This script sends a phone notification whenever the light level in a room drops below a certain level, including the exact light level at that moment. It could be useful when monitoring a space where lighting matters, like a greenhouse or a work area, and you want to know when it gets too dark.
 
 ```js title="low-light-alert.js" file=../../../scripts/low-light-alert.js
 
