@@ -398,17 +398,41 @@ var condition = weekendCoffeeRoutine.isFulfilled();
 
 Enables the alarm.
 
+```js
+var alarm = Shelly.getAlarm("x");
+
+alarm.enable();
+```
+
 ### `Alarm.disable()`
 
 Disables the alarm.
+
+```js
+var alarm = Shelly.getAlarm("x");
+
+alarm.disable();
+```
 
 ### `Alarm.toggle()`
 
 Toggles the alarm state.
 
+```js
+var alarm = Shelly.getAlarm("x");
+
+alarm.toggle();
+```
+
 ### `Alarm.isFulfilled()`
 
 Returns true if the alarm’s trigger conditions are met.
+
+```js
+var alarm = Shelly.getAlarm("x");
+
+var condition = alarm.isFulfilled();
+```
 
 ## Device Group commands
 
