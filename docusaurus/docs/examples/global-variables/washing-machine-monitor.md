@@ -5,7 +5,7 @@ title: Monitor washing machine and send a notification
 sidebar_label: Washing machine monitor
 ---
 
-The script monitors the washing machine’s power usage and triggers only when consumption stays above 200 W for 5 minutes. During the active time window (Fridays to Sundays between 11:00 and the next 180 minutes), it counts how many times this condition occurs and sends a phone notification, up to a maximum of three times.
+This script helps you monitor your washing machine’s power usage on weekends (Friday, Saturday, and Sunday) between 11 AM and 2 PM. If the machine uses a high amount of power for 5 minutes straight, you’ll receive a phone notification — and it will keep notifying you each time that happens. After 3 alerts, it stops and asks you to press a button to reset it. This is useful if you want to know when the wash cycle is done or if something seems to be running for too long.
 
 ```js title="washing-machine-monitor.js" file=../../scripts/washing-machine-monitor.js
 

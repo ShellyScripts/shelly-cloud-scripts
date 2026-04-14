@@ -6,19 +6,9 @@ sidebar_label: Device Group light on motion
 ---
 
 <!-- prettier-ignore-start -->
-
+This script turns on a group of lights when motion is detected, but only when the room isn't bright enough. If there’s enough light coming in, the lights stay off even if someone walks by. It's useful for a room where you don't want the lights turning on unnecessarily during the day.
 ```js title="group-light-on-motion.js" file=../../scripts/group-light-on-motion.js
 
 ```
 
 <!-- prettier-ignore-end -->
-
-This script is a device group motion-light automation. It controls a group based on motion and low light.
-
-- If motion is detected AND it is dark (illuminance < 50) -> turns the relays **ON**.
-- When the motion sensor reports **noMotion** -> turns the relays **OFF** (if they were on).
-
-- **params.illuminanceValue** - The darkness threshold.
-- **Initialization** - Sets triggers on motion changes and repeats evaluation while it stays dark.
-- **condition** - Variable to check the condition -> (motion + dark).
-- **if() block** - Sends the actual commands to the group.

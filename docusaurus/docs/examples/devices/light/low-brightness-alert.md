@@ -5,7 +5,7 @@ title: Low brightness alert
 sidebar_label: Brightness alert
 ---
 
-In this automation, the brightness level of a color light is continuously monitored. A repeated trigger is configured to activate whenever the brightness drops below **30%**. When that condition becomes **true**, the script sends a notification.
+This script sends a phone notification when a light is on but dimmed below 30% brightness. It could be useful if you want to catch cases where a light was accidentally left on at very low brightness.
 
 ```js title="low-brightness-alert.js" file=../../../scripts/low-brightness-alert.js
 
