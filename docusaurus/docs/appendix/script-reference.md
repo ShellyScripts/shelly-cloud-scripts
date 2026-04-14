@@ -442,25 +442,61 @@ Commands available for groups of devices.
 
 Turns on all devices in the group.
 
+```js
+var lights = Shelly.getGroup(1);
+
+lights.turnOn();
+```
+
 ### `Group.turnOff()`
 
 Turns off all devices in the group.
+
+```js
+var lights = Shelly.getGroup(1);
+
+lights.turnOff();
+```
 
 ### `Group.openRoller()`
 
 Opens all roller devices in the group.
 
+```js
+var relayRoller = Shelly.getGroup(1);
+
+relayRoller.openRoller();
+```
+
 ### `Group.closeRoller()`
 
 Closes all roller devices in the group.
+
+```js
+var relayRoller = Shelly.getGroup(1);
+
+relayRoller.closeRoller();
+```
 
 ### `Group.stopRoller()`
 
 Stops all roller devices in the group.
 
+```js
+var relayRoller = Shelly.getGroup(1);
+
+relayRoller.stopRoller();
+```
+
 ### `Group.setPositionRoller()`
 
 Sets the roller position for all devices in the group.
+
+```js
+var relayRoller = Shelly.getGroup(1);
+
+relayRoller.setPositionRoller();
+```
 
 ## Virtual devices
 
