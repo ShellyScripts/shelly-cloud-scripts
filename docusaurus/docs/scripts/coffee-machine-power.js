@@ -1,4 +1,4 @@
 var powerMeter = Shelly.getDevice("x");
-var coffee = Shelly.getDevice("y");
+var boiler = Shelly.getDevice("y");
 
-Shelly.setRepeatedTrigger(powerMeter, "aPower >= 300", () => coffee.off = true);
+Shelly.setRepeatedTrigger(powerMeter, "aPower >= 3000", () => boiler.off = true);
