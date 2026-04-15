@@ -4,20 +4,7 @@ id: motion-alarm-in-darkness
 title: Motion alarm in darkness
 sidebar_label: Motion alarm in darkness
 ---
-
+This script arms a motion alarm, but only when it's very dark, so it won't go off during the day or when there's ambient light in the room. A practical use case would be nighttime security: any movement detected in near-total darkness triggers the alarm, while normal daytime activity is completely ignored.
 ```js title="motion-alarm-in-darkness.js" file=../../scripts/motion-alarm-in-darkness.js
 
 ```
-
-This automation sets up a motion‑triggered alarm based on a motion sensor's state.
-
-- **Initialization**
-  - The motion sensor is configured to trigger only once when it detects motion.
-- **Condition check** - The condition is **true** only if the 2 things are fulfilled:
-  - Motion is detected `motionSensor.motion`.
-  - The ambient light level is very low `motionSensor.illuminance < 5.0`.
-- **Action**
-  - When both conditions are met, the alarm is enabled.
-- **Notification behavior**
-  - When the alarm is enabled, it sends a message:
-    **"Motion detected in bedroom!"**
