@@ -170,6 +170,8 @@ Shelly.setRepeatedTrigger(tempSensor, "temperature < 20", handler);`
 
 ## Time Triggers
 
+Time‑based triggers allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events, or react to sunrise and sunset conditions.
+
 ### `setTimerTrigger(args)`
 
 Repeats the action every N minutes. The trigger accepts the following arguments:
