@@ -5,7 +5,7 @@ title: Combined home automation with handlers
 sidebar_label: Combined home automation
 ---
 
-This example demonstrates how several different automations can be combined into a single script using event handlers, schedules, and time‑checking methods. Each automation is separated into its own handler function, making the script easy to read, maintain, and extend.
+This script handles several things around the house throughout the day. At night (10 PM to 6 AM), any motion triggers the lights — handy for getting up in the dark without searching for a switch. If a window is opened during that same period, you receive an alert on your phone. The AC maintains the temperature between 20°C and 27°C automatically at any time of day. On weekday mornings at 7 AM, the coffee machine starts and the AC shuts off to help you ease into the day. Then every night at 10 PM, the lights, TV, and AC all turn off together, helping you prepare for bed.
 
 <!-- prettier-ignore-start -->
 
@@ -14,57 +14,3 @@ This example demonstrates how several different automations can be combined into
 ```
 
 <!-- prettier-ignore-end -->
-
-The script includes:
-
-- A morning routine at 07:00 on weekdays.
-- A night mode at 22:00 every day.
-- Motion‑based lighting that works only during the night.
-- AC temperature control that works at any time.
-- A door security alert that triggers only at night and includes a cooldown.
-- Real‑time time checks using `checkActiveTime()` and `checkSchedule()` inside handlers.
-
-## Motion handler
-
-The motion trigger fires on every motion change, but the handler uses `Shelly.checkActiveTime()` to ensure the lights are controlled only during the night window (22:00 - 06:00).
-
-- If motion is detected, the lights turn on;
-- If motion stops, the lights turn off.
-
-## Temperature handler
-
-This handler runs at any time, without time restrictions.
-Whenever the temperature rises above 27°C, the AC turns on. Otherwise, it turns off.
-
-## Door handler
-
-The door trigger uses a 30‑second hold‑off to prevent repeated alerts.
-Inside the handler, `Shelly.checkActiveTime()` ensures that alerts are sent only during the night.
-If the door opens at night, the lights turn on and a phone alert is sent.
-
-## Morning and night schedules
-
-Time‑based routines are handled with `checkSchedule()` is the correct way to define scheduled triggers.
-
-- At 07:00 on weekdays, the script activates the morning routine.
-- At 22:00 every day, the script activates night mode.
-
-The variable **activeSchedule** stores which schedule fired so that the correct routine can be runned.
-
-## Time‑checking methods
-
-- `checkSchedule()` - It performs a real‑time check and returns true or false.
-
-This allows schedules to be used both for automation triggers and for conditional checks inside handlers.
-
-- `checkActiveTime()` - The method performs a real‑time check against a time window:
-
-```js
-Shelly.checkActiveTime({ start, duration, days });
-```
-
-It checks:
-
-- The current day of the week.
-- The current time.
-- Whether the time falls inside the defined window.
