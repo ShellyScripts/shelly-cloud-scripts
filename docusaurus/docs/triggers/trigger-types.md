@@ -49,7 +49,7 @@ This script triggers once when the main door becomes closed. When the condition 
 
 `setTriggerWithHoldOff(device, condition, holdOff, handler)` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state
 
-This script turns on the ac only if the temperature stays above 25°C for 10 seconds without dropping.
+This script turns on the ac only if the temperature stays above 25°C for 10 minutes without dropping.
 
 <!-- prettier-ignore-start -->
 

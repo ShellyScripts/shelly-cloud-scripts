@@ -27,6 +27,10 @@ A text property stores a string value (sequence of characters).
 - Storing names, or status descriptions.
 - Passing information between scenes (**"Door opened", "Night mode active", "Temperature high"**).
 
+```js title="virtual-text-group.js" file=../scripts/virtual-text-group.js
+
+```
+
 ### 2. Enum property (enum)
 
 An enum property stores one value from a predefined list of options.
@@ -37,6 +41,10 @@ These options are configured when creating the virtual device.
 - Mode selectors (e.g., Home, Away, Vacation).
 - Multi‑state logic (e.g., Low, Medium, High).
 - Structured choices where only valid predefined states are allowed (**option_1, option_2, option_n**).
+
+```js title="virtual-enum-group.js" file=../scripts/virtual-enum-group.js
+
+```
 
 ### 3. Number property (number)
 
@@ -54,6 +62,10 @@ A number property stores a numeric value (integer or decimal).
 It depends on what the user has set up.
 :::
 
+```js title="virtual-number-group.js" file=../scripts/virtual-number-group.js
+
+```
+
 ### 4. Boolean property (true / false)
 
 A boolean property represents a simple **ON/OFF** or **yes/no** state.
@@ -61,7 +73,11 @@ A boolean property represents a simple **ON/OFF** or **yes/no** state.
 **Typical uses:**
 
 - Flags such as (armed, enabled, disabled).
-- Simple logic switches used by scenes
+- Simple logic switches used by scenes.
+
+```js title="virtual-boolean-group.js" file=../scripts/virtual-boolean-group.js
+
+```
 
 ### 5. Button property (press)
 
@@ -85,30 +101,20 @@ Each property becomes **true** only at the moment the corresponding press patter
 - Implementing long‑press actions for continuous adjustments or special modes.
 - Providing a flexible input mechanism for virtual devices that need multiple interaction patterns.
 
-## Example
-
-<!-- prettier-ignore-start -->
-
-```js title="virtual-conditions-check.js" file=../scripts/virtual-conditions-check.js
+```js title="virtual-button-group.js" file=../scripts/virtual-button-group.js
 
 ```
 
-<!-- prettier-ignore-end -->
+## More examples
 
-This script registers one‑time triggers for several virtual devices, each monitoring a different type of value:
-
-- Text.
-- Number.
-- Boolean.
-- Virtual button.
-
-Once all triggers have been activated, the script evaluates a combined condition that checks whether every virtual parameter meets its required state. Only when all conditions are true the script executes its action, which in this case logs an activity entry.
-
-:::info
-**This structure illustrates the typical lifecycle of a script:**
-
-Declare virtual devices -> Initialize triggers -> Evaluate conditions -> Execute actions
-:::
+- **[Virtual boolean group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-boolean-group)**
+- **[Virtual button group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-button-group)**
+- **[Virtual enum group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-enum-group)**
+- **[Virtual number group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-number-group)**
+- **[Virtual text group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-text-group)**
+- **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
+- **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
 
 ## Adding a property
 

@@ -46,8 +46,9 @@ A handler is a JavaScript function that runs when a trigger activates. Handlers 
 - Keep logic separated and easier to understand.
 - Reuse the same function for multiple triggers.
 - Build more advanced logic without repeating code.
+- Add conditions that does not trigger, but only check device states, time conditions, etc.
 
-Handlers are especially useful when a script contains multiple triggers, multiple devices, or more complex conditions.
+Handlers are especially useful when a script contains multiple triggers or multiple devices.
 
 - For simple automations, handlers can be skipped.
 - For more advanced scripts, handlers make the structure cleaner and easier to maintain.
