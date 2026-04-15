@@ -86,7 +86,7 @@ Low battery alert - removed.
 - **[Scheduled coffee start](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
-- **[Door status alert](https://docs.sp.infn.dev/examples/notifications/door-status)**
+- **[Door status alert](https://docs.sp.infn.dev/examples/devices/sensor/door-status/)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
 
