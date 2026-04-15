@@ -196,27 +196,35 @@ Weekly schedule based on time and selected weekdays. The trigger accepts the fol
 - **days** - array of numbers, optional. Weekday numbers (1 - 7);
 - **handler** - function;
 
+<!-- prettier-ignore-start -->
+
 ```js
 var coffee = Shelly.getDevice("x");
 
-Shelly.setScheduleTrigger("07:00", [1, 2, 3, 4, 5], () => (coffee.on = true));
+Shelly.setScheduleTrigger("07:00", [1, 2, 3, 4, 5], () => coffee.on = true);
 ```
+
+<!-- prettier-ignore-end -->
 
 ### `setDateTimeTrigger(args)`
 
 One‑time trigger at a specific date and time. The trigger accepts the following arguments:
 
-- **date** - string, required. Date in ""YYYY-MM-DD"" format;
+- **date** - string, required. Date in "YYYY-MM-DD" format;
   - Example: "2026-10-20";
 - **time** - string, required. Time of day in "HH:mm" format;
   - Example: "09:30";
 - **handler** - function;
 
+<!-- prettier-ignore-start -->
+
 ```js
 var light = Shelly.getDevice("x");
 
-Shelly.setDateTimeTrigger("2026-10-20", "22:30", () => (light.on = false));
+Shelly.setDateTimeTrigger("2026-10-20", "22:30", () => light.on = false);
 ```
+
+<!-- prettier-ignore-end -->
 
 ### `setSolarTrigger(args)`
 
