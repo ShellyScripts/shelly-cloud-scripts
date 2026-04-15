@@ -5,25 +5,10 @@ title: Kitchen lights hourly off at evening
 sidebar_label: Kitchen lights hourly off
 ---
 
-Turns off the kitchen lights every hour between 19:00 and 23:00.
+This script turns the kitchen light on for 30 minutes every hour, between 7 PM and 11 PM. It could be useful if you want to simulate someone being in the house while you're on vacation.
 
 ```js title="kitchen-lights-hourly-off.js" file=../../scripts/kitchen-lights-hourly-off.js
 
 ```
 
 ---
-
-The script runs in the evening, between 19:00 and 23:00, and turns off the kitchen lights once every hour. It checks the timer every 60 minutes and switches the light OFF only if it is currently ON.
-
-### Initialization
-
-- `checkTimer(60)` - Triggers the script every 60 minutes within the active time window.
-
-### Condition evaluation
-
-Each time the timer triggers:
-
-- If the kitchen light is ON, the script turns it OFF.
-- If the light is already OFF, nothing happens.
-
-This ensures the kitchen lights are automatically turned off once per hour during the evening period.
