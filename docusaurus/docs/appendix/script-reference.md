@@ -54,7 +54,7 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Group.openRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupopenroller)**
   - **[`Group.closeRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupcloseroller)**
   - **[`Group.stopRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupstoproller)**
-  - **[`Group.setPositionRoller(position)`](https://docs.sp.infn.dev/appendix/script-reference#groupsetpositionroller)**
+  - **[`Group.setPositionRoller(position)`](https://docs.sp.infn.dev/appendix/script-reference#groupsetpositionrollerposition)**
 - **[Virtual devices](https://docs.sp.infn.dev/appendix/script-reference#virtual-devices)**
   - **[`Virtual.getDevice(id)`](https://docs.sp.infn.dev/appendix/script-reference#virtualgetdeviceid)**
 - **[Global variables](https://docs.sp.infn.dev/appendix/script-reference#global-variables)**
