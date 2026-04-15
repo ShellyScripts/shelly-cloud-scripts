@@ -37,16 +37,16 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Shelly.sendPhoneAlertNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendphonealertnotificationmessage-delay)**
   - **[`Shelly.sendEmailNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendemailnotificationmessage-delay)**
 - **[Scene commands](https://docs.sp.infn.dev/appendix/script-reference#scene-commands)**
-  - **[`Scene.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#sceneenable)**
-  - **[`Scene.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenedisable)**
-  - **[`Scene.runDo(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenerundo)**
-  - **[`Scene.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetoggle)**
-  - **[`Scene.trigger(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetrigger)**
+  - **[`Scene.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#sceneenabledelay)**
+  - **[`Scene.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenedisabledelay)**
+  - **[`Scene.runDo(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenerundodelay)**
+  - **[`Scene.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetoggledelay)**
+  - **[`Scene.trigger(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetriggerdelay)**
   - **[`Scene.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#sceneisfulfilled)**
 - **[Alarm commands](https://docs.sp.infn.dev/appendix/script-reference#alarm-commands)**
-  - **[`Alarm.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmenable)**
-  - **[`Alarm.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmdisable)**
-  - **[`Alarm.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmtoggle)**
+  - **[`Alarm.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmenabledelay)**
+  - **[`Alarm.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmdisabledelay)**
+  - **[`Alarm.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmtoggledelay)**
   - **[`Alarm.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#alarmisfulfilled)**
 - **[Device Group commands](https://docs.sp.infn.dev/appendix/script-reference#device-group-commands)**
   - **[`Group.turnOn()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnon)**
