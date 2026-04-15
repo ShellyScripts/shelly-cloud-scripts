@@ -196,6 +196,12 @@ Weekly schedule based on time and selected weekdays. The trigger accepts the fol
 - **days** - array of numbers, optional. Weekday numbers (1 - 7);
 - **handler** - function;
 
+```js
+var coffee = Shelly.getDevice("x");
+
+Shelly.setScheduleTrigger("07:00", [1, 2, 3, 4, 5], () => (coffee.on = true));
+```
+
 ### `setDateTimeTrigger(args)`
 
 One‑time trigger at a specific date and time. The trigger accepts the following arguments:
