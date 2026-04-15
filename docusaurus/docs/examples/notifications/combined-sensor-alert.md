@@ -1,32 +1,10 @@
 ---
 sidebar_position: 2
 id: combined-sensor-alert
-title: Combined sensor alert
+title: Button help alert
 sidebar_label: Combined sensor alert
 ---
-
+This script sends a phone alert whenever a button is double-pressed. One way to use it is as a discreet signal, like letting someone know you need help or that something needs attention if you can't reach your phone or don't have any other way to ask for help.
 ```js title="alert-on-button-pressed.js" file=../../scripts/alert-on-button-pressed.js
 
 ```
-
-This Script sends a phone alert notification when certain security-related events happen.
-
-#### Devices
-
-- **dwSensor** - Door/window sensor (checks if it is open).
-- **motionSensor** - Motion sensor (checks if there is motion).
-- **button** - A button device (detects o1PressedTwice).
-
-#### Initialization
-
-- **Shelly.setTriggerOnce(button, "o1PressedTwice")** - Registers the trigger event. The script will be evaluated when the button is double-pressed.
-
-#### Condition evaluation
-
-- Returns true if either:
-  - door is open AND motion is detected, OR
-  - the button was double-pressed.
-
-#### Actions
-
-- Sends a standard phone notification with text: "alert".
