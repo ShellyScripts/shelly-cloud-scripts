@@ -1,10 +1,10 @@
 ---
 sidebar_position: 2
 id: motion‑triggered-lights-door-alert
-title: Motion triggered lights and door alert
+title: Evening routine
 sidebar_label: Motion triggered lights and door alert
 ---
-
+This script runs a weekday evening routine from 6 PM to 7 AM. During that time window, the living room lights turn on when motion is detected, the AC switches on if it gets too warm, and opening the front door triggers both a phone alert and the hallway lights. At 7 AM, if the door is closed, everything shuts off automatically to start the day fresh.
 <!-- prettier-ignore-start -->
 
 ```js title="motion‑triggered-lights-door-alert.js" file=../../scripts/motion‑triggered-lights-door-alert.js
@@ -13,12 +13,3 @@ sidebar_label: Motion triggered lights and door alert
 
 <!-- prettier-ignore-end -->
 
-This script automates several home actions based on motion, temperature, and door events. It controls lights, AC, and appliances depending on sensor states.
-
-- **Motion and light control** - Turns the lights ON when motion is detected and OFF when motion stops.
-- **Temperature trigger** - When the temperature rises above 27°C, the AC turns ON.
-- **Door Hold‑Off Action** - If the door stays open for 30 seconds, it sends a phone alert and turns the lights ON.
-- **Main Door Close Action** - When the main door closes, it turns OFF the lights, AC, and coffee machine.
-- **Initialization** - Sets up triggers for motion, temperature, door open, and main door close.
-- **Handlers** - Each trigger uses an inline function to perform the required action.
-- **Actions** - The script updates device states directly (lights, AC, coffee machine) based on sensor events.
