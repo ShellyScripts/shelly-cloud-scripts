@@ -4,7 +4,7 @@ sidebar_position: 6
 
 # Alarm Action
 
-An Alarm Action an automation action that allows a Script to **enable**, **disable**, or **toggle** a predefined alarm.
+An Alarm Action is an automation that allows a Script to **enable**, **disable**, or **toggle** a predefined alarm.
 
 It provides a simple way to integrate alarm states into your automations, making it possible to trigger alerts, activate safety routines, or synchronize alarms with other device events.
 

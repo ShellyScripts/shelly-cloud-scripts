@@ -1,6 +1,6 @@
 const params = {
   date: "2026-04-08",
-  hour: "23:55",
+  time: "23:55",
 };
 
 var tv = Shelly.getDevice("x");
@@ -12,4 +12,4 @@ function turnOffDevices() {
   Shelly.sendPhoneStandardNotification("Devices are off");
 }
 
-Shelly.setDateTimeTrigger(params.date, params.hour, turnOffDevices);
+Shelly.setDateTimeTrigger(params.date, params.time, turnOffDevices);

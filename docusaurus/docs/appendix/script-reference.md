@@ -19,6 +19,11 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Shelly.setTriggerOnce(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggeronceargs)**
   - **[`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggerwithholdoffargs)**
   - **[`Shelly.setRepeatedTrigger(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysetrepeatedtriggerargs)**
+- **[Time Triggers](https://docs.sp.infn.dev/appendix/script-reference#time-triggers)**
+  - **[`setTimerTrigger(minutes, handler)`](https://docs.sp.infn.dev/appendix/script-reference#settimertriggerargs)**
+  - **[`setScheduleTrigger(time, days, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setscheduletriggerargs)**
+  - **[`setDateTimeTrigger(date, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setdatetimetriggerargs)**
+  - **[`setSolarTrigger(event, direction, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setsolartriggerargs)**
 - **[Utility checks (Triggers)](https://docs.sp.infn.dev/appendix/script-reference#utility-checks-triggers)**
   - **[`Shelly.checkDateTime(dateTime)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckdatetimedatetime)**
   - **[`Shelly.checkSchedule(time, days)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckscheduletime-days)**
@@ -32,16 +37,16 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Shelly.sendPhoneAlertNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendphonealertnotificationmessage-delay)**
   - **[`Shelly.sendEmailNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendemailnotificationmessage-delay)**
 - **[Scene commands](https://docs.sp.infn.dev/appendix/script-reference#scene-commands)**
-  - **[`Scene.enable()`](https://docs.sp.infn.dev/appendix/script-reference#sceneenable)**
-  - **[`Scene.disable()`](https://docs.sp.infn.dev/appendix/script-reference#scenedisable)**
-  - **[`Scene.runDo()`](https://docs.sp.infn.dev/appendix/script-reference#scenerundo)**
-  - **[`Scene.toggle()`](https://docs.sp.infn.dev/appendix/script-reference#scenetoggle)**
-  - **[`Scene.trigger()`](https://docs.sp.infn.dev/appendix/script-reference#scenetrigger)**
+  - **[`Scene.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#sceneenable)**
+  - **[`Scene.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenedisable)**
+  - **[`Scene.runDo(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenerundo)**
+  - **[`Scene.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetoggle)**
+  - **[`Scene.trigger(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetrigger)**
   - **[`Scene.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#sceneisfulfilled)**
 - **[Alarm commands](https://docs.sp.infn.dev/appendix/script-reference#alarm-commands)**
-  - **[`Alarm.enable()`](https://docs.sp.infn.dev/appendix/script-reference#alarmenable)**
-  - **[`Alarm.disable()`](https://docs.sp.infn.dev/appendix/script-reference#alarmdisable)**
-  - **[`Alarm.toggle()`](https://docs.sp.infn.dev/appendix/script-reference#alarmtoggle)**
+  - **[`Alarm.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmenable)**
+  - **[`Alarm.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmdisable)**
+  - **[`Alarm.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmtoggle)**
   - **[`Alarm.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#alarmisfulfilled)**
 - **[Device Group commands](https://docs.sp.infn.dev/appendix/script-reference#device-group-commands)**
   - **[`Group.turnOn()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnon)**
@@ -49,7 +54,7 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Group.openRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupopenroller)**
   - **[`Group.closeRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupcloseroller)**
   - **[`Group.stopRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupstoproller)**
-  - **[`Group.setPositionRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupsetpositionroller)**
+  - **[`Group.setPositionRoller(position)`](https://docs.sp.infn.dev/appendix/script-reference#groupsetpositionroller)**
 - **[Virtual devices](https://docs.sp.infn.dev/appendix/script-reference#virtual-devices)**
   - **[`Virtual.getDevice(id)`](https://docs.sp.infn.dev/appendix/script-reference#virtualgetdeviceid)**
 - **[Global variables](https://docs.sp.infn.dev/appendix/script-reference#global-variables)**
@@ -162,6 +167,70 @@ When it reaches the desired state, the script is triggered, and every minute it 
 Shelly.setRepeatedTrigger(device, "humidity < 40", handler);
 Shelly.setRepeatedTrigger(tempSensor, "temperature < 20", handler);`
 ```
+
+## Time Triggers
+
+### `setTimerTrigger(args)`
+
+Repeats the action every N minutes. The trigger accepts the following arguments:
+
+- **minutes** - number, required. Sets a repeating timer that runs every N minutes;
+- **handler** - function;
+
+<!-- prettier-ignore-start -->
+
+```js
+var kitchenLight = Shelly.getDevice("x");
+
+Shelly.setTimerTrigger(60, () => kitchenLight.on = false); // turn off after 60 minutes
+```
+
+<!-- prettier-ignore-end -->
+
+### `setScheduleTrigger(args)`
+
+Weekly schedule based on time and selected weekdays. The trigger accepts the following arguments:
+
+- **time** - string, required. Time of day in "HH:mm" format;
+  - Example: "09:30";
+- **days** - array of numbers, optional. Weekday numbers (1 - 7);
+- **handler** - function;
+
+### `setDateTimeTrigger(args)`
+
+One‑time trigger at a specific date and time. The trigger accepts the following arguments:
+
+- **date** - string, required. Date in ""YYYY-MM-DD"" format;
+  - Example: "2026-10-20";
+- **time** - string, required. Time of day in "HH:mm" format;
+  - Example: "09:30";
+- **handler** - function;
+
+```js
+var light = Shelly.getDevice("x");
+
+Shelly.setDateTimeTrigger("2026-10-20", "22:30", () => (light.on = false));
+```
+
+### `setSolarTrigger(args)`
+
+Triggers based on sunrise or sunset conditions. The trigger accepts the following arguments:
+
+- **event** - string, required. The event is **sunrise** or **sunset**;
+- **direction** - string, required. The direction is **before** or **after**;
+- **time** - string, required. Time of day in "HH:mm" format;
+  - Example: "09:30";
+- **handler** - function;
+
+<!-- prettier-ignore-start -->
+
+```js
+var blind = Shelly.getDevice("x");
+
+Shelly.setSolarTrigger({ event: "sunrise", direction: "before", time: "06:35" }, () => blind.open = true);
+```
+
+<!-- prettier-ignore-end -->
 
 ## Utility checks (Triggers)
 
@@ -331,55 +400,132 @@ Shelly.sendEmailNotification("My scene triggered!", "1m"); // 1 minute delay
 
 Commands that control scene behavior.
 
-### `Scene.enable()`
+### `Scene.enable(delay?)`
 
 Enables the scene.
 
+- **delay** - string, optional. Delay before executing the action;
+  - Format: "5s" (seconds) or "2m" (minutes);
+
 ```js
 var weekendCoffeeRoutine = Shelly.getScene("x");
 
-weekendCoffeeRoutine.enable();
+weekendCoffeeRoutine.enable(); // no delay
 ```
 
-### `Scene.disable()`
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.enable("5s"); // 5 seconds delay
+```
+
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.enable("2m"); // 2 minutes delay
+```
+
+### `Scene.disable(delay?)`
 
 Disables the scene.
 
+- **delay** - string, optional. Delay before executing the action;
+  - Format: "5s" (seconds) or "2m" (minutes);
+
 ```js
 var weekendCoffeeRoutine = Shelly.getScene("x");
 
-weekendCoffeeRoutine.disable();
+weekendCoffeeRoutine.disable(); // no delay
 ```
 
-### `Scene.runDo()`
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.disable("10s"); // 10 seconds delay
+```
+
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.disable("1m"); // 1 minute delay
+```
+
+### `Scene.runDo(delay?)`
 
 Executes the scene’s action block.
+
+- **delay** - string, optional. Delay before executing the action;
+  - Format: "5s" (seconds) or "2m" (minutes);
 
 ```js
 var everyDayExtractorHood = Shelly.getScene("x");
 var stove = Shelly.getDevice("y");
 
-Shelly.setTriggerOnce(stove, "on", () => everyDayExtractorHood.runDo());
+Shelly.setTriggerOnce(stove, "on", () => everyDayExtractorHood.runDo()); // no delay
 ```
 
-### `Scene.toggle()`
+```js
+var everyDayExtractorHood = Shelly.getScene("x");
+var stove = Shelly.getDevice("y");
+
+Shelly.setTriggerOnce(stove, "on", () => everyDayExtractorHood.runDo("5s")); // 5 seconds delay
+```
+
+```js
+var everyDayExtractorHood = Shelly.getScene("x");
+var stove = Shelly.getDevice("y");
+
+Shelly.setTriggerOnce(stove, "on", () => everyDayExtractorHood.runDo("1m")); // 1 minute delay
+```
+
+### `Scene.toggle(delay?)`
 
 Toggles the scene between enabled and disabled.
 
+- **delay** - string, optional. Delay before executing the action;
+  - Format: "5s" (seconds) or "2m" (minutes);
+
 ```js
 var weekendCoffeeRoutine = Shelly.getScene("x");
 
-weekendCoffeeRoutine.toggle();
+weekendCoffeeRoutine.toggle(); // no delay
 ```
 
-### `Scene.trigger()`
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.toggle("10s"); // 10 seconds delay
+```
+
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.toggle("2m"); // 2 minutes delay
+```
+
+### `Scene.trigger(delay?)`
 
 Manually triggers the scene as if its conditions were fulfilled.
 
+- **delay** - string, optional. Delay before executing the action;
+  - Format: "5s" (seconds) or "2m" (minutes);
+
 ```js
 var weekendCoffeeRoutine = Shelly.getScene("x");
 
-weekendCoffeeRoutine.trigger();
+weekendCoffeeRoutine.trigger(); // no delay
+```
+
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.trigger("8s"); // 8 seconds delay
+```
+
+```js
+var weekendCoffeeRoutine = Shelly.getScene("x");
+
+weekendCoffeeRoutine.trigger("3m"); // 3 minutes delay
 ```
 
 ### `Scene.isFulfilled()`
@@ -394,34 +540,79 @@ var condition = weekendCoffeeRoutine.isFulfilled();
 
 ## Alarm commands
 
-### `Alarm.enable()`
+### `Alarm.enable(delay?)`
 
 Enables the alarm.
 
+- **delay** - string, optional. Delay before executing the action;
+  - Format: "5s" (seconds) or "2m" (minutes);
+
 ```js
 var alarm = Shelly.getAlarm("x");
 
-alarm.enable();
+alarm.enable(); // no delay
 ```
 
-### `Alarm.disable()`
+```js
+var alarm = Shelly.getAlarm("x");
+
+alarm.enable("10s"); // 10 seconds delay
+```
+
+```js
+var alarm = Shelly.getAlarm("x");
+
+alarm.enable("1m"); // 1 minute delay
+```
+
+### `Alarm.disable(delay?)`
 
 Disables the alarm.
 
+- **delay** - string, optional. Delay before executing the action;
+  - Format: "5s" (seconds) or "2m" (minutes);
+
 ```js
 var alarm = Shelly.getAlarm("x");
 
-alarm.disable();
+alarm.disable(); // no delay
 ```
 
-### `Alarm.toggle()`
+```js
+var alarm = Shelly.getAlarm("x");
+
+alarm.disable("15s"); // 15 seconds delay
+```
+
+```js
+var alarm = Shelly.getAlarm("x");
+
+alarm.disable("3m"); // 3 minutes delay
+```
+
+### `Alarm.toggle(delay?)`
 
 Toggles the alarm state.
 
+- **delay** - string, optional. Delay before executing the action;
+  - Format: "5s" (seconds) or "2m" (minutes);
+
 ```js
 var alarm = Shelly.getAlarm("x");
 
-alarm.toggle();
+alarm.toggle(); // no delay
+```
+
+```js
+var alarm = Shelly.getAlarm("x");
+
+alarm.toggle("10s"); // 10 seconds delay
+```
+
+```js
+var alarm = Shelly.getAlarm("x");
+
+alarm.toggle("2m"); // 2 minutes delay
 ```
 
 ### `Alarm.isFulfilled()`
@@ -488,14 +679,16 @@ var relayRoller = Shelly.getGroup(1);
 relayRoller.stopRoller();
 ```
 
-### `Group.setPositionRoller()`
+### `Group.setPositionRoller(position)`
 
 Sets the roller position for all devices in the group.
+
+- **position** - number, required;
 
 ```js
 var relayRoller = Shelly.getGroup(1);
 
-relayRoller.setPositionRoller();
+relayRoller.setPositionRoller(60);
 ```
 
 ## Virtual devices
