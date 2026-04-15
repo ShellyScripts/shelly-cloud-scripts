@@ -5,7 +5,7 @@ title: Turn the light on when motion is detected
 sidebar_label: Motion‑activated light
 ---
 
-Automatically turns the light on when motion is detected in low light conditions and turns it off when no motion is detected.
+This script turns a light on and off based on motion, but only when the room is already dim, so it won't switch on during the day when there's plenty of natural light. It runs every evening from 6 PM to 6 AM, meaning the light follows you around: it comes on when you're there and goes off when you leave. It's great for a hallway, staircase, or any spot where you want automatic lighting without it staying on all night.
 
 <!-- prettier-ignore-start -->
 
@@ -17,12 +17,3 @@ Automatically turns the light on when motion is detected in low light conditions
 
 ---
 
-The script is active between 18:00 and 06:00 (720 min), every day. If motion is detected and illuminance < 50 -> turns the light ON. When the sensor reports noMotion -> turns the light OFF.
-
-- **params.illuminanceValue** - Sets the darkness threshold (50).
-- **Initialization**:
-  - **setTriggerOnAnyChange("motion")** - Reacts to motion state changes.
-  - **setRepeatedTrigger("illuminance < 50")** - Keeps triggering while it is dark.
-- **if() block** - Checks the result from:
-  - motion == true AND illuminance < 50.
-- **Actions** - Turns ON if currently off; otherwise, if noMotion, turns OFF.

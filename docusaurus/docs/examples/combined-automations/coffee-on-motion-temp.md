@@ -1,18 +1,12 @@
 ---
 sidebar_position: 1
 id: coffee-on-motion-temp
-title: Coffee on motion & temp
+title: Cooling the room on sunny days
 sidebar_label: Coffee on motion & temp
 ---
-
+This script automatically closes the blinds when the living room gets hot and bright, but only if someone is in the room. All three conditions must be met at the same time. The blinds close 30 seconds after the conditions are met, giving a small buffer before they actually move. It's useful for keeping the room cool on sunny days without having to do it manually.
 ```js title="coffee-on-motion-temp.js" file=../../scripts/coffee-on-motion-temp.js
 
 ```
 
 <!-- prettier-ignore-end -->
-
-When motion is detected, and it is very dark (illuminance < 5), and the living room temperature is exactly 25°C, it turns the Coffee device ON after 1 second. It also sets a timeout of 2 minutes for that delayed command (if it can’t be applied in time, it is dropped).
-
-- **Initialization** - Sets one-time triggers for motion and for “temperature == 25”.
-- **condition** - Requires all 3 conditions to be true at once.
-- **if() block** - Uses device.off = false (so effectively ON) with delay/timeout.

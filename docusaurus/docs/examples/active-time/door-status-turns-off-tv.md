@@ -1,11 +1,11 @@
 ---
 sidebar_position: 3
 id: door-status-turns-off-tv
-title: Door opening turns on the TV
+title: Movie night
 sidebar_label: Turn on TV
 ---
 
-This script monitors a door device and checks whether it is opened during a specific time window. When the door opens between 22:00 and 06:00 (a duration of 480 minutes), the script automatically turns the TV on. The trigger reacts to any change in the door’s state, and if the condition is met, the `doorStatus()` function turns on the TV.
+This script turns the TV on automatically when the room door opens, but only at night, between 8 PM and 6 AM. It's a nice helper for when you come home in the evening and want the TV ready for a movie night without having to look for the remote.
 
 <!-- prettier-ignore-start -->
 
