@@ -44,11 +44,10 @@ When scripting a scene with the **_JS Editor_**, whether starting from a **[Temp
 
 ## Example
 
-This script will automatically turns the living room light OFF when the bedroom light turns ON.
+This script will automatically turn the living room light OFF when the bedroom light turns ON.
 
 ```js title="light-trigger.js" file=../scripts/light-trigger.js
 
 ```
-
 
 View another example **[here](https://docs.sp.infn.dev/script-structure/overview#example)**.

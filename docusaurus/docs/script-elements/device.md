@@ -114,15 +114,6 @@ Use for phase imbalance detection, voltage drop analysis, and supply stability m
 For single-phase devices, use `power` and `voltage`.
 :::
 
-## Examples for common properties
-
-The following triggers are used in the examples:
-
-- `setTriggerOnce` - When it reaches the desired state, the script is triggered.
-- `setTriggerOnAnyChange` - Every time the value of the selected property changes and the condition remains valid, the script is re-run.
-- `setTriggerWithHoldOff` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state.
-- `setRepeatedTrigger` - When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
-
 ### Power meter
 
 See this **[example](https://docs.sp.infn.dev/examples/devices/emeter/high-power-usage-boiler)**.

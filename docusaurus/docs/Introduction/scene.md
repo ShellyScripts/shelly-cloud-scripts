@@ -29,7 +29,7 @@ A scene in Shelly Smart Control is composed of these core components: **Triggers
 
 ### Triggers
 
-**Triggers** define what starts a scene. They are the events that initiate the evaluation of conditions and determine whether the scene should run.
+**Triggers** determine when a scene or script begins execution. Their behavior depends on the trigger type.
 
 **Common trigger types include:**
 
@@ -62,16 +62,9 @@ Each scene can execute **one or many actions** in sequence.
 
 ### Settings and details
 
-In addition to triggers and actions, each scene includes configuration settings that define how and when it operates within the system.
+In addition to triggers and actions, each scene includes configuration settings that define how and when it operates within the application.
 
-**These settings include:**
-
-- **Active Time** - Defines a schedule during which the scene is allowed to execute. Outside this time window, the scene will not run even if its triggers are met.
-- **More Options** - Additional parameters that control how the scene behaves at runtime, independent of its triggers.
-- **Select room** - Associates the scene with a specific room for organizational and UI grouping purposes.
-- **Details** - Includes the scene name and layout preferences used for user interface display and organization.
-
-These configuration options allow you to control not only the logic of a scene, but also its operational context and presentation within the system.
+These settings define how a scene behaves and how it appears in the interface. **Active time** sets the time window during which the scene is allowed to run, while **More Options** provides additional behavior controls that don’t depend on triggers. The **Select room** setting organizes the scene within a specific room, and **Details** defines its name and layout so it’s displayed clearly in the UI.
 
 ## Other resources
 

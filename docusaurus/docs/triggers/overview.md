@@ -109,6 +109,16 @@ When the main door is opens, the function sends a notification.
 
 ## More examples
 
+**The following triggers are used in the examples below:**
+
+`setTriggerOnce` - When it reaches the desired state, the script is triggered.
+
+`setTriggerOnAnyChange` - Every time the value of the selected property changes and the condition remains valid, the script is re-run.
+
+`setTriggerWithHoldOff` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state.
+
+`setRepeatedTrigger` - When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
+
 - **[Motion triggered lights and door alert](https://docs.sp.infn.dev/examples/multiple-triggers/motion‑triggered-lights-door-alert)**
 - **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/handle-temperature)**
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**

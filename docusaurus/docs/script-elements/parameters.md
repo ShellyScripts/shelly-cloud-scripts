@@ -17,8 +17,6 @@ All parameter values appear in a dedicated configuration panel, making the scene
 When creating a scene using a template, the parameters are **optional**
 :::
 
-Here is an **[example](https://docs.sp.infn.dev/examples/parameters/car-charge-status)** with using parameters.
-
 ## Why Parameters are essential
 
 Parameters provide information for all configurable values. Updating a parameter in one place immediately affects the entire Script logic.
@@ -32,16 +30,15 @@ Parameters provide information for all configurable values. Updating a parameter
 
 #### Example
 
-```js
-const params = {
-  maxTemp: 25,
-  minTemp: 22,
-};
+This script keeps a room within a comfortable temperature range by controlling the AC automatically. If it gets too cold (below 22°C), the AC turns on, and if it gets too warm (above 25°C), it turns off. It's useful for a bedroom where you want comfort without touching the thermostat.
+
+```js title="air-condition-heating.js" file=../scripts/air-condition-heating.js
+
 ```
 
-<img src="/img/script-structure/parameters.png" alt="Parameters in UI" width="400" />
-
 Each parameter defines a specific behavior or limit that the script relies on. Adjust these values to customize how the script operates.
+
+<img src="/img/script-structure/parameters.png" alt="Parameters in UI" width="400" />
 
 ## Best practices
 
