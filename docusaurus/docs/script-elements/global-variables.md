@@ -85,10 +85,10 @@ Used to prevent rapid or repeated actions, for example:
 
 ## More examples
 
-- **[Turn ON coffee and light](https://docs.sp.infn.dev/examples/global-variables/example-button-press/)**
-- **[Motion in darkness](https://docs.sp.infn.dev/examples/global-variables/example-motion)**
+- **[Turn ON coffee and light](https://docs.sp.infn.dev/examples/global-variables/morning-routine-button-press/)**
+- **[Motion in darkness](https://docs.sp.infn.dev/examples/global-variables/motion-activated-lights-timer)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
-- **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
+- **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/humidifier-every-other-wednesday)**
 
 ## Creation through the UI
 

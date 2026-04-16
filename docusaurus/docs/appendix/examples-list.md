@@ -7,20 +7,20 @@ sidebar_label: Examples list
 
 ## Global variables
 
-- **[Turn ON coffee and light](https://docs.sp.infn.dev/examples/global-variables/example-button-press/)**
-- **[Motion in darkness](https://docs.sp.infn.dev/examples/global-variables/example-motion)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
-- **[Every other wednesday](https://docs.sp.infn.dev/examples/global-variables/every-other-wednesday)**
+- **[Morning routine with button press](https://docs.sp.infn.dev/examples/global-variables/morning-routine-button-press/)**
+- **[Motion-activated lights with timer](https://docs.sp.infn.dev/examples/global-variables/motion-activated-lights-timer)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
+- **[Humidifier on every other Wednesday](https://docs.sp.infn.dev/examples/global-variables/humidifier-every-other-wednesday)**
 
 ## Device Groups
 
-- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
+- **[Motion-activated lights in the dark](https://docs.sp.infn.dev/examples/groups/motion-activated-lights-dark)**
 
 ## Devices
 
 #### Power meter
 
-- **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
+- **[High power usage shuts off boiler](https://docs.sp.infn.dev/examples/devices/emeter/high-power-usage-boiler)**
 
 #### Button
 
@@ -68,14 +68,14 @@ Low battery alert - removed.
 - **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/handle-temperature)**
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
 - **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)**
-- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
+- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/motion-activated-lights-dark)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
 
 ## Notifications
 
-- **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**
+- **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/high-power-usage-boiler)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
 :::note

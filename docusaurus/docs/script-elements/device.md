@@ -125,7 +125,7 @@ The following triggers are used in the examples:
 
 ### Power meter
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/emeter/coffee-power-notification)**.
+See this **[example](https://docs.sp.infn.dev/examples/devices/emeter/high-power-usage-boiler)**.
 
 ### Button
 

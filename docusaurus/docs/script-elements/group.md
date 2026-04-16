@@ -25,7 +25,7 @@ This script turns on a group of lights when motion is detected, but only if the 
 
 <!-- prettier-ignore-start -->
 
-```js title="group-light-on-motion.js" file=../scripts/group-light-on-motion.js
+```js title="motion-activated-lights-dark.js" file=../scripts/motion-activated-lights-dark.js
 
 ```
 
@@ -33,7 +33,7 @@ This script turns on a group of lights when motion is detected, but only if the 
 
 ## More examples
 
-- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/group-light-on-motion)**
+- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/motion-activated-lights-dark)**
 
 ## Creation through the UI
 
