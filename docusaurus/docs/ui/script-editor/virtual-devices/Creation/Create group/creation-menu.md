@@ -10,7 +10,7 @@ At the bottom of the Groups list, you can select **Create group**. This opens a 
 ### Group name
 
 At the top of the dialog, you specifie the group name.
-A default name (e.g., group:205) is generated automatically, but it can be replaced with a more descriptive label such as _Lighting Controls_, _Thermostat_, or _Security Panel_.
+A default name (e.g., group:205) is generated automatically, but it can be replaced with a more descriptive label such as _Lighting Controls_, _Thermostat_ or _Security Panel_.
 
 ### Selecting Virtual Components
 
@@ -32,7 +32,7 @@ This opens the component creation workflow without leaving the group dialog.
 
 ### Extract Virtual Group as a device
 
-When you enable this optional toggle, the entire group is exposed as a device in Shelly Control. This makes the group easier to access from dashboards, Scenes, and the device list, especially when the group represents a functional feature (e.g., a thermostat, a mode selector, or a custom control panel).
+When you enable this optional toggle, the entire group is exposed as a device in Shelly Control. This makes the group easier to access from dashboards, Scenes and the device list, especially when the group represents a functional feature (e.g., a thermostat, a mode selector or a custom control panel).
 
 ### Saving the Group
 

@@ -6,11 +6,11 @@ sidebar_position: 2
 
 A Time Condition is a built-in check that becomes true only when the current date/time matches the rule you set (time, date, weekdays, etc.). Possible Time Conditions are:
 
-| **Time Condition**                | **Definition**                                                                                                                               |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **_Check DateTime (dateTime)_**   | Returns true when the current moment matches a date/time rule (can be a time window, weekdays, and can support advanced scheduling concepts) |
-| **_Check Schedule (time, days)_** | Returns true when the current time matches the given HH:MM and today is in the selected days list (e.g., weekdays)                           |
-| **_Check Timer (minutes)_**       | Returns true after the specified minutes have elapsed (useful for delays/cooldowns)                                                          |
+| **Time Condition**                | **Definition**                                                                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **_Check DateTime (dateTime)_**   | Returns true when the current moment matches a date/time rule (can be a time window, weekdays and can support advanced scheduling concepts) |
+| **_Check Schedule (time, days)_** | Returns true when the current time matches the given HH:MM and today is in the selected days list (e.g., weekdays)                          |
+| **_Check Timer (minutes)_**       | Returns true after the specified minutes have elapsed (useful for delays/cooldowns)                                                         |
 
 ## Usage
 

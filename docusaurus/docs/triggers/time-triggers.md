@@ -5,7 +5,7 @@ title: Time Triggers
 sidebar_label: Time Triggers
 ---
 
-Time‑based triggers allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events, or react to sunrise and sunset conditions. This section explains the different types of time triggers and shows simple examples of how to use them in your automation scripts.
+Time‑based triggers allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events or react to sunrise and sunset conditions. This section explains the different types of time triggers and shows simple examples of how to use them in your automation scripts.
 
 ### Timer Trigger
 

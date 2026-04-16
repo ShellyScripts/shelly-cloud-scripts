@@ -27,7 +27,7 @@ Once the scene has been created, its parameters can be modified directly from th
 
 <img src="/img/script-structure/edit-parameters.png" alt="Edit scene parameters" width="500" />
 
-After making the changes, the user can save the updated configuration, and the scene will immediately operate according to the new settings.
+After making the changes, the user can save the updated configuration and the scene will immediately operate according to the new settings.
 
 <img src="/img/script-structure/parameters-editor.png" alt="Parameters editor" width="600" />
 

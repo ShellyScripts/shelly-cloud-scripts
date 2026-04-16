@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # Scene Action
 
-Scene Actions allow one Scene to control another. Instead of interacting with devices directly, these actions manipulate the state, execution, or behavior of a Scene itself. They are essential for building modular, reusable, and maintainable automations.
+Scene Actions allow one Scene to control another. Instead of interacting with devices directly, these actions manipulate the state, execution or behavior of a Scene itself. They are essential for building modular, reusable and maintainable automations.
 
 They let you:
 
@@ -16,7 +16,7 @@ Scene Actions turn your automation system into a flexible, programmable environm
 
 ## Where Scene Actions are used
 
-When a scene reference is stored in a variable, it can be accessed and controled directly from other scripts. This allows to enable, disable, or modify the scene.
+When a scene reference is stored in a variable, it can be accessed and controled directly from other scripts. This allows to enable, disable or modify the scene.
 
 ```js
 var weekendCoffeeRoutine = Shelly.getScene("x");

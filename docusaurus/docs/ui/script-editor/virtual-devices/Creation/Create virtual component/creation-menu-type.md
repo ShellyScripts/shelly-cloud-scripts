@@ -11,7 +11,7 @@ When you press **Create virtual component** a creation dialog opens. The first s
 The interface presents a dropdown menu, where you can choose one of the supported component types:
 
 - **Button** - a virtual push‑button that can be used to trigger actions or scenes.
-- **Number** - a numeric input field for values such as levels, thresholds, or counters.
+- **Number** - a numeric input field for values such as levels, thresholds or counters.
 - **Boolean** - a true/false state, often used to represent toggles or binary conditions.
 - **Text** - a text field for storing or displaying string values.
 - **Enum** - a predefined list of selectable options, useful for mode selection or multi‑state logic.

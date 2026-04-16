@@ -20,7 +20,7 @@ It is a sun event-based trigger using your location.
 
 ## Example
 
-This script reacts when the RGB light’s brightness drops below 30. After the trigger fires, it checks whether sunset has passed by at least five minutes. If the condition is met, the light is set to full brightness, then automatically dimmed after a delay, and finally turned off later in the evening.
+This script reacts when the RGB light’s brightness drops below 30. After the trigger fires, it checks whether sunset has passed by at least five minutes. If the condition is met, the light is set to full brightness, then automatically dimmed after a delay and finally turned off later in the evening.
 
 <!-- prettier-ignore-start -->
 

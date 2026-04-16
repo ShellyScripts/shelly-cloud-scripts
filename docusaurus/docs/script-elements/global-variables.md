@@ -4,7 +4,7 @@ sidebar_position: 10
 
 # Global Variables
 
-Global Variables are named, persistent values that scripts use to store state and reuse information. They allow automation logic to remember data across script runs which makes them essential for maintaining context, tracking history, and implementing logic that depends on previous states.
+Global Variables are named, persistent values that scripts use to store state and reuse information. They allow automation logic to remember data across script runs which makes them essential for maintaining context, tracking history and implementing logic that depends on previous states.
 
 :::info
 Global Variables are shared across all scripts and are stored in the cloud, allowing different automations to read and update the same state consistently.
@@ -28,7 +28,7 @@ var condition = global.test <= 17; // read the value
 
 ### Writing (Set)
 
-Creates, updates, or clears the stored value.
+Creates, updates or clears the stored value.
 
 ```js
 global.test = 17; // set a value
@@ -41,7 +41,7 @@ In the dialog for adding a global variable, you can choose how the variable will
 - When set to **Get**, the dialog allows you to retrieve the current value of the global variable inside the selected block.
 - Switching to **Set** lets you assign a new value to that global variable.
 
-Once a global variable has been created, it can be freely used in the script. You can retrieve its current value, or assign a new value. Initialization occurs only once and cannot be repeated during script execution.
+Once a global variable has been created, it can be freely used in the script. You can retrieve its current value or assign a new value. Initialization occurs only once and cannot be repeated during script execution.
 
 :::note
 **Global Variables** are not accessed through `Shelly.getDevice()` like regular devices.  

@@ -17,7 +17,7 @@ The parameter used in trigger creation functions can be either a property name o
 
 `setTriggerOnAnyChange(device, condition, handler)` - Every time the value of the selected property changes and the condition remains valid, the script is re-run.
 
-This script turns on the light whenever the motion sensor’s illuminance value changes and becomes lower than 50. The trigger reacts to every illuminance update, and the action runs each time the condition is valid.
+This script turns on the light whenever the motion sensor’s illuminance value changes and becomes lower than 50. The trigger reacts to every illuminance update and the action runs each time the condition is valid.
 
 ```js title="handler-on-any-change.js" file=../scripts/handler-on-any-change.js
 
@@ -67,7 +67,7 @@ This script turns on the ac only if the temperature stays above 25°C for 10 min
 
 ### Repeated Trigger
 
-When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
+When it reaches the desired state, the script is triggered and every minute it is checked and triggered again if the condition is still valid.
 
 This script checks the power consumption and sends an alert whenever it goes above 3000 W. As long as the condition stays true, the script will run again every minute and keep sending alerts.
 

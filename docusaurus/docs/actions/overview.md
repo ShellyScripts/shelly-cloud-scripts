@@ -5,7 +5,7 @@ title: What are Actions?
 sidebar_label: Definition
 ---
 
-Actions are the operations that are performed when a trigger occurs. An action defines what should happen - for example turning a device on or off, running a scene, controlling a device group of devices, activating an alarm, or sending a notification. By choosing an action, you specify the exact outcome that will be executed automatically.
+Actions are the operations that are performed when a trigger occurs. An action defines what should happen - for example turning a device on or off, running a scene, controlling a device group of devices, activating an alarm or sending a notification. By choosing an action, you specify the exact outcome that will be executed automatically.
 
 **Actions have several types**
 

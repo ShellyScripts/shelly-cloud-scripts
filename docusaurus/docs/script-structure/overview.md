@@ -5,7 +5,7 @@ title: How Scripts are structured?
 sidebar_label: Script structure
 ---
 
-Shelly scripts follow a clear and modular structure that keeps configuration, logic, and triggers well separated. Scripts begin with the following elements, which define the behavior, logic, and execution conditions:
+Shelly scripts follow a clear and modular structure that keeps configuration, logic and triggers well separated. Scripts begin with the following elements, which define the behavior, logic and execution conditions:
 
 - **Devices** - The hardware or virtual components the script interacts with or monitors.
 - **Threshold values** - Numeric limits that determine when certain actions or alerts should be triggered.
@@ -21,7 +21,7 @@ Triggers cannot be used inside actions or handler functions.
 
 ## Device declarations
 
-At the top of the script are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights, and other components. To access a device, its ID must be written as an argument to the `getDevice()`. Scripts sometimes include parameters. These parameters are used to configure thresholds, limits, or other values that the script will use during execution.
+At the top of the script are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights and other components. To access a device, its ID must be written as an argument to the `getDevice()`. Scripts sometimes include parameters. These parameters are used to configure thresholds, limits or other values that the script will use during execution.
 
 ```js
 const params = {
@@ -37,7 +37,7 @@ var tempSensor = Shelly.getDevice("y"); // Temperature sensor
 
 ## Global variables, virtual devices and active time
 
-Global variables store state that must persist during script execution. They can be used as counters, timestamps, or flags.
+Global variables store state that must persist during script execution. They can be used as counters, timestamps or flags.
 
 ```js
 global.counter = 1;
@@ -112,7 +112,6 @@ Shelly.setTriggerOnce(motionSensor, "motion", () => light.on = true);
 <!-- prettier-ignore-end -->
 
 ## Example
-
 
 ```js title="alert-on-button-pressed.js" file=../scripts/alert-on-button-pressed.js
 

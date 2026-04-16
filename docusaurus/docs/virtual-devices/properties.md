@@ -5,7 +5,7 @@ title: Virtual components properties
 sidebar_label: Properties
 ---
 
-Virtual components properties are the fields a virtual group exposes. They define what you can read in conditions and what you can set in actions. Virtual components expose different types of properties depending on their group type. These properties define what values the device can store, how automations can read them, and what scripts can set or update.
+Virtual components properties are the fields a virtual group exposes. They define what you can read in conditions and what you can set in actions. Virtual components expose different types of properties depending on their group type. These properties define what values the device can store, how automations can read them and what scripts can set or update.
 
 Below is an overview of each property type and its purpose.
 
@@ -24,7 +24,7 @@ A text property stores a string value (sequence of characters).
 **Typical uses:**
 
 - Displaying script‑generated messages.
-- Storing names, or status descriptions.
+- Storing names or status descriptions.
 - Passing information between scenes (**"Door opened", "Night mode active", "Temperature high"**).
 
 ```js title="virtual-text-group.js" file=../scripts/virtual-text-group.js
@@ -94,7 +94,7 @@ Each property becomes **true** only at the moment the corresponding press patter
 - **pressedOnce** - Fires when the button is pressed and released once. Ideal for simple toggles or single‑step actions.
 - **pressedTwice** - Fires when the user performs a quick double‑press. Useful for switching modes or activating secondary behaviors.
 - **pressedThreeTimes** - Fires on a triple‑press sequence. Often used for advanced or less frequent actions.
-- **pressedLong** - Fires when the button is held down for a defined duration. Suitable for dimming, gradual adjustments, or safety‑related triggers.
+- **pressedLong** - Fires when the button is held down for a defined duration. Suitable for dimming, gradual adjustments or safety‑related triggers.
 
 **Typical uses:**
 

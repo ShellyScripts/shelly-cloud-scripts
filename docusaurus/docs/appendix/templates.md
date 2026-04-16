@@ -24,7 +24,7 @@ rises above the ideal range.
 
 **Window alert** - Sends a phone notification whenever the window is opened.
 
-**Smart AC controller** - Turns on the AC when it's hot, but only if the window is closed, and turns if off when the temperature drops.
+**Smart AC controller** - Turns on the AC when it's hot, but only if the window is closed and turns if off when the temperature drops.
 
 **Auto power saver with motion** - Turns TV, lights and AC off when there is no motion in living room and bedroom for 15 minutes. If motion is detected again after 18:00, the lights turn on.
 

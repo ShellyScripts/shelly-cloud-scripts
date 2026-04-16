@@ -5,7 +5,7 @@ title: Creating a Manual Scene
 sidebar_label: Manual Scene
 ---
 
-A **Manual Scene** is the no‑code, UI‑driven way to build automations in **Shelly Smart Control**. It is designed for users who want to create logical automation flows without writing JavaScript, using guided dialogs that walk through each step of the process. You select what triggers the Scene, define how the trigger should be interpreted, and specify the actions that should run when the conditions are met. The interface helps you choose devices, properties, thresholds, and actions, assembling the entire automation visually.
+A **Manual Scene** is the no‑code, UI‑driven way to build automations in **Shelly Smart Control**. It is designed for users who want to create logical automation flows without writing JavaScript, using guided dialogs that walk through each step of the process. You select what triggers the Scene, define how the trigger should be interpreted and specify the actions that should run when the conditions are met. The interface helps you choose devices, properties, thresholds and actions, assembling the entire automation visually.
 
 This approach allows users to build reliable and flexible automations quickly, while still covering most everyday smart‑home scenarios. For more information, check here **[Shelly Scenes Scripting](https://docs.sp.infn.dev/Introduction/scene#creating-scenes).**
 
@@ -19,7 +19,7 @@ The process begins by selecting the `+` button in the Scenes section. This opens
 
 #### 2. Defining the Trigger
 
-This step determines when the Scene should activate. The user must add at least one condition that serves as the trigger logic for the automation. A condition can be based on a device state, a specific time, another Scene, an alarm event, a mathematical expression, weather data, or sunrise/sunset. The Scene will activate only when the defined condition becomes **true**.
+This step determines when the Scene should activate. The user must add at least one condition that serves as the trigger logic for the automation. A condition can be based on a device state, a specific time, another Scene, an alarm event, a mathematical expression, weather data or sunrise/sunset. The Scene will activate only when the defined condition becomes **true**.
 
 <img src="/img/script-creation/add-scene.png" alt="Open Scene modal" width="600" />
 
@@ -37,7 +37,7 @@ The available action types are:
 #### 4. Active time configuration
 
 This screen defines when the Scene is allowed to run. Even if the trigger condition becomes **true**, the Scene will only activate during the specified active time intervals. By default, a full‑day interval is created, covering every day of the week from 00:00 to 23:59.
-You can adjust this interval by editing the days or the start/end times, delete it entirely, or add additional intervals.
+You can adjust this interval by editing the days or the start/end times, delete it entirely or add additional intervals.
 
 #### 5. More options configuration
 
@@ -52,12 +52,12 @@ This step determines where the Scene will appear in the interface and how it wil
 
 #### 7. Scene details and visual customization
 
-This final step completes the Scene setup by defining its identity and appearance. The user enters a Scene name and selects an image or color that will visually represent the Scene in the interface. The picture can be chosen from uploaded images, default icons, or predefined colors and gradients.
+This final step completes the Scene setup by defining its identity and appearance. The user enters a Scene name and selects an image or color that will visually represent the Scene in the interface. The picture can be chosen from uploaded images, default icons or predefined colors and gradients.
 A valid name and a selected visual style are required before saving. Once these details are set, the Scene can be saved and becomes available for use.
 
 ## Creating conditions in a Manual Scene
 
-A **Scene Condition** defines the rule in the **when** section of a Scene. It determines _if_ and _when_ the Scene should run. Conditions can be based on device states, time, weather, or solar events, and can be combined using logical operators such as **AND** and **OR**.
+A **Scene Condition** defines the rule in the **when** section of a Scene. It determines _if_ and _when_ the Scene should run. Conditions can be based on device states, time, weather or solar events and can be combined using logical operators such as **AND** and **OR**.
 
 **Common types of Conditions include:**
 

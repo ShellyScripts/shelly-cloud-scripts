@@ -11,7 +11,7 @@ Executes an action only when all virtual inputs meet their required values.
 
 ```
 
-The script listens for changes across four different virtual devices: a text field, a number field, a boolean, and a virtual button. Each trigger fires once when its specific condition becomes true. When all conditions are satisfied at the same time, the script performs an action.
+The script listens for changes across four different virtual devices: a text field, a number field, a boolean and a virtual button. Each trigger fires once when its specific condition becomes true. When all conditions are satisfied at the same time, the script performs an action.
 
 ### Initialization
 

@@ -11,7 +11,7 @@ Closes each blind at a different time and to a different position to simulate a 
 
 ```
 
-At 20:00, every day of the week, the script adjusts three blinds. Each blind moves to a different target position, and each action is delayed by a different amount of time. This creates a more natural closing pattern.
+At 20:00, every day of the week, the script adjusts three blinds. Each blind moves to a different target position and each action is delayed by a different amount of time. This creates a more natural closing pattern.
 
 ### Initialization
 

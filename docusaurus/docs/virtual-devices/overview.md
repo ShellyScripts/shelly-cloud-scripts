@@ -9,9 +9,9 @@ A **virtual device** is a software‑based device that lives inside a physical S
 
 A **virtual component** is an individual property created inside a device. It has no physical representation, but it can be added through the device interface and updated by a script running on that device. Virtual components can store numbers, booleans, text values, button controls and enums. They are useful for keeping script data and sharing values between script runs.
 
-Virtual components can be organized into **virtual groups**. A virtual group is a named container that contains multiple virtual components into one structured set. Groups help keep related logic together, make the UI cleaner, and can optionally be exposed as a virtual device for easier use.
+Virtual components can be organized into **virtual groups**. A virtual group is a named container that contains multiple virtual components into one structured set. Groups help keep related logic together, make the UI cleaner and can optionally be exposed as a virtual device for easier use.
 
-To use virtual components, they must first be created and placed inside a group. Each Shelly device can have up to 10 virtual components (IDs 200 - 299), and these components extend the device with new properties defined by the user.
+To use virtual components, they must first be created and placed inside a group. Each Shelly device can have up to 10 virtual components (IDs 200 - 299) and these components extend the device with new properties defined by the user.
 
 ```javascript
 var button = Virtual.getDevice("x_201"); // x is your ID
@@ -20,7 +20,7 @@ var button = Virtual.getDevice("x_201"); // x is your ID
 For more details about how virtual components work, see this <a href="https://shelly-api-docs.shelly.cloud/gen2/DynamicComponents/Virtual/" target="_blank"><strong>documentation</strong></a>.
 
 :::note
-**Virtual properties** make it possible to store custom states, trigger actions, or pass information between different parts of your automation logic.
+**Virtual properties** make it possible to store custom states, trigger actions or pass information between different parts of your automation logic.
 :::
 
 Virtual devices are used to:
@@ -28,7 +28,7 @@ Virtual devices are used to:
 - Represent modes (e.g., Home, Away, Armed, Disarmed).
 - Store logical states that automations can read or modify.
 - Expose script‑controlled values (booleans, numbers, buttons) as if they were real devices.
-- Interact with Scenes, Groups, and Scripts just like physical devices.
+- Interact with Scenes, Groups and Scripts just like physical devices.
 
 ## Example
 

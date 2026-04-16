@@ -5,7 +5,7 @@ title: Script API reference
 sidebar_label: Script reference
 ---
 
-This page provides a reference to the Shelly Script API. It explains how to access devices, create triggers, send notifications, work with scenes, alarms, groups, and manage global variables. The goal is to give you a quick and easy way to understand what each function does and how to use it in your automations.
+This page provides a reference to the Shelly Script API. It explains how to access devices, create triggers, send notifications, work with scenes, alarms, groups and manage global variables. The goal is to give you a quick and easy way to understand what each function does and how to use it in your automations.
 
 ## Reference
 
@@ -113,7 +113,7 @@ var airConditionHeating = Shelly.getScene("x");
 
 ## Device Triggers
 
-These methods define how a device triggers script execution. Each trigger monitors a device property and determines when the script should run. All triggers require a device object and a property name, and some accept comparison operators, or hold‑off periods.
+These methods define how a device triggers script execution. Each trigger monitors a device property and determines when the script should run. All triggers require a device object and a property name and some accept comparison operators or hold‑off periods.
 
 ### `Shelly.setTriggerOnAnyChange(args)`
 
@@ -157,7 +157,7 @@ Shelly.setTriggerWithHoldOff(device, "temperature > 25", 10, handler);
 
 ### `Shelly.setRepeatedTrigger(args)`
 
-When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid. The trigger accepts the following arguments:
+When it reaches the desired state, the script is triggered and every minute it is checked and triggered again if the condition is still valid. The trigger accepts the following arguments:
 
 - **device** - object, required. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
 - **device property** - string, required;
@@ -170,7 +170,7 @@ Shelly.setRepeatedTrigger(tempSensor, "temperature < 20", handler);`
 
 ## Time Triggers
 
-Time‑based triggers allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events, or react to sunrise and sunset conditions.
+Time‑based triggers allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events or react to sunrise and sunset conditions.
 
 ### `setTimerTrigger(args)`
 
@@ -289,7 +289,7 @@ var condition = Shelly.checkTimer(15);
 
 ### `Shelly.checkSolarCondition(args)`
 
-Evaluates solar‑related conditions such as sunrise, sunset, or solar offsets.
+Evaluates solar‑related conditions such as sunrise, sunset or solar offsets.
 
 - **args** - object, required. It contains:
   - **event** - string, required - "sunrise" or "sunset";
@@ -761,7 +761,7 @@ global.myvariable = 10;
 Assignment creates or updates the variable.
 :::
 
-Global variables are shared across all scenes. Values can be numbers, strings or booleans. Global variables are used for counters, state tracking, timers, or cross‑script communication.
+Global variables are shared across all scenes. Values can be numbers, strings or booleans. Global variables are used for counters, state tracking, timers or cross‑script communication.
 
 ## Troubleshooting
 

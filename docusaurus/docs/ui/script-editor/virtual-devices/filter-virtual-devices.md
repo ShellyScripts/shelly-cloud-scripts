@@ -13,7 +13,7 @@ Once virtual devices have been created, they can be viewed directly from the All
   The filter panel provides several filtering options for narrowing down the device list.
 - Enable the Virtual Devices filter. When this option is selected, the device list is restricted to show only items classified as _Virtual Device_.
 - The page updates automatically.
-  Only virtual devices appear in the grid, each labeled with its name, current state, and standard device controls.
+  Only virtual devices appear in the grid, each labeled with its name, current state and standard device controls.
 
 **Purpose of the filter**
 

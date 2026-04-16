@@ -5,7 +5,7 @@ title: Using Parameters
 sidebar_label: Parameters
 ---
 
-**Scene parameters** let you define values that can be edited directly from the UI. They make the automation easier to reuse, read, and maintain. The main idea is that the parameters used in the script should be configurable by the user without touching the code. This keeps the script clean, avoids hard‑coded values, and ensures consistent behavior across the entire automation.
+**Scene parameters** let you define values that can be edited directly from the UI. They make the automation easier to reuse, read and maintain. The main idea is that the parameters used in the script should be configurable by the user without touching the code. This keeps the script clean, avoids hard‑coded values and ensures consistent behavior across the entire automation.
 
 ## Scene options
 
@@ -30,7 +30,7 @@ Parameters provide information for all configurable values. Updating a parameter
 
 #### Example
 
-This script keeps a room within a comfortable temperature range by controlling the AC automatically. If it gets too cold (below 22°C), the AC turns on, and if it gets too warm (above 25°C), it turns off. It's useful for a bedroom where you want comfort without touching the thermostat.
+This script keeps a room within a comfortable temperature range by controlling the AC automatically. If it gets too cold (below 22°C), the AC turns on and if it gets too warm (above 25°C), it turns off. It's useful for a bedroom where you want comfort without touching the thermostat.
 
 ```js title="air-condition-heating.js" file=../scripts/air-condition-heating.js
 

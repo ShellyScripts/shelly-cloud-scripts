@@ -7,8 +7,8 @@ sidebar_label: Triggers
 
 Every Shelly device reports its state changes to the Cloud whenever one of its properties is updated. Triggers listen for these incoming property updates and determine whether an automation should start. When a trigger condition is met, the scene or script is executed immediately based on the new device state.
 
-Triggers are the mechanism that allows Shelly devices and scripts to react automatically to changes in state, sensor readings, or scheduled events. They form the entry point of an automation: once a trigger activates, the associated actions or script logic are executed.
-Triggers enable event‑driven behavior such as responding to device activity, monitoring sensor values, or running logic at specific times.
+Triggers are the mechanism that allows Shelly devices and scripts to react automatically to changes in state, sensor readings or scheduled events. They form the entry point of an automation: once a trigger activates, the associated actions or script logic are executed.
+Triggers enable event‑driven behavior such as responding to device activity, monitoring sensor values or running logic at specific times.
 
 :::warning
 A scene needs at least **one trigger**. If no trigger is set, the scene will never run because nothing can start it.
@@ -16,7 +16,7 @@ A scene needs at least **one trigger**. If no trigger is set, the scene will nev
 
 ### Example
 
-This script turns on the light whenever the motion sensor’s illuminance value changes and becomes lower than 50. The trigger reacts to every illuminance update, and the action runs each time the condition is valid.
+This script turns on the light whenever the motion sensor’s illuminance value changes and becomes lower than 50. The trigger reacts to every illuminance update and the action runs each time the condition is valid.
 
 ```js title="handler-on-any-change.js" file=../scripts/handler-on-any-change.js
 
@@ -57,13 +57,13 @@ Handlers are especially useful when a script contains multiple triggers or multi
 
 - They must be named functions.
 - They do not accept arguments.
-- They can access devices, variables, and state directly.
+- They can access devices, variables and state directly.
 
 A handler is a function that the trigger calls when it fires.
 
 #### Example
 
-This script turns on the lights when motion is detected. It also checks the temperature repeatedly, and if it stays above 27°C, it turns on the AC.
+This script turns on the lights when motion is detected. It also checks the temperature repeatedly and if it stays above 27°C, it turns on the AC.
 
 ```js title="handler-many-triggers.js" file=../scripts/handler-many-triggers.js
 
@@ -80,11 +80,11 @@ This script turns on the lights when motion is detected. It also checks the temp
 
 Anonymous functions are functions without a name. They are defined inline and used directly where they are needed - most commonly inside triggers. Instead of declaring a separate function and referencing it, you write the function body directly in place.
 
-Anonymous functions are useful when the logic is short, used only once, and does not need to be reused elsewhere in the script. They help keep the code compact and make the trigger’s behavior easy to read.
+Anonymous functions are useful when the logic is short, used only once and does not need to be reused elsewhere in the script. They help keep the code compact and make the trigger’s behavior easy to read.
 
 #### Example
 
-The trigger runs the function whenever the sensor value changes, and the function contains the logic that turns on the lights when motion is detected.
+The trigger runs the function whenever the sensor value changes and the function contains the logic that turns on the lights when motion is detected.
 
 <!-- prettier-ignore-start -->
 
@@ -117,7 +117,7 @@ When the main door is opens, the function sends a notification.
 
 `setTriggerWithHoldOff` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state.
 
-`setRepeatedTrigger` - When it reaches the desired state, the script is triggered, and every minute it is checked and triggered again if the condition is still valid.
+`setRepeatedTrigger` - When it reaches the desired state, the script is triggered and every minute it is checked and triggered again if the condition is still valid.
 
 - **[Motion triggered lights and door alert](https://docs.sp.infn.dev/examples/multiple-triggers/motion‑triggered-lights-door-alert)**
 - **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/handle-temperature)**

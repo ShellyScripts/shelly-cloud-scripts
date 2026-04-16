@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Sandbox
 
-All scripts run inside a controlled Sandbox that ensures security, stability, and fair use of system resources. The Sandbox keeps scripts isolated from the system and applies strict rules that limit what a script can access or do.
+All scripts run inside a controlled Sandbox that ensures security, stability and fair use of system resources. The Sandbox keeps scripts isolated from the system and applies strict rules that limit what a script can access or do.
 
 ## Environment restrictions
 
@@ -14,14 +14,14 @@ The following limitations apply to all scripts:
 - **No network access** - Scripts cannot send requests or communicate with external services.
 - **No external processes** - Scripts cannot start or interact with system processes or threads.
 - **No direct device access** - Scripts cannot control devices while running; all actions are applied only after the script finishes.
-- **Resource limits** - CPU time, memory usage, and execution behavior are restricted to keep scripts safe and predictable.
+- **Resource limits** - CPU time, memory usage and execution behavior are restricted to keep scripts safe and predictable.
 - **No dynamic code loading** - Scripts cannot load or generate code at runtime; features like import or runtime evaluation are not allowed.
 - **No timers** - Script‑level timing functions are not supported.
 - **Asynchronous features** - They are not supported. Scripts must run fully synchronously. The only exception is the event handlers of triggers, which are executed when their events occur.
 
 **Unsupported asynchronous mechanisms include:**
 
-- **Promises** - Including `.then()`, `.catch()`, and any async/await‑like patterns.
+- **Promises** - Including `.then()`, `.catch()` and any async/await‑like patterns.
 - **Callbacks** with deferred execution.
 - **Delayed** or **scheduled** execution.
 - **Parallel** or **background** tasks.

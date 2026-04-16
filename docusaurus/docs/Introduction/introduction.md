@@ -6,9 +6,9 @@ slug: /
 
 # Welcome!
 
-**Scene Scripting** enables programmable logic within automation workflows. It extends standard scene capabilities by supporting dynamic behaviors, runtime condition evaluation, device state management, and multi-device orchestration.
+**Scene Scripting** enables programmable logic within automation workflows. It extends standard scene capabilities by supporting dynamic behaviors, runtime condition evaluation, device state management and multi-device orchestration.
 
-This documentation covers script architecture, device interaction, and implementation practices for advanced automation scenarios.
+This documentation covers script architecture, device interaction and implementation practices for advanced automation scenarios.
 
 The scripting transforms the scenes from static configurations into flexible, programmable automation units that can adapt to a wide range of scenarios.
 

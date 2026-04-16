@@ -20,6 +20,6 @@ In the Groups tab, you see a list of all existing groups associated with the sel
 - The virtual component assigned to that group.
 - The current value or state of that component.
 
-This provides a clear, organized overview of all virtual components that are part of the device’s UI.
+This provides a clear organized overview of all virtual components that are part of the device’s UI.
 
 <img src="/img/virtual-devices/virtual-components-groups.png" alt="Groups of virtual compoents" width="auto" height="500" />

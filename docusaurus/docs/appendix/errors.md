@@ -11,7 +11,7 @@ Here are the errors that appear when a script is invalid. All errors are shown w
 
 ### Syntax / parse errors
 
-Missing brackets, commas, or quotes prevent the script from starting.
+Missing brackets, commas or quotes prevent the script from starting.
 
 - **Invalid script** - The script you provided is invalid.
 - **Unsupported syntax** - This feature is not allowed in scripts. Use Shelly triggers and scheduling methods instead.
@@ -47,7 +47,7 @@ Conditions or boolean logic (AND/OR) are incorrect, producing unexpected behavio
 
 ### Timer / event issues
 
-Duplicated handlers, infinite loops, or overly frequent triggers cause instability.
+Duplicated handlers, infinite loops or overly frequent triggers cause instability.
 
 - **Invalid trigger declaration** - Trigger declaration does not exist.
 - **Invalid trigger check** - Invalid check in trigger declaration.

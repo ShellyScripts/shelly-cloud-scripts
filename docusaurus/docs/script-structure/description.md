@@ -5,7 +5,7 @@ title: Description of Scene triggering
 sidebar_label: Scene triggering
 ---
 
-A **Scene** is an event-driven automation that executes when a trigger event occurs, typically a device state change (motion detected, door opened/closed, relay toggled, temperature crossing a threshold, or a time condition is met). This page explains how **Scene Triggering** works, how to avoid unwanted repetitions, common error types, and practical strategies to make scene scripts stable.
+A **Scene** is an event-driven automation that executes when a trigger event occurs, typically a device state change (motion detected, door opened/closed, relay toggled, temperature crossing a threshold or a time condition is met). This page explains how **Scene Triggering** works, how to avoid unwanted repetitions, common error types and practical strategies to make scene scripts stable.
 
 ## How scenes are triggered
 
@@ -62,4 +62,4 @@ Here is a simple example: a motion sensor triggers a scene when motion becomes d
 - **Event occurs** - A registered trigger fires (state change, threshold, schedule).
 - **Condition evaluation** - Scene checks its conditions; if true, it proceeds.
 - **Action execution** - Scene performs commands, updates state.
-- **Post-action** - Update last-run timestamps, set cooldowns, or schedule follow-ups.
+- **Post-action** - Update last-run timestamps, set cooldowns or schedule follow-ups.
