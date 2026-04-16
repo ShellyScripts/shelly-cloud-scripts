@@ -71,13 +71,13 @@ These options allow to define when an automation should trigger based on time‑
 
 ### Solar condition
 
-Select **Snippets**, after than **Trigger**. When the dialog appers you select the **Sunrise/Sunset** tab. You can choose between sunrise or sunset, specify whether the trigger occurs before or after the event, and set a time offset.
+Select **Snippets**, after that **Trigger**. When the dialog appers you select the **Sunrise/Sunset** tab. You can choose between sunrise or sunset, specify whether the trigger occurs before or after the event, and set a time offset.
 
 <img src="/img/triggers-and-conditions/script-page-add-solar-condition.png" alt="Script page add solar condition" width="600" />
 
 ### Active time
 
-You select **Snippets**, after than **Active Time**. In the dialog you select specific weekdays and define a start and end time during which a script is permitted to run. All days are enabled, and the time range spans the full day, with options to adjust hours and minutes before saving the interval.
+You select **Snippets**, after that **Active Time**. In the dialog you select specific weekdays and define a start and end time during which a script is permitted to run. All days are enabled, and the time range spans the full day, with options to adjust hours and minutes before saving the interval.
 
 <img src="/img/script-creation/time-interval.png" alt="Active time" width="600" />
 
@@ -99,7 +99,7 @@ Choose **Snippets**, then select the **Action**. When the script runs actions co
 
 ### Notification action
 
-You press **Snippets**, then choose the **Action**, and from there select the **Notification** tab. The dialog displays the available notification types you can add to your script, allowing you to define how to be notified you when the action is executed.
+You press **Snippets**, then choose the **Action**, and from there select the **Notification** tab. The dialog displays the available notification types you can add to your script, allowing you to define how to be notified when the action is executed.
 
 <img src="/img/actions/script-page-notifications.png" alt="Script page notifications" width="600" />
 

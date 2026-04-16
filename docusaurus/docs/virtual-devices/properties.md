@@ -38,8 +38,8 @@ These options are configured when creating the virtual device.
 
 **Typical uses:**
 
-- Mode selectors (e.g., Home, Away, Vacation).
-- Multi‑state logic (e.g., Low, Medium, High).
+- Mode selectors (**e.g., Home, Away, Vacation**).
+- Multi‑state logic (**e.g., Low, Medium, High**).
 - Structured choices where only valid predefined states are allowed (**option_1, option_2, option_n**).
 
 ```js title="virtual-enum-group.js" file=../scripts/virtual-enum-group.js
@@ -52,7 +52,7 @@ A number property stores a numeric value (integer or decimal).
 
 **Typical uses:**
 
-- Counters (e.g., number of events, retries, cycles).
+- Counters (**e.g., number of events, retries, cycles**).
 - Thresholds or limits used in scripts.
 - Storing calculated values such as averages or timers (**11, 17, 13.14**).
 

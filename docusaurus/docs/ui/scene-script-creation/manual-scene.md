@@ -61,7 +61,7 @@ A **Scene Condition** defines the rule in the **when** section of a Scene. It de
 
 **Common types of Conditions include:**
 
-| **Condition Type**           | **DeScription**                                                                                                                                         |
+| **Condition Type**           | **Description**                                                                                                                                         |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **_Device based_**           | Runs when a specific Shelly device state/value matches a defined rule (relay ON/OFF, temperature, humidity, motion, door open, power consumption, etc.) |
 | **_Time based_**             | Runs when the current time/date matches the configured rules                                                                                            |
