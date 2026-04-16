@@ -34,28 +34,12 @@ A scene in Shelly Smart Control is composed of these core components: **Triggers
 **Common trigger types include:**
 
 - **Time-based** - They allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events, or react to sunrise and sunset conditions.
-  - Timer Trigger;
-  - Schedule Trigger;
-  - DateTime Trigger;
-  - Solar Trigger;
-- **Device-based** - Each trigger monitors a device property and determines when the script should run. All triggers require a device object and a property name, and some accept comparison operators, or hold‑off periods.
-  - Trigger on any change;
-  - Trigger once with value;
-  - Trigger with timer (hold off);
-  - Repeated Trigger;
-- **Solar-based** - Triggers based on sunrise or sunset conditions. Where the event is **sunrise** or **sunset** and the direction is **before** or **after**.
-  - Solar Trigger;
-- **Weather-based** - The triggers start a scene when forecasted weather conditions match the selected criteria. The weather forecast is checked at regular intervals and activates the scene when the chosen condition is expected to occur. The scene evaluates the forecast every hour for the next 1 to 6 hours. If the selected weather condition is predicted within that period, the trigger becomes active. You can choose from categories such as:
-  - Clouds;
-  - Wind direction;
-  - Wind force;
-  - Chance of precipitation;
-  - Temperature;
-  - Humidity;
 
-- The trigger activates when the forecast matches the selected option.
-  - Trigger on any change;
-  - Trigger once with value;
+- **Device-based** - Each trigger monitors a device property and determines when the script should run. All triggers require a device object and a property name, and some accept comparison operators, or hold‑off periods.
+
+- **Solar-based** - Triggers based on sunrise or sunset conditions. Where the event is **sunrise** or **sunset** and the direction is **before** or **after**.
+
+- **Weather-based** - The triggers start a scene when forecasted weather conditions match the selected criteria. The weather forecast is checked at regular intervals and activates the scene when the chosen condition is expected to occur.
 
 ### Actions
 
