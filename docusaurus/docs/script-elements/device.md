@@ -129,7 +129,7 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/emeter/high-power
 
 ### Button
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/button/button-press-light-off)**.
+See this **[example](https://docs.sp.infn.dev/examples/devices/button/toggle-light-button-press)**.
 
 ### Light
 
@@ -137,7 +137,7 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/light/low-brightn
 
 ### Relay
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**.
+See this **[example](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**.
 
 ### Sensor
 
@@ -157,7 +157,7 @@ See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/motion-det
 
 ### Door sensor
 
-See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/door-status)**.
+See this **[example](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification)**.
 
 ## Creation through the UI
 

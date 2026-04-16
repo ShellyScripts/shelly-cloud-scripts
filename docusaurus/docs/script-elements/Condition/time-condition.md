@@ -36,14 +36,14 @@ var condition = Shelly.checkTimer(15);
 
 This Script automatically **turns ON** the coffee machine at a scheduled time and sends a phone notification when it starts. After powering ON, the script also schedules the output to **turn OFF** after 90 seconds, ensuring the coffee machine does not stay ON longer than intended.
 
-```js title="scheduled-coffee-start.js" file=../../scripts/scheduled-coffee-start.js
+```js title="weekend-morning-coffee.js" file=../../scripts/weekend-morning-coffee.js
 
 ```
 
 ## More examples
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
-- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/time-conditions/scheduled-coffee-start)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
+- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/relay/weekend-morning-coffee)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**

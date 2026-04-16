@@ -24,7 +24,7 @@ sidebar_label: Examples list
 
 #### Button
 
-- **[Button press light](https://docs.sp.infn.dev/examples/devices/button/button-press-light-off)**
+- **[Toggle light on button press](https://docs.sp.infn.dev/examples/devices/button/toggle-light-button-press)**
 
 #### Light
 
@@ -32,7 +32,7 @@ sidebar_label: Examples list
 
 #### Relay
 
-- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**
+- **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
 
 #### Sensor
 
@@ -44,7 +44,7 @@ Low battery alert - removed.
 
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
-- **[Door status](https://docs.sp.infn.dev/examples/devices/sensor/door-status)**
+- **[Door status notification](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification)**
 
 ## Virtual devices
 
@@ -53,13 +53,13 @@ Low battery alert - removed.
 - **[Virtual enum group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-enum-group)**
 - **[Virtual number group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-number-group)**
 - **[Virtual text group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-text-group)**
-- **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
+- **[Away from home AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
 - **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
 
 ## Combined automations
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
+- **[Turn on the kitchen light and coffee machine](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
 - **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)**
 
 ## Multiple Triggers
@@ -83,10 +83,10 @@ Low battery alert - removed.
 :::
 <!-- - **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)** -->
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
-- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/devices/relay/scheduled-coffee-start)**
+- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
-- **[Door status alert](https://docs.sp.infn.dev/examples/devices/sensor/door-status/)**
+- **[Door status alert](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification/)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
 
@@ -97,7 +97,7 @@ Low battery alert - removed.
 ## Active time
 
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
 - **[Change TV status](https://docs.sp.infn.dev/examples/active-time/door-status-turns-off-tv)**
 - **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
@@ -109,8 +109,8 @@ Low battery alert - removed.
 
 ## Time conditions
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/kitchen-light)**
-- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/time-conditions/scheduled-coffee-start)**
+- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
+- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/relay/weekend-morning-coffee)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
