@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 id: scheduled-coffee-start
-title: Scheduled coffee start
+title: Weekend morning coffee
 sidebar_label: Scheduled coffee start
 ---
 
