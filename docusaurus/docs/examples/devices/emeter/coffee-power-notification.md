@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 id: coffee-power-notification
-title: Notification for coffee power consumption
+title: High power usage shuts off boiler
 sidebar_label: Coffee power consumption
 ---
 
