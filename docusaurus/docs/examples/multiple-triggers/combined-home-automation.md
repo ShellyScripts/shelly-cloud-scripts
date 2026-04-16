@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 id: combined-home-automation
-title: Combined home automation with handlers
+title: Full home daily automation
 sidebar_label: Combined home automation
 ---
 
