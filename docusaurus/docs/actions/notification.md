@@ -13,25 +13,25 @@ Notifications can be triggered manually (from a script) or automatically (from a
 
 Notifications help you react quickly to unexpected activity:
 
-- Motion detected.
-- Door or window opened.
-- Alarm triggered.
+- **Motion detected.**
+- **Door or window opened.**
+- **Alarm triggered.**
 
 #### Safety
 
 With compatible sensors, notifications can warn you about conditions that may require immediate attention:
 
-- Overheating or abnormal temperature rise.
-- Power overload.
-- Water leak detection.
+- **Overheating or abnormal temperature rise.**
+- **Power overload.**
+- **Water leak detection.**
 
 #### Automation status
 
 Notifications can confirm that your automations are working as intended:
 
-- **Scene executed**.
-- **AC turned off in Away mode**.
-- **Custom script‑generated alerts**.
+- **Scene executed.**
+- **AC turned off in Away mode.**
+- **Custom script‑generated alerts.**
 
 ## Where Notifications appear
 

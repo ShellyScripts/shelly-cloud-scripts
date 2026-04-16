@@ -100,13 +100,6 @@ This is different from **trigger()**:
 - Reusing the same action logic from multiple Scenes.
 - Running a Scene's actions without repeating its conditions.
 
-#### 6. Is fulfilled
-
-**Purpose** - `isFulfilled()` evaluates whether the Scene’s conditions are currently met. This method is not an action because it does not start, modify, or affect the Scene. Instead, it performs a logical check and returns:
-
-- **true** - If all conditions of the Scene are satisfied at this moment.
-- **false** - If one or more conditions are not satisfied.
-
 ## Creation through the UI
 
 See this **[page](https://docs.sp.infn.dev/ui/snippets/#scene-action)**.
