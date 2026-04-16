@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 id: every-other-wednesday
-title: Turn on a device every other wednesday
+title: Humidifier on every other Wednesday
 sidebar_label: Every other wednesday
 ---
 
