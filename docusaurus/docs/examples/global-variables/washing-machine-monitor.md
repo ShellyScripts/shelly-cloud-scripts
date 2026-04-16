@@ -1,7 +1,7 @@
 ---
 sidebar_position: 7
 id: washing-machine-monitor
-title: Monitor washing machine and send a notification
+title: Weekend washing machine monitor
 sidebar_label: Washing machine monitor
 ---
 

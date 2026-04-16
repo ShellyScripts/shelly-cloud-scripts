@@ -1,8 +1,8 @@
 ---
 sidebar_position: 7
 id: motion-activated-lights-timer
-title: Motion in darkness with timer
-sidebar_label: Motion in darkness
+title: Motion-activated lights with timer
+sidebar_label: Motion-activated lights with timer
 ---
 
 This script turns on the hallway lights when someone enters the room, but only if it’s dark enough to need them. Once the lights switch on, they automatically turn off after 15 minutes. If you walk through the hallway at night, the lights take care of themselves.
