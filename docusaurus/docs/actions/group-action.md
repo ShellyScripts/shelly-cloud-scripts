@@ -24,38 +24,88 @@ var relays = Shelly.getGroup(1);
 relays.turnOff();
 ```
 
+## Group types
+
+- **Light**
+  - `on`
+  - `off`
+  - `color`
+  - `temperature`
+  - `brightness`
+- **Relay**
+  - `turnOn`
+  - `turnOff`
+- **Roller**
+  - `turnOn`
+  - `turnOff`
+  - `openRoller`
+  - `closeRoller`
+  - `stopRoller`
+  - `setPositionRoller`
+- **Thermostat**
+  - `battery`
+  - `temperature`
+
 ## Available Device Group Actions
 
-#### 1. Turn on
+### `turnOn()`
 
-**Purpose** - `turnOn()` turns all devices in the group **ON**.
-
-**Behavior:**
-
-- Every device in the group receives an **ON** command.
-- Devices that are already **ON** remain unchanged.
+- Every device in the group receives an on command.
+- Devices that are already on remain unchanged.
 - Ensures synchronized activation.
 
-**Use cases:**
+### `turnOff()`
 
-- Turning **ON** all indoor lights at sunset.
-- Powering all heaters when it is cold.
-
-#### 2. Turn off
-
-**Purpose** - `turnOff()` turns all devices in the group **OFF**
-
-**Behavior:**
-
-- Every device receives an **OFF** command.
-- Devices already **OFF** remain unchanged.
+- Every device receives an off command.
+- Devices already off remain unchanged.
 - Guarantees consistent shutdown.
 
-**Use cases:**
+### `color()`
 
-- Turning **OFF** all lights when leaving home.
-- Cutting power to all appliances at night.
-- Disabling all relays in a workshop or garage.
+- Applies the same color to every light.
+- Lights already on keep their state but change color.
+
+### `temperature()`
+
+- Changes all lights to the same white temperature (warm -> cool).
+- Keeps brightness and power state unchanged.
+
+### `brightness()`
+
+- Sets the brightness percentage for all lights in the group.
+- Devices stay ON and only adjust intensity.
+
+### `openRoller()`
+
+- Sends an open command to every roller.
+- Rollers already fully open remain unchanged.
+
+### `closeRoller()`
+
+- Sends a close command to every roller.
+- Rollers already closed stay as they are.
+
+### `stopRoller()`
+
+- Stops all rollers immediately.
+- Useful for partial positioning.
+
+### `setPositionRoller()`
+
+- Applies the same target position to every roller.
+- Rollers adjust individually but end aligned.
+- Ideal for precise control.
+
+### `battery()`
+
+- Collects battery status from each device.
+- Does not change thermostat state.
+- Useful for monitoring.
+
+### `temperature()`
+
+- Fetches the current measured temperature from each thermostat.
+- Does not modify device settings.
 
 ## Creation through the UI
 
