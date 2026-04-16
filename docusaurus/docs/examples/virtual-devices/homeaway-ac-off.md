@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 id: homeaway-ac-off
-title: Homeaway AC off
+title: Away from home AC off
 sidebar_label: Homeaway AC off
 ---
 
