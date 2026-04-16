@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 id: kitchen-lights-hourly-off
-title: Kitchen lights hourly off at evening
+title: Kitchen lights hourly on at evening
 sidebar_label: Kitchen lights hourly off
 ---
 
