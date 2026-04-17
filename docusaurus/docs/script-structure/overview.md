@@ -19,9 +19,9 @@ This structure ensures predictable behavior and easy maintenance.
 Triggers cannot be used inside actions or handler functions.
 :::
 
-## Device declarations
+## Parameters
 
-At the top of the script are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights and other components. To access a device, its ID must be written as an argument to the `getDevice()`. Scripts sometimes include parameters. These parameters are used to configure thresholds, limits or other values that the script will use during execution.
+Scripts sometimes include parameters. They are defined at the top of the script. These parameters are used to configure thresholds, limits or other values that the script will use during execution.
 
 ```js
 const params = {
@@ -29,6 +29,10 @@ const params = {
   minTemp: 22,
 };
 ```
+
+## Device declarations
+
+Under the parameters are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights and other components. To access a device, its ID must be written as an argument to the `getDevice()`.
 
 ```js
 var light = Shelly.getDevice("x"); // Light
@@ -61,6 +65,10 @@ if (Shelly.checkActiveTime({ start: "17:00", duration: "180", days: [1, 2, 3, 4,
 ```
 
 <!-- prettier-ignore-end -->
+
+:::note
+**Parameters** and **global variables** can also be changed via the UI. See this **[page](https://docs.sp.infn.dev/ui/script-editor/parameters/#edit-parameters)** for more information.
+:::
 
 ## Handler functions
 

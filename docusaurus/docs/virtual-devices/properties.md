@@ -105,17 +105,6 @@ Each property becomes **true** only at the moment the corresponding press patter
 - Implementing long‑press actions for continuous adjustments or special modes.
 - Providing a flexible input mechanism for virtual devices that need multiple interaction patterns.
 
-## More examples
-
-- **[Virtual boolean group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-boolean-group)**
-- **[Virtual button group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-button-group)**
-- **[Virtual enum group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-enum-group)**
-- **[Virtual number group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-number-group)**
-- **[Virtual text group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-text-group)**
-- **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
-- **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
-- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
-
 ## Adding a property
 
 See this **[page](https://docs.sp.infn.dev/ui/script-editor/virtual-devices/virtual-device-editor#adding-a-property)**.

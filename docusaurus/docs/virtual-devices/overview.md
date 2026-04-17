@@ -49,7 +49,6 @@ Automatically control AC - removed.
 - **[Virtual enum group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-enum-group)**
 - **[Virtual number group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-number-group)**
 - **[Virtual text group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-text-group)**
-- **[Homeaway AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
 - **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
 

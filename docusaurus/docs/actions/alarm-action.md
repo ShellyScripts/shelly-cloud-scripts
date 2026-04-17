@@ -30,11 +30,7 @@ alarm.toggle();
 
 ## More examples
 
-:::note
-Motion alarm in darkness - removed.
-:::
-
-<!-- - **[Motion alarm in darkness](https://docs.sp.infn.dev/alarms/motion-alarm-in-darkness)** -->
+- **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**
 
 ## Creation through the UI
 
