@@ -64,8 +64,8 @@ sidebar_label: Examples list
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/automatically-control-ac)**
 - **[Cooling the room on sunny days](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
-- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
+- **[Full home daily automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
+- **[Bedroom temperature AC control](https://docs.sp.infn.dev/examples/parameters/bedroom-temp-ac-control)**
 
 ## Notifications
 
@@ -109,7 +109,7 @@ sidebar_label: Examples list
 ## Parameters
 
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
-- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
+- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/bedroom-temp-ac-control)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
