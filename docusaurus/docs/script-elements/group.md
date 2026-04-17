@@ -31,10 +31,6 @@ This script turns on a group of lights when motion is detected, but only if the 
 
 <!-- prettier-ignore-end -->
 
-## More examples
-
-- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/motion-activated-lights-dark)**
-
 ## Creation through the UI
 
 See this **[page](https://docs.sp.infn.dev/ui/snippets/#device-groups)**.

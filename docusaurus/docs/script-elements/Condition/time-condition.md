@@ -43,7 +43,6 @@ This Script automatically **turns ON** the coffee machine at a scheduled time an
 ## More examples
 
 - **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
-- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/relay/weekend-morning-coffee)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**

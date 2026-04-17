@@ -29,8 +29,6 @@ relays.turnOff();
 - **Light**
   - `on`
   - `off`
-  - `color`
-  - `temperature`
   - `brightness`
 - **Relay**
   - `turnOn`
@@ -42,9 +40,6 @@ relays.turnOff();
   - `closeRoller`
   - `stopRoller`
   - `setPositionRoller`
-- **Thermostat**
-  - `battery`
-  - `temperature`
 
 ## Available Device Group Actions
 
@@ -59,16 +54,6 @@ relays.turnOff();
 - Every device receives an off command.
 - Devices already off remain unchanged.
 - Guarantees consistent shutdown.
-
-### `color()`
-
-- Applies the same color to every light.
-- Lights already on keep their state but change color.
-
-### `temperature()`
-
-- Changes all lights to the same white temperature (warm -> cool).
-- Keeps brightness and power state unchanged.
 
 ### `brightness()`
 
@@ -95,17 +80,6 @@ relays.turnOff();
 - Applies the same target position to every roller.
 - Rollers adjust individually but end aligned.
 - Ideal for precise control.
-
-### `battery()`
-
-- Collects battery status from each device.
-- Does not change thermostat state.
-- Useful for monitoring.
-
-### `temperature()`
-
-- Fetches the current measured temperature from each thermostat.
-- Does not modify device settings.
 
 ## Creation through the UI
 

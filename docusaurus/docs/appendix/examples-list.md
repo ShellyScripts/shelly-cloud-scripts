@@ -36,12 +36,7 @@ sidebar_label: Examples list
 
 #### Sensor
 
-:::note
-Low battery alert - removed.
-:::
-
-<!-- - **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)** -->
-
+- **[Check battery status](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Door status notification](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification)**
@@ -78,12 +73,9 @@ Low battery alert - removed.
 - **[Coffee power consumption](https://docs.sp.infn.dev/examples/devices/emeter/high-power-usage-boiler)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
-:::note
-Low battery alert - removed.
-:::
-<!-- - **[Low battery alert](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)** -->
+- **[Check battery status](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
-- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
+- **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
 - **[Door status alert](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification/)**
@@ -93,6 +85,7 @@ Low battery alert - removed.
 ## Alarms
 
 - **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**
+- **[Enable alarm when door is closed](https://docs.sp.infn.dev/examples/alarms/door-closed-alarm)**
 
 ## Active time
 
@@ -110,7 +103,7 @@ Low battery alert - removed.
 ## Time conditions
 
 - **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
-- **[Scheduled coffee start](https://docs.sp.infn.dev/examples/relay/weekend-morning-coffee)**
+- **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**

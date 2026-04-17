@@ -26,7 +26,7 @@ In this script, the alarm will be enabled when motion is detected in the dark. T
 
 ## More examples
 
-- **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**
+- **[Enable alarm when door is closed](https://docs.sp.infn.dev/examples/alarms/door-closed-alarm)**
 
 ## Creation through the UI
 

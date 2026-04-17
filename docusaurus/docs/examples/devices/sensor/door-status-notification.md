@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 1
 id: door-status-notification
 title: Door status notification
 sidebar_label: Door status notification
