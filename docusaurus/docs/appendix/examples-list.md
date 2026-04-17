@@ -75,9 +75,9 @@ sidebar_label: Examples list
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
-- **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
-- **[Door status alert](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification/)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
+- **[Button help alert](https://docs.sp.infn.dev/examples/notifications/button-help-alert)**
+- **[Door status notification](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification/)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Full home daily automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
 
 ## Alarms
@@ -87,7 +87,7 @@ sidebar_label: Examples list
 
 ## Active time
 
-- **[Change TV status](https://docs.sp.infn.dev/examples/active-time/door-status-turns-off-tv)**
+- **[Movie night](https://docs.sp.infn.dev/examples/active-time/movie-night)**
 - **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
 - **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**

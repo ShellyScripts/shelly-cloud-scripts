@@ -92,10 +92,16 @@ This example demonstrates how to trigger every available notification type. The 
 
 ## More examples
 
+- **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
+- **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
+- **[Check battery status](https://docs.sp.infn.dev/examples/devices/sensor/check-battery-status)**
+- **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
+- **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
-- **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
-- **[Door status alert](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification/)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
+- **[Button help alert](https://docs.sp.infn.dev/examples/notifications/button-help-alert)**
+- **[Door status notification](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification/)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
+- **[Full home daily automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
 
 ## Creation through the UI
 

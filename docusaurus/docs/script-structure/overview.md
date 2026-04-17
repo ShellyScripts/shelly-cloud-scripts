@@ -121,6 +121,6 @@ Shelly.setTriggerOnce(motionSensor, "motion", () => light.on = true);
 
 ## Example
 
-```js title="alert-on-button-pressed.js" file=../scripts/alert-on-button-pressed.js
+```js title="button-help-alert.js" file=../scripts/button-help-alert.js
 
 ```

@@ -35,7 +35,7 @@ This script turns on the light whenever the motion sensor’s illuminance value 
 
 This script triggers once when the main door becomes closed. When the condition is met, the alarm is enabled.
 
-```js title="handler-trigger-once.js" file=../scripts/handler-trigger-once.js
+```js title="door-closed-alarm.js" file=../scripts/door-closed-alarm.js
 
 ```
 
