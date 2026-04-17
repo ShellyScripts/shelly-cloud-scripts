@@ -87,12 +87,13 @@ sidebar_label: Examples list
 
 ## Active time
 
+- **[Check battery status](https://docs.sp.infn.dev/examples/devices/sensor/check-battery-status)**
 - **[Movie night](https://docs.sp.infn.dev/examples/active-time/movie-night)**
-- **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
-- **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
-- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
+- **[Turn off lights and AC when the door is closed](https://docs.sp.infn.dev/examples/active-time/turn-off-lights-and-ac)**
+- **[Turn the light on when motion is detected](https://docs.sp.infn.dev/examples/active-time/turn-on-light-motion-detected)**
+- **[Automation for cooking](https://docs.sp.infn.dev/examples/active-time/automation-for-cooking)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
-- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
+- **[Kitchen lights hourly on at evening](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-on-evening)**
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/automatically-control-ac)**
 
 ## Time conditions
@@ -101,14 +102,14 @@ sidebar_label: Examples list
 - **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
 - **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
-- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
+- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-on-evening)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
 - **[Turn off devices on a specific day](https://docs.sp.infn.dev/examples/time-conditions/date-time-trigger)**
 
 ## Parameters
 
-- **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
+- **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/turn-on-light-motion-detected)**
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/bedroom-temp-ac-control)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
@@ -117,4 +118,4 @@ sidebar_label: Examples list
 
 ## Nested scenes
 
-- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
+- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/automation-for-cooking)**

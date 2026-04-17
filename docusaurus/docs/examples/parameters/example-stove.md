@@ -1,13 +1,13 @@
 ---
 sidebar_position: 9
-id: example-stove
+id: automation-for-cooking
 title: Activation triggered by motion and illuminance
 sidebar_label: Stove activation
 ---
 
 <!-- prettier-ignore-start -->
 
-```js title="example-stove.js" file=../../scripts/example-stove.js
+```js title="automation-for-cooking.js" file=../../scripts/automation-for-cooking.js
 
 ```
 

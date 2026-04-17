@@ -7,9 +7,9 @@ sidebar_label: Script templates
 
 **Air condition heating** - Turns AC on/off based on room temperature. See the **[example](https://docs.sp.infn.dev/examples/parameters/bedroom-temp-ac-control/)**.
 
-**Auto power saver** - Turns off house lights and AC when the main door is closed. See the **[example](https://docs.sp.infn.dev/examples/active-time/turn-off-lights/)**.
+**Auto power saver** - Turns off house lights and AC when the main door is closed. See the **[example](https://docs.sp.infn.dev/examples/active-time/turn-off-lights-and-ac/)**.
 
-**Motion light** - Turns the light on when motion is detected. See the **[example](https://docs.sp.infn.dev/examples/active-time/motion-detected/)**.
+**Motion light** - Turns the light on when motion is detected. See the **[example](https://docs.sp.infn.dev/examples/active-time/turn-on-light-motion-detected/)**.
 
 **Mourning routine starter** - Turns on the kitchen light and coffee machine at 7:00 AM on weekdays. See the **[example](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee/)**.
 

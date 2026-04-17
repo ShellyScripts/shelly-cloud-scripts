@@ -25,16 +25,14 @@ This script sends a notification when the motion sensor battery is below 20% on 
 
 ## More examples
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
-- **[Turn off light and AC](https://docs.sp.infn.dev/examples/active-time/turn-off-lights)**
-- **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/motion-detected)**
-- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
+- **[Movie night](https://docs.sp.infn.dev/examples/active-time/movie-night)**
+- **[Turn off lights and AC when the door is closed](https://docs.sp.infn.dev/examples/active-time/turn-off-lights-and-ac)**
+- **[Turn the light on when motion is detected](https://docs.sp.infn.dev/examples/active-time/turn-on-light-motion-detected)**
+- **[Automation for cooking](https://docs.sp.infn.dev/examples/active-time/automation-for-cooking)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
-- **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
-- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
+- **[Kitchen lights hourly on at evening](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-on-evening)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/automatically-control-ac)**
 
 ## Creation through the UI
 
 See this **[page](https://docs.sp.infn.dev/ui/snippets/#active-time)**.
-
-<!-- <img src="/img/script-creation/time-interval.png" alt="Active time" width="600" /> -->
