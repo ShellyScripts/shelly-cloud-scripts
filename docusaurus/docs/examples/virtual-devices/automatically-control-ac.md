@@ -1,6 +1,6 @@
 ---
 sidebar_position: 8
-id: ac-temp-home-mode
+id: automatically-control-ac
 title: Automatically control AC
 sidebar_label: Automatically control AC
 ---
@@ -9,7 +9,7 @@ This script keeps the house at a comfortable temperature between 20°C and 25°C
 
 <!-- prettier-ignore-start -->
 
-```js title="ac-temp-home-mode.js" file=../../scripts/ac-temp-home-mode.js
+```js title="automatically-control-ac.js" file=../../scripts/automatically-control-ac.js
 
 ```
 
