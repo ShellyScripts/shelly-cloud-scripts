@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-id: motion‑triggered-lights-door-alert
+id: evening-routine
 title: Evening routine
 sidebar_label: Motion triggered lights and door alert
 ---
@@ -9,7 +9,7 @@ This script runs a weekday evening routine from 6 PM to 7 AM. During that time w
 
 <!-- prettier-ignore-start -->
 
-```js title="motion‑triggered-lights-door-alert.js" file=../../scripts/motion‑triggered-lights-door-alert.js
+```js title="evening-routine.js" file=../../scripts/evening-routine.js
 
 ```
 

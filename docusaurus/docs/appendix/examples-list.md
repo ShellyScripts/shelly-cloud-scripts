@@ -59,8 +59,8 @@ sidebar_label: Examples list
 
 ## Multiple Triggers
 
-- **[Motion triggered lights and door alert](https://docs.sp.infn.dev/examples/multiple-triggers/motion‑triggered-lights-door-alert)**
-- **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/handle-temperature)**
+- **[Evening routine](https://docs.sp.infn.dev/examples/multiple-triggers/evening-routine)**
+- **[Comfort home automation](https://docs.sp.infn.dev/examples/multiple-triggers/comfort-home-automation)**
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/automatically-control-ac)**
 - **[Cooling the room on sunny days](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
