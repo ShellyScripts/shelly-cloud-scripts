@@ -14,7 +14,7 @@ A device condition is a rule based on a device’s property (sensor value/state)
 | **_relay_**  | power, connected, off, on, pressedLong, pressedOnce, pressedTwice, pressedThreeTimes, temperature, add-on humidity, connected, consumed, consumption, toggle, illumination                                                                                         |
 | **_sensor_** | add-on temperature, battery, battery health, close, closed, connected, gas concentration, gas detected, humidity, illumination, motion detected, on/off, temperature, tilt, vibration detected, voltage value,                                                     |
 
-See this **[example](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)** for better understanding.
+See this **[example](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)** for better understanding.
 
 ## Property as a Trigger
 

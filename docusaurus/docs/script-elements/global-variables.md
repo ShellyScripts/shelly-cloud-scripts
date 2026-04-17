@@ -93,7 +93,3 @@ Used to prevent rapid or repeated actions, for example:
 ## Creation through the UI
 
 See this **[page](https://docs.sp.infn.dev/ui/snippets/#global-variables)**.
-
-<!-- <img src="/img/global-variables/global-variable-get.png" alt="Get the global variable" width="600" />
-<img src="/img/global-variables/global-variable-set.png" alt="Set the global variable" width="600" />
-<img src="/img/global-variables/global-variable-new.png" alt="Create a new global variable" width="600" /> -->

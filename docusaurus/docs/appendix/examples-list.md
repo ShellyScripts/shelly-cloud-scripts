@@ -36,7 +36,7 @@ sidebar_label: Examples list
 
 #### Sensor
 
-- **[Check battery status](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)**
+- **[Check battery status](https://docs.sp.infn.dev/examples/devices/sensor/check-battery-status)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Door status notification](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification)**
@@ -50,19 +50,19 @@ sidebar_label: Examples list
 - **[Virtual text group](https://docs.sp.infn.dev/examples/virtual-devices/virtual-text-group)**
 - **[Away from home AC off](https://docs.sp.infn.dev/examples/virtual-devices/homeaway-ac-off)**
 - **[Virtual conditions check](https://docs.sp.infn.dev/examples/virtual-devices/virtual-conditions-check)**
-- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/automatically-control-ac)**
 
 ## Combined automations
 
 - **[Turn on the kitchen light and coffee machine](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
-- **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)**
+- **[Cooling the room on sunny days](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)**
 
 ## Multiple Triggers
 
 - **[Motion triggered lights and door alert](https://docs.sp.infn.dev/examples/multiple-triggers/motion‑triggered-lights-door-alert)**
 - **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/handle-temperature)**
-- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
-- **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/coffee-on-motion-temp)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/automatically-control-ac)**
+- **[Cooling the room on sunny days](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
@@ -71,7 +71,7 @@ sidebar_label: Examples list
 
 - **[Motion detection alert](https://docs.sp.infn.dev/examples/devices/sensor/motion-detection-alert)**
 - **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
-- **[Check battery status](https://docs.sp.infn.dev/examples/devices/sensor/low-battery-active-time)**
+- **[Check battery status](https://docs.sp.infn.dev/examples/devices/sensor/check-battery-status)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
 - **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
@@ -93,7 +93,7 @@ sidebar_label: Examples list
 - **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/example-stove)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
-- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/ac-temp-home-mode)**
+- **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/automatically-control-ac)**
 
 ## Time conditions
 
