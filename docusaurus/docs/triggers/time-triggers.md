@@ -43,7 +43,7 @@ Here are used parameters for the date and the time. The trigger executes the act
 
 <!-- prettier-ignore-start -->
 
-```js title="date-time-trigger.js" file=../scripts/date-time-trigger.js
+```js title="turn-off-devices-specific-day.js" file=../scripts/turn-off-devices-specific-day.js
 
 ```
 

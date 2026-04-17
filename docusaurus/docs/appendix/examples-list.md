@@ -98,24 +98,24 @@ sidebar_label: Examples list
 
 ## Time conditions
 
-- **[Turn on light and coffee](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
+- **[Turn on the kitchen light and coffee machine](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
 - **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
-- **[Sequential relay toggle](https://docs.sp.infn.dev/examples/time-conditions/sequential-relay-toggle)**
+- **[Scheduled light activation](https://docs.sp.infn.dev/examples/time-conditions/scheduled-light-activation)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-on-evening)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
-- **[Turn off devices on a specific day](https://docs.sp.infn.dev/examples/time-conditions/date-time-trigger)**
+- **[Full home daily automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
+- **[Turn off devices on a specific day](https://docs.sp.infn.dev/examples/time-conditions/turn-off-devices-specific-day)**
 
 ## Parameters
 
-- **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/turn-on-light-motion-detected)**
-- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/bedroom-temp-ac-control)**
+- **[Turn the light on when motion is detected](https://docs.sp.infn.dev/examples/active-time/turn-on-light-motion-detected)**
+- **[Bedroom temperature AC control](https://docs.sp.infn.dev/examples/parameters/bedroom-temp-ac-control)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 
 ## Nested scenes
 
-- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/automation-for-cooking)**
+- **[Automation for cooking](https://docs.sp.infn.dev/examples/active-time/automation-for-cooking)**

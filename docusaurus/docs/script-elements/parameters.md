@@ -49,11 +49,11 @@ Each parameter defines a specific behavior or limit that the script relies on. A
 
 ## More examples
 
-- **[Turn on light when motion is detected](https://docs.sp.infn.dev/examples/active-time/turn-on-light-motion-detected)**
+- **[Turn the light on when motion is detected](https://docs.sp.infn.dev/examples/active-time/turn-on-light-motion-detected)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
-- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/automation-for-cooking)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
+- **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 
 :::note
 Lights staggered on - removed.
