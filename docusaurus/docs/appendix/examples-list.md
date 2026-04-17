@@ -64,7 +64,7 @@ sidebar_label: Examples list
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/automatically-control-ac)**
 - **[Cooling the room on sunny days](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
+- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
 - **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/air-condition-heating)**
 
 ## Notifications
@@ -78,7 +78,7 @@ sidebar_label: Examples list
 - **[Combined sensor alert](https://docs.sp.infn.dev/examples/notifications/combined-sensor-alert)**
 - **[Door status alert](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification/)**
 - **[Washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
+- **[Full home daily automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
 
 ## Alarms
 
@@ -103,7 +103,7 @@ sidebar_label: Examples list
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
 - **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-off)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/combined-home-automation)**
+- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
 - **[Turn off devices on a specific day](https://docs.sp.infn.dev/examples/time-conditions/date-time-trigger)**
 
 ## Parameters
