@@ -20,7 +20,7 @@ var bedtimeLightsOff = Shelly.getScene("x");
 
 ## More examples
 
-- **[Motion and illuminance](https://docs.sp.infn.dev/examples/active-time/automation-for-cooking)**
+- **[Automation for cooking](https://docs.sp.infn.dev/examples/active-time/automation-for-cooking)**
 
 ## Creation through the UI
 

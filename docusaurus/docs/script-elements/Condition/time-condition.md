@@ -45,7 +45,7 @@ This Script automatically **turns ON** the coffee machine at a scheduled time an
 - **[Turn on the kitchen light and coffee machine](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
 - **[Scheduled light activation](https://docs.sp.infn.dev/examples/time-conditions/scheduled-light-activation)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
-- **[Kitchen lights hourly off](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-on-evening)**
+- **[Kitchen lights hourly on at evening](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-on-evening)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
 - **[Full home daily automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
 - **[Turn off devices on a specific day](https://docs.sp.infn.dev/examples/time-conditions/turn-off-devices-specific-day)**

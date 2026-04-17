@@ -54,9 +54,3 @@ Each parameter defines a specific behavior or limit that the script relies on. A
 - **[Weekend washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/examples/time-conditions/lights-staggered-on)**
-
-:::note
-Lights staggered on - removed.
-:::
-
-<!-- - **[Lights staggered on](https://docs.sp.infn.dev/examples/parameters/lights-staggered-on)** -->

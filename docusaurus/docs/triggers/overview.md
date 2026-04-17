@@ -119,14 +119,13 @@ When the main door is opens, the function sends a notification.
 
 `setRepeatedTrigger` - When it reaches the desired state, the script is triggered and every minute it is checked and triggered again if the condition is still valid.
 
-- **[Motion triggered lights and door alert](https://docs.sp.infn.dev/examples/multiple-triggers/evening-routine)**
-- **[Handle temperature](https://docs.sp.infn.dev/examples/multiple-triggers/comfort-home-automation)**
+- **[Evening routine](https://docs.sp.infn.dev/examples/multiple-triggers/evening-routine)**
+- **[Comfort home automation](https://docs.sp.infn.dev/examples/multiple-triggers/comfort-home-automation)**
 - **[Automatically control AC](https://docs.sp.infn.dev/examples/virtual-devices/automatically-control-ac)**
-- **[Coffee on motion & temp](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)**
-- **[Device Group light on motion](https://docs.sp.infn.dev/examples/groups/motion-activated-lights-dark)**
+- **[Cooling the room on sunny days](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
-- **[Combined home automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
-- **[Air condition heating](https://docs.sp.infn.dev/examples/parameters/bedroom-temp-ac-control)**
+- **[Full home daily automation](https://docs.sp.infn.dev/examples/multiple-triggers/full-home-daily-automation)**
+- **[Bedroom temperature AC control](https://docs.sp.infn.dev/examples/parameters/bedroom-temp-ac-control)**
 
 ## Creation through the UI
 
