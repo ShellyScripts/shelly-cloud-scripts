@@ -133,6 +133,14 @@ var motionSensor = Shelly.getDevice("x");
 Shelly.setTriggerOnce(motionSensor, "illuminance == 60", handler);
 ```
 
+:::info
+You can toggle a device state by assigning the opposite of its current value. For example:
+
+`blind.open = !blind.open`
+
+This flips the state every time it runs - if the blind is open, it will close; if it’s closed, it will open.
+:::
+
 ## Property as a Trigger
 
 See this **[page](https://docs.sp.infn.dev/ui/snippets/#triggers)**.
