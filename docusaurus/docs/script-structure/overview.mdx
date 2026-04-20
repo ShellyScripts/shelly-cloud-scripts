@@ -56,7 +56,7 @@ var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
 
 If the automation should run only during specific hours, an active time range is used inside **if()** or **else()** block.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```js
 if (Shelly.checkActiveTime({ start: "17:00", duration: "180", days: [1, 2, 3, 4, 5]})){
@@ -64,7 +64,7 @@ if (Shelly.checkActiveTime({ start: "17:00", duration: "180", days: [1, 2, 3, 4,
 }
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 :::note
 **Parameters** and **global variables** can also be changed via the UI. See this **[page](https://docs.sp.infn.dev/ui/script-editor/parameters/#edit-parameters)** for more information.
@@ -90,7 +90,7 @@ Triggers are placed after all handler functions. They define when the script sho
 
 **Handler**
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```js
 var light = Shelly.getDevice("x");
@@ -104,11 +104,11 @@ function turnOnLightOnMotion() {
 Shelly.setTriggerOnce(motionSensor, "motion", turnOnLightOnMotion);
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 **Anonymous function**
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```js
 var motionSensor = Shelly.getDevice("x"); // Living room motion sensor
@@ -117,10 +117,10 @@ var light = Shelly.getDevice("y"); // Living room light
 Shelly.setTriggerOnce(motionSensor, "motion", () => light.on = true);
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 ## Example
 
-```js title="button-help-alert.js" file=../scripts/button-help-alert.js
+import ButtonHelpAlert from "../examples/notifications/button-help-alert.mdx";
 
-```
+<ButtonHelpAlert />

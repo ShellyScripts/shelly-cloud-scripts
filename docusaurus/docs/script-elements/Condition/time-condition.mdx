@@ -34,11 +34,9 @@ var condition = Shelly.checkTimer(15);
 
 ## Example
 
-This Script automatically **turns ON** the coffee machine at a scheduled time and sends a phone notification when it starts. After powering ON, the script also schedules the output to **turn OFF** after 90 seconds, ensuring the coffee machine does not stay ON longer than intended.
+import DailyMorningCoffee from "../../examples/devices/relay/daily-morning-coffee.mdx";
 
-```js title="weekend-morning-coffee.js" file=../../scripts/weekend-morning-coffee.js
-
-```
+<DailyMorningCoffee />
 
 ## More examples
 
@@ -53,5 +51,3 @@ This Script automatically **turns ON** the coffee machine at a scheduled time an
 ## Creation through the UI
 
 See this **[page](https://docs.sp.infn.dev/ui/snippets/#time-conditions)**.
-
-<!-- <img src="/img/conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" /> -->

@@ -32,7 +32,7 @@ sidebar_label: Examples list
 
 #### Relay
 
-- **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
+- **[Daily morning coffee](https://docs.sp.infn.dev/examples/devices/relay/daily-morning-coffee)**
 
 #### Sensor
 
@@ -73,7 +73,7 @@ sidebar_label: Examples list
 - **[Low brightness alert](https://docs.sp.infn.dev/examples/devices/light/low-brightness-alert)**
 - **[Check battery status](https://docs.sp.infn.dev/examples/devices/sensor/check-battery-status)**
 - **[Low light alert](https://docs.sp.infn.dev/examples/devices/sensor/low-light-alert)**
-- **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
+- **[Daily morning coffee](https://docs.sp.infn.dev/examples/devices/relay/daily-morning-coffee)**
 - **[Car charge status](https://docs.sp.infn.dev/examples/notifications/car-charge-status)**
 - **[Button help alert](https://docs.sp.infn.dev/examples/notifications/button-help-alert)**
 - **[Door status notification](https://docs.sp.infn.dev/examples/devices/sensor/door-status-notification/)**
@@ -99,7 +99,7 @@ sidebar_label: Examples list
 ## Time conditions
 
 - **[Turn on the kitchen light and coffee machine](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee)**
-- **[Weekend morning coffee](https://docs.sp.infn.dev/examples/devices/relay/weekend-morning-coffee)**
+- **[Daily morning coffee](https://docs.sp.infn.dev/examples/devices/relay/daily-morning-coffee)**
 - **[Scheduled light activation](https://docs.sp.infn.dev/examples/time-conditions/scheduled-light-activation)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/examples/time-conditions/blinds-staggered-close)**
 - **[Kitchen lights hourly on at evening](https://docs.sp.infn.dev/examples/active-time/kitchen-lights-hourly-on-evening)**
