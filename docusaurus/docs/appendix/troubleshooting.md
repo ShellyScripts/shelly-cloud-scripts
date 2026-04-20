@@ -109,3 +109,39 @@ if (condition) {
 :::note
 You cannot add a Solar condition on a non-premium account.
 :::
+
+**16. Scripts are stateless** - This means that each trigger runs the script from the beginning. Because of this, variables are reset on every execution. The only way to preserve state between executions is the global object. For persistent state, you must use `global.counter` instead of a local variable.
+
+```js
+var kitchen = Shelly.getDevice("x"); // Kitchen
+
+var counter = 0;
+
+Shelly.setRepeatedTrigger(kitchen, "aPower", () => {
+  if (counter === 0) {
+    counter = counter + 1;
+  } else {
+    Shelly.logActivity();
+  }
+});
+```
+
+Here, `counter` is always reset to 0 when the script starts, so the condition `counter === 0` is always true. To keep the value between executions, you must use a global variable.
+
+```js
+var kitchen = Shelly.getDevice("x"); // Kitchen
+
+function checkPower() {
+  if (typeof global.counter === "undefined") {
+    global.counter = 0;
+  }
+
+  if (global.counter === 0) {
+    global.counter = global.counter + 1;
+  } else {
+    Shelly.logActivity();
+  }
+}
+
+Shelly.setRepeatedTrigger(kitchen, "aPower", checkPower);
+```
