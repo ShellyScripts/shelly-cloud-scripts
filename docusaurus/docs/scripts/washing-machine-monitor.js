@@ -8,7 +8,7 @@ var washingMachine = Shelly.getDevice("x");
 var button = Shelly.getDevice("y");
 global.highPowerCount = 0;
 
-Shelly.setActiveTime({ start: "11:00", duration: "180", days: [5, 6, 7] })
+Shelly.setActiveTime({ start: "11:00", duration: "180", days: [5, 6, 7] });
 
 function notificationForPowerConsumption() {
     global.highPowerCount++;
