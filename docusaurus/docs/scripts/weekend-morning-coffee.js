@@ -12,3 +12,4 @@ function turnOnCoffee() {
 }
 
 Shelly.setScheduleTrigger("10:00", [6, 7], turnOnCoffee);
+Shelly.setScheduleTrigger("7:00", [1, 2, 3, 4, 5], turnOnCoffee);
