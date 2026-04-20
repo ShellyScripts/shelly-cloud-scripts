@@ -39,14 +39,7 @@ var light = Shelly.getDevice("x"); // Light
 var tempSensor = Shelly.getDevice("y"); // Temperature sensor
 ```
 
-## Global variables, virtual devices and active time
-
-Global variables store state that must persist during script execution. They can be used as counters, timestamps or flags.
-
-```js
-global.counter = 1;
-global.isEnabled = true;
-```
+## Virtual devices
 
 A virtual device is a software‑based device that lives inside a physical Shelly device. It behaves like a normal device, but all of its states and controls exist only in software. Its definition differs from that of physical devices by using **Virtual** instead of **Shelly**.
 
@@ -54,17 +47,14 @@ A virtual device is a software‑based device that lives inside a physical Shell
 var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
 ```
 
-If the automation should run only during specific hours, an active time range is used inside **if()** or **else()** block.
+## Global variables
 
-{/* prettier-ignore-start */}
+Global variables store state that must persist during script execution. They can be used as counters, timestamps or flags.
 
 ```js
-if (Shelly.checkActiveTime({ start: "17:00", duration: "180", days: [1, 2, 3, 4, 5]})){
-  // ..
-}
+global.counter = 1;
+global.isEnabled = true;
 ```
-
-{/* prettier-ignore-end */}
 
 :::note
 **Parameters** and **global variables** can also be changed via the UI. See this **[page](https://docs.sp.infn.dev/ui/script-editor/parameters/#edit-parameters)** for more information.
