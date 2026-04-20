@@ -24,6 +24,7 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`setScheduleTrigger(time, days, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setscheduletriggerargs)**
   - **[`setDateTimeTrigger(date, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setdatetimetriggerargs)**
   - **[`setSolarTrigger(event, direction, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setsolartriggerargs)**
+  - **[`setActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/script-reference#setactivetimeargs)**
 - **[Utility checks (Triggers)](https://docs.sp.infn.dev/appendix/script-reference#utility-checks-triggers)**
   - **[`Shelly.checkDateTime(dateTime)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckdatetimedatetime)**
   - **[`Shelly.checkSchedule(time, days)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckscheduletime-days)**
@@ -244,6 +245,27 @@ Triggers based on sunrise or sunset conditions. The trigger accepts the followin
 var blind = Shelly.getDevice("x");
 
 Shelly.setSolarTrigger({ event: "sunrise", direction: "before", time: "06:35" }, () => blind.open = true);
+```
+
+<!-- prettier-ignore-end -->
+
+### `setActiveTime(args)`
+
+Sets a time window when a script is allowed to run. Outside the window, the script wont't execute. The trigger accepts the following arguments:
+
+- **start** - string, required. Time of day in "HH:mm" format;
+- **duration** - string, required. How long will it be active;
+- **days** - array of numbers, optional. Weekday numbers (1 - 7);
+
+<!-- prettier-ignore-start -->
+
+```js
+var everyDayExtractorHood = Shelly.getScene("x");
+var stove = Shelly.getDevice("y");
+
+Shelly.setActiveTime({ start: "10:00", duration: "600", days: [1, 2, 3, 4, 5] })
+
+Shelly.setTriggerOnce(stove, "on", () => everyDayExtractorHood.runDo());
 ```
 
 <!-- prettier-ignore-end -->
