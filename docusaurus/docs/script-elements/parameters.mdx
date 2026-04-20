@@ -30,15 +30,17 @@ Parameters provide information for all configurable values. Updating a parameter
 
 #### Example
 
-This script keeps a room within a comfortable temperature range by controlling the AC automatically. If it gets too cold (below 22°C), the AC turns on and if it gets too warm (above 25°C), it turns off. It's useful for a bedroom where you want comfort without touching the thermostat.
+import BedroomTemp from "../examples/parameters/bedroom-temp-ac-control.mdx";
 
-```js title="bedroom-temp-ac-control.js" file=../scripts/bedroom-temp-ac-control.js
-
-```
+<BedroomTemp />
 
 Each parameter defines a specific behavior or limit that the script relies on. Adjust these values to customize how the script operates.
 
-<img src="/img/script-structure/parameters.png" alt="Parameters in UI" width="400" />
+<img
+  src="/img/script-structure/parameters.png"
+  alt="Parameters in UI"
+  width="400"
+/>
 
 ## Best practices
 

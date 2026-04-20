@@ -13,13 +13,13 @@ Time‑based triggers allow scenes to run automatically at specific moments or i
 
 This script sets a repeating timer that runs every 60 minutes. Each time the timer triggers, it turns the kitchen light off by setting its power state to false.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```js title="timer-trigger.js" file=../scripts/timer-trigger.js
 
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 ### Schedule Trigger
 
@@ -27,27 +27,21 @@ This script sets a repeating timer that runs every 60 minutes. Each time the tim
 
 Turns on the coffee machine at 7 AM. The script is active from Monday to Friday.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```js title="schedule-trigger.js" file=../scripts/schedule-trigger.js
 
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 ### DateTime Trigger
 
 `setDateTimeTrigger(date, time, handler)` - One‑time trigger at a specific date and time. Where date is in format: "YYYY-MM-DD".
 
-Here are used parameters for the date and the time. The trigger executes the actions only on this specific date. The TV and computer turn off and the user receives a notification that the devices are turned off.
+import TurnOffDevices from "../examples/time-conditions/turn-off-devices-on-specific-day.mdx";
 
-<!-- prettier-ignore-start -->
-
-```js title="turn-off-devices-specific-day.js" file=../scripts/turn-off-devices-specific-day.js
-
-```
-
-<!-- prettier-ignore-end -->
+<TurnOffDevices />
 
 ### Solar Trigger
 
@@ -55,10 +49,10 @@ Here are used parameters for the date and the time. The trigger executes the act
 
 At 06:35 before sunrise, the handler activates and opens the blind by setting its state to **open = true**.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```js title="solar-trigger.js" file=../scripts/solar-trigger.js
 
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}

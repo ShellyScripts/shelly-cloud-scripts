@@ -33,11 +33,9 @@ This script turns on the light whenever the motion sensor’s illuminance value 
 
 `setTriggerOnce(device, condition, handler)` - When it reaches the desired state, the script is triggered.
 
-This script triggers once when the main door becomes closed. When the condition is met, the alarm is enabled.
+import DoorClosedAlarm from "../examples/alarms/door-closed-alarm.mdx";
 
-```js title="door-closed-alarm.js" file=../scripts/door-closed-alarm.js
-
-```
+<DoorClosedAlarm />
 
 **Typical use cases:**
 
@@ -51,13 +49,13 @@ This script triggers once when the main door becomes closed. When the condition 
 
 This script turns on the ac only if the temperature stays above 25°C for 10 minutes without dropping.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```js title="handler-hold-off.js" file=../scripts/handler-hold-off.js
 
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 **Typical use cases:**
 
