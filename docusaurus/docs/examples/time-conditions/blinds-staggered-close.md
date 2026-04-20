@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 3
 id: blinds-staggered-close
 title: Blinds staggered close
 sidebar_label: Blinds staggered close

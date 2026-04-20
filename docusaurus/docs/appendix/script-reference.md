@@ -348,7 +348,7 @@ The method returns true if the current time matches the specified time.
 <!-- prettier-ignore-start -->
 
 ```js
-Shelly.checkActiveTime({
+var condition = Shelly.checkActiveTime({
   start: "22:00",
   duration: "400",
   days: [1, 2, 3, 4, 5, 6, 7]

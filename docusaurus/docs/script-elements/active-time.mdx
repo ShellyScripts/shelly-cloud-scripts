@@ -15,11 +15,21 @@ Sets a time window when a script is allowed to run. Outside the window, the scri
 You should specify a time interval; otherwise, the default one will be used: (00:00 - 23:59), (Monday - Sunday).
 :::
 
-## Example
+## Examples
 
 import CheckBatteryStatus from "../examples/devices/sensor/check-battery-status.mdx";
 
 <CheckBatteryStatus />
+
+import TurnOnLight from "../examples/time-conditions/turn-on-light-on-motion.mdx";
+
+<TurnOnLight />
+
+:::info
+`setActiveTime` defines a time window for the entire script. If the current time is outside that window, none of the script’s actions will run.
+
+`checkActiveTime` is used inside a handler to check whether the current moment is within a specific time window. It returns true or false, allowing you to decide whether to run an action only when the time condition is met.
+:::
 
 ## More examples
 
