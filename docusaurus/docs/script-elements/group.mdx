@@ -11,8 +11,6 @@ Device Groups let you control multiple devices as one unit (all lights in “Liv
 var lights = Shelly.getGroup(1);
 ```
 
-<!-- ![Script page add group](images/script-page-add-group.png) -->
-
 Adds a group (multiple devices combined together) variable.
 
 - The group ID is an integer (1,2,3,...), unlike device IDs which are strings.
@@ -21,19 +19,10 @@ Adds a group (multiple devices combined together) variable.
 
 ## Example
 
-This script turns on a group of lights when motion is detected, but only if the room is dark. When the motion sensor detects motion, a parameter is used as a darkness threshold and if the condition is true, lights turn on.
+import MotionActivated from "../examples/groups/motion-activated-lights-dark.mdx";
 
-<!-- prettier-ignore-start -->
-
-```js title="motion-activated-lights-dark.js" file=../scripts/motion-activated-lights-dark.js
-
-```
-
-<!-- prettier-ignore-end -->
+<MotionActivated />
 
 ## Creation through the UI
 
 See this **[page](https://docs.sp.infn.dev/ui/snippets/#device-groups)**.
-
-<!--
-<img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" /> -->
