@@ -80,6 +80,18 @@ Shelly.setTriggerOnce(light, "brightness < 60", handler);
 ```js
 var relay = Shelly.getDevice("x");
 
+Shelly.setTriggerOnce(relay, "o1On", handler);
+```
+
+```js
+var relay = Shelly.getDevice("x");
+
+Shelly.setTriggerOnce(relay, "o1Off", handler);
+```
+
+```js
+var relay = Shelly.getDevice("x");
+
 Shelly.setTriggerOnce(relay, "i1Connected", handler);
 ```
 
