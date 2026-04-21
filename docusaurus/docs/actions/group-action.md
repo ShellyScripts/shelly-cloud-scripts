@@ -13,13 +13,13 @@ You can select a group and apply an action such as turning all relays **ON** or 
 This allows scenes to manage entire device clusters with one instruction.
 
 ```js
-var relays = Shelly.getGroup(1);
+var relays = Shelly.getGroup(xxx);
 
 relays.turnOn();
 ```
 
 ```js
-var relays = Shelly.getGroup(1);
+var relays = Shelly.getGroup(xxx);
 
 relays.turnOff();
 ```
@@ -83,4 +83,4 @@ relays.turnOff();
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/ui/snippets/#device-group-action)**.
+See this **[page](https://docs.sp.infn.dev/appendix/snippets/#device-group-action)**.

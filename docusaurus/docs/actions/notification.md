@@ -105,4 +105,4 @@ This example demonstrates how to trigger every available notification type. The 
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/ui/snippets/#notification-action)**.
+See this **[page](https://docs.sp.infn.dev/appendix/snippets/#notification-action)**.

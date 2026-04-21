@@ -17,7 +17,7 @@ Shelly.getDevice("x");
 - **Group ID** - integer
 
 ```javascript
-Shelly.getGroup(1);
+Shelly.getGroup(xxx);
 ```
 
 - **Scene ID** - string

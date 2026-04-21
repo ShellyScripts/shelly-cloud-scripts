@@ -87,7 +87,7 @@ Retrieves a group of devices by its numeric identifier.
 - Returns: Group object;
 
 ```js
-var relays = Shelly.getGroup(1);
+var relays = Shelly.getGroup(xxx);
 ```
 
 ### `Shelly.getAlarm(id)`
@@ -672,7 +672,7 @@ Commands available for groups of devices.
 Turns on all devices in the group.
 
 ```js
-var lights = Shelly.getGroup(1);
+var lights = Shelly.getGroup(xxx);
 
 lights.turnOn();
 ```
@@ -682,7 +682,7 @@ lights.turnOn();
 Turns off all devices in the group.
 
 ```js
-var lights = Shelly.getGroup(1);
+var lights = Shelly.getGroup(xxx);
 
 lights.turnOff();
 ```
@@ -692,7 +692,7 @@ lights.turnOff();
 Opens all roller devices in the group.
 
 ```js
-var relayRoller = Shelly.getGroup(1);
+var relayRoller = Shelly.getGroup(xxx);
 
 relayRoller.openRoller();
 ```
@@ -702,7 +702,7 @@ relayRoller.openRoller();
 Closes all roller devices in the group.
 
 ```js
-var relayRoller = Shelly.getGroup(1);
+var relayRoller = Shelly.getGroup(xxx);
 
 relayRoller.closeRoller();
 ```
@@ -712,7 +712,7 @@ relayRoller.closeRoller();
 Stops all roller devices in the group.
 
 ```js
-var relayRoller = Shelly.getGroup(1);
+var relayRoller = Shelly.getGroup(xxx);
 
 relayRoller.stopRoller();
 ```
@@ -724,7 +724,7 @@ Sets the roller position for all devices in the group.
 - **position** - number, required;
 
 ```js
-var relayRoller = Shelly.getGroup(1);
+var relayRoller = Shelly.getGroup(xxx);
 
 relayRoller.setPositionRoller(60);
 ```

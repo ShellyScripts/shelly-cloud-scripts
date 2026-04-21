@@ -147,4 +147,4 @@ This flips the state every time it runs - if the blind is open, it will close; i
 
 ## Property as a Trigger
 
-See this **[page](https://docs.sp.infn.dev/ui/snippets/#triggers)**.
+See this **[page](https://docs.sp.infn.dev/appendix/snippets/#triggers)**.
