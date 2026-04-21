@@ -32,7 +32,7 @@ const params = {
 
 ## Device declarations
 
-Under the parameters are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights and other components. To access a device, its ID must be written as an argument to the `getDevice()`.
+Under the parameters are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights and other components. To access a device, its ID must be written as an argument to the `getDevice()`. See how to **[retrieve IDs](https://docs.sp.infn.dev/ui/retrieve-ids-manually/retrieve-ids)**.
 
 ```js
 var light = Shelly.getDevice("x"); // Light
@@ -41,7 +41,7 @@ var tempSensor = Shelly.getDevice("y"); // Temperature sensor
 
 ## Virtual devices
 
-A virtual device is a software‑based device that lives inside a physical Shelly device. It behaves like a normal device, but all of its states and controls exist only in software. Its definition differs from that of physical devices by using **Virtual** instead of **Shelly**.
+A virtual device is a software‑based device that lives inside a physical Shelly device. It behaves like a normal device, but all of its states and controls exist only in software. Its definition differs from that of physical devices by using **Virtual** instead of **Shelly**. Read more about **[virtual devices](https://docs.sp.infn.dev/virtual-devices/virtual-devices-editor)**.
 
 ```js
 var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device

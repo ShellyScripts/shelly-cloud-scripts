@@ -40,6 +40,12 @@ var condition = Shelly.checkActiveTime({ start: "22:00", duration: "400", days: 
 
 {/* prettier-ignore-end */}
 
+:::warning
+`checkDateTime`, `checkSchedule`, `checkActiveTime` are always used inside handlers.
+
+They do not trigger the script by themselves - they only return **true** or **false** when evaluated.
+:::
+
 ## Example
 
 import DailyMorningCoffee from "../../examples/devices/relay/daily-morning-coffee.mdx";
