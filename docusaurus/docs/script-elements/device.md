@@ -24,7 +24,7 @@ All devices used in a Scene must have their **own variables** defined at the beg
 
 #### Example
 
-This script turns on two different lights in the house when the door opens between 5 p.m. and 3 a.m. The trigger is used to define the event that starts the scene and sets the door sensor to trigger once. Then the active time condition is checked. If it is true, the lights turn on.
+This script turns on two different lights in the house whenever the door opens, but only in the evening, from 5 PM through the early morning (3 AM). It's a good fit for an entryway where you want to be greeted with light when you come home after dark.
 
 ```js title="one-time-door-trigger.js" file=../scripts/one-time-door-trigger.js
 
