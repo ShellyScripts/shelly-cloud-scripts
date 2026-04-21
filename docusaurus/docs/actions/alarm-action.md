@@ -30,8 +30,8 @@ alarm.toggle();
 
 ## More examples
 
-- **[Motion alarm in darkness](https://docs.sp.infn.dev/examples/alarms/motion-alarm-in-darkness)**
-- **[Enable alarm when door is closed](https://docs.sp.infn.dev/examples/alarms/door-closed-alarm)**
+- **[Motion alarm in darkness](https://docs.sp.infn.dev/examples-list/alarms/motion-alarm-in-darkness)**
+- **[Enable alarm when door is closed](https://docs.sp.infn.dev/examples-list/alarms/door-closed-alarm)**
 
 ## Creation through the UI
 

@@ -5,15 +5,15 @@ title: Frequently used Script templates
 sidebar_label: Script templates
 ---
 
-**Air condition heating** - Turns AC on/off based on room temperature. See the **[example](https://docs.sp.infn.dev/examples/parameters/bedroom-temp-ac-control/)**.
+**Air condition heating** - Turns AC on/off based on room temperature. See the **[example](https://docs.sp.infn.dev/examples-list/parameters/bedroom-temp-ac-control/)**.
 
-**Auto power saver** - Turns off house lights and AC when the main door is closed. See the **[example](https://docs.sp.infn.dev/examples/active-time/turn-off-lights-and-ac/)**.
+**Auto power saver** - Turns off house lights and AC when the main door is closed. See the **[example](https://docs.sp.infn.dev/examples-list/active-time/turn-off-lights-and-ac/)**.
 
-**Motion light** - Turns the light on when motion is detected. See the **[example](https://docs.sp.infn.dev/examples/active-time/turn-on-light-motion-detected/)**.
+**Motion light** - Turns the light on when motion is detected. See the **[example](https://docs.sp.infn.dev/examples-list/active-time/turn-on-light-motion-detected/)**.
 
-**Mourning routine starter** - Turns on the kitchen light and coffee machine at 7:00 AM on weekdays. See the **[example](https://docs.sp.infn.dev/examples/combined-automations/turn-on-kitchen-light-coffee/)**.
+**Mourning routine starter** - Turns on the kitchen light and coffee machine at 7:00 AM on weekdays. See the **[example](https://docs.sp.infn.dev/examples-list/combined-automations/turn-on-kitchen-light-coffee/)**.
 
-**Car charge status** - Sends notifications based on car charging status using power meter. See the **[example](https://docs.sp.infn.dev/examples/notifications/car-charge-status/)**.
+**Car charge status** - Sends notifications based on car charging status using power meter. See the **[example](https://docs.sp.infn.dev/examples-list/notifications/car-charge-status/)**.
 
 **Smart curtain controller** - Opens or closes the curtains based on light levels.
 

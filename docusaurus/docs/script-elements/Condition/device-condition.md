@@ -14,7 +14,7 @@ A device condition is a rule based on a device’s property (sensor value/state)
 | **[relay](#relay)**   | power, connected, off, on, pressedLong, pressedOnce, pressedTwice, pressedThreeTimes, temperature, add-on humidity, connected, consumed, consumption, toggle, illumination                                                                                         |
 | **[sensor](#sensor)** | add-on temperature, battery, battery health, close, closed, connected, gas concentration, gas detected, humidity, illumination, motion detected, on/off, temperature, tilt, vibration detected, voltage value                                                      |
 
-<!-- See this **[example](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)** for better understanding. -->
+<!-- See this **[example](https://docs.sp.infn.dev/examples-list/combined-automations/cooling-on-sunny-days)** for better understanding. -->
 
 :::note
 Because Shelly devices vary widely, the quickest way to see the exact properties of a specific device is to check its corresponding **Snippet**.

@@ -19,7 +19,7 @@ The parameter used in trigger creation functions can be either a property name o
 
 This script turns on the light whenever the motion sensor’s illuminance value changes and becomes lower than 50. The trigger reacts to every illuminance update and the action runs each time the condition is valid.
 
-```js title="handler-on-any-change.js" file=../scripts/handler-on-any-change.js
+```js title="turn-on-light-motion.js" file=../scripts/turn-on-light-motion.js
 
 ```
 
@@ -33,7 +33,7 @@ This script turns on the light whenever the motion sensor’s illuminance value 
 
 `setTriggerOnce(device, condition, handler)` - When it reaches the desired state, the script is triggered.
 
-import DoorClosedAlarm from "../examples/alarms/door-closed-alarm.mdx";
+import DoorClosedAlarm from "../examples-list/alarms/door-closed-alarm.mdx";
 
 <DoorClosedAlarm />
 
