@@ -73,10 +73,6 @@ Shelly.setTriggerOnce(light, "brightness < 60", handler);
 
 ### Relay
 
-:::note
-The `light` device was used
-:::
-
 ```js
 var relay = Shelly.getDevice("x");
 

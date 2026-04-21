@@ -25,7 +25,7 @@ Scenes are created in Shelly Cloud or the Shelly Smart Control App using these m
 
 ## Scene components
 
-A scene in Shelly Smart Control is composed of these core components: **Triggers and Conditions** (WHEN & IF), **Actions** (DO) and other **Settings** (active time, rooms, details etc.). These elements work together to define when and how automation is executed.
+A scene in Shelly Smart Control is composed of these core components: **Triggers**, **Actions** and other **Settings** (active time, rooms, details etc.). These elements work together to define when and how automation is executed.
 
 ### Triggers
 
