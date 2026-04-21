@@ -16,11 +16,9 @@ A scene needs at least **one trigger**. If no trigger is set, the scene will nev
 
 ### Example
 
-This script turns on the light whenever the motion sensor’s illuminance value changes and becomes lower than 50. The trigger reacts to every illuminance update and the action runs each time the condition is valid.
+import TurnOnLight from "../examples/devices/sensor/turn-on-light-motion.mdx";
 
-```js title="handler-on-any-change.js" file=../scripts/handler-on-any-change.js
-
-```
+<TurnOnLight />
 
 ## Trigger behavior
 
@@ -63,11 +61,9 @@ A handler is a function that the trigger calls when it fires.
 
 #### Example
 
-This script turns on the lights when motion is detected. It also checks the temperature repeatedly and if it stays above 27°C, it turns on the AC.
+import SensorsTurnOnDevices from "../examples/devices/sensor/sensors-turn-on-devices.mdx";
 
-```js title="handler-many-triggers.js" file=../scripts/handler-many-triggers.js
-
-```
+<SensorsTurnOnDevices />
 
 #### Best practices
 
@@ -86,13 +82,13 @@ Anonymous functions are useful when the logic is short, used only once and does 
 
 The trigger runs the function whenever the sensor value changes and the function contains the logic that turns on the lights when motion is detected.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```js title="anonymous-short-syntax.js" file=../scripts/anonymous-short-syntax.js
 
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 When the main door is opens, the function sends a notification.
 
