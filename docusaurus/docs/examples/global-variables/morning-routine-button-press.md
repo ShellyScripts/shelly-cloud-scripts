@@ -1,5 +1,5 @@
 ---
-sidebar_position: 8
+sidebar_position: 2
 id: morning-routine-button-press
 title: Morning routine with button press
 sidebar_label: Morning routine with button press

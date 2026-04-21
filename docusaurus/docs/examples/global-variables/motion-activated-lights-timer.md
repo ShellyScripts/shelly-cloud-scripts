@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 3
 id: motion-activated-lights-timer
 title: Motion-activated lights with timer
 sidebar_label: Motion-activated lights with timer

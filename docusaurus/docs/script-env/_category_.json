@@ -1,9 +1,0 @@
-{
-  "label": "Execution environment",
-  "position": 17,
-  "link": {
-    "type": "generated-index",
-    "title": "Execution Environment Overview",
-    "description": "The execution environment defines how scripts run inside Shelly Smart Control and ensures that all automation logic operates in a secure, predictable and isolated context. Instead of running directly on physical devices, every script executes inside a cloud‑based JavaScript Sandbox, which provides a controlled snapshot of the entire system state. This model guarantees that scripts cannot interfere with device firmware, overload hardware or access resources outside their permitted scope."
-  }
-}

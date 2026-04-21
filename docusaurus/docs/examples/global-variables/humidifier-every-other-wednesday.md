@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 1
 id: humidifier-every-other-wednesday
 title: Humidifier on every other Wednesday
 sidebar_label: Humidifier on every other Wednesday

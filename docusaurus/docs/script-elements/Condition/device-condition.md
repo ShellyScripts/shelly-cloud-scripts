@@ -16,6 +16,10 @@ A device condition is a rule based on a device’s property (sensor value/state)
 
 <!-- See this **[example](https://docs.sp.infn.dev/examples/combined-automations/cooling-on-sunny-days)** for better understanding. -->
 
+:::note
+Because Shelly devices vary widely, the quickest way to see the exact properties of a specific device is to check its corresponding **Snippet**.
+:::
+
 ### Button
 
 ```js

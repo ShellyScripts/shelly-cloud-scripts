@@ -11,6 +11,7 @@ sidebar_label: Examples list
 - **[Motion-activated lights with timer](https://docs.sp.infn.dev/examples/global-variables/motion-activated-lights-timer)**
 - **[Weekend washing machine monitor](https://docs.sp.infn.dev/examples/global-variables/washing-machine-monitor)**
 - **[Humidifier on every other Wednesday](https://docs.sp.infn.dev/examples/global-variables/humidifier-every-other-wednesday)**
+- **[Door inactivity alert](https://docs.sp.infn.dev/examples/global-variables/door-light-inactivity-alert)**
 
 ## Device Groups
 

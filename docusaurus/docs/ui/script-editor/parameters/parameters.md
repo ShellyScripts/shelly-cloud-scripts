@@ -19,6 +19,10 @@ The **Parameters section** allows to define the temperature thresholds that cont
 - Defines the maximum temperature threshold.
 - When the room temperature rises above this value, the heating will turn off automatically.
 
+:::note
+Using parameters is valid only when the scene is created through a template.
+:::
+
 <img src="/img/script-creation/template-scene-parts.png" alt="Template scene - change parameters in UI" width="600" />
 
 ## Edit parameters

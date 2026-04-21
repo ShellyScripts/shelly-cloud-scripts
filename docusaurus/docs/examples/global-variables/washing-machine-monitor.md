@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 4
 id: washing-machine-monitor
 title: Weekend washing machine monitor
 sidebar_label: Washing machine monitor
