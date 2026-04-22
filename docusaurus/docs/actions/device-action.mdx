@@ -13,16 +13,17 @@ import ScheduledLight from "../examples-list/time-conditions/scheduled-light-act
 
 <ScheduledLight />
 
-```js title="coffee-door-sensor.js" file=../scripts/coffee-door-sensor.js
+:::info
+You can toggle a device state by assigning the opposite of its current value. For example:
 
-```
+`colorLight.on = !colorLight.on`
 
-This script assigns the devices to variables at the beginning. When the door sensor detects an **open** event, the action is triggered, turning on the coffee machine.
+This flips the state every time it runs - if the light is on, it will turn off; if it’s off, it will turn on.
+:::
 
-- `coffee.o1On = { … }` sets the ON state as a structured object (not an immediate boolean):
-  - `value: true` -> Target state is ON.
-  - `timeout: 30 seconds` -> The time before the device returns to its previous state.
-  - `delay: 3 seconds` -> Wait 3s before executing.
+import PrepareCoffee from "../examples-list/devices/sensor/coffee-door-sensor.mdx";
+
+<PrepareCoffee />
 
 :::tip
 **Only relay devices support timeout.**
