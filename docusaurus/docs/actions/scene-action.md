@@ -32,46 +32,35 @@ Each action affects the Scene in a different way. Below is a complete explanatio
 
 ### Enable
 
-**Purpose** - `enable()` allows the Scene to run normally when its triggers occur. If a trigger condition is met, the Scene will execute
-
-**Use case:**
-
-- Enabling security automations when leaving home.
+- **Purpose** - `enable()` allows the Scene to run normally when its triggers occur. If a trigger condition is met, the Scene will execute.
+- **Use case:**
+  - Enabling security automations when leaving home.
 
 ### Disable
 
-**Purpose** - `disable()` prevents the Scene from running, even if its triggers occur. It will not execute until re-enabled.
-
-**Use case:**
-
-- Disabling heating/cooling routines when windows are open.
+- **Purpose** - `disable()` prevents the Scene from running, even if its triggers occur. It will not execute until re-enabled.
+- **Use case:**
+  - Disabling heating/cooling routines when windows are open.
 
 ### Toggle
 
-**Purpose** - `toggle()` switches the Scene between enabled and disabled states.
-
-If the Scene is **enabled** -> it becomes **disabled**.
-If the Scene is **disabled** -> it becomes **enabled**.
-
-**Use case:**
-
-- Toggle a device group of scenes.
+- **Purpose** - `toggle()` switches the Scene between enabled and disabled states.
+    - If the Scene is **enabled** -> it becomes **disabled**.
+    - If the Scene is **disabled** -> it becomes **enabled**.
+- **Use case:**
+  - Toggle a device group of scenes.
 
 ### Trigger
 
-**Purpose** - `trigger()` fires the Scene as if its trigger conditions were met. It executes the Scene exactly as if the trigger happened naturally.
-
-**Use case:**
-
-- Triggering a Scene from a script.
+- **Purpose** - `trigger()` fires the Scene as if its trigger conditions were met. It executes the Scene exactly as if the trigger happened naturally.
+- **Use case:**
+  - Triggering a Scene from a script.
 
 ### Run Do
 
-**Purpose** - `runDo()` ignores triggers entirely. 
-
-**Use case:**
-
-- Reusing the same action logic from multiple Scenes.
+- **Purpose** - `runDo()` ignores triggers entirely. 
+- **Use case:**
+  - Reusing the same action logic from multiple Scenes.
 
 :::note
 This is different from **trigger()**:
