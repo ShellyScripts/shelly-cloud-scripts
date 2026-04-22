@@ -19,7 +19,7 @@ Shelly.setTriggerOnce(tempSensor, "temperature > 27", () => {
   ac.on = true;
 });
 
-Shelly.setTriggerOnce(mainDoor, "open == true", () => {
+Shelly.setTriggerOnce(mainDoor, "open", () => {
   Shelly.sendPhoneAlertNotification("Door opened");
   hallwayLights.on = true;
 });

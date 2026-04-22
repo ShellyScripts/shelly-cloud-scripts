@@ -10,4 +10,4 @@ function turnOnRgbLight() {
   }
 }
 
-Shelly.setTriggerOnce(light, "on == true", turnOnRgbLight);
+Shelly.setTriggerOnce(light, "on", turnOnRgbLight);
