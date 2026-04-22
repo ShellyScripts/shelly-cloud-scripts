@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# Device properties
+# Device conditions
 
 A device condition is a rule based on a device’s property (sensor value/state) that must be met to trigger or allow an automation to run.
 
@@ -10,73 +10,49 @@ A device condition is a rule based on a device’s property (sensor value/state)
 Conditions can be used only inside handlers.
 :::
 
-| **Device**            | **Properties**                                                                                                                                                                                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **[button](#button)** | battery, pressedLong, pressedOnce, pressedTwice, pressedThreeTimes                                                                                                                                                                                                 |
-| **[emeter](#emeter)** | add-on temperature, consumed, consumption, energy consumption, power consumed, power measured, voltage, turn on/off, toggle                                                                                                                                        |
-| **[light](#light)**   | brightness, choosing color, choosing temperature, color, consumed, consumption, dim, double pressed, double pushed, energy, mode, on/off, power consumed, power consumption, temperature, toggle, add-on temperature, external sensor temperature, add-on humidity |
-| **[relay](#relay)**   | power, connected, off, on, pressedLong, pressedOnce, pressedTwice, pressedThreeTimes, temperature, add-on humidity, connected, consumed, consumption, toggle, illumination                                                                                         |
-| **[sensor](#sensor)** | add-on temperature, battery, battery health, close, closed, connected, gas concentration, gas detected, humidity, illumination, motion detected, on/off, temperature, tilt, vibration detected, voltage value                                                      |
-
-<!-- See this **[example](https://docs.sp.infn.dev/examples-list/combined-automations/cooling-on-sunny-days)** for better understanding. -->
-
-:::note
-Because Shelly devices vary widely, the quickest way to see the exact properties of a specific device is to check its corresponding **Snippet**.
-:::
-
 ### Button
 
 ```js
 var button = Shelly.getDevice("x");
-Shelly.setTriggerOnce(button, "battery == 30", handler);
-```
 
-```js
-var button = Shelly.getDevice("x");
-Shelly.setTriggerOnce(button, "o1PressedLong", handler);
-```
+function lowBattery(){
+    if(battery == 30){
+        Shelly.sendEmailNotification("Low battery"); 
+    }
+}
 
-```js
-var button = Shelly.getDevice("x");
-Shelly.setTriggerOnce(button, "o1PressedOnce", handler); // same for Twice and ThreeTimes
+Shelly.setTriggerOnce(button, "o1PressedOnce", lowBattery);
 ```
 
 ### Emeter
 
 ```js
-var emeter = Shelly.getDevice("x");
+var powerMeter = Shelly.getDevice("x");
+var boiler = Shelly.getDevice("y");
 
-Shelly.setTriggerOnce(emeter, "aPower < 300", handler);
-```
+function highPowerUsage(){
+    if (powerMeter.totalPower >= 1000){
+        boiler.off = true
+    }
+}
 
-```js
-var emeter = Shelly.getDevice("x");
-Shelly.setTriggerOnce(emeter, "o1On", handler);
-```
-
-```js
-var emeter = Shelly.getDevice("x");
-Shelly.setTriggerOnce(emeter, "powerConsumption == 100", handler);
+Shelly.setRepeatedTrigger(boiler, "on", highPowerUsage);
 ```
 
 ### Light
 
 ```js
-var light = Shelly.getDevice("x");
+var lights = Shelly.getGroup(xxx);
+var colorLight = Shelly.getDevice("x");
+var doorSensor = Shelly.getDevice("y");
 
-Shelly.setTriggerOnce(light, "on", handler);
-```
+function turnOffLights(){
+    if(colorLight.brightness >= 90){
+        lights.turnOff();
+    }
+}
 
-```js
-var light = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(light, "off", handler);
-```
-
-```js
-var light = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(light, "brightness < 60", handler);
+Shelly.setTriggerOnce(doorSensor, "open", turnOffLights);
 ```
 
 ### Relay
@@ -90,67 +66,28 @@ Shelly.setTriggerOnce(relay, "o1On", handler);
 ```js
 var relay = Shelly.getDevice("x");
 
-Shelly.setTriggerOnce(relay, "o1Off", handler);
-```
+function turnOff(){
+    if(relay.o1PowerConsumption == 300){
+        relay.o1On = false;
+    }
+}
 
-```js
-var relay = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(relay, "i1Connected", handler);
-```
-
-```js
-var relay = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(relay, "o1PowerConsumption == 300", handler);
-```
-
-```js
-var relay = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(relay, "o1PressedOnce", handler);
+Shelly.setTriggerOnce(relay, "o1On", turnOff);
 ```
 
 ### Sensor
 
-#### Door sensor
-
-```js
-var doorSensor = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(doorSensor, "battery == 30", handler);
-```
-
-```js
-var doorSensor = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(doorSensor, "open", handler);
-```
-
-```js
-var doorSensor = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(doorSensor, "tilt != 45", handler);
-```
-
-#### Motion sensor
-
 ```js
 var motionSensor = Shelly.getDevice("x");
+var light = Shelly.getDevice("y");
 
-Shelly.setTriggerOnce(motionSensor, "motion", handler);
-```
+function increaseBrightness(){
+    if (light.brightness < 40){
+        light.brightness = 70;
+    }
+}
 
-```js
-var motionSensor = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(motionSensor, "noMotion", handler);
-```
-
-```js
-var motionSensor = Shelly.getDevice("x");
-
-Shelly.setTriggerOnce(motionSensor, "illuminance == 60", handler);
+Shelly.setTriggerOnce(motionSensor, "illuminance == 60", increaseBrightness);
 ```
 
 ## Property as a Trigger
