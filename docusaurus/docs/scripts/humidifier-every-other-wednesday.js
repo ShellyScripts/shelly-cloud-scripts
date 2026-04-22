@@ -13,4 +13,4 @@ function turnOnHumidifier() {
     }
 }
 
-Shelly.setTriggerOnce(humidifier, "off == true", turnOnHumidifier);
+Shelly.setTriggerOnce(humidifier, "off", turnOnHumidifier);

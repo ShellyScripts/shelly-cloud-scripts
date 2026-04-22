@@ -9,4 +9,4 @@ function turnOnLightsWhenOpened() {
     rgbLight.on = true;
 }
 
-Shelly.setTriggerOnce(doorSensor, "open == true", turnOnLightsWhenOpened);
+Shelly.setTriggerOnce(doorSensor, "open", turnOnLightsWhenOpened);

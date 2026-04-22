@@ -24,6 +24,6 @@ function checkAndReset() {
     global.activityDetected = false;
 }
 
-Shelly.setTriggerOnce(doorSensor, "open == true", onDoorOpened);
-Shelly.setTriggerOnce(light, "on == true", onLightTurnedOn);
+Shelly.setTriggerOnce(doorSensor, "open", onDoorOpened);
+Shelly.setTriggerOnce(light, "on", onLightTurnedOn);
 Shelly.setScheduleTrigger("20:00", [1, 2, 3, 4, 5], checkAndReset);

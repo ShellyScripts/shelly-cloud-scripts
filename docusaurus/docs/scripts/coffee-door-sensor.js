@@ -9,4 +9,4 @@ function prepareCoffee(){
     };
 }
 
-Shelly.setTriggerOnce(kitchenDoor, "open == true", prepareCoffee);
+Shelly.setTriggerOnce(kitchenDoor, "open", prepareCoffee);

@@ -35,6 +35,6 @@ function nightMode() {
 Shelly.setTriggerOnce(motionSensor, "motion", turnOnLightOnMotion);
 Shelly.setTriggerOnce(tempSensor, "temperature > 27", () => ac.on = true);   
 Shelly.setTriggerOnce(tempSensor, "temperature < 20", () => ac.on = false);                                  
-Shelly.setTriggerWithHoldOff(window, "open == true", 5, windowStatus);
+Shelly.setTriggerWithHoldOff(window, "open", 5, windowStatus);
 Shelly.setScheduleTrigger("07:00", [1, 2, 3, 4, 5], morningRoutine);
 Shelly.setScheduleTrigger("22:00", [1, 2, 3, 4, 5, 6, 7], nightMode);                                                                                                                  

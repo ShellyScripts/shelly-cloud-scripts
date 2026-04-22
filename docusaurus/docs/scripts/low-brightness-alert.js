@@ -6,5 +6,5 @@ function lowLightNotification(){
     }
 }
 
-Shelly.setTriggerOnce(light, "on == true", lowLightNotification);
+Shelly.setTriggerOnce(light, "on", lowLightNotification);
 Shelly.setTriggerOnce(light, "brightness < 30", lowLightNotification);
