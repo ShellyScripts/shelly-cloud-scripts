@@ -30,75 +30,55 @@ In this case, **weekendCoffeeRoutine** becomes a direct reference to a scene.
 
 Each action affects the Scene in a different way. Below is a complete explanation of what each one does and when to use it.
 
-#### 1. Enable
+### Enable
 
-**Purpose** - `enable()` allows the Scene to run normally when its triggers occur.
+**Purpose** - `enable()` allows the Scene to run normally when its triggers occur. If a trigger condition is met, the Scene will execute
 
-When a Scene is enabled:
+**Use case:**
 
-- All its triggers become active.
-- If a trigger condition is met, the Scene will execute.
-- It behaves as if you manually turned it **ON**.
-
-**Use cases:**
-
-- Activating **Night Mode** scenes at sunset.
 - Enabling security automations when leaving home.
-- Turning on scheduled routines only during certain periods.
 
-#### 2. Disable
+### Disable
 
-**Purpose** - `disable()` prevents the Scene from running, even if its triggers occur.
+**Purpose** - `disable()` prevents the Scene from running, even if its triggers occur. It will not execute until re-enabled.
 
-When a Scene is disabled:
-
-- The Scene will not react to triggers.
-- It will not execute until re-enabled.
-- It is effectively pause.
-
-**Use cases:**
+**Use case:**
 
 - Disabling heating/cooling routines when windows are open.
-- Preventing motion-based lighting during a party.
-- Turning off all automations while performing maintenance.
 
-#### 3. Toggle
+### Toggle
 
 **Purpose** - `toggle()` switches the Scene between enabled and disabled states.
 
 If the Scene is **enabled** -> it becomes **disabled**.
 If the Scene is **disabled** -> it becomes **enabled**.
 
-**Use cases:**
+**Use case:**
 
 - Toggle a device group of scenes.
-- A **master switch** Scene that changes automation modes.
-- Quick mode switching without writing separate enable/disable logic.
 
-#### 4. Trigger
+### Trigger
 
-**Purpose** - `trigger()` fires the Scene as if its trigger conditions were met.
+**Purpose** - `trigger()` fires the Scene as if its trigger conditions were met. It executes the Scene exactly as if the trigger happened naturally.
 
-It executes the Scene exactly as if the trigger happened naturally.
+**Use case:**
 
-**Use cases:**
-
-- Creating a **chain reaction** of automations.
 - Triggering a Scene from a script.
 
-#### 5. Run Do
+### Run Do
 
-**Purpose** - `runDo()` ignores triggers entirely.
+**Purpose** - `runDo()` ignores triggers entirely. 
 
+**Use case:**
+
+- Reusing the same action logic from multiple Scenes.
+
+:::note
 This is different from **trigger()**:
 
 - **trigger()** simulates the trigger event.
 - **runDo()** directly runs the action block.
-
-**Use cases:**
-
-- Reusing the same action logic from multiple Scenes.
-- Running a Scene's actions without repeating its conditions.
+:::
 
 ## Creation through the UI
 
