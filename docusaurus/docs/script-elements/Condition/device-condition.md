@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# Device conditions
+# Device Conditions
 
 A device condition is a rule based on a device’s property (sensor value/state) that must be met to trigger or allow an automation to run.
 
@@ -60,12 +60,6 @@ Shelly.setTriggerOnce(doorSensor, "open", turnOffLights);
 ```js
 var relay = Shelly.getDevice("x");
 
-Shelly.setTriggerOnce(relay, "o1On", handler);
-```
-
-```js
-var relay = Shelly.getDevice("x");
-
 function turnOff(){
     if(relay.o1PowerConsumption == 300){
         relay.o1On = false;
@@ -89,6 +83,10 @@ function increaseBrightness(){
 
 Shelly.setTriggerOnce(motionSensor, "illuminance == 60", increaseBrightness);
 ```
+
+## Device properties
+
+Read more about device properties **[here](https://docs.sp.infn.dev/script-elements/device#device-properties)**.
 
 ## Property as a Trigger
 
