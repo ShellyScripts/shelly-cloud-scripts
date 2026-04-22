@@ -6,6 +6,10 @@ sidebar_position: 1
 
 A device condition is a rule based on a device’s property (sensor value/state) that must be met to trigger or allow an automation to run.
 
+:::warning
+Conditions can be used only inside handlers.
+:::
+
 | **Device**            | **Properties**                                                                                                                                                                                                                                                     |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **[button](#button)** | battery, pressedLong, pressedOnce, pressedTwice, pressedThreeTimes                                                                                                                                                                                                 |
