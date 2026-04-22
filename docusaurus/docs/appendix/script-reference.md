@@ -352,6 +352,12 @@ Shelly.sendEmailNotification("My scene triggered!", "20s"); // 20 seconds delay
 Shelly.sendEmailNotification("My scene triggered!", "1m"); // 1 minute delay
 ```
 
+## Instance methods
+
+Instance methods are functions that belong to a specific object. They can only be called after the object has been created. First, you use an object **([Scene](https://docs.sp.infn.dev/appendix/script-reference#scene-1), [Alarm](https://docs.sp.infn.dev/appendix/script-reference#alarm-1), or [Group](https://docs.sp.infn.dev/appendix/script-reference#group-1))** and then call its methods to perform actions.
+
+Instance methods are used when the behavior depends on a particular object. For example, enabling a specific scene, toggling a specific alarm, or controlling a specific device group. Each object uses its own set of methods, and calling them affects only that object.
+
 ## Scene
 
 Commands that control scene behavior.
@@ -803,12 +809,6 @@ Assignment creates or updates the variable.
 :::
 
 Global variables are shared across all scenes. Values can be numbers, strings or booleans. Global variables are used for counters, state tracking, timers or cross‑script communication.
-
-## Instance methods
-
-Instance methods are functions that belong to a specific object. They can only be called after the object has been created. First, you use an object **(Scene, Alarm, or Group)** and then call its methods to perform actions.
-
-Instance methods are used when the behavior depends on a particular object. For example, enabling a specific scene, toggling a specific alarm, or controlling a specific device group. Each object uses its own set of methods, and calling them affects only that object.
 
 ## Troubleshooting
 
