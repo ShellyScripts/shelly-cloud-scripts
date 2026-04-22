@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 5
 id: parameters
 title: Script parameters
 sidebar_label: Script parameters
@@ -34,7 +34,3 @@ Once the scene has been created, its parameters can be modified directly from th
 After making the changes, the user can save the updated configuration and the scene will immediately operate according to the new settings.
 
 <img src="/img/script-structure/parameters-editor.png" alt="Parameters editor" width="600" />
-
-Global variables' values can also be changed through the settings.
-
-<img src="/img/script-structure/edit-global-variables.png" alt="Global variables editor" width="400" />

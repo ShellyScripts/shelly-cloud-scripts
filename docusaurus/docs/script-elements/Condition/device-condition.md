@@ -151,4 +151,4 @@ Shelly.setTriggerOnce(motionSensor, "illuminance == 60", handler);
 
 ## Property as a Trigger
 
-See this **[page](https://docs.sp.infn.dev/appendix/snippets/#triggers)**.
+See this **[page](https://docs.sp.infn.dev/ui/script-editor/snippets/#triggers)**.

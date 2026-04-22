@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 4
 id: manual-scene
 title: Creating a Manual Scene
 sidebar_label: Manual Scene
