@@ -41,6 +41,8 @@ sidebar_label: Examples list
 - **[Low light alert](https://docs.sp.infn.dev/examples-list/devices/sensor/low-light-alert)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples-list/devices/sensor/motion-detection-alert)**
 - **[Door status notification](https://docs.sp.infn.dev/examples-list/devices/sensor/door-status-notification)**
+- **[Motion detection turns on light](https://docs.sp.infn.dev/examples-list/devices/sensor/turn-on-light-motion)**
+- **[Sensors turn on devices](https://docs.sp.infn.dev/examples-list/devices/sensor/sensors-turn-on-devices)**
 
 ## Virtual devices
 
@@ -70,6 +72,7 @@ sidebar_label: Examples list
 
 ## Notifications
 
+- **[Hello world](https://docs.sp.infn.dev/examples-list/devices/sensor/hello-world)**
 - **[Motion detection alert](https://docs.sp.infn.dev/examples-list/devices/sensor/motion-detection-alert)**
 - **[Low brightness alert](https://docs.sp.infn.dev/examples-list/devices/light/low-brightness-alert)**
 - **[Check battery status](https://docs.sp.infn.dev/examples-list/devices/sensor/check-battery-status)**

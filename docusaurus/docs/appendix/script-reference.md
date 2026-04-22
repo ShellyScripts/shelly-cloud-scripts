@@ -9,6 +9,8 @@ This page provides a reference to the Shelly Script API. It explains how to acce
 
 ## Script API reference
 
+#### [Shelly](https://docs.sp.infn.dev/appendix/script-reference#shelly-1)
+
 - **[Access methods](https://docs.sp.infn.dev/appendix/script-reference#access-methods)**
   - **[`Shelly.getDevice(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetdeviceid)**
   - **[`Shelly.getGroup(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetgroupid)**
@@ -19,12 +21,6 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Shelly.setTriggerOnce(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggeronceargs)**
   - **[`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggerwithholdoffargs)**
   - **[`Shelly.setRepeatedTrigger(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysetrepeatedtriggerargs)**
-- **[Time Triggers](https://docs.sp.infn.dev/appendix/script-reference#time-triggers)**
-  - **[`setTimerTrigger(minutes, handler)`](https://docs.sp.infn.dev/appendix/script-reference#settimertriggerargs)**
-  - **[`setScheduleTrigger(time, days, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setscheduletriggerargs)**
-  - **[`setDateTimeTrigger(date, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setdatetimetriggerargs)**
-  - **[`setSolarTrigger(event, direction, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setsolartriggerargs)**
-  - **[`setActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/script-reference#setactivetimeargs)**
 - **[Utility checks (Triggers)](https://docs.sp.infn.dev/appendix/script-reference#utility-checks-triggers)**
   - **[`Shelly.checkDateTime(dateTime)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckdatetimedatetime)**
   - **[`Shelly.checkSchedule(time, days)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckscheduletime-days)**
@@ -37,34 +33,57 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Shelly.sendPhoneStandardNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendphonestandardnotificationmessage-delay)**
   - **[`Shelly.sendPhoneAlertNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendphonealertnotificationmessage-delay)**
   - **[`Shelly.sendEmailNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendemailnotificationmessage-delay)**
-- **[Scene commands](https://docs.sp.infn.dev/appendix/script-reference#scene-commands)**
-  - **[`Scene.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#sceneenabledelay)**
-  - **[`Scene.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenedisabledelay)**
-  - **[`Scene.runDo(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenerundodelay)**
-  - **[`Scene.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetoggledelay)**
-  - **[`Scene.trigger(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetriggerdelay)**
-  - **[`Scene.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#sceneisfulfilled)**
-- **[Alarm commands](https://docs.sp.infn.dev/appendix/script-reference#alarm-commands)**
-  - **[`Alarm.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmenabledelay)**
-  - **[`Alarm.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmdisabledelay)**
-  - **[`Alarm.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmtoggledelay)**
-  - **[`Alarm.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#alarmisfulfilled)**
-- **[Device Group commands](https://docs.sp.infn.dev/appendix/script-reference#device-group-commands)**
-  - **[`Group.turnOn()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnon)**
-  - **[`Group.turnOff()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnoff)**
-  - **[`Group.openRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupopenroller)**
-  - **[`Group.closeRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupcloseroller)**
-  - **[`Group.stopRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupstoproller)**
-  - **[`Group.setPositionRoller(position)`](https://docs.sp.infn.dev/appendix/script-reference#groupsetpositionrollerposition)**
-- **[Virtual devices](https://docs.sp.infn.dev/appendix/script-reference#virtual-devices)**
-  - **[`Virtual.getDevice(id)`](https://docs.sp.infn.dev/appendix/script-reference#virtualgetdeviceid)**
-- **[Global variables](https://docs.sp.infn.dev/appendix/script-reference#global-variables)**
-  - **[`Global.Name`](https://docs.sp.infn.dev/appendix/script-reference#globalname)**
-- **[Troubleshooting](https://docs.sp.infn.dev/appendix/script-reference#troubleshooting)**
+
+#### [Scene](https://docs.sp.infn.dev/appendix/script-reference#scene-1)
+
+- **[`Scene.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#sceneenabledelay)**
+- **[`Scene.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenedisabledelay)**
+- **[`Scene.runDo(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenerundodelay)**
+- **[`Scene.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetoggledelay)**
+- **[`Scene.trigger(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetriggerdelay)**
+- **[`Scene.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#sceneisfulfilled)**
+
+#### [Alarm](https://docs.sp.infn.dev/appendix/script-reference#alarm-1)
+
+- **[`Alarm.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmenabledelay)**
+- **[`Alarm.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmdisabledelay)**
+- **[`Alarm.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmtoggledelay)**
+- **[`Alarm.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#alarmisfulfilled)**
+
+#### [Device Group](https://docs.sp.infn.dev/appendix/script-reference#device-group-1)
+
+- **[`Group.turnOn()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnon)**
+- **[`Group.turnOff()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnoff)**
+- **[`Group.openRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupopenroller)**
+- **[`Group.closeRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupcloseroller)**
+- **[`Group.stopRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupstoproller)**
+- **[`Group.setPositionRoller(position)`](https://docs.sp.infn.dev/appendix/script-reference#groupsetpositionrollerposition)**
+
+#### [Time Triggers](https://docs.sp.infn.dev/appendix/script-reference#time-triggers-1)
+
+- **[`setTimerTrigger(minutes, handler)`](https://docs.sp.infn.dev/appendix/script-reference#settimertriggerargs)**
+- **[`setScheduleTrigger(time, days, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setscheduletriggerargs)**
+- **[`setDateTimeTrigger(date, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setdatetimetriggerargs)**
+- **[`setSolarTrigger(event, direction, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setsolartriggerargs)**
+- **[`setActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/script-reference#setactivetimeargs)**
+
+#### [Virtual devices](https://docs.sp.infn.dev/appendix/script-reference#virtual-devices-1)
+
+- **[`Virtual.getDevice(id)`](https://docs.sp.infn.dev/appendix/script-reference#virtualgetdeviceid)**
+
+#### [Global variables](https://docs.sp.infn.dev/appendix/script-reference#global-variables-1)
+
+- **[`Global.Name`](https://docs.sp.infn.dev/appendix/script-reference#globalname)**
+
+#### [Instance methods](https://docs.sp.infn.dev/appendix/script-reference#instance-methods-1)
+
+#### [Troubleshooting](https://docs.sp.infn.dev/appendix/script-reference#troubleshooting-1)
 
 ---
 
-## Access methods
+## Shelly
+
+### Access methods
 
 Used for device, scene, device group and alarm initialization. These methods return references to existing elements.
 
@@ -112,7 +131,7 @@ Retrieves a Shelly scene by its unique identifier.
 var airConditionHeating = Shelly.getScene("x");
 ```
 
-## Device Triggers
+### Device Triggers
 
 These methods define how a device triggers script execution. Each trigger monitors a device property and determines when the script should run. All triggers require a device object and a property name and some accept comparison operators or hold‑off periods.
 
@@ -169,108 +188,7 @@ Shelly.setRepeatedTrigger(device, "humidity < 40", handler);
 Shelly.setRepeatedTrigger(tempSensor, "temperature < 20", handler);`
 ```
 
-## Time Triggers
-
-Time‑based triggers allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events or react to sunrise and sunset conditions.
-
-### `setTimerTrigger(args)`
-
-Repeats the action every N minutes. The trigger accepts the following arguments:
-
-- **minutes** - number, required. Sets a repeating timer that runs every N minutes;
-- **handler** - function;
-
-<!-- prettier-ignore-start -->
-
-```js
-var kitchenLight = Shelly.getDevice("x");
-
-Shelly.setTimerTrigger(60, () => kitchenLight.on = false); // turn off after 60 minutes
-```
-
-<!-- prettier-ignore-end -->
-
-### `setScheduleTrigger(args)`
-
-Weekly schedule based on time and selected weekdays. The trigger accepts the following arguments:
-
-- **time** - string, required. Time of day in "HH:mm" format;
-  - Example: "09:30";
-- **days** - array of numbers, optional. Weekday numbers (1 - 7);
-- **handler** - function;
-
-<!-- prettier-ignore-start -->
-
-```js
-var coffee = Shelly.getDevice("x");
-
-Shelly.setScheduleTrigger("07:00", [1, 2, 3, 4, 5], () => coffee.on = true);
-```
-
-<!-- prettier-ignore-end -->
-
-### `setDateTimeTrigger(args)`
-
-One‑time trigger at a specific date and time. The trigger accepts the following arguments:
-
-- **date** - string, required. Date in "YYYY-MM-DD" format;
-  - Example: "2026-10-20";
-- **time** - string, required. Time of day in "HH:mm" format;
-  - Example: "09:30";
-- **handler** - function;
-
-<!-- prettier-ignore-start -->
-
-```js
-var light = Shelly.getDevice("x");
-
-Shelly.setDateTimeTrigger("2026-10-20", "22:30", () => light.on = false);
-```
-
-<!-- prettier-ignore-end -->
-
-### `setSolarTrigger(args)`
-
-Triggers based on sunrise or sunset conditions. The trigger accepts the following arguments:
-
-- **event** - string, required. The event is **sunrise** or **sunset**;
-- **direction** - string, required. The direction is **before** or **after**;
-- **time** - string, required. Time of day in "HH:mm" format;
-  - Example: "09:30";
-- **handler** - function;
-
-<!-- prettier-ignore-start -->
-
-```js
-var blind = Shelly.getDevice("x");
-
-Shelly.setSolarTrigger({ event: "sunrise", direction: "before", time: "06:35" }, () => blind.open = true);
-```
-
-<!-- prettier-ignore-end -->
-
-### `setActiveTime(args)`
-
-Sets a time window when a script is allowed to run. Outside the window, the script wont't execute. The trigger accepts the following arguments:
-
-- **start** - string, required. Time of day in "HH:mm" format;
-- **duration** - string, required. How long will it be active;
-- **days** - array of numbers, optional. Weekday numbers (1 - 7);
-
-<!-- prettier-ignore-start -->
-
-```js
-var everyDayExtractorHood = Shelly.getScene("x");
-var stove = Shelly.getDevice("y");
-
-Shelly.setActiveTime({ start: "10:00", duration: "600", days: [1, 2, 3, 4, 5] })
-
-Shelly.setTriggerOnce(stove, "on", () => everyDayExtractorHood.runDo());
-```
-
-<!-- prettier-ignore-end -->
-
-## Utility checks (Triggers)
+### Utility checks (Triggers)
 
 These functions evaluate conditions and return true or false. They are used inside conditional logic.
 
@@ -357,7 +275,7 @@ var condition = Shelly.checkActiveTime({
 
 <!-- prettier-ignore-end -->
 
-## Utility commands (Actions)
+### Utility commands (Actions)
 
 These commands perform actions such as logging or sending notifications.
 
@@ -434,7 +352,7 @@ Shelly.sendEmailNotification("My scene triggered!", "20s"); // 20 seconds delay
 Shelly.sendEmailNotification("My scene triggered!", "1m"); // 1 minute delay
 ```
 
-## Scene commands
+## Scene
 
 Commands that control scene behavior.
 
@@ -576,7 +494,7 @@ var weekendCoffeeRoutine = Shelly.getScene("x");
 var condition = weekendCoffeeRoutine.isFulfilled();
 ```
 
-## Alarm commands
+## Alarm
 
 ### `Alarm.enable(delay?)`
 
@@ -663,7 +581,7 @@ var alarm = Shelly.getAlarm("x");
 var condition = alarm.isFulfilled();
 ```
 
-## Device Group commands
+## Device Group
 
 Commands available for groups of devices.
 
@@ -729,6 +647,107 @@ var relayRoller = Shelly.getGroup(xxx);
 relayRoller.setPositionRoller(60);
 ```
 
+## Time Triggers
+
+Time‑based triggers allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events or react to sunrise and sunset conditions.
+
+### `setTimerTrigger(args)`
+
+Repeats the action every N minutes. The trigger accepts the following arguments:
+
+- **minutes** - number, required. Sets a repeating timer that runs every N minutes;
+- **handler** - function;
+
+<!-- prettier-ignore-start -->
+
+```js
+var kitchenLight = Shelly.getDevice("x");
+
+Shelly.setTimerTrigger(60, () => kitchenLight.on = false); // turn off after 60 minutes
+```
+
+<!-- prettier-ignore-end -->
+
+### `setScheduleTrigger(args)`
+
+Weekly schedule based on time and selected weekdays. The trigger accepts the following arguments:
+
+- **time** - string, required. Time of day in "HH:mm" format;
+  - Example: "09:30";
+- **days** - array of numbers, optional. Weekday numbers (1 - 7);
+- **handler** - function;
+
+<!-- prettier-ignore-start -->
+
+```js
+var coffee = Shelly.getDevice("x");
+
+Shelly.setScheduleTrigger("07:00", [1, 2, 3, 4, 5], () => coffee.on = true);
+```
+
+<!-- prettier-ignore-end -->
+
+### `setDateTimeTrigger(args)`
+
+One‑time trigger at a specific date and time. The trigger accepts the following arguments:
+
+- **date** - string, required. Date in "YYYY-MM-DD" format;
+  - Example: "2026-10-20";
+- **time** - string, required. Time of day in "HH:mm" format;
+  - Example: "09:30";
+- **handler** - function;
+
+<!-- prettier-ignore-start -->
+
+```js
+var light = Shelly.getDevice("x");
+
+Shelly.setDateTimeTrigger("2026-10-20", "22:30", () => light.on = false);
+```
+
+<!-- prettier-ignore-end -->
+
+### `setSolarTrigger(args)`
+
+Triggers based on sunrise or sunset conditions. The trigger accepts the following arguments:
+
+- **event** - string, required. The event is **sunrise** or **sunset**;
+- **direction** - string, required. The direction is **before** or **after**;
+- **time** - string, required. Time of day in "HH:mm" format;
+  - Example: "09:30";
+- **handler** - function;
+
+<!-- prettier-ignore-start -->
+
+```js
+var blind = Shelly.getDevice("x");
+
+Shelly.setSolarTrigger({ event: "sunrise", direction: "before", time: "06:35" }, () => blind.open = true);
+```
+
+<!-- prettier-ignore-end -->
+
+### `setActiveTime(args)`
+
+Sets a time window when a script is allowed to run. Outside the window, the script wont't execute. The trigger accepts the following arguments:
+
+- **start** - string, required. Time of day in "HH:mm" format;
+- **duration** - string, required. How long will it be active;
+- **days** - array of numbers, optional. Weekday numbers (1 - 7);
+
+<!-- prettier-ignore-start -->
+
+```js
+var everyDayExtractorHood = Shelly.getScene("x");
+var stove = Shelly.getDevice("y");
+
+Shelly.setActiveTime({ start: "10:00", duration: "600", days: [1, 2, 3, 4, 5] })
+
+Shelly.setTriggerOnce(stove, "on", () => everyDayExtractorHood.runDo());
+```
+
+<!-- prettier-ignore-end -->
+
 ## Virtual devices
 
 ### `Virtual.getDevice(id)`
@@ -784,6 +803,12 @@ Assignment creates or updates the variable.
 :::
 
 Global variables are shared across all scenes. Values can be numbers, strings or booleans. Global variables are used for counters, state tracking, timers or cross‑script communication.
+
+## Instance methods
+
+Instance methods are functions that belong to a specific object. They can only be called after the object has been created. First, you use an object **(Scene, Alarm, or Group)** and then call its methods to perform actions.
+
+Instance methods are used when the behavior depends on a particular object. For example, enabling a specific scene, toggling a specific alarm, or controlling a specific device group. Each object uses its own set of methods, and calling them affects only that object.
 
 ## Troubleshooting
 
