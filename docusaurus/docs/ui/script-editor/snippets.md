@@ -63,7 +63,7 @@ You select **Snippets**, then **Trigger**. When the dialog appers you select the
 
 These options allow to define when an automation should trigger based on time‑related rules.
 
-<img src="/img/triggers-and-conditions/script-page-add-time-condition.png" alt="Script page add time condition" width="600" />
+<img src="/img/triggers-and-conditions/script-page-add-time-trigger.png" alt="Script page add time trigger" width="600" />
 
 ### Solar condition
 
