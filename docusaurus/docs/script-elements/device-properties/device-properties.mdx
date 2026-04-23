@@ -128,6 +128,8 @@ Shelly.setTriggerOnce(emeter, "powerConsumption == 100", handler);
 
 #### o1On
 
+Turns the output channel on.
+
 ```js
 var emeter = Shelly.getDevice("x");
 emeter.o1On = true;
@@ -135,12 +137,16 @@ emeter.o1On = true;
 
 #### o1Off
 
+Turns the output channel off.
+
 ```js
 var emeter = Shelly.getDevice("x");
 emeter.o1Off = true;
 ```
 
 #### Toggle
+
+Switches the output to the opposite of its current state.
 
 ```js
 var emeter = Shelly.getDevice("x");
@@ -191,12 +197,16 @@ Shelly.setTriggerOnce(light, "temperature == 3000", handler);
 
 #### On
 
+Turns the light on.
+
 ```js
 var light = Shelly.getDevice("x");
 light.on = true;
 ```
 
-#### o1Off
+#### Off
+
+Turns the light off.
 
 ```js
 var light = Shelly.getDevice("x");
@@ -205,12 +215,16 @@ light.off = true;
 
 #### Toggle
 
+Switches the light to the opposite of its current state.
+
 ```js
 var light = Shelly.getDevice("x");
 light.off = !light.off;
 ```
 
 #### Brightness
+
+Sets the brightness level to the specified percentage.
 
 ```js
 var light = Shelly.getDevice("x");
@@ -219,6 +233,8 @@ light.brightness = 40;
 
 #### Temperature
 
+Changes the color temperature to the given Kelvin value.
+
 ```js
 var light = Shelly.getDevice("x");
 light.temperature = 4000;
@@ -226,9 +242,11 @@ light.temperature = 4000;
 
 #### White
 
+Adjusts the white channel intensity (same format for red, green, blue).
+
 ```js
 var light = Shelly.getDevice("x");
-light.white = 50; // same for red, green, blue
+light.white = 50;
 ```
 
 ### Relay
@@ -252,6 +270,7 @@ Fired when the relay is pressed twice in quick succession.
 var relay = Shelly.getDevice("x");
 Shelly.setTriggerOnce(relay, "o1PressedTwice", handler); 
 ```
+
 #### Pressed Three Times
 
 Fired when the relay is pressed three times in quick succession.
@@ -321,12 +340,16 @@ Shelly.setTriggerOnce(relay, "aPower < 300", handler);
 
 #### Open
 
+Fires when the roller opens.
+
 ```js
 var relayRoller = Shelly.getDevice("x");
 Shelly.setTriggerOnce(relayRoller, "open", handler);
 ```
 
 #### Closed
+
+Fires when the roller reaches the fully closed position.
 
 ```js
 var relayRoller = Shelly.getDevice("x");
@@ -335,12 +358,16 @@ Shelly.setTriggerOnce(relayRoller, "closed", handler);
 
 #### Stop
 
+Fires when the roller stops moving.
+
 ```js
 var relayRoller = Shelly.getDevice("x");
 Shelly.setTriggerOnce(relayRoller, "stop", handler);
 ```
 
 #### Set Position
+
+Runs when the roller reaches the specified position percentage.
 
 ```js
 var relayRoller = Shelly.getDevice("x");
@@ -351,12 +378,16 @@ Shelly.setTriggerOnce(relayRoller, "position == 30", handler);
 
 #### Open
 
+Moves the roller to the open position.
+
 ```js
 var relayRoller = Shelly.getDevice("x");
 relayRoller.open = true;
 ```
 
 #### Closed
+
+Moves the roller to the closed position.
 
 ```js
 var relayRoller = Shelly.getDevice("x");
@@ -365,12 +396,16 @@ relayRoller.open = false;
 
 #### Stop
 
+Stops the roller immediately.
+
 ```js
 var relayRoller = Shelly.getDevice("x");
 relayRoller.stop = true;
 ```
 
 #### Set Position
+
+Sets the roller to the given position percentage.
 
 ```js
 var relayRoller = Shelly.getDevice("x");
@@ -383,6 +418,8 @@ relayRoller.position = 45;
 
 #### Motion
 
+Fires when the sensor detects motion.
+
 ```js
 var sensor = Shelly.getDevice("x");
 Shelly.setTriggerOnce(sensor, "motion", handler);
@@ -390,12 +427,7 @@ Shelly.setTriggerOnce(sensor, "motion", handler);
 
 #### No Motion
 
-```js
-var sensor = Shelly.getDevice("x");
-Shelly.setTriggerOnce(sensor, "noMotion", handler);
-```
-
-#### No Motion
+Fires when the sensor reports that no motion is detected.
 
 ```js
 var sensor = Shelly.getDevice("x");
@@ -404,6 +436,8 @@ Shelly.setTriggerOnce(sensor, "noMotion", handler);
 
 #### Tilt
 
+Runs when the tilt angle reaches the specified value.
+
 ```js
 var sensor = Shelly.getDevice("x");
 Shelly.setTriggerOnce(sensor, "tilt == 60", handler);
@@ -411,12 +445,16 @@ Shelly.setTriggerOnce(sensor, "tilt == 60", handler);
 
 #### Humidity
 
+Starts when the humidity level goes below the given percentage.
+
 ```js
 var sensor = Shelly.getDevice("x");
 Shelly.setTriggerOnce(sensor, "humidity < 50", handler);
 ```
 
 #### Illuminance
+
+Triggers when the measured light level differs from the specified value.
 
 ```js
 var sensor = Shelly.getDevice("x");
