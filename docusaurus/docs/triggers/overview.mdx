@@ -24,11 +24,10 @@ import TurnOnLight from "../examples-list/devices/sensor/turn-on-light-motion.md
 
 Triggers determine when a scene or script begins execution. Their behavior depends on the trigger type:
 
-- Event-based triggers (e.g., on any change) activate when a device reports a new state.
-- Condition-based triggers (e.g., once with value, repeated) evaluate logical expressions.
-- One-time triggers fire only when a condition becomes true.
-- Repeated triggers continue firing while a condition remains true.
-- Hold-off triggers enforce a minimum time between activations.
+- `setTriggerOnce` - When it reaches the desired state, the script is triggered.
+- `setTriggerOnAnyChange` - Every time the value of the selected property changes and the condition remains valid, the script is re-run.
+- `setTriggerWithHoldOff` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state.
+- `setRepeatedTrigger` - When it reaches the desired state, the script is triggered and every minute it is checked and triggered again if the condition is still valid.
 
 Triggers are evaluated independently. If a scene contains multiple triggers, the scene will run when any one of them activates unless additional conditions are configured.
 
@@ -104,16 +103,6 @@ When the main door is opens, the function sends a notification.
 - Use descriptive device names and property identifiers to maintain clarity in scripts.
 
 ## More examples
-
-**The following triggers are used in the examples below:**
-
-`setTriggerOnce` - When it reaches the desired state, the script is triggered.
-
-`setTriggerOnAnyChange` - Every time the value of the selected property changes and the condition remains valid, the script is re-run.
-
-`setTriggerWithHoldOff` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state.
-
-`setRepeatedTrigger` - When it reaches the desired state, the script is triggered and every minute it is checked and triggered again if the condition is still valid.
 
 - **[Evening routine](https://docs.sp.infn.dev/examples-list/multiple-triggers/evening-routine)**
 - **[Comfort home automation](https://docs.sp.infn.dev/examples-list/multiple-triggers/comfort-home-automation)**
