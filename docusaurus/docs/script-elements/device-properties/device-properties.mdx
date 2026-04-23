@@ -4,14 +4,14 @@
 Hover over any linked action or condition above to see the property you must use in the scripts.
 :::
 
-| Device | Triggers/Actions | Conditions |
+| Device | Triggers/Conditions | Actions |
 |---|---|---|
-| **[button](#button)** | [Pressed Once](#pressed-once "o1PressedOnce"), [Pressed Twice](#pressed-twice "o1PressedTwice"), [Pressed Three Times](#pressed-three-times "o1PressedThreeTimes"), [Long Pressed](#long-pressed "o1PressedLong") | [Battery Level](#battery-level "battery") |
-| **[emeter](#power-meter)** | [On](#o1on "o[1, 2, 3]On"), [Off](#o1off "o[1, 2, 3]Off") | [aPower](#apower "[a, b, c]Power"), [aVoltage](#avoltage "[a, b, c]Voltage"), [Power Consumption](#power-consumption "powerConsumption"), [Voltage](#voltage "voltage"), [Total Power](#total-power "totalPower") |
-| **[light](#light)** | [On](#on "On"), [Off](#off "Off") | [Brightness](#brightness "Brightness"), [Temperature](#temperature "Temperature") |
-| **[relay](#relay)** | [Pressed Once](#pressed-once-1 "o1PressedOnce"), [Pressed Twice](#pressed-twice-1 "o1PressedTwice"), [Pressed Three Times](#pressed-three-times-1 "o1PressedThreeTimes"), [Long Pressed](#long-pressed-1 "o1PressedLong"), [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [i1Connected](#i1connected "i[1, 2, 3]Connected"), [i1NotConnected](#i1notconnected "i[1, 2, 3]NotConnected") | [Power Consumption](#power-consumption-1 "powerConsumption"), [aPower](#apower-1 "[a, b, c]Power") |
-| **relayRoller** | [On](#turnon "turnOn"), [Off](#turnoff "turnOff"), [Open Roller](#openroller "openRoller"), [Close Roller](#closeroller "closeRoller"), [Stop Roller](#stoproller "stopRoller"), [Set Position Roller](#setpositionroller "setPositionRoller") | - |
-| **sensor** | [Motion](#motion "motion"), [No Motion](#nomotion "noMotion"), [Door Opened](#open "open"), [Door Closed](#closed "closed"), [Tilt](#tilt "tilt") | [Battery Level](#battery-level "battery"), [Temperature](#temperature "temperature"), [Humidity](#humidity "humidity"), [Illuminance](#illuminance "illuminance") |
+| **[button](#button)** | [Pressed Once](#pressed-once "o1PressedOnce"), [Pressed Twice](#pressed-twice "o1PressedTwice"), [Pressed Three Times](#pressed-three-times "o1PressedThreeTimes"), [Long Pressed](#long-pressed "o1PressedLong"), [Battery Level](#battery-level "battery") | - |
+| **[emeter](#power-meter)** | [On](#o1on "o[1, 2, 3]On"), [Off](#o1off "o[1, 2, 3]Off"), [Toggle](#toggle "toggle"), [Power](#power "[a, b, c]Power"), [Voltage](#voltage "[a, b, c]Voltage"), [Total Power](#total-power "powerConsumption") | [On](#o1on "o[1, 2, 3]On"), [Off](#o1off "o[1, 2, 3]Off"), [Toggle](#toggle "toggle")| 
+| **[light](#light)** | [On](#on "On"), [Off](#off "Off"), [Brightness](#brightness "Brightness"), [Temperature](#temperature "temperature") | [On](#on "On"), [Off](#off "Off"), [Toggle](#toggle "toggle"), [Brightness](#brightness "Brightness"), [Temperature](#temperature "temperature"), [White](#white "white"), [Red](#red "red"), [Blue](#blue "blue"), [Green](#green "green") |
+| **[relay](#relay)** | [Pressed Once](#pressed-once-1 "o1PressedOnce"), [Pressed Twice](#pressed-twice-1 "o1PressedTwice"), [Pressed Three Times](#pressed-three-times-1 "o1PressedThreeTimes"), [Long Pressed](#long-pressed-1 "o1PressedLong"), [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [Toggle](#toggle "toggle"), [Connected](#connected "connected"), [i1Connected](#i1connected "i[1, 2, 3]Connected"), [i1NotConnected](#i1notconnected "i[1, 2, 3]NotConnected"), [Total Power](#total-power-1 "powerConsumption"), [Power](#apower-1 "[a, b, c]Power") | [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [Toggle](#toggle "toggle") |
+| **relayRoller** | [On](#turnon "turnOn"), [Off](#turnoff "turnOff"), [Toggle](#toggle "toggle"), [Open Roller](#openroller "openRoller"), [Close Roller](#closeroller "closeRoller"), [Stop Roller](#stoproller "stopRoller"), [Set Position Roller](#setpositionroller "setPositionRoller") | [On](#turnon "turnOn"), [Off](#turnoff "turnOff"), [Toggle](#toggle "toggle"), [Open Roller](#openroller "openRoller"), [Close Roller](#closeroller "closeRoller"), [Stop Roller](#stoproller "stopRoller"), [Set Position Roller](#setpositionroller "setPositionRoller") |
+| **sensor** | [Motion](#motion "motion"), [No Motion](#nomotion "noMotion"), [Door Opened](#open "open"), [Door Closed](#closed "closed"), [Tilt](#tilt "tilt"), [Battery Level](#battery-level "battery"), [Temperature](#temperature "temperature"), [Humidity](#humidity "humidity"), [Illuminance](#illuminance "illuminance") | - |
 
 :::note
 Because Shelly devices vary widely, the quickest way to see the exact properties of a specific device is to check its corresponding **Snippet**.
@@ -109,9 +109,9 @@ var emeter = Shelly.getDevice("x");
 Shelly.setTriggerOnce(emeter, "aVoltage == 100", handler);
 ```
 
-#### Power Consumption
+#### Total Power
 
-Triggers when total consumption reaches the current number.
+Triggers when total power reaches the current number.
 
 ```js
 var emeter = Shelly.getDevice("x");
@@ -125,15 +125,6 @@ Starts when the device reports the exact voltage you set.
 ```js
 var emeter = Shelly.getDevice("x");
 Shelly.setTriggerOnce(emeter, "voltage == 100", handler);
-```
-
-#### Total Power
-
-Runs when the total power is different from the value you expect.
-
-```js
-var emeter = Shelly.getDevice("x");
-Shelly.setTriggerOnce(emeter, "totalPower != 400", handler);
 ```
 
 ### Light
