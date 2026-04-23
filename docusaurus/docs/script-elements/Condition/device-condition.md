@@ -16,7 +16,7 @@ Conditions can be used only inside handlers.
 var button = Shelly.getDevice("x");
 
 function lowBattery(){
-    if(battery == 30){
+    if(button.battery == 30){
         Shelly.sendEmailNotification("Low battery"); 
     }
 }
@@ -90,4 +90,4 @@ Read more about device properties **[here](https://docs.sp.infn.dev/script-eleme
 
 ## Property as a Trigger
 
-See this **[page](https://docs.sp.infn.dev/ui/script-editor/snippets/#triggers)**.
+See this **[page](https://docs.sp.infn.dev/triggers/trigger-types)**.

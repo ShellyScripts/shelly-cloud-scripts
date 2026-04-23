@@ -50,20 +50,16 @@ This screen is used for adding a trigger through the UI. It lets you choose how 
 - Whether it should fire on any change.
 - Only once when the condition becomes true.
 - Repeatedly at fixed intervals.
+- Once the state matches, a timer starts and the condition must remain stable for the set duration.
 
-You can also configure how long the condition remains valid (in minutes).
-
-<img src="/img/triggers-and-conditions/add-trigger-ui.png" alt="Add trigger using UI" width="600" />
-
-### Time conditions
+### Time Triggers
 
 You select **Snippets**, then **Trigger**. When the dialog appers you select the **Time** tab and a dropdown menu displays the available condition types:
 
-- Check DateTime (dateTime).
-- Check Schedule (time, days).
-- Check SolarCondition (params).
-- Check Timer (minutes).
-- Check Active Time (params).
+- Set Schedule Trigger (time, days, handler).
+- Set Solar Trigger (params, handler).
+- Set Timer Trigger (minutes, handler).
+- Set DateTime Trigger (date, time, handler).
 
 These options allow to define when an automation should trigger based on time‑related rules.
 

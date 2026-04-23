@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 6
 id: nested-scene
 title: What are Nested Scenes?
 sidebar_label: Nested Scenes
@@ -10,13 +10,15 @@ A Nested Scene is a Scene that is called/controlled from a Script, instead of be
 - **parent** - one automation that decides when something should happen.
 - **child** - automation that runs and provides reusable actions.
 
-<!-- ![Script page add nested scene](images/script-page-add-nested-scene.png) -->
-
 This allows you to use scenes in the code. A variable for the scene is created.
 
 ```js
 var bedtimeLightsOff = Shelly.getScene("x");
 ```
+
+:::note
+See the full list of available scene actions [here](https://docs.sp.infn.dev/actions/scene-action/)
+:::
 
 ## More examples
 

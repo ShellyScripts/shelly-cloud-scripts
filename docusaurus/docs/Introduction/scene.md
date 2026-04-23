@@ -33,9 +33,9 @@ A scene in Shelly Smart Control is composed of these core components: **Triggers
 
 **Common trigger types include:**
 
-- **Time-based** - They allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events or react to sunrise and sunset conditions.
+- **Time-based** - They allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers and execute one‑time events.
 
-- **Device-based** - Each trigger monitors a device property and determines when the script should run. All triggers require a device object and a property name and some accept comparison operators or hold‑off periods.
+- **Device-based** - Each trigger monitors a device property and determines when the script should run. All triggers require a device object and a property name and some accept comparison operators.
 
 - **Solar-based** - Triggers based on sunrise or sunset conditions. Where the event is **sunrise** or **sunset** and the direction is **before** or **after**.
 

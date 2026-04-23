@@ -68,16 +68,16 @@ Each output channel has:
 
 ## Buttons ‑ event properties
 
-Each input channel also has event properties that scripts can react to:
+Each input channel can trigger button‑related events that scripts can react to:
 
-- `oXPressedOnce` - Triggered when the button on channel X is pressed once quickly.
-- `oXPressedTwice` - Triggered when the button on channel X is double‑clicked.
-- `oXPressedThreeTimes` - Triggered on triple‑click on channel X.
-- `oXPressedLong` - Triggered when the button on channel X is held down for a configured duration.
+- **oXPressedOnce** - Fires on a quick single press;
+- **oXPressedTwice** - Fires on a double press;
+- **oXPressedThreeTimes** - Fires on a triple press;
+- **oXPressedLong** - Fires when the button is held for a configured duration;
 
-_Where X = 1, 2, 3, 4 and represents the device channel._
+_Where **X = 1, 2, 3, 4**, representing the device input channel._
 
-## Monitoring
+## Electrical measurements (per phase)
 
 Each device phase is monitored independently, allowing the device to report voltage and power values per phase.
 

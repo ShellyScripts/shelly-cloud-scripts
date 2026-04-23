@@ -20,7 +20,7 @@ Scenes run in response to events registered during initialization or by the trig
 - **Schedule** - Time-based triggers or recurring timers.
 
 :::info
-When an event occurs, the script evaluates the scene’s condition logic and decides whether to execute the action block.
+When an event occurs, the script evaluates the trigger’s condition logic and decides whether to execute the handler.
 :::
 
 ## What is an event
