@@ -7,11 +7,11 @@ Hover over any linked action or condition above to see the property you must use
 | Device | Triggers/Conditions | Actions |
 |---|---|---|
 | **[button](#button)** | [Pressed Once](#pressed-once "o1PressedOnce"), [Pressed Twice](#pressed-twice "o1PressedTwice"), [Pressed Three Times](#pressed-three-times "o1PressedThreeTimes"), [Long Pressed](#long-pressed "o1PressedLong"), [Battery Level](#battery-level "battery") | - |
-| **[emeter](#power-meter)** | [On](#o1on "o[1, 2, 3]On"), [Off](#o1off "o[1, 2, 3]Off"), [Power](#power "[a, b, c]Power"), [Voltage](#voltage "[a, b, c]Voltage"), [Total Power](#total-power "powerConsumption") | [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [Toggle](#toggle-1 "toggle")| 
-| **[light](#light)** | [On](#on "On"), [Off](#off "Off"), [Brightness](#brightness "Brightness"), | [On](#on-1 "On"), [Off](#off-1 "Off"), [Toggle](#toggle-1 "toggle"), [Brightness](#brightness-1 "Brightness"), [Temperature](#temperature-1 "temperature"), [White](#white "white"), [Red](#white "red"), [Blue](#white "blue"), [Green](#white "green") |
-| **[relay](#relay)** | [Pressed Once](#pressed-once "o1PressedOnce"), [Pressed Twice](#pressed-twice "o1PressedTwice"), [Pressed Three Times](#pressed-three-times-1 "o1PressedThreeTimes"), [Long Pressed](#long-pressed-1 "o1PressedLong"), [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [Toggle](#toggle "toggle"), [Connected](#connected "connected"), [i1Connected](#i1connected "i[1, 2, 3]Connected"), [i1NotConnected](#i1notconnected "i[1, 2, 3]NotConnected"), [Total Power](#total-power-1 "powerConsumption"), [Power](#power-1 "[a, b, c]Power") | [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [Toggle](#toggle-1 "toggle") |
-| **[relayRoller](#relay-roller)** | [On](#o1on "o[1, 2, 3]On"), [Off](#o1off "o[1, 2, 3]Off"), [Toggle](#toggle "toggle"), [Open Roller](#open "open"), [Close Roller](#closed "closed"), [Stop Roller](#stop "stop"), [Set Position Roller](#set-position "position") | [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [Toggle](#toggle-1 "toggle"), [Open Roller](#open-1 "open"), [Close Roller](#closed-1 "open = false"), [Stop Roller](#stop-1 "stop"), [Set Position Roller](#set-position-1 "position") |
-| **[sensor](#sensor)** | [Motion](#motion "motion"), [No Motion](#no-motion "noMotion"), [Door Opened](#open "open"), [Door Closed](#closed "closed"), [Tilt](#tilt "tilt"), [Battery Level](#battery-level "battery"), [Temperature](#temperature "temperature"), [Humidity](#humidity "humidity"), [Illuminance](#illuminance "illuminance") | - |
+| **[emeter](#power-meter)** | [On](#o1on "o[1, 2, 3]On"), [Off](#o1off "o[1, 2, 3]Off"), [Power](#power "[a, b, c]Power"), [Voltage](#voltage "[a, b, c]Voltage"), [Total Power](#total-power "powerConsumption") | [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [Toggle](#toggle "toggle")| 
+| **[light](#light)** | [On](#on "On"), [Off](#off "Off"), [Brightness](#brightness "Brightness") | [On](#on-1 "On"), [Off](#off-1 "Off"), [Toggle](#toggle "toggle"), [Brightness](#brightness-1 "Brightness"), [Temperature](#temperature-1 "temperature"), [White](#white "white"), [Red](#white "red"), [Blue](#white "blue"), [Green](#white "green") |
+| **[relay](#relay)** | [Pressed Once](#pressed-once "o1PressedOnce"), [Pressed Twice](#pressed-twice "o1PressedTwice"), [Pressed Three Times](#pressed-three-times "o1PressedThreeTimes"), [Long Pressed](#long-pressed "o1PressedLong"), [On](#o1on "o[1, 2, 3]On"), [Off](#o1off "o[1, 2, 3]Off"), [Connected](#connected "connected"), [i1Connected](#i1connected "i[1, 2, 3]Connected"), [i1NotConnected](#i1notconnected "i[1, 2, 3]NotConnected"), [Total Power](#total-power "powerConsumption"), [Power](#power "[a, b, c]Power") | [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [Toggle](#toggle "toggle") |
+| **[relayRoller](#relay-roller)** | [On](#o1on "o[1, 2, 3]On"), [Off](#o1off "o[1, 2, 3]Off"), [Open Roller](#open "open"), [Close Roller](#closed "closed"), [Stop Roller](#stop "stop"), [Set Position Roller](#set-position "position") | [On](#o1on-1 "o[1, 2, 3]On"), [Off](#o1off-1 "o[1, 2, 3]Off"), [Toggle](#toggle "toggle"), [Open Roller](#open-1 "open"), [Close Roller](#closed-1 "open = false"), [Stop Roller](#stop-1 "stop"), [Set Position Roller](#set-position-1 "position") |
+| **[sensor](#sensor)** | [Motion](#motion "motion"), [No Motion](#no-motion "noMotion"), [Door Opened](#open "open"), [Door Closed](#closed "closed"), [Tilt](#tilt "tilt"), [Battery Level](#battery-level "battery"), [Temperature](#temperature-1 "temperature"), [Humidity](#humidity "humidity"), [Illuminance](#illuminance "illuminance"), [Flood](#flood "flood"), [No Flood](#no-flood "noFlood"), [Smoke](#smoke "smoke"), [No Smoke](#no-smoke "noSmoke"), [Gas](#gas "gas"), [No Gas](#no-gas "noGas"), [Gas Concentration](#gas-concentration "gasConcentration")| - |
 
 :::note
 Because Shelly devices vary widely, the quickest way to see the exact properties of a specific device is to check its corresponding **Snippet**.
@@ -23,47 +23,47 @@ Because Shelly devices vary widely, the quickest way to see the exact properties
 
 #### Pressed Once
 
-Fired when the button is pressed a single time.
+Fired when the device (button or relay) is pressed a single time.
 
 ```javascript
-var button = Shelly.getDevice("x");
-Shelly.setTriggerOnce(button, "o1PressedOnce", handler); 
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "o1PressedOnce", handler); 
 ```
 
 #### Pressed Twice
 
-Fired when the button is pressed twice in quick succession.
+Fired when the device (button or relay) is pressed twice in quick succession.
 
 ```javascript
-var button = Shelly.getDevice("x");
-Shelly.setTriggerOnce(button, "o1PressedTwice", handler); 
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "o1PressedTwice", handler); 
 ```
 
 #### Pressed Three Times
 
-Fired when the button is pressed three times in quick succession.
+Fired when the device (button or relay) is pressed three times in quick succession.
 
 ```javascript
-var button = Shelly.getDevice("x");
-Shelly.setTriggerOnce(button, "o1PressedThreeTimes", handler); 
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "o1PressedThreeTimes", handler); 
 ```
 
 #### Long Pressed
 
-Fired when the button is held down.
+Fired when the device (button or relay) is held down.
 
 ```javascript
-var button = Shelly.getDevice("x");
-Shelly.setTriggerOnce(button, "o1PressedLong", handler);
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "o1PressedLong", handler);
 ```
 
 #### Battery Level
 
-Check whether battery is below a percentage threshold.
+Check whether battery of the device (button or sensor) is below a percentage threshold.
 
 ```javascript
-var button = Shelly.getDevice("x");
-Shelly.setTriggerOnce(button, "battery == 30", handler);
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "battery == 30", handler);
 ```
 
 ### Power Meter
@@ -72,38 +72,29 @@ Shelly.setTriggerOnce(button, "battery == 30", handler);
 
 #### o1On
 
-Fires when the power meter channel switches to оn.
+Fires when the device (emeter, relay or relayRoller) channel switches to оn.
 
 ```js
-var emeter = Shelly.getDevice("x");
-Shelly.setTriggerOnce(emeter, "o1On", handler);
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "o1On", handler);
 ```
 
 #### o1Off
 
-Fires when the power meter channel switches to оff.
+Fires when the device (emeter, relay or relayRoller) channel switches to оff.
 
 ```js
-var emeter = Shelly.getDevice("x");
-Shelly.setTriggerOnce(emeter, "o1Off", handler);
-```
-
-#### Toggle
-
-Toggles a device state by assigning the opposite of its current value.
-
-```js
-var emeter = Shelly.getDevice("x");
-Shelly.setTriggerOnce(emeter, "o1On", () => emeter.o1On = !emeter.o1On);
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "o1Off", handler);
 ```
 
 #### Power
 
-Starts when the measured power goes below the given value.
+Starts when the device (emeter or relay) measured power goes below the given value.
 
 ```js
-var emeter = Shelly.getDevice("x");
-Shelly.setTriggerOnce(emeter, "aPower < 300", handler);
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "aPower < 300", handler);
 ```
 
 #### Voltage
@@ -117,40 +108,45 @@ Shelly.setTriggerOnce(emeter, "aVoltage == 100", handler);
 
 #### Total Power
 
-Triggers when total power reaches the current number.
+Triggers when the device (emeter, relay) total power reaches the current number.
 
 ```js
-var emeter = Shelly.getDevice("x");
-Shelly.setTriggerOnce(emeter, "powerConsumption == 100", handler);
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "powerConsumption == 100", handler);
 ```
 
 #### `Actions`
 
 #### o1On
 
-Turns the output channel on.
+Turns the device (emeter, relay or relayRoller) output channel on.
 
 ```js
-var emeter = Shelly.getDevice("x");
-emeter.o1On = true;
+var device = Shelly.getDevice("x");
+device.o1On = true;
 ```
 
 #### o1Off
 
-Turns the output channel off.
+Turns the device (emeter, relay or relayRoller) output channel off.
 
 ```js
-var emeter = Shelly.getDevice("x");
-emeter.o1Off = true;
+var device = Shelly.getDevice("x");
+device.o1Off = true;
 ```
 
 #### Toggle
 
-Switches the output to the opposite of its current state.
+Switches the device (emeter, light, relay or relayRoller) output to the opposite of its current state.
 
 ```js
-var emeter = Shelly.getDevice("x");
-emeter.o1Off = !emeter.o1Off;
+var device = Shelly.getDevice("x");
+device.o1Off = !device.o1Off;   // emeter, relay or relayRoller
+```
+
+```js
+var device = Shelly.getDevice("x");
+device.off = !device.off;   // light
 ```
 
 ### Light
@@ -184,15 +180,6 @@ var light = Shelly.getDevice("x");
 Shelly.setTriggerOnce(light, "brightness < 70", handler);
 ```
 
-#### Temperature
-
-Runs when the light’s color temperature matches the given Kelvin value.
-
-```js
-var light = Shelly.getDevice("x");
-Shelly.setTriggerOnce(light, "temperature == 3000", handler);
-```
-
 #### `Actions`
 
 #### On
@@ -211,15 +198,6 @@ Turns the light off.
 ```js
 var light = Shelly.getDevice("x");
 light.off = true;
-```
-
-#### Toggle
-
-Switches the light to the opposite of its current state.
-
-```js
-var light = Shelly.getDevice("x");
-light.off = !light.off;
 ```
 
 #### Brightness
@@ -253,42 +231,6 @@ light.white = 50;
 
 #### `Triggers/Conditions`
 
-#### Pressed Once
-
-Fired when the relay is pressed a single time.
-
-```javascript
-var relay = Shelly.getDevice("x");
-Shelly.setTriggerOnce(relay, "o1PressedOnce", handler); 
-```
-
-#### Pressed Twice
-
-Fired when the relay is pressed twice in quick succession.
-
-```javascript
-var relay = Shelly.getDevice("x");
-Shelly.setTriggerOnce(relay, "o1PressedTwice", handler); 
-```
-
-#### Pressed Three Times
-
-Fired when the relay is pressed three times in quick succession.
-
-```javascript
-var relay = Shelly.getDevice("x");
-Shelly.setTriggerOnce(relay, "o1PressedThreeTimes", handler); 
-```
-
-#### Long Pressed
-
-Fired when the relay is held down.
-
-```javascript
-var relay = Shelly.getDevice("x");
-Shelly.setTriggerOnce(relay, "o1PressedLong", handler);
-```
-
 #### Connected
 
 Fires when the relay becomes connected.
@@ -316,44 +258,26 @@ var relay = Shelly.getDevice("x");
 Shelly.setTriggerOnce(relay, "i1NotConnected", handler);
 ```
 
-#### Total Power
-
-Triggers when total power reaches the current number.
-
-```js
-var relay = Shelly.getDevice("x");
-Shelly.setTriggerOnce(relay, "powerConsumption == 100", handler);
-```
-
-#### Power
-
-Starts when the measured power goes below the given value.
-
-```js
-var relay = Shelly.getDevice("x");
-Shelly.setTriggerOnce(relay, "aPower < 300", handler);
-```
-
 ### Relay Roller
 
 #### `Triggers/Conditions`
 
 #### Open
 
-Fires when the roller opens.
+Fires when the device (relayRoller or door) opens.
 
 ```js
-var relayRoller = Shelly.getDevice("x");
-Shelly.setTriggerOnce(relayRoller, "open", handler);
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "open", handler);
 ```
 
 #### Closed
 
-Fires when the roller reaches the fully closed position.
+Fires when the device (relayRoller or door) reaches the fully closed position.
 
 ```js
-var relayRoller = Shelly.getDevice("x");
-Shelly.setTriggerOnce(relayRoller, "closed", handler);
+var device = Shelly.getDevice("x");
+Shelly.setTriggerOnce(device, "closed", handler);
 ```
 
 #### Stop
@@ -443,6 +367,15 @@ var sensor = Shelly.getDevice("x");
 Shelly.setTriggerOnce(sensor, "tilt == 60", handler);
 ```
 
+#### Temperature
+
+Starts when the temperature reaches the specified value.
+
+```js
+var sensor = Shelly.getDevice("x");
+Shelly.setTriggerOnce(sensor, "temperature == 23", handler);
+```
+
 #### Humidity
 
 Starts when the humidity level goes below the given percentage.
@@ -459,4 +392,67 @@ Triggers when the measured light level differs from the specified value.
 ```js
 var sensor = Shelly.getDevice("x");
 Shelly.setTriggerOnce(sensor, "illuminance != 40", handler);
+```
+
+#### Flood
+
+Fires when the sensor detects the presence of water.
+
+```js
+var sensor = Shelly.getDevice("x");
+Shelly.setTriggerOnce(sensor, "flood", handler);
+```
+
+#### No Flood
+
+Fires when the sensor reports that no water is detected.
+
+```js
+var sensor = Shelly.getDevice("x");
+Shelly.setTriggerOnce(sensor, "noFlood", handler);
+```
+
+#### Smoke
+
+Triggers when smoke is detected by the sensor.
+
+```js
+var sensor = Shelly.getDevice("x");
+Shelly.setTriggerOnce(sensor, "smoke", handler);
+```
+
+#### No Smoke
+
+Runs when the sensor confirms that smoke is no longer present.
+
+```js
+var sensor = Shelly.getDevice("x");
+Shelly.setTriggerOnce(sensor, "noSmoke", handler);
+```
+
+#### Gas
+
+Fires when the sensor detects the presence of gas.
+
+```js
+var sensor = Shelly.getDevice("x");
+Shelly.setTriggerOnce(sensor, "gas", handler);
+```
+
+#### No Gas
+
+Triggers when the sensor reports that no gas is detected.
+
+```js
+var sensor = Shelly.getDevice("x");
+Shelly.setTriggerOnce(sensor, "noGas", handler);
+```
+
+#### Gas Concentration
+
+Runs when the measured gas concentration differs from the specified value.
+
+```js
+var sensor = Shelly.getDevice("x");
+Shelly.setTriggerOnce(sensor, "gasConcentration != 50", handler);
 ```
