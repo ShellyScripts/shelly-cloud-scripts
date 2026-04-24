@@ -1,23 +1,21 @@
-const params = {
-    powerThreshold: 200.0,
-    notification: "Washing machine has been running above 200W for 5 minutes",
-    maxCount: 3,
-};
+var washingMachine = Shelly.getDevice("x");  // Washing machine
+var floodSensor = Shelly.getDevice("y");  // Flood Sensor
 
-var washingMachine = Shelly.getDevice("x");
-var button = Shelly.getDevice("y");
-global.highPowerCount = 0;
-
-Shelly.setActiveTime({ start: "11:00", duration: "180", days: [5, 6, 7] });
-
-function notificationForPowerConsumption() {
-    global.highPowerCount++;
-    if (global.highPowerCount < params.maxCount) {
-        Shelly.sendPhoneStandardNotification(params.notification + " " + global.highPowerCount + " times");
-    } else if (global.highPowerCount == params.maxCount) {
-        Shelly.sendPhoneStandardNotification(params.notification + " exactly " + params.maxCount + " times. Reset with pressing the button.");
-    }
+if (global.cycleCounter === undefined) { 
+    global.cycleCounter = 0;
 }
 
-Shelly.setTriggerWithHoldOff(washingMachine, "powerConsumption > " + params.powerThreshold, 5, notificationForPowerConsumption);
-Shelly.setTriggerOnce(button, "o1PressedOnce", () => global.highPowerCount = 0);
+function cleaningWashingMachine(){
+  if (global.cycleCounter >= 30) {
+    Shelly.sendPhoneStandardNotification("Clean the Washing machine!", "0");
+    global.cycleCounter = 0;
+  }
+}
+
+Shelly.setTriggerWithHoldOff(floodSensor, "flood", 3, () => washingMachine.o1On = false);
+Shelly.setTriggerWithHoldOff(washingMachine, "o1PowerConsumption < 50", 10, () => {
+  Shelly.sendPhoneStandardNotification("Washing machine is done.", "0");
+  global.cycleCounter++;
+});
+
+Shelly.setScheduleTrigger("9:00", [6], cleaningWashingMachine);

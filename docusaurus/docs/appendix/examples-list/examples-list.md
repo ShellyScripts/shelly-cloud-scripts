@@ -9,9 +9,12 @@ sidebar_label: Examples list
 
 - **[Morning routine with button press](https://docs.sp.infn.dev/appendix/examples-list/global-variables/morning-routine-button-press/)**
 - **[Motion-activated lights with timer](https://docs.sp.infn.dev/appendix/examples-list/global-variables/motion-activated-lights-timer)**
-- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Humidifier on every other Wednesday](https://docs.sp.infn.dev/appendix/examples-list/global-variables/humidifier-every-other-wednesday)**
 - **[Door inactivity alert](https://docs.sp.infn.dev/appendix/examples-list/global-variables/door-light-inactivity-alert)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
+- **[Garage door control](https://docs.sp.infn.dev/appendix/examples-list/global-variables/garage-door-control)**
+- **[Peak consumption tracker](https://docs.sp.infn.dev/appendix/examples-list/global-variables/peak-consumption-tracker)**
 
 ## Device Groups
 
@@ -81,7 +84,7 @@ sidebar_label: Examples list
 - **[Car charge status](https://docs.sp.infn.dev/appendix/examples-list/notifications/car-charge-status)**
 - **[Button help alert](https://docs.sp.infn.dev/appendix/examples-list/notifications/button-help-alert)**
 - **[Door status notification](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/door-status-notification/)**
-- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Full home daily automation](https://docs.sp.infn.dev/appendix/examples-list/multiple-triggers/full-home-daily-automation)**
 
 ## Alarms
@@ -96,7 +99,7 @@ sidebar_label: Examples list
 - **[Turn off lights and AC when the door is closed](https://docs.sp.infn.dev/appendix/examples-list/active-time/turn-off-lights-and-ac)**
 - **[Turn the light on when motion is detected](https://docs.sp.infn.dev/appendix/examples-list/active-time/turn-on-light-motion-detected)**
 - **[Automation for cooking](https://docs.sp.infn.dev/appendix/examples-list/active-time/automation-for-cooking)**
-- **[Washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Kitchen lights hourly on at evening](https://docs.sp.infn.dev/appendix/examples-list/active-time/kitchen-lights-hourly-on-evening)**
 - **[Automatically control AC](https://docs.sp.infn.dev/appendix/examples-list/virtual-devices/automatically-control-ac)**
 
@@ -116,7 +119,7 @@ sidebar_label: Examples list
 - **[Turn the light on when motion is detected](https://docs.sp.infn.dev/appendix/examples-list/active-time/turn-on-light-motion-detected)**
 - **[Bedroom temperature AC control](https://docs.sp.infn.dev/appendix/examples-list/parameters/bedroom-temp-ac-control)**
 - **[Car charge status](https://docs.sp.infn.dev/appendix/examples-list/notifications/car-charge-status)**
-- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/appendix/examples-list/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/lights-staggered-on)**
 

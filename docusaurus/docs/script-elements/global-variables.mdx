@@ -37,7 +37,7 @@ Always guard initialization with an `undefined` check. This ensures the variable
 
 Global variables are not limited to numbers or strings. They can store objects and arrays too.
 
-**Object** — useful when you want to track separate counts per device under one variable:
+**Object** - useful when you want to track separate counts per device under one variable:
 
 ```js
 if (global.consumptionPeaks === undefined) {
@@ -51,7 +51,7 @@ global.consumptionPeaks.officeClima++;
 global.consumptionPeaks.washingMachine++;
 ```
 
-**Array** — useful when you want to record the actual peak values over time:
+**Array** - useful when you want to record the actual peak values over time:
 
 ```js
 if (global.consumptionPeaks === undefined) {
@@ -91,7 +91,7 @@ if (global.consumptionPeaks === undefined) {
 
 ### Clearing a variable
 
-Reset a variable's value when needed — for example at the end of each day. It is good practice to read the value before clearing it.
+Reset a variable's value when needed - for example at the end of each day. It is good practice to read the value before clearing it.
 
 ```js
 function clearPeaksCount() {
@@ -136,71 +136,17 @@ Used to prevent rapid or repeated actions, for example:
 
 ## Complete example
 
-The script below combines all four operations into a single automation. It tracks power consumption peaks across multiple devices, allows checking the counter on demand and resets it every night.
-
-```js
-if (global.consumptionPeaks === undefined) {
-    global.consumptionPeaks = 0;
-}
-var officeClima = Shelly.getDevice("54320465cca8");
-var washingMachine = Shelly.getDevice("e86beae35418");
-var hydrophorePump = Shelly.getDevice("d48afc7a5bc8");
-var clima = Shelly.getDevice("d48afc79b7c0");
-var bluetoothButton = Shelly.getDevice("XB137192906317954");
-var holdOff = 1;
-
-function peaksIncrement() {
-    if (global.consumptionPeaks === undefined) {
-        global.consumptionPeaks = 0;
-    }
-    global.consumptionPeaks++;
-    Shelly.sendPhoneStandardNotification(
-        "Peaks incremented to " + global.consumptionPeaks,
-        "0"
-    );
-}
-
-Shelly.setTriggerWithHoldOff(officeClima, "o1PowerConsumption > 1500", holdOff, peaksIncrement);
-Shelly.setTriggerWithHoldOff(washingMachine, "o1PowerConsumption > 1500", holdOff, peaksIncrement);
-Shelly.setTriggerWithHoldOff(hydrophorePump, "o1PowerConsumption > 1500", holdOff, peaksIncrement);
-Shelly.setTriggerWithHoldOff(clima, "o1PowerConsumption > 1500", holdOff, peaksIncrement);
-
-function getPeaksValue() {
-    if (global.consumptionPeaks === undefined) {
-        Shelly.sendPhoneStandardNotification("Value is 0", "0");
-    } else {
-        Shelly.sendPhoneStandardNotification(
-            "Value is " + global.consumptionPeaks,
-            "0"
-        );
-    }
-}
-
-Shelly.setTriggerOnce(bluetoothButton, "o1PressedTwice", getPeaksValue);
-
-function clearPeaksCount() {
-    var value;
-    if (global.consumptionPeaks === undefined) {
-        value = 0;
-    } else {
-        value = global.consumptionPeaks;
-    }
-    Shelly.sendEmailNotification(
-        "Peaks value will be cleared. Value before reset: " + value,
-        "0"
-    );
-    global.consumptionPeaks = 0;
-}
-
-Shelly.setScheduleTrigger("23:59", [1, 2, 3, 4, 5, 6, 7], clearPeaksCount);
-```
+See the example - **[Peak consumption tracker](https://docs.sp.infn.dev/appendix/examples-list/global-variables/peak-consumption-tracker)**.
 
 ## More examples
 
 - **[Morning routine with button press](https://docs.sp.infn.dev/appendix/examples-list/global-variables/morning-routine-button-press/)**
 - **[Motion-activated lights with timer](https://docs.sp.infn.dev/appendix/examples-list/global-variables/motion-activated-lights-timer)**
-- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Humidifier on every other Wednesday](https://docs.sp.infn.dev/appendix/examples-list/global-variables/humidifier-every-other-wednesday)**
+- **[Door inactivity alert](https://docs.sp.infn.dev/appendix/examples-list/global-variables/door-light-inactivity-alert)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
+- **[Garage door control](https://docs.sp.infn.dev/appendix/examples-list/global-variables/garage-door-control)**
 
 ## Creation through the UI
 

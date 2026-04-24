@@ -100,7 +100,7 @@ This example demonstrates how to trigger every available notification type. The 
 - **[Car charge status](https://docs.sp.infn.dev/appendix/examples-list/notifications/car-charge-status)**
 - **[Button help alert](https://docs.sp.infn.dev/appendix/examples-list/notifications/button-help-alert)**
 - **[Door status notification](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/door-status-notification/)**
-- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Full home daily automation](https://docs.sp.infn.dev/appendix/examples-list/multiple-triggers/full-home-daily-automation)**
 
 ## Creation through the UI
