@@ -1,5 +1,8 @@
 {
   "label": "Examples list",
-  "position": 8,
-  "className": "hidden"
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "examples-list"
+  }
 }

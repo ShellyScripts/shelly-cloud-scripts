@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 1
 id: examples-list
 title: Automation examples overview
 sidebar_label: Examples list
