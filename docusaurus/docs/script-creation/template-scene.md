@@ -11,7 +11,7 @@ To start, select a **template** (_e.g., Air condition heating, Motion light, Aut
 
 Next, using the interface, **configure** the template by selecting the **room**, assigning the **devices** that will participate in the automation and defining the required **parameters** for the script logic. Finally, set the **active time schedule** to control when the script is allowed to run. This configuration ensures the script operates only with the specified devices and within the defined time window.
 
-If you want to see how a template is represented in a script, take a look at this **[example](https://docs.sp.infn.dev/examples-list/parameters/bedroom-temp-ac-control)**.
+If you want to see how a template is represented in a script, take a look at this **[example](https://docs.sp.infn.dev/appendix/examples-list/parameters/bedroom-temp-ac-control)**.
 
 ## Creation through the UI
 

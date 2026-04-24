@@ -92,16 +92,16 @@ This example demonstrates how to trigger every available notification type. The 
 
 ## More examples
 
-- **[Motion detection alert](https://docs.sp.infn.dev/examples-list/devices/sensor/motion-detection-alert)**
-- **[Low brightness alert](https://docs.sp.infn.dev/examples-list/devices/light/low-brightness-alert)**
-- **[Check battery status](https://docs.sp.infn.dev/examples-list/devices/sensor/check-battery-status)**
-- **[Low light alert](https://docs.sp.infn.dev/examples-list/devices/sensor/low-light-alert)**
-- **[Daily morning coffee](https://docs.sp.infn.dev/examples-list/devices/relay/daily-morning-coffee)**
-- **[Car charge status](https://docs.sp.infn.dev/examples-list/notifications/car-charge-status)**
-- **[Button help alert](https://docs.sp.infn.dev/examples-list/notifications/button-help-alert)**
-- **[Door status notification](https://docs.sp.infn.dev/examples-list/devices/sensor/door-status-notification/)**
-- **[Weekend washing machine monitor](https://docs.sp.infn.dev/examples-list/global-variables/washing-machine-monitor)**
-- **[Full home daily automation](https://docs.sp.infn.dev/examples-list/multiple-triggers/full-home-daily-automation)**
+- **[Motion detection alert](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/motion-detection-alert)**
+- **[Low brightness alert](https://docs.sp.infn.dev/appendix/examples-list/devices/light/low-brightness-alert)**
+- **[Check battery status](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/check-battery-status)**
+- **[Low light alert](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/low-light-alert)**
+- **[Daily morning coffee](https://docs.sp.infn.dev/appendix/examples-list/devices/relay/daily-morning-coffee)**
+- **[Car charge status](https://docs.sp.infn.dev/appendix/examples-list/notifications/car-charge-status)**
+- **[Button help alert](https://docs.sp.infn.dev/appendix/examples-list/notifications/button-help-alert)**
+- **[Door status notification](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/door-status-notification/)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
+- **[Full home daily automation](https://docs.sp.infn.dev/appendix/examples-list/multiple-triggers/full-home-daily-automation)**
 
 ## Creation through the UI
 

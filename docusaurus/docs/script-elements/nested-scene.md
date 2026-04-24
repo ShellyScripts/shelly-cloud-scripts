@@ -16,13 +16,13 @@ This allows you to use scenes in the code. A variable for the scene is created.
 var bedtimeLightsOff = Shelly.getScene("x");
 ```
 
-:::note
+:::info
 See the full list of available scene actions [here](https://docs.sp.infn.dev/actions/scene-action/)
 :::
 
 ## More examples
 
-- **[Automation for cooking](https://docs.sp.infn.dev/examples-list/active-time/automation-for-cooking)**
+- **[Automation for cooking](https://docs.sp.infn.dev/appendix/examples-list/active-time/automation-for-cooking)**
 
 ## Creation through the UI
 
