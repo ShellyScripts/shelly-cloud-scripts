@@ -33,6 +33,37 @@ if (global.consumptionPeaks === undefined) {
 Always guard initialization with an `undefined` check. This ensures the variable is only set once and its value is preserved across runs.
 :::
 
+### Storing complex values
+
+Global variables are not limited to numbers or strings. They can store objects and arrays too.
+
+**Object** — useful when you want to track separate counts per device under one variable:
+
+```js
+if (global.consumptionPeaks === undefined) {
+    global.consumptionPeaks = {
+        officeClima: 0,
+        washingMachine: 0
+    };
+}
+
+global.consumptionPeaks.officeClima++;
+global.consumptionPeaks.washingMachine++;
+```
+
+**Array** — useful when you want to record the actual peak values over time:
+
+```js
+if (global.consumptionPeaks === undefined) {
+    global.consumptionPeaks = [];
+}
+
+global.consumptionPeaks.push(53);
+global.consumptionPeaks.push(111);
+global.consumptionPeaks.push(134);
+// global.consumptionPeaks is now [53, 111, 134]
+```
+
 ### Using a variable
 
 Once created, a variable can be read and updated inside any function or trigger. A common pattern is to increment a counter each time an event fires.
