@@ -15,4 +15,4 @@ If you want to see how a template is represented in a script, take a look at thi
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/ui/scene-script-creation/script-templates)**.
+See this **[page](https://docs.sp.infn.dev/ui-and-snippets/scene-script-creation/script-templates)**.

@@ -15,4 +15,4 @@ Only Manual Scenes can be converted.
 
 ## Creation through the UI
 
-See this **[page](https://docs.sp.infn.dev/ui/scene-script-creation/manual-scene)**.
+See this **[page](https://docs.sp.infn.dev/ui-and-snippets/scene-script-creation/manual-scene)**.

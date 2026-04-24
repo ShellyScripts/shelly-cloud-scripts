@@ -46,6 +46,7 @@ sidebar_label: Examples list
 - **[Door status notification](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/door-status-notification)**
 - **[Motion detection turns on light](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/turn-on-light-motion)**
 - **[Sensors turn on devices](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/sensors-turn-on-devices)**
+- **[Prepare coffee](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/prepare-coffee)**
 
 ## Virtual devices
 
