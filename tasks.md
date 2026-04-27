@@ -36,7 +36,7 @@
 - [-] да пише, че при записване на скрипта той се обработва и се извършват различни проверки дали скркпта е валиден, съответно ако не сработят се генерират грешки. съоответно ако са открити грешки сктипта не става активен
 - [-] за runtime да пише че по време на изпълнението се следи дали скрипта не нарушава ограниченията на sandbox-a
 - [-] тук също да пише че ако се появт runtime грешки скрипта се маркира като неактивен и не се изпълнява повече
-- [] да се махнат указанията към потребителите от описанието на грешките; This feature is not allowed in scripts. Use Shelly triggers and scheduling methods instead => This feature is not allowed in scripts
+- [-] да се махнат указанията към потребителите от описанието на грешките; This feature is not allowed in scripts. Use Shelly triggers and scheduling methods instead => This feature is not allowed in scripts
 
 ### How Scripts are structured?
 
