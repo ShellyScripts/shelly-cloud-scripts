@@ -10,7 +10,7 @@ Snippets are added through the **Snippets** button in the Script Editor.
 
 ## Components
 
-The Snippets menu includes elements such as **Device**, **Nested Scene**, **Alarm**, **Group**, **Trigger**, **Action**, **Active Time**, and **Global Variable**. Each snippet inserts a code block based on the data you select in the dialog.
+The Snippets menu includes elements such as **Device**, **Nested Scene**, **Alarm**, **Group**, **Trigger**, **Action**, **Active Time** and **Global Variable**. Each snippet inserts a code block based on the data you select in the dialog.
 
 <img src="/img/ui-and-snippets/snippets-panel.png" alt="Snippets panel" width="400" />
 
@@ -56,7 +56,7 @@ The snippet inserts a reference that lets your script enable, disable or toggle 
 
 ## Device groups
 
-You select a device group such as lights, relays, or plugs.  
+You select a device group such as lights, relays or plugs.  
 The system retrieves:
 
 - The **group ID**;
@@ -74,7 +74,7 @@ The system retrieves:
 - The **device ID**;
 - The **property name**;
 - The **trigger type**;
-- The **handler name** (or an anonymous function);
+- The **handler name** (there is no name if the handler is an anonymous function);
 
 Available trigger types:
 
@@ -128,7 +128,7 @@ The system retrieves:
 
 ## Global variables
 
-You can create, read, or update a global variable.  
+You can create, read or update a global variable.  
 The system retrieves:
 
 - The **variable name**;
@@ -138,9 +138,9 @@ The system retrieves:
 <img src="/img/global-variables/global-variable-set.png" alt="Set the global variable" width="600" />
 <img src="/img/global-variables/global-variable-new.png" alt="Create a new global variable" width="600" />
 
-# Actions
+## Actions
 
-## Device action
+### Device action
 
 You choose a device property (e.g., `o1On`) and set a value, delay or timeout.  
 The system retrieves:
@@ -156,7 +156,7 @@ Other device types ignore this field.
 
 <img src="/img/actions/script-add-device-action.png" alt="Script page add device action" width="600" />
 
-## Notification action
+### Notification action
 
 You choose a notification type.  
 The system retrieves:
@@ -166,7 +166,7 @@ The system retrieves:
 
 <img src="/img/actions/script-page-notifications.png" alt="Script page notifications" width="600" />
 
-## Scene action
+### Scene action
 
 You choose a scene and select an operation (enable, disable, run).  
 The system retrieves:
@@ -176,7 +176,7 @@ The system retrieves:
 
 <img src="/img/actions/script-page-add-scene-action.png" alt="Script page add scene action" width="600" />
 
-## Device group action
+### Device group action
 
 You choose a device group and apply a command to all devices inside it.  
 The system retrieves:
@@ -187,7 +187,7 @@ The system retrieves:
 
 <img src="/img/actions/script-add-group-action.png" alt="Script page add group action" width="600" />
 
-## Alarm action
+### Alarm action
 
 You choose an alarm and define how the script should control it.  
 The system retrieves:
