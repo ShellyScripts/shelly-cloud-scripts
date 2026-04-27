@@ -4,124 +4,195 @@ sidebar_position: 2
 
 # Snippets
 
-Snippets are predefined script elements you can quickly insert to speed up development. They provide ready‑made structures such as device references, conditions and actions, so you don’t have to write them manually. Snippets can be added using the Snippets button in the editor.
+Snippets are predefined script elements you can quickly insert to speed up development. They provide ready‑made structures such as device references, conditions and actions, so you don’t have to write them manually. 
+
+Snippets are added through the **Snippets** button in the Script Editor.
 
 ## Components
 
-The Snippets menu provides a list of predefined script elements - such as Device, Nested Scene, Alarm, Group, Trigger, Action, Active Time and Global variable. These elements can be inserted directly into your script. They help you quickly build automation logic by adding structured components.
+The Snippets menu includes elements such as **Device**, **Nested Scene**, **Alarm**, **Group**, **Trigger**, **Action**, **Active Time**, and **Global Variable**. Each snippet inserts a code block based on the data you select in the dialog.
 
-<img src="/img/ui-and-snippets/snippets-panel.png" alt="Script page add device" width="400" />
+<img src="/img/ui-and-snippets/snippets-panel.png" alt="Snippets panel" width="400" />
 
-### Devices
+## Devices
 
-The event that starts an automation running is called trigger. You can choose one of the following trigger cases:
+The **Device** snippet lets you add a device reference to your script.  
+You select:
 
-- DeviceTrigger on any change (check).
-- DeviceTrigger once with value (check).
-- DeviceTrigger once with hold off (check, holdOff).
-- Repeated DeviceTrigger (check).
+- **Room** - To filter devices visually;  
+- **Device** - The specific device you want to use; 
+
+The system automatically retrieves:
+
+- The **device ID**;
+- The **device type**;
+
+The code preview shows exactly how the device will appear in your script.
 
 <img src="/img/script-editor/script-page-add-device.png" alt="Script page add device" width="600" />
-<img src="/img/triggers-and-conditions/add-trigger.png" alt="Add trigger" width="600" />
 
-### Nested scenes
+## Nested scenes
 
-In the dialog you choose the scene you want to use. On the code preview you can see how it looks.
+You choose an existing scene, and the system retrieves:
+
+- The **scene ID**;
+- The **scene name**;
+
+The snippet inserts a reference that allows your script to run and control that scene.
 
 <img src="/img/script-editor/script-page-add-nested-scene.png" alt="Script page add nested scene" width="600" />
 
-### Alarms
+## Alarms
 
-A dialog appears and you choose the alarm you want to use. On the code preview you can see how it looks.
+You select an alarm from the list.  
+The system retrieves:
+
+- The **alarm ID**;
+- The **alarm name**;
+
+The snippet inserts a reference that lets your script enable, disable or toggle the alarm.
 
 <img src="/img/script-editor/script-page-add-alarm.png" alt="Script page add alarm" width="600" />
 
-### Device groups
+## Device groups
 
-On this dialog you select a group. On the code preview you can see how it looks.
+You select a device group such as lights, relays, or plugs.  
+The system retrieves:
+
+- The **group ID**;
+- The **group type**;
+
+The snippet inserts a reference that allows you to control all devices in the group.
 
 <img src="/img/script-editor/script-page-add-group.png" alt="Script page add group" width="600" />
 
-### Triggers
+## Triggers
 
-You select the device, then you choose which property to monitor, set a comparison operator and enter the value that will be used for the condition. On the code preview you can see how it looks.
+You select a device, choose a property, set a comparison operator and enter a value.  
+The system retrieves:
 
-The available triggers are:
+- The **device ID**;
+- The **property name**;
+- The **trigger type**;
+- The **handler name** (or an anonymous function);
 
-- DeviceTrigger On Any Change (device, condition, handler).
-- DeviceTrigger Once With Value (device, condition, handler).
-- DeviceTrigger Once With Hold Off (device, condition, holdOff, handler).
-- Repeated DeviceTrigger (device, condition, handler).
+Available trigger types:
+
+- DeviceTrigger On Any Change;  
+- DeviceTrigger Once With Value;  
+- DeviceTrigger Once With Hold Off;  
+- Repeated DeviceTrigger;  
 
 <img src="/img/triggers-and-conditions/add-trigger.png" alt="Add trigger in the editor" width="600" />
 
-### Time Triggers
+## Time Triggers
 
-Time triggers allow to define when an automation should trigger based on time‑related rules. On the code preview you can see how it looks.
+Time triggers define when a script should run based on time rules.  
+The system retrieves:
 
-The available time triggers are:
+- **days**;
+- **time values**;
+- **solar event parameters**;
+- **timer intervals**;
 
-- Set Schedule Trigger (time, days, handler).
-- Set Solar Trigger (params, handler).
-- Set Timer Trigger (minutes, handler).
-- Set DateTime Trigger (date, time, handler).
+Available time triggers:
+
+- Schedule Trigger;
+- Solar Trigger;  
+- Timer Trigger;  
+- DateTime Trigger;  
 
 <img src="/img/triggers-and-conditions/script-page-add-time-trigger.png" alt="Script page add time trigger" width="600" />
 
-### Solar condition
+## Solar condition
 
-You can choose between sunrise or sunset, specify whether the trigger occurs before or after the event and set a time offset. On the code preview you can see how it looks.
+You choose sunrise or sunset, select before/after and set an offset.  
+The system retrieves:
+
+- The **solar event type**;
+- The **offset value**;
+- The **comparison mode**;
 
 <img src="/img/triggers-and-conditions/script-page-add-solar-condition.png" alt="Script page add solar condition" width="600" />
 
-### Active time
+## Active time
 
-In the dialog you select specific weekdays and define a start and end time during which a script is permitted to run. All days are enabled and the time range spans the full day, with options to adjust hours and minutes before saving the interval.
+You select the days and the time interval during which the script is allowed to run.  
+The system retrieves:
+
+- **start time**;
+- **end time**;
+- **active weekdays**;
 
 <img src="/img/script-creation/time-interval.png" alt="Active time" width="600" />
 
-### Global variables
+## Global variables
 
-This dialog lets you create a global variable and choose how it will be used in the script. You select whether you want to retrieve the value, set a value or initialize it. The code preview shows how the variable will look in the generated code.
+You can create, read, or update a global variable.  
+The system retrieves:
+
+- The **variable name**;
+- The **value**;
 
 <img src="/img/global-variables/global-variable-get.png" alt="Get the global variable" width="600" />
 <img src="/img/global-variables/global-variable-set.png" alt="Set the global variable" width="600" />
 <img src="/img/global-variables/global-variable-new.png" alt="Create a new global variable" width="600" />
 
-## Actions
+# Actions
 
-### Device action
+## Device action
 
-When the script runs actions configure how a device should behave. In the dialog a property (such as o1On) can be assigned a value, along with optional delay and timeout parameters. A code preview displays the resulting action.
+You choose a device property (e.g., `o1On`) and set a value, delay or timeout.  
+The system retrieves:
+
+- The **device ID**;
+- The **property name**;
+- The **action parameters**;
 
 :::tip
-**Only relay devices support timeout.**
-
-Lights, sensors and other device types ignore this field.
+Only relay devices support timeout.  
+Other device types ignore this field.
 :::
 
 <img src="/img/actions/script-add-device-action.png" alt="Script page add device action" width="600" />
 
-### Notification action
+## Notification action
 
-The dialog displays the available notification types you can add to your script, allowing you to define how to be notified when the action is executed.
+You choose a notification type.  
+The system retrieves:
+
+- The **notification channel**;
+- The **message type**;
 
 <img src="/img/actions/script-page-notifications.png" alt="Script page notifications" width="600" />
 
-### Scene action
+## Scene action
 
-The interface displays the available operations, allowing you to enable, disable, trigger or otherwise control another scene. In this example, the scene **bedtimeLightsOff** is selected and the preview shows how the chosen action looks like.
+You choose a scene and select an operation (enable, disable, run).  
+The system retrieves:
+
+- The **scene ID**;
+- The **action type**;
 
 <img src="/img/actions/script-page-add-scene-action.png" alt="Script page add scene action" width="600" />
 
-### Device group action
+## Device group action
 
-In the dialog you pick a device group such as relays, lights or plugs. Then, you apply a command to all devices inside it.
+You choose a device group and apply a command to all devices inside it.  
+The system retrieves:
+
+- The **group ID**;
+- The **group type**;
+- The **action parameters**;
 
 <img src="/img/actions/script-add-group-action.png" alt="Script page add group action" width="600" />
 
-### Alarm action
+## Alarm action
 
-You can pick a specific alarm and define how the script should control it.
+You choose an alarm and define how the script should control it.  
+The system retrieves:
+
+- The **alarm ID**;
+- The **action type**;
 
 <img src="/img/actions/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />

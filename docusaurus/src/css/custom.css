@@ -66,10 +66,9 @@
   display: none;
 }
 
-/* Darker NOTE block for better readability */
 .theme-admonition.theme-admonition-note {
-  --ifm-alert-background-color: #727f9c;
+  --ifm-alert-background-color: rgba(114, 127, 156, 0.25);
   --ifm-alert-border-color: #4d79ff;
-  --ifm-alert-color: #e6e9ef;
-  color: #ffffff;
+  --ifm-alert-color: #1a1a1a;
+  color: #1a1a1a;
 }
