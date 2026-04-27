@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 4
 id: parameters
 title: Script parameters
 sidebar_label: Script parameters

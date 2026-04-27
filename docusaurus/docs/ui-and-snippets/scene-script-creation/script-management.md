@@ -1,8 +1,8 @@
 ---
 sidebar_position: 1
-id: scene-management
-title: Scene management interface
-sidebar_label: Scene management
+id: script-management
+title: Script management
+sidebar_label: Script management
 ---
 
 The **All Scenes** screen provides a clear and intuitive way to manage your smart home automations. It brings all your custom scenarios together in one place, allowing you to quickly review what is active, make adjustments or create entirely new automations.

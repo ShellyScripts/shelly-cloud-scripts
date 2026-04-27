@@ -4,6 +4,6 @@
   "link": {
     "type": "generated-index",
     "title": "UI overview",
-    "description": "This section provides information about available snippets and templates used for building scripts and automations."
+    "description": "This section provides visual examples and screenshots of the Shelly interface to help you understand how different parts of the platform look and work. It includes images of the script editor, snippets, scene creation tools, virtual devices, and ID retrieval screens. Use this section whenever you need a quick visual reference while building or managing your automations."
   }
 }

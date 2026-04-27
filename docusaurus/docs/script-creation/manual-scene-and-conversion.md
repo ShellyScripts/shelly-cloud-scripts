@@ -12,7 +12,3 @@ To convert a Scene into a Script, you must start with a Manual Scene. Scenes cre
 :::info
 Only Manual Scenes can be converted.
 :::
-
-## Creation through the UI
-
-See this **[page](https://docs.sp.infn.dev/ui-and-snippets/scene-script-creation/manual-scene)**.
