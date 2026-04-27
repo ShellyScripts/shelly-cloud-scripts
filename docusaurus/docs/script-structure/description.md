@@ -1,65 +1,49 @@
 ---
 sidebar_position: 2
 id: description
-title: Description of Scene triggering
-sidebar_label: Scene triggering
+title: How scripts work
+sidebar_label: How scripts work
 ---
 
-A **Scene** is an event-driven automation that executes when a trigger event occurs, typically a device state change (motion detected, door opened/closed, relay toggled, temperature crossing a threshold or a time condition is met). This page explains how **Scene Triggering** works, how to avoid unwanted repetitions, common error types and practical strategies to make scene scripts stable.
+Scripts in Shelly are event‑driven automations. They run only when something happens - a device changes state, a value crosses a threshold, or a scheduled moment is reached. This page explains how scripts behave after a trigger fires, how events are processed, and how to keep automations stable and predictable.
 
-## How scenes are triggered
+## Event‑driven execution
 
-Scenes run in response to events registered during initialization or by the trigger configuration.
+A script does not run continuously. It executes only when a new event occurs. If nothing changes, the script remains inactive.
 
-**Typical trigger types:**
+Events can be:
 
-- **State change** - Sensor or input changes value.
-  - `motion = false -> true`
-- **Threshold crossing** - Numeric value crosses a configured limit
-  - `temperature > 30`
-- **Schedule** - Time-based triggers or recurring timers.
+- Sensor reporting a new value; 
+- Device toggling ON or OFF; 
+- Numeric value crossing a limit;  
+- Scheduled time being reached;  
 
-:::info
-When an event occurs, the script evaluates the trigger’s condition logic and decides whether to execute the handler.
-:::
-
-## What is an event
-
-An **event** is a change that happens and can be detected. Scenes react only when such an event occurs.
-
-Events are generated when something changes, such as:
-
-- **A sensor reports a new value**
-  - motion goes from false to true;
-  - door goes from closed to open;
-- **A numeric value crosses a threshold**
-  - temperature rises above 30°C;
-- **A scheduled time is reached**
-  - every day at 08:00;
-- **A device action happens**
-  - relay toggles ON or OFF;
-
-Events are the starting point for every scene. If no new event occurs, the scene will not run.
+Once an event arrives, the script evaluates its logic and decides whether to run.
 
 ## Preventing repeated executions
 
-**Scenes** do not continuously loop just because a condition remains true. They are event-driven: if the condition stays unchanged, the scene will not re-trigger until a new event occurs.
+Scripts do **not** loop automatically. If a condition stays true, the script will **not** re-run until a new event happens. To create repeated behavior, use timers, repeated triggers or your own scheduling logic.
 
-- **Single-event behavior** - A trigger fires when the observed state changes.
+## Script lifecycle
 
-:::note
-Continuous true state does not cause repeated triggers.
-:::
+A script follows a predictable flow:
 
-- **Repeated triggers** - Use repeated triggers or timers when continuous execution is required.
-- **Cooldowns** - Implement time-based guards to avoid rapid re-triggering.
+1. **Initialization**  
+   The script loads, registers its triggers, and prepares internal state.
+2. **Event occurs**  
+   A device update, threshold crossing, or time event is received.
+3. **Condition evaluation**  
+   The script checks whether the event matches the logic you defined.
+4. **Action execution**  
+   Commands are sent to devices, variables are updated and follow‑up actions are scheduled.
 
-Here is a simple example: a motion sensor triggers a scene when motion becomes detected. While motion remains detected, the scene will not re-run until motion changes state again `(true -> false -> true)`.
+## Why this matters
 
-## Runtime flow and trigger lifecycle
+Understanding how scripts work helps you:
 
-- **Initialization** - Scene registers triggers and prepares state.
-- **Event occurs** - A registered trigger fires (state change, threshold, schedule).
-- **Condition evaluation** - Scene checks its conditions; if true, it proceeds.
-- **Action execution** - Scene performs commands, updates state.
-- **Post-action** - Update last-run timestamps, set cooldowns or schedule follow-ups.
+- Avoid unwanted repeated executions; 
+- Design stable automations;  
+- Use timers correctly; 
+- Build more advanced logic without unnecessary complexity; 
+
+This page focuses on **script behavior**, while the **[Triggers](https://docs.sp.infn.dev/triggers/overview)** page explains how scripts are started. Together, they give a complete picture of how Shelly automations work.
