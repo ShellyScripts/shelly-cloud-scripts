@@ -63,5 +63,5 @@
 
 ### Comparison between Device Script and Scene Script
 
-- [] да се преименува на Device Scripts vs Scene Scripts
+- [-] да се преименува на Device Scripts vs Scene Scripts
 

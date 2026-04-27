@@ -1,8 +1,8 @@
 ---
 sidebar_position: 4
 id: device-scripts
-title: Comparison between Device Script and Scene Script
-sidebar_label: Device Scripts
+title: Device Scripts vs Scene Scripts
+sidebar_label: Device and Scene Scripts
 ---
 
 Device Scripts run directly on a specific Shelly device. Unlike cloud-based Scene Scripts, they execute locally, providing fast response times and reliable operation even without an internet connection.
