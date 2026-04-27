@@ -1,7 +1,7 @@
 var garageDoor = Shelly.getDevice("x");  // Garage Door
 var button = Shelly.getDevice("y");  // Button
 
-function garageDoorControl(){
+function garageDoorControl() {
   garageDoor.open = true;
   garageDoor.open = {
     value: false,

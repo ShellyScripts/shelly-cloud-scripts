@@ -142,7 +142,7 @@ a:hover{ text-decoration: underline; }
 .btn:active{ transform: translateY(1px); }
 
 .mobile-toc-btn{ display:none; }
-@media (max-width: 980px){
+@media (max-width: 980px) {
   .mobile-toc-btn{ display:inline-flex; }
 }
 
@@ -175,10 +175,10 @@ a:hover{ text-decoration: underline; }
   box-shadow: var(--shadow);
   padding: 28px 26px;
 }
-@media (min-width: 1400px){
+@media (min-width: 1400px) {
   .content{ padding: 34px 34px; }
 }
-@media (max-width: 980px){
+@media (max-width: 980px) {
   .wrap{ grid-template-columns: 1fr; }
   .sidebar{ display:none; position: relative; top:auto; max-height:none; }
   .sidebar.open{ display:block; }

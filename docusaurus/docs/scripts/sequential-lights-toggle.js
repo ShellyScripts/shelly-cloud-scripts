@@ -4,7 +4,7 @@ var light3 = Shelly.getDevice("z");
 var light4 = Shelly.getDevice("m");
 var motionSensor = Shelly.getDevice("q");
 
-function lightsToggle(){
+function lightsToggle() {
     if (motionSensor.noMotion && motionSensor.illuminance < 30) {
         light1.on = { value: true, delay: "0s" };
         light2.on = { value: true, delay: "1s" };

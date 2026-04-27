@@ -5,31 +5,34 @@ title: Script templates
 sidebar_label: Script templates
 ---
 
-Templates are ready‑made script examples that help you create automations quickly. Each template provides the basic logic, event handling and common automation patterns needed for a typical scenario, so you don’t have to start from scratch. You simply choose a template, select your devices, adjust a few settings and save. This makes the process faster, reduces mistakes and allows anyone (even without programming experience) to build reliable automations with minimal effort.
+Script templates are fully working, pre‑built automations designed to help you create reliable scripts with almost no effort. They are not simple examples or code samples - each template contains a complete, tested implementation that follows best practices and handles the scenario in an optimal way.
 
-**Using templates offers several advantages:**
+When creating a script from a template, you only need to select your devices and set the required parameters through the UI. The system automatically applies the correct logic, conditions and timing, so the script is ready to run immediately without any manual editing. Advanced users can still open the script, extend it or adapt it to more complex needs, but this is optional.
 
-- **Faster setup** - No need to build a script entirely from scratch.
-- **Fewer mistakes** - The core structure, events and timers are already implemented correctly.
-- **Best practices included** - Common patterns such as overheat protection, delays and retry logic are built in.
-- **Easy to customize** - In most cases, only a few values need to be adjusted (device IDs, thresholds, timeouts).
-- **Based on real user scenarios** - The provided templates are derived from actual scenes that users frequently create.
-- **Cover the most common automations** - Each template implements a widely used automation pattern, ensuring relevance and practicality.
-- **Accessible for non‑programmers** - Templates make it possible for users with no coding experience to create complex and reliable scenes by simply modifying predefined parameters.
+Templates are also a great starting point for building more advanced automations. They show how common scenarios are implemented correctly and provide a solid foundation that you can expand on.
 
-:::info
-Templates serve as both a learning tool and a productivity booster
+## Why use templates?
 
-This allows users of all skill levels to create proper automations.
-:::
+- **Ready to run** - Each template is a complete, functional automation.
+- **Tested and reliable** - Logic, timing and safety checks follow best practices.
+- **No coding required** - Devices and parameters are selected directly from the UI.
+- **Instant results** - Scripts work immediately after creation.
+- **Easy to customize** - Advanced users can modify or extend the script if needed.
+- **Great learning tool** - Templates demonstrate how proper automations are structured.
 
-## Suggested Templates
+## Suggested templates
 
-Here are included templates for the most commonly created Scenes, allowing users to quickly select and use them without having to build everything from scratch. These templates simplify the setup process and help users get started faster by providing ready‑made examples that can be customized. See the **[suggested templates](https://docs.sp.infn.dev/appendix/templates)**
+This section includes templates for the most common automation scenarios. They allow you to quickly create a working script without writing code. See the **[suggested templates](https://docs.sp.infn.dev/appendix/templates)**.
 
 ## Creation through the UI
 
-First, select a ready-made template, then configure the devices and parameters it uses and finally choose the specific days and time interval during which the automation should run.
+**To create a template script:**
+
+1. Choose a template.
+2. Select the devices it should use.
+3. Adjust the parameters.
+4. Set the active time and days.
+5. Save - the script is ready to run.
 
 <img src="/img/script-creation/add-template-scene.png" alt="Add a Template Scene" width="600" />
 <img src="/img/script-creation/template-scene-parts.png" alt="Template Scene parts" width="600" />

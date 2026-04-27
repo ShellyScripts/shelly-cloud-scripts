@@ -1,7 +1,7 @@
 var light = Shelly.getDevice("x");
 
-function lowLightNotification(){
-    if (light.on && light.brightness < 30){
+function lowLightNotification() {
+    if (light.on && light.brightness < 30) {
         Shelly.sendPhoneStandardNotification("Low light!");
     }
 }

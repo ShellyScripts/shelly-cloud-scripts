@@ -1,7 +1,7 @@
 var kitchenDoor = Shelly.getDevice("x");
 var coffee = Shelly.getDevice("y"); 
 
-function prepareCoffee(){
+function prepareCoffee() {
     coffee.o1On = {
         value: true,
         timeout: "15m",

@@ -7,8 +7,8 @@ var ac = Shelly.getDevice("x");
 var tempSensor = Shelly.getDevice("y"); 
 var homeaway = Virtual.getDevice("z_200");
 
-function highTemperature(){
-  if (Shelly.checkActiveTime({start: "10:00", duration: "600", days: [1, 2, 3, 4, 5, 6, 7]})){
+function highTemperature() {
+  if (Shelly.checkActiveTime({start: "10:00", duration: "600", days: [1, 2, 3, 4, 5, 6, 7]})) {
       ac.on = true;
   }
 }

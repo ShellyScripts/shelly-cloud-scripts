@@ -1,12 +1,12 @@
-(function(){
+(function() {
   const btn = document.getElementById('tocToggle');
   const sidebar = document.getElementById('sidebar');
-  if(btn && sidebar){
+  if(btn && sidebar) {
     btn.addEventListener('click', () => sidebar.classList.toggle('open'));
   }
 })();
 
-(function(){
+(function() {
   const pres = document.querySelectorAll('pre');
   pres.forEach(pre => {
     const btn = document.createElement('button');
@@ -18,7 +18,7 @@
         await navigator.clipboard.writeText(pre.innerText);
         btn.textContent = 'Copied';
         setTimeout(() => btn.textContent = 'Copy', 1200);
-      }catch(e){
+      }catch(e) {
         btn.textContent = 'Failed';
         setTimeout(() => btn.textContent = 'Copy', 1400);
       }
@@ -27,7 +27,7 @@
   });
 })();
 
-(function(){
+(function() {
   const heads = document.querySelectorAll('h1[id], h2[id], h3[id], h4[id]');
   heads.forEach(h => {
     const a = document.createElement('a');
@@ -39,7 +39,7 @@
   });
 })();
 
-(function(){
+(function() {
   const toc = document.querySelector('nav.toc');
   if(!toc) return;
 
@@ -53,7 +53,7 @@
     const a = li.querySelector(':scope > a');
     const sub = li.querySelector(':scope > ul');
 
-    if(sub && a){
+    if(sub && a) {
       const d = document.createElement('details');
       d.className = 'toc-acc';
       d.open = false;
@@ -68,7 +68,7 @@
       d.appendChild(sub);
 
       frag.appendChild(d);
-    }else if(a){
+    }else if(a) {
       const div = document.createElement('div');
       div.className = 'toc-item';
       div.appendChild(a);
@@ -81,7 +81,7 @@
 
   toc.addEventListener('toggle', (e) => {
     const d = e.target;
-    if(d && d.tagName === 'DETAILS' && d.classList.contains('toc-acc') && d.open){
+    if(d && d.tagName === 'DETAILS' && d.classList.contains('toc-acc') && d.open) {
       toc.querySelectorAll('details.toc-acc').forEach(other => {
         if(other !== d) other.open = false;
       });
@@ -89,22 +89,22 @@
   }, true);
 })();
 
-(function(){
+(function() {
   const toc = document.querySelector('nav.toc');
   const sidebar = document.getElementById('sidebar');
   if(!toc) return;
 
-  function offset(){
+  function offset() {
     const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scroll-offset'));
     return Number.isFinite(v) ? v : 14;
   }
 
-  function scrollToEl(el){
+  function scrollToEl(el) {
     const y = el.getBoundingClientRect().top + window.pageYOffset - offset();
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
 
-  function getIdFromHref(a){
+  function getIdFromHref(a) {
     const href = a.getAttribute('href') || '';
     if(!href.startsWith('#')) return null;
     return decodeURIComponent(href.slice(1));
@@ -126,19 +126,19 @@
 
   let lastActive = null;
 
-  function setActiveById(id, ensureVisible){
+  function setActiveById(id, ensureVisible) {
     if(lastActive === id) return;
     lastActive = id;
 
     links.forEach(l => l.classList.remove('active'));
     const a = idToLink.get(id);
-    if(a){
+    if(a) {
       a.classList.add('active');
 
       const d = a.closest('details.toc-acc');
       if(d) d.open = true;
 
-      if(ensureVisible){
+      if(ensureVisible) {
         a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       }
     }
@@ -159,12 +159,12 @@
     scrollToEl(el);
     setActiveById(id, true);
 
-    if(sidebar && sidebar.classList.contains('open')){
+    if(sidebar && sidebar.classList.contains('open')) {
       sidebar.classList.remove('open');
     }
   });
 
-  function isAtBottom(){
+  function isAtBottom() {
     const scrollBottom = window.pageYOffset + window.innerHeight;
     const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
     return scrollBottom >= (docHeight - 2);
@@ -172,11 +172,11 @@
 
   let ticking = false;
 
-  function updateActive(){
+  function updateActive() {
     ticking = false;
     if(!headings.length) return;
 
-    if(isAtBottom()){
+    if(isAtBottom()) {
       setActiveById(headings[headings.length - 1].id, true);
       return;
     }
@@ -184,20 +184,20 @@
     const line = offset() + 8;
     let current = headings[0];
 
-    for(let i=0; i<headings.length; i++){
+    for(let i=0; i<headings.length; i++) {
       const h = headings[i];
       const top = h.getBoundingClientRect().top;
       if(top <= line) current = h;
       else break;
     }
 
-    if(current && current.id){
+    if(current && current.id) {
       setActiveById(current.id, true);
     }
   }
 
   window.addEventListener('scroll', () => {
-    if(!ticking){
+    if(!ticking) {
       ticking = true;
       requestAnimationFrame(updateActive);
     }
@@ -208,12 +208,12 @@
   updateActive();
 })();
 
-(function(){
+(function() {
   const inp = document.getElementById('tocSearch');
   const toc = document.querySelector('nav.toc');
   if(!inp || !toc) return;
 
-  function allGroups(){
+  function allGroups() {
     return Array.from(toc.children);
   }
 
@@ -223,7 +223,7 @@
     const q = inp.value.trim().toLowerCase();
     const groups = allGroups();
 
-    if(!q){
+    if(!q) {
       groups.forEach(g => {
         g.style.display = '';
         if(g.tagName === 'DETAILS') g.open = false;

@@ -3,10 +3,10 @@ var tempSensor = Shelly.getDevice("y");
 var lights = Shelly.getDevice("z");
 var ac = Shelly.getDevice("m");
 
-function turnOnLight(){
+function turnOnLight() {
     lights.on = true;
 }
-function turnOnAC(){
+function turnOnAC() {
     ac.on = true;
 }
 

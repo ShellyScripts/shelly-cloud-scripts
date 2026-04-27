@@ -4,7 +4,7 @@ var light = Shelly.getDevice("z");
 
 global.buttonSinglePresses = 0;
 
-function turnOnDevices(){
+function turnOnDevices() {
   global.buttonSinglePresses++;
 
   if (global.buttonSinglePresses == 1) {

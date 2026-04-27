@@ -15,8 +15,8 @@ Conditions can be used only inside handlers.
 ```js
 var button = Shelly.getDevice("x");
 
-function lowBattery(){
-    if(button.battery == 30){
+function lowBattery() {
+    if(button.battery == 30) {
         Shelly.sendEmailNotification("Low battery"); 
     }
 }
@@ -30,8 +30,8 @@ Shelly.setTriggerOnce(button, "o1PressedOnce", lowBattery);
 var powerMeter = Shelly.getDevice("x");
 var boiler = Shelly.getDevice("y");
 
-function highPowerUsage(){
-    if (powerMeter.totalPower >= 1000){
+function highPowerUsage() {
+    if (powerMeter.totalPower >= 1000) {
         boiler.off = true
     }
 }
@@ -46,8 +46,8 @@ var lights = Shelly.getGroup(xxx);
 var colorLight = Shelly.getDevice("x");
 var doorSensor = Shelly.getDevice("y");
 
-function turnOffLights(){
-    if(colorLight.brightness >= 90){
+function turnOffLights() {
+    if(colorLight.brightness >= 90) {
         lights.turnOff();
     }
 }
@@ -60,8 +60,8 @@ Shelly.setTriggerOnce(doorSensor, "open", turnOffLights);
 ```js
 var relay = Shelly.getDevice("x");
 
-function turnOff(){
-    if(relay.o1PowerConsumption == 300){
+function turnOff() {
+    if(relay.o1PowerConsumption == 300) {
         relay.o1On = false;
     }
 }
@@ -75,8 +75,8 @@ Shelly.setTriggerOnce(relay, "o1On", turnOff);
 var motionSensor = Shelly.getDevice("x");
 var light = Shelly.getDevice("y");
 
-function increaseBrightness(){
-    if (light.brightness < 40){
+function increaseBrightness() {
+    if (light.brightness < 40) {
         light.brightness = 70;
     }
 }

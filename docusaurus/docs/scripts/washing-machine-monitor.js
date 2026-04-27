@@ -5,7 +5,7 @@ if (global.cycleCounter === undefined) {
     global.cycleCounter = 0;
 }
 
-function cleaningWashingMachine(){
+function cleaningWashingMachine() {
   if (global.cycleCounter >= 30) {
     Shelly.sendPhoneStandardNotification("Clean the Washing machine!", "0");
     global.cycleCounter = 0;
