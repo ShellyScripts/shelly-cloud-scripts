@@ -53,9 +53,7 @@
 
 - [-] да има повече текст
 - [-] не виждам нужда от страницата Creating a Manual Scene
-- [] Scene management interface да стане script management. да има изображение които показва панела със данни за скрипт и да има обяснение за елементите от този панел
-
-![alt text](image.png)
+- [-] Scene management interface да стане script management. да има изображение които показва панела със данни за скрипт и да има обяснение за елементите от този панел
 
 ### Explanation of Triggers
 
