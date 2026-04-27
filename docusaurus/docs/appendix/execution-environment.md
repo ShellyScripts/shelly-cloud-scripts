@@ -57,6 +57,9 @@ The Sandbox constantly monitors scripts to keep the system stable. A script is s
 
 - **Execution time** - If a script runs longer than 100 ms (for example, due to an endless loop), it is stopped.
 - **Memory usage** - If a script uses more memory than allowed, it is terminated.
-- **Infinite loops or recursion** - Scripts that loop forever or recurse too deeply are stopped once they hit time or depth limits.
+- **Infinite loops** - Scripts are stopped automatically if they run in an endless loop and exceed the allowed execution time.
+- **Recursion limits** - Scripts that recurse too deeply are terminated once they reach the maximum recursion depth.
 
-**Script disabling** - If a script fails or violates Sandbox rules, it may be automatically disabled and will not run again until the user enables it manually.
+:::warning
+If a script fails or violates Sandbox rules, it may be automatically disabled and will not run again until the user enables it manually.
+:::
