@@ -71,9 +71,10 @@ The snippet inserts a reference that allows you to control all devices in the gr
 You select a device, choose a property, set a comparison operator and enter a value.  
 The system retrieves:
 
+- The **trigger type**;
 - The **device name**;
 - The **property name**;
-- The **trigger type**;
+- The **property's parameters**;
 - The **handler name** (there is no name if the handler is an anonymous function);
 
 Available trigger types:
@@ -94,11 +95,11 @@ The system retrieves:
 - **time values**;
 - **solar event parameters**;
 - **timer intervals**;
+- The **handler name** (there is no name if the handler is an anonymous function);
 
 Available time triggers:
 
 - Schedule Trigger;
-- Solar Trigger;  
 - Timer Trigger;  
 - DateTime Trigger;  
 
@@ -161,10 +162,11 @@ Other device types ignore this field.
 You choose a notification type.  
 The system retrieves:
 
-- The **notification channel**;
-- The **message type**;
+- The **notification type**;
+- The **message**;
+- The **delay** (in seconds or minutes). Delay is optional;
 
-<img src="/img/actions/script-page-notifications.png" alt="Script page notifications" width="600" />
+<img src="/img/actions/script-page-add-notification-action.png" alt="Script page add notification action" width="600" />
 
 ### Scene action
 
@@ -182,7 +184,6 @@ You choose a device group and apply a command to all devices inside it.
 The system retrieves:
 
 - The **group name**;
-- The **group type**;
 - The **action parameters**;
 
 <img src="/img/actions/script-add-group-action.png" alt="Script page add group action" width="600" />

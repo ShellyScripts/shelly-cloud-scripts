@@ -63,3 +63,7 @@ The Sandbox constantly monitors scripts to keep the system stable. A script is s
 :::warning
 If a script fails or violates Sandbox rules, it may be automatically disabled and will not run again until the user enables it manually.
 :::
+
+## 
+
+<img src="/img/script-editor/get-device-id.png" alt="Retrieve Device ID" width="600" />

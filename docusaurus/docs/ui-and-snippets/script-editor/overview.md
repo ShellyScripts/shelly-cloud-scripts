@@ -11,7 +11,7 @@ The editor gives you direct control over how your automation behaves, reacts to 
 
 ### Snippets
 
-Snippets are designed to help you understand and use the API effectively. They are not static templates - each snippet dynamically generates code based on your actual device configuration. The system reads information about your devices, their settings and capabilities, and produces ready‑to‑use code that takes full advantage of the available API features.
+Snippets are not static templates - each snippet dynamically generates code based on your actual device configuration. The system reads information about your devices, their settings and capabilities and produces ready‑to‑use code.
 
 From the Snippets panel, you can access all base script elements and insert a new object into the current Script, allowing you to reference the selected device as a variable within your Script logic. It does not create a new Script entry on the device itself.
 

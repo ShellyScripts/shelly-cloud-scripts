@@ -44,7 +44,7 @@
 - [-] да смени заглавието на стрницта с по-кратко
 - [-] панела important трябва да отиде на стрнаицата за скриптовете
 - [-] Virtual devices да е в секцията devices
-- [] не виждам смисъл от примера накрая при положение че преди това има няколко цели примера
+- [-] не виждам смисъл от примера накрая при положение че преди това има няколко цели примера
 
 ### Scene triggering 
 
@@ -79,3 +79,17 @@
 door-open-history
 guest-room-arival-routine
 примерите на Сашко
+
+- [-] Script editor - Snippets - първото изречение да се махне
+- [-] Snippets - Triggers - The system retrieves: The device ID това не е вярно, ситемата не взема ID-то на устройството, а самото име на променливата, съшо не се описват и параметрите на пропъртитата
+- [-] Snippets - Triggers и Snippets - Time Triggers и на двете места се дава handler, а е описано само на едното място
+- [-] Snippets - Solar condition е описано вече по-горе в Snippets - Time Triggers или да се махне от там или да се махне това, по скоро това да остане, а да се махне от горе
+- [-] Snippets - Device action - тук също се говори за ID на устройство
+- [-] Snippets - Notification action - The notification channel и The message type не са верни, избира се тип нотификация и съдържание на съобщението ако има такова, както и не е описан delay-я
+- [-] Snippets - Scene action - отново се говори за ID на сцена
+- [-] Snippets - Device group action - отново се говори за ID на група, както и за тип, който не се появява
+- [-] Snippets - Alarm action - отново се говори за ID на аларма
+- [-] Script structure -  How Scripts are structured?- булетите да са в същия ред, който се споменават елементите на скрипта по-долу в страницата
+- [] мисля че информацията тук Script creation - Scene Script with a Template трябва да се смени с въведението тук UI and snippets - Scene script creation - Script templates
+- [] Всички файлове със скриптове да се добавят в секцията с примерите
+- [] Проверка дали всички файлове от папка scripts, са в Example list
