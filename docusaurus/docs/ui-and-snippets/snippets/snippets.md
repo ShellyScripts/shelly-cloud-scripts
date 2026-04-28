@@ -71,7 +71,7 @@ The snippet inserts a reference that allows you to control all devices in the gr
 You select a device, choose a property, set a comparison operator and enter a value.  
 The system retrieves:
 
-- The **device ID**;
+- The **device name**;
 - The **property name**;
 - The **trigger type**;
 - The **handler name** (there is no name if the handler is an anonymous function);
@@ -145,7 +145,7 @@ The system retrieves:
 You choose a device property (e.g., `o1On`) and set a value, delay or timeout.  
 The system retrieves:
 
-- The **device ID**;
+- The **device name**;
 - The **property name**;
 - The **action parameters**;
 
@@ -171,7 +171,7 @@ The system retrieves:
 You choose a scene and select an operation (enable, disable, run).  
 The system retrieves:
 
-- The **scene ID**;
+- The **scene name**;
 - The **action type**;
 
 <img src="/img/actions/script-page-add-scene-action.png" alt="Script page add scene action" width="600" />
@@ -181,7 +181,7 @@ The system retrieves:
 You choose a device group and apply a command to all devices inside it.  
 The system retrieves:
 
-- The **group ID**;
+- The **group name**;
 - The **group type**;
 - The **action parameters**;
 
@@ -192,7 +192,7 @@ The system retrieves:
 You choose an alarm and define how the script should control it.  
 The system retrieves:
 
-- The **alarm ID**;
+- The **alarm name**;
 - The **action type**;
 
 <img src="/img/actions/script-add-alarm-action.png" alt="Script page add alarm action" width="600" />

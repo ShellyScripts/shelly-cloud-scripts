@@ -75,3 +75,7 @@
 - [-] да се преименува на Device Scripts vs Scene Scripts
 
 # Задачи - 28.04
+
+door-open-history
+guest-room-arival-routine
+примерите на Сашко
