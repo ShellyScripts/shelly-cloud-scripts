@@ -1,23 +1,20 @@
 ---
 sidebar_position: 1
 id: overview
-title: How Scripts are structured?
+title: Script structure
 sidebar_label: Script structure
 ---
 
 Shelly scripts follow a clear and modular structure that keeps configuration, logic and triggers well separated. Scripts begin with the following elements, which define the behavior, logic and execution conditions:
 
-- **Devices** - The hardware or virtual components the script interacts with or monitors.
-- **Threshold values** - Numeric limits that determine when certain actions or alerts should be triggered.
-- **Custom state variables** - User‑defined variables used to store states or track conditions.
-- **Global variables** - Shared values accessible from all scripts for consistent configuration.
+- **Parameters** - Limits that determine when certain actions or alerts should be triggered. Parameters are optional.
+- **Devices** - The hardware or virtual components the script interacts with or monitors. 
+- **Custom state variables** - User‑defined variables used to store states or track conditions. Custom variables are optional.
+- **Global variables** - Shared values accessible from all scripts for consistent configuration. Global variables are optional.
+- **Handlers** - JavaScript functions that run when a trigger activates.
 - **Triggers** - Events that initiate script execution.
 
 This structure ensures predictable behavior and easy maintenance.
-
-:::important
-Triggers cannot be used inside actions or handler functions.
-:::
 
 ## Parameters
 
@@ -60,7 +57,7 @@ global.isEnabled = true;
 **Parameters** and **global variables** can also be changed via the UI. See this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/parameters/#edit-parameters)** for more information.
 :::
 
-## Handler functions
+## Event handlers
 
 Handler functions contain the logic that should run when a trigger fires. They are defined before the triggers. Use a named handler when the logic is longer. For short logic, an anonymous function can be used directly inside the trigger.
 

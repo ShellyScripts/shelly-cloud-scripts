@@ -20,6 +20,12 @@ Events can be:
 
 Once an event arrives, the script evaluates its logic and decides whether to run.
 
+:::important
+Triggers are important for scripts. Without them, the script cannot be executed. 
+
+Triggers cannot be used inside actions or handler functions.
+:::
+
 ## Preventing repeated executions
 
 Scripts do **not** loop automatically. If a condition stays true, the script will **not** re-run until a new event happens. To create repeated behavior, use timers, repeated triggers or your own scheduling logic.
