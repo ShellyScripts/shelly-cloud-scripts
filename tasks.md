@@ -9,6 +9,8 @@
 
 ## Нови примери
 
+- [-] добавени са примерите от Сашко
+
 ## shelly-scene-scripts-12
 
 ### общи
@@ -76,9 +78,8 @@
 
 # Задачи - 28.04
 
-door-open-history
-guest-room-arival-routine
-примерите на Сашко
+- [-] door-open-history
+- [-] guest-room-arival-routine
 
 - [-] Script editor - Snippets - първото изречение да се махне
 - [-] Snippets - Triggers - The system retrieves: The device ID това не е вярно, ситемата не взема ID-то на устройството, а самото име на променливата, съшо не се описват и параметрите на пропъртитата
@@ -90,6 +91,7 @@ guest-room-arival-routine
 - [-] Snippets - Device group action - отново се говори за ID на група, както и за тип, който не се появява
 - [-] Snippets - Alarm action - отново се говори за ID на аларма
 - [-] Script structure -  How Scripts are structured?- булетите да са в същия ред, който се споменават елементите на скрипта по-долу в страницата
-- [] мисля че информацията тук Script creation - Scene Script with a Template трябва да се смени с въведението тук UI and snippets - Scene script creation - Script templates
+- [-] мисля че информацията тук Script creation - Scene Script with a Template трябва да се смени с въведението тук UI and snippets - Scene script creation - Script templates
 - [] Всички файлове със скриптове да се добавят в секцията с примерите
 - [] Проверка дали всички файлове от папка scripts, са в Example list
+- [] Troubleshooting

@@ -146,361 +146,571 @@ function checkPower() {
 Shelly.setRepeatedTrigger(kitchen, "aPower", checkPower);
 ```
 
-## 1. Unsupported syntax
+## Shelly scenes - validator exceptions reference
+ 
+Each section below catalogs an error class produced by the scene
+validator/runner. Every example is a minimal repro: copy the snippet,
+paste it into a script and the validator will surface the documented
+error.
+ 
+### Categories
 
-### 1.1 - setTimeout
+- **[UNSUPPORTED_SYNTAX](#unsupported_syntax)** - Language features the runtime forbids;
+- **[JS_RUN_FAILED (syntax)](#js_run_failed---syntax-errors)** - Script does not parse;
+- **[JS_RUN_FAILED (runtime)](#js_run_failed---runtime-errors)** - Script parses but blows up at run time;
+- **[Scene-validation](#scene-validation-errors)** - Script runs but produces an invalid scene;
+
+## UNSUPPORTED_SYNTAX
+
+The Shelly scene runtime is synchronous and single-pass. Asynchronous primitives, dynamic code evaluation and ad-hoc control structures are rejected at parse time so that a scene's behaviour is fully determined by its declared triggers and actions.
+
+### setTimeout
+
+**Why it fails:**
+
+Timers are not part of the scene model. Delays must be expressed via
+trigger metadata (e.g. hold-off, schedule, timer triggers), not via
+`setTimeout`, which would imply background execution outside the
+trigger/action lifecycle.
+ 
+**Resulting error:** UNSUPPORTED_SYNTAX (setTimeout)
 
 ```js
-var light = Shelly.getDevice("x");  
-Shelly.setTriggerOnce(light, "on == false", () => {  
-    setTimeout(() => { light.on = true; }, 1000);  
+const light1 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(light1, "on == false", () => {
+    setTimeout(() => { light1.on = true; }, 1000);
 });
 ```
 
-### 1.2 - setInterval   
+### setInterval 
+ 
+**Why it fails:**
+
+Same reasoning as **[setTimeout](#unsupported_syntax)** - recurring work belongs in `setTimerTrigger` or
+`setRepeatedTrigger`, not in a JS interval.
+
+**Resulting error:** UNSUPPORTED_SYNTAX (setInterval)
 
 ```js
-var light = Shelly.getDevice("x");  
-Shelly.setTriggerOnce(light, "on == false", () => {
-    setInterval(() => { light.on = true; }, 500);  
-}); 
+const light2 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(light2, "on == false", () => {
+    setInterval(() => { light2.on = true; }, 500);
+});
 ```
 
-### 1.3 - clearTimeout
+### clearTimeout
+
+**Why it fails:**
+
+Timer APIs are blocked wholesale; their cancellation counterparts are
+blocked for symmetry.
+
+**Resulting error:** UNSUPPORTED_SYNTAX (clearTimeout)
 
 ```js
-var light = Shelly.getDevice("x");  
-Shelly.setTriggerOnce(light, "on == false", () => {
-    clearTimeout(1); 
-    light.on = true;   
-});    
+const light3 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(light3, "on == false", () => {
+    clearTimeout(1);
+    light3.on = true;
+});
 ```
 
-### 1.4 - clearInterval  
+### clearInterval 
+
+**Why it fails:** see **[clearTimeout](#cleartimeout)**.
+**Resulting error:** UNSUPPORTED_SYNTAX (clearInterval)
 
 ```js
-var light = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(light, "on == false", () => {  
+const light4 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(light4, "on == false", () => {
     clearInterval(1);
-    light.on = true; 
-});   
-```
-
-### 1.5 - eval
-
-```js
-var light = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(light, "on == false", () => {  
-    eval("light.on = true");
-}); 
-```
-
-### 1.6 - new Promise
-
-```js
-var light = Shelly.getDevice("x");  
-Shelly.setTriggerOnce(light, "on == false", () => {
-    var p = new Promise((res) => res(1));   
-    light.on = true; 
+    light4.on = true;
 });
 ```
 
-### 1.7 - async function declaration  
+### eval
+ 
+**Why it fails:**
+
+`eval` allows code to be constructed at runtime, which defeats the
+static analysis the scene engine relies on to extract triggers,
+conditions, and actions.
+
+**Resulting error:** UNSUPPORTED_SYNTAX (eval)
 
 ```js
-var light = Shelly.getDevice("x");   
-
-async function handler() { 
-  light.on = true; 
-}  
-
-Shelly.setTriggerOnce(light, "on == false", handler); 
+const light5 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(light5, "on == false", () => {
+    eval("light5.on = true");
+});
 ```
 
-### 1.8 - async function expression 
+### new Promise 
+ 
+**Why it fails:**
+
+Promises imply asynchronous resolution. The runtime has no event loop
+to drain microtasks, so promise-based code cannot be guaranteed to
+complete inside a trigger handler.
+ 
+**Resulting error:** UNSUPPORTED_SYNTAX (Promise)
 
 ```js
-var light = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(light, "on == false", async function () {   
-    light.on = true;
-});   
+const light6 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(light6, "on == false", () => {
+    const p = new Promise((res) => res(1));
+    light6.on = true;
+});
 ```
 
-### 1.9 - async arrow  
-```js  
-var light = Shelly.getDevice("x");   
+### async function declaration
+ 
+**Why it fails:**
+An `async` function returns a Promise - see **[new Promise](#new-promise)**. Handlers must be
+plain synchronous functions.
+ 
+**Resulting error:** UNSUPPORTED_SYNTAX (async function)
 
-var handler = async () => { 
-  light.on = true; 
-};
-
-Shelly.setTriggerOnce(light, "on == false", handler);
+```js
+const light7 = Shelly.getDevice("x");
+async function handler7() { light7.on = true; }
+Shelly.setTriggerOnce(light7, "on == false", handler7);
 ```
 
-### 1.10 - await  
-```js    
-var light = Shelly.getDevice("x");  
-  
-function handler() { 
-  await Promise.resolve(); 
-  light.on = true; 
+### async function expression 
+ **Why it fails:** see **[async function declaration](#async-function-declaration)**.
+ **Resulting error:** UNSUPPORTED_SYNTAX (async function)
+
+```js
+const light8 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(light8, "on == false", async function () {
+    light8.on = true;
+});
+```
+
+### async arrow function 
+ **Why it fails:** see **[async function declaration](#async-function-declaration)**.
+ **Resulting error:** UNSUPPORTED_SYNTAX (async arrow)
+
+```js
+const light9 = Shelly.getDevice("x");
+const handler9 = async () => { light9.on = true; };
+Shelly.setTriggerOnce(light9, "on == false", handler9);
+```
+
+### await 
+**Why it fails:**
+`await` is meaningless without an async context, and async contexts
+are themselves disallowed (**[async function declaration](#async-function-declaration)**, **[async function expression](#async-function-expression)**, **[async arrow function](#async-arrow-function)**).
+
+**Resulting error:** UNSUPPORTED_SYNTAX (await)
+
+```js
+const light10 = Shelly.getDevice("x");
+function handler10() {
+    await Promise.resolve();
+    light10.on = true;
 }
-
-Shelly.setTriggerOnce(light, "on == false", handler);   
+Shelly.setTriggerOnce(light10, "on == false", handler10);
 ```
 
-### 1.11 - init/when/do structure
+### init / when / do structure 
+**Why it fails:**
+The legacy `init`/`when`/`do` template was replaced by the
+trigger-registration API (`Shelly.setTriggerOnce`, `setCondition`,
+etc.). Scripts using the old skeleton are rejected so users migrate
+to the supported model rather than producing scenes with no triggers.
+ 
+**Resulting error:** UNSUPPORTED_SYNTAX (init/when/do)
+
 ```js
-var light = Shelly.getDevice("x");  
-  function when()    { return light.on == false; }
-  function doBlock() { light.on = true; }  
-``` 
-
-## 2. JS run failed (rejected at save time)
-### 2.1 - SyntaxError   
-
-```js    
-var light = Shelly.getDevice("x");  
-  function broken(    // missing closing parenthesis & braces   
-  Shelly.setTriggerOnce(light, "on == false", broken);  
+const light11 = Shelly.getDevice("x");
+function when() { 
+  return light11.on == false; 
+}
+function doBlock() { 
+  light11.on = true; 
+}
 ```
 
-## 3. JS run failed (runtime errors)
-### 3.1 - Infinite loop outside a handler   
+ 
+## JS_RUN_FAILED - syntax errors
+
+The script cannot be parsed at all. Validation halts before any
+trigger/action analysis runs.
+
+### SyntaxError 
+ **Why it fails:**
+`function broken(` is unterminated; the parser bails out before the
+trigger registration is even reached.
+
+ **Resulting error:** JS_RUN_FAILED (SyntaxError)
 
 ```js
-var light = Shelly.getDevice("x");
+const light12 = Shelly.getDevice("x");
+function broken(
+Shelly.setTriggerOnce(light12, "on == false", broken);
+```
+ 
+## JS_RUN_FAILED - runtime errors
 
-if(global.counter === undefined) {
-  global.counter = 0;
+The script parses but throws while the validator executes it in the
+sandboxed worker. These errors mirror the standard JS error taxonomy.
+
+### Infinite loop outside any handler 
+ **Why it fails:**
+Top-level code runs during validation. An unbounded `while (true)` at
+that level pins the worker until the watchdog kills it.
+ 
+**Resulting error:** JS_RUN_FAILED (timeout / infinite loop)
+
+```js
+const light13 = Shelly.getDevice("x");
+if (global.counter === undefined) { 
+  global.counter = 0; 
 }
 while (true) { 
   global.counter++; 
-}    
-
-Shelly.setTriggerOnce(light, "on == false", () => light.on = true);
-```
-
-### 3.2 - Infinite loop inside a trigger handler   
-
-```js
-var btn = Shelly.getDevice("x");  
-
-if(global.counter === undefined) {
-  global.counter = 0;
 }
-
-Shelly.setTriggerOnce(btn, "battery == 30", () => {  
-  while (true) { global.counter++;}
-});   
+Shelly.setTriggerOnce(light13, "on == false", () => {
+    light13.on = true;
+});
 ```
 
-### 3.3 - Stack overflow example 1  
+### Infinite loop inside a handler 
+ **Why it fails:**
+The validator simulates trigger firings; an unbounded loop in the
+handler hangs that simulation and trips the watchdog.
+ 
+**Resulting error:** JS_RUN_FAILED (timeout / infinite loop)
 
 ```js
-var btn = Shelly.getDevice("x");   
+const btn1 = Shelly.getDevice("x");
+if (global.counter === undefined) { 
+  global.counter = 0; 
+}
+Shelly.setTriggerOnce(btn1, "pressedOnce", () => {
+  while (true) { 
+    global.counter++; 
+  }
+});
+```
 
+### Direct recursion -> stack overflow 
+**Why it fails:**
+Detected statically by `detectRecursion`: a function that calls
+itself with no terminating condition will exhaust the stack.
+ 
+**Resulting error:** JS_RUN_FAILED (RangeError: stack overflow)
+
+```js
+const btn2 = Shelly.getDevice("x");
 function recurse() { 
   recurse(); 
 }
-
-Shelly.setTriggerOnce(btn, "battery == 30", recurse); 
+Shelly.setTriggerOnce(btn2, "pressedOnce", () => {
+    recurse();
+});
 ```
 
-### 3.4 - Stack overflow example 2  
+### Mutual recursion -> stack overflow 
+ **Why it fails:** same detector as **[Direct recursion -> stack overflow](direct-recursion->stack-overflow)** - `a -> b -> a` cycles indefinitely.
+ **Resulting error:** JS_RUN_FAILED (RangeError: stack overflow)
 
 ```js
-var btn = Shelly.getDevice("x"); 
-  
+const btn3 = Shelly.getDevice("x");
 function a() { 
   b(); 
 }
 function b() { 
   a(); 
 }
-
-Shelly.setTriggerOnce(btn, "battery == 30", a);
+Shelly.setTriggerOnce(btn3, "pressedOnce", () => a());
 ```
 
-### 3.5 - ReferenceError
+### ReferenceError 
+**Why it fails:**
+`undefinedVariable` is neither declared in the script nor present in
+the runtime's known-globals list - caught by
+`detectUndeclaredReferences`.
+
+**Resulting error:** JS_RUN_FAILED (ReferenceError: undefinedVariable)
 
 ```js
-var light = Shelly.getDevice("x");  
-var btn = Shelly.getDevice("REAL_DEVICE_ID");
-Shelly.setTriggerOnce(btn, "battery == 30", () => light.on = undefinedVariable); 
+const light14 = Shelly.getDevice("x");
+const btn4 = Shelly.getDevice("REAL_DEVICE_ID");
+Shelly.setTriggerOnce(btn4, "pressedOnce", () => {
+  light14.on = undefinedVariable;
+});
 ```
 
-### 3.6 - TypeError (null property set)  
+### TypeError - property assignment on null
+**Why it fails:**
+`detectNullUndefinedAccess` tracks `const x = null;` and rejects any
+member access on `x`. (Mirrors the JS runtime "Cannot set properties
+of null" error.)
+ 
+**Resulting error:** JS_RUN_FAILED (TypeError: cannot set property on null)
 
 ```js
-var btn = Shelly.getDevice("x"); 
-Shelly.setTriggerOnce(btn, "battery == 30", () => {  
-    var x = null;
-    x.foo = 1;  
-});  
+const btn5 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn5, "pressedOnce", () => {
+  const x = null;
+  x.foo = 1;
+});
 ```
 
-### 3.7 - TypeError (not a function)   
+### TypeError - calling undefined
+**Why it fails:**
+Same detector as **[TypeError - property assignment on null](typeerror-property-assignment-on-null)** - `const y = undefined; y()` is statically
+flagged as a call on a non-callable.
+
+**Resulting error:** JS_RUN_FAILED (TypeError: y is not a function)
 
 ```js
-var btn = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(btn, "battery == 30", () => {
-    var y = undefined;  
+const btn6 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn6, "pressedOnce", () => {
+    const y = undefined;
     y();
-});  
-```
-
-### 3.8 - RangeError (non-stack); EXPECTED: JS_RUN_FAILED "Invalid array length" 
-
-```js
-var btn = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(btn, "battery == 30", () => {
-    var arr = new Array(-1); 
 });
 ```
 
-### 3.9 - RangeError (toFixed bounds); JS_RUN_FAILED "toFixed() digits argument must be ..." 
+### RangeError - invalid array length 
+**Why it fails:**
+`detectInvalidArrayLength` rejects `new Array(<negative>)` /
+non-integer length - JS itself would throw "Invalid array length".
+ 
+**Resulting error:** JS_RUN_FAILED (RangeError: invalid array length)
 
 ```js
-var btn = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(btn, "battery == 30", () => {
+const btn7 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn7, "pressedOnce", () => {
+    const arr = new Array(-1);
+});
+```
+
+### RangeError - toFixed out of range 
+**Why it fails:**
+`Number.prototype.toFixed` accepts 0–100 fraction digits;
+`detectInvalidToFixed` flags arguments outside that range.
+ 
+**Resulting error:** JS_RUN_FAILED (RangeError: toFixed digits)
+
+```js
+const btn8 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn8, "pressedOnce", () => {
     (1).toFixed(101);
-}); 
+});
 ```
 
-### 3.10 - Error thrown; JS_RUN_FAILED 
+### Explicit throw 
+**Why it fails:**
+`detectThrowStatement` forbids any `throw` in script bodies - scenes
+should declare error states declaratively, not by throwing.
+
+**Resulting error:** JS_RUN_FAILED (THROW_STATEMENT_NOT_ALLOWED)
 
 ```js
-var btn = Shelly.getDevice("x"); 
-Shelly.setTriggerOnce(btn, "battery == 30", () => {  
+const btn9 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn9, "pressedOnce", () => {
     throw new Error("boom");
-}); 
-```
-
-### 3.11 - JSON.parse; JS_RUN_FAILED   "Unexpected token ... is not valid JSON"
-
-```js
-var btn = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(btn, "battery == 30", () => {
-    JSON.parse("not json");    
 });
 ```
 
-## 4.Scene-validation errors (rejected at save time)  
-
-### 4.1 - SCRIPT_HAS_NO_TRIGGERS
+### JSON.parse on invalid input 
+**Why it fails:**
+`detectInvalidJsonParse` evaluates `JSON.parse` calls whose argument
+is a string literal. If the literal is not valid JSON, the call is
+rejected statically rather than at runtime.
+ 
+**Resulting error:** JS_RUN_FAILED (INVALID_JSON_PARSE)
 
 ```js
-var light = Shelly.getDevice("x");  
-light.on = true;   // action with no trigger anywhere
+const btn10 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn10, "pressedOnce", () => {
+    JSON.parse("not json");
+});
+```
+ 
+## Scene-validation errors
+
+The script runs to completion, but the resulting scene is structurally
+invalid: missing pieces, references to unknown devices/fields, or
+malformed utility calls.
+
+### SCRIPT_HAS_NO_TRIGGERS 
+**Why it fails:**
+A scene must declare at least one trigger. This script only mutates a
+device at top level, so nothing fires it.
+
+```js
+const light15 = Shelly.getDevice("x");
+light15.on = true;
 ```
 
-### 4.2 - SCRIPT_HAS_NO_ACTIONS  
+### SCRIPT_HAS_NO_ACTIONS
+**Why it fails:**
+The trigger handler is empty - the scene has nothing to do when it
+fires, which is almost certainly a mistake.
 
 ```js
-var btn = Shelly.getDevice("x"); 
-Shelly.setTriggerOnce(btn, "battery == 30", () => { });
-``` 
-
-### 4.3 - MISSING_DEVICE
-
-```js
-var btn = Shelly.getDevice("x");  
-var phantom = Shelly.getDevice("ffffffffffff"); // not in user acc  
-Shelly.setTriggerOnce(btn, "battery == 30", () => phantom.on = true);
-```
-
-### 4.4 - INVALID_DEVICE_COMMAND 
-
-```js
-var light = Shelly.getDevice("x");  
-var btn = Shelly.getDevice("y");
-Shelly.setTriggerOnce(btn, "battery == 30", () => light.nonExistent = 42); 
-```
-
-### 4.5 - INVALID_DEVICE_CHECK (condition on a property the device doesn't have)  
-
-```js
-var light = Shelly.getDevice("x");  
-Shelly.setCondition(light, "nonExistent == true"); 
-Shelly.setTriggerOnce(light, "on == false", () => light.on = true); 
-```
-
-### 4.6 - WRITE_ONLY_FIELD_CHECK (delay/timeout used as a check)
-
-```js
-var light = Shelly.getDevice("x");    
-Shelly.setCondition(light, "delay == 5");
-Shelly.setTriggerOnce(light, "on == false", () => light.on = true);
-```
-
-### 4.7 - INVALID_TRIGGER_CHECK 
-
-```js
-var light = Shelly.getDevice("x");  
-Shelly.setTriggerOnce(light, "nonExistent == 1", () => light.on = true);
-```
-
-### 4.8 - INVALID_UTILITY_COMMAND 
-
-```js
-var btn = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(btn, "battery == 30", () => {
-    Shelly.doSomethingCustom("hi"); 
+const btn11 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn11, "pressedOnce", () => {
 });
 ```
 
-### 4.9 - UNINITIALIZED_GLOBAL 
+### MISSING_DEVICE 
+**Why it fails:**
+`phantom` resolves to a device id (`ffffffffffff`) that the user
+does not own / does not exist in the account. Referenced devices
+must be present at validation time.
 
 ```js
-var light = Shelly.getDevice("x");  
-var btn = Shelly.getDevice("y");
-Shelly.setTriggerOnce(btn, "battery == 30", () => {  
-  if (global.neverSetAnywhere > 3) { 
-    light.on = true; 
-  } 
+const btn12   = Shelly.getDevice("x");
+const phantom = Shelly.getDevice("ffffffffffff");
+Shelly.setTriggerOnce(btn12, "pressedOnce", () => {
+    phantom.on = true;
 });
 ```
 
-### 4.10 - SOLAR_TRIGGER_PREMIUM_FEATURE (save as a non-premium user)
+### INVALID_DEVICE_COMMAND 
+**Why it fails:**
+`nonExistent` is not a writable field on this device type. Each
+device exposes a fixed schema of commands; assignments outside that
+schema are rejected.
 
 ```js
-var light = Shelly.getDevice("x");    
-Shelly.setSolarTrigger({ event: "sunrise", direction: "before", time: "06:35" }, () => light.on = true);
-```
-
-### 4.11 - notification: missing params
-
-```js
-var btn = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(btn, "battery == 30", () => {  
-  Shelly.sendEmailNotification(); 
+const light16 = Shelly.getDevice("x");
+const btn13   = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn13, "pressedOnce", () => {
+    light16.nonExistent = 42;
 });
 ```
 
-### 4.12 - notification: message required 
+### INVALID_DEVICE_CHECK 
+**Why it fails:**
+The condition references a field (`nonExistent`) that is not part of
+the device's readable schema. Conditions are evaluated against the
+real device state, so unknown fields are rejected.
 
 ```js
-var btn = Shelly.getDevice("x");    
-Shelly.setTriggerOnce(btn, "battery == 30", () => {
-  Shelly.sendEmailNotification("30s");   // duration, no message
-});   
-```
-
-### 4.13 - notification: object-literal no longer supported 
-
-```js
-var btn = Shelly.getDevice("x"); 
-Shelly.setTriggerOnce(btn, "battery == 30", () => {  
-    Shelly.sendEmailNotification({ message: "hi", delay: 5 });
+const light17 = Shelly.getDevice("x");
+Shelly.setCondition(light17, "nonExistent == true");
+Shelly.setTriggerOnce(light17, "on == false", () => {
+    light17.on = true;
 });
 ```
 
-### 4.14 - notification: invalid parameter type    
+### WRITE_ONLY_FIELD_CHECK 
+**Why it fails:**
+`delay` is a write-only field (it parameterises an action). It has
+no observable value, so it cannot appear in a condition.
 
 ```js
-var btn = Shelly.getDevice("x"); 
-Shelly.setTriggerOnce(btn, "battery == 30", () => {  
+const light18 = Shelly.getDevice("x");
+Shelly.setCondition(light18, "delay == 5");
+Shelly.setTriggerOnce(light18, "on == false", () => {
+    light18.on = true;
+});
+```
+
+### INVALID_TRIGGER_CHECK
+**Why it fails:**
+`nonExistent` is not a valid trigger expression for this device -
+triggers are limited to fields/events the device actually emits.
+
+```js
+const light19 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(light19, "nonExistent == 1", () => {
+    light19.on = true;
+});
+```
+
+### INVALID_UTILITY_COMMAND 
+**Why it fails:**
+`Shelly.doSomethingCustom` is not in the registered utility-method
+set. Only a fixed list of `Shelly.*` helpers is allowed in action
+position.
+
+```js
+const btn14 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn14, "pressedOnce", () => {
+    Shelly.doSomethingCustom("hi");
+});
+```
+
+### UNINITIALIZED_GLOBAL 
+**Why it fails:**
+`global.neverSetAnywhere` is read but never assigned anywhere in the
+script. Globals must have at least one writer so the engine knows
+their type and initial value.
+
+```js
+const light20 = Shelly.getDevice("x");
+const btn15   = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn15, "pressedOnce", () => {
+  if (global.neverSetAnywhere > 3) {
+    light20.on = true;
+  }
+});
+```
+
+### SOLAR_TRIGGER_PREMIUM_FEATURE 
+**Why it fails:**
+`setSolarTrigger` (sunrise/sunset triggers) is gated behind a
+premium plan. Free-tier accounts that use it get a paywall error
+instead of silently dropping the trigger.
+
+```js
+const light21 = Shelly.getDevice("x");
+Shelly.setSolarTrigger("sunset", () => light21.on = true);
+```
+
+### Notification - missing required parameters
+**Why it fails:**
+`sendEmailNotification` requires at minimum a message argument; an
+empty call has nothing to send.
+
+```js
+const btn16 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn16, "pressedOnce", () => {
+    Shelly.sendEmailNotification();
+});
+```
+
+### Notification - message argument required 
+**Why it fails:**
+The single argument here (`"30s"`) is interpreted as a delay-style
+value, leaving the required `message` parameter unsupplied.
+
+```js
+const btn17 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn17, "pressedOnce", () => {
+    Shelly.sendEmailNotification("30s");
+});
+```
+
+### Notification - object-literal form removed
+**Why it fails:**
+The legacy `{ message, delay }` object form is no longer accepted;
+notifications now use positional arguments. Scripts using the old
+shape are flagged so they get migrated.
+
+```js
+const btn18 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn18, "pressedOnce", () => {
+  Shelly.sendEmailNotification({ message: "hi", delay: 5 });
+});
+```
+
+### Notification - invalid parameter type 
+**Why it fails:**
+The `message` parameter must be a string. Passing a number is a
+type-mismatch and is rejected during validation.
+
+```js
+const btn19 = Shelly.getDevice("x");
+Shelly.setTriggerOnce(btn19, "pressedOnce", () => {
     Shelly.sendEmailNotification(42);
 });
-```   
+```
