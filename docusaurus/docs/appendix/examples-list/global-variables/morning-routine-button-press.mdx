@@ -10,5 +10,9 @@ In this script, you can start a morning routine using a button that controls it.
 ```js title="morning-routine-button-press.js" file=../../../scripts/morning-routine-button-press.js
 
 ```
+Here we use a global variable that helps the script to be restarted. In other words, after the desired actions are executed sequentially, we can execute them again and again in the same sequence.
 
+The global variable is used as a condition for each action, and its value is different for each of them.
+
+The fact that the variable is global allows us to use its value in other scripts with different triggers and actions, as well as to combine it with different conditions.
 ---
