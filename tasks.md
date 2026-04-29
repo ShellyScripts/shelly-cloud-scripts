@@ -92,6 +92,6 @@
 - [-] Snippets - Alarm action - отново се говори за ID на аларма
 - [-] Script structure -  How Scripts are structured?- булетите да са в същия ред, който се споменават елементите на скрипта по-долу в страницата
 - [-] мисля че информацията тук Script creation - Scene Script with a Template трябва да се смени с въведението тук UI and snippets - Scene script creation - Script templates
-- [] Всички файлове със скриптове да се добавят в секцията с примерите
-- [] Проверка дали всички файлове от папка scripts, са в Example list
+- [-] Всички файлове със скриптове да се добавят в секцията с примерите
+- [-] Проверка дали всички файлове от папка scripts, са в Example list
 - [-] Troubleshooting
