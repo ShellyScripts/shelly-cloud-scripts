@@ -19,6 +19,7 @@ sidebar_label: Examples list
 - **[Guest room arrival routine](https://docs.sp.infn.dev/appendix/examples-list/global-variables/guest-room-arrival-routine)**
 - **[Office kitchen usage tracking and automation](https://docs.sp.infn.dev/appendix/examples-list/global-variables/office-kitchen-usage-tracking)**
 - **[Shift-based energy consumption tracking](https://docs.sp.infn.dev/appendix/examples-list/global-variables/shift-based-energy-consumption-tracking)**
+- **[Track door opens within a time window](https://docs.sp.infn.dev/appendix/examples-list/parameters/door-open-timestamps)**
 
 ## Device Groups
 
@@ -142,6 +143,7 @@ sidebar_label: Examples list
 - **[Guest room arrival routine](https://docs.sp.infn.dev/appendix/examples-list/global-variables/guest-room-arrival-routine)**
 - **[Smoke alert in the kitchen](https://docs.sp.infn.dev/appendix/examples-list/parameters/kitchen-smoke-alert)**
 - **[Smart bathroom safety and automation](https://docs.sp.infn.dev/appendix/examples-list/parameters/smart-bathroom-safety)**
+- **[Track door opens within a time window](https://docs.sp.infn.dev/appendix/examples-list/parameters/door-open-timestamps)**
 
 ## Nested scenes
 
