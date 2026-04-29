@@ -64,6 +64,8 @@ The Sandbox constantly monitors scripts to keep the system stable. A script is s
 If a script fails or violates Sandbox rules, it may be automatically disabled and will not run again until the user enables it manually.
 :::
 
-## 
+## Input-Script-Output execution flow
 
-<img src="/img/script-editor/get-device-id.png" alt="Retrieve Device ID" width="600" />
+A visual example showing how Shelly provides input data to a script, how the script processes it inside the Sandbox and how the resulting output JSON defines the actions and triggers that the system will execute.
+
+<img src="/img/execution-environment/input-script-output.png" alt="Input, script and output" width="1000" />
