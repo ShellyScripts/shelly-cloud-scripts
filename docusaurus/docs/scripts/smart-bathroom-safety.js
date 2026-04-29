@@ -15,37 +15,37 @@ var exhaust_fan = Shelly.getDevice("n");
 var boiler = Shelly.getDevice("f");
 
 function enterBathroom() {
-    if (motionSensor.motion && lights.o1Off) {
-      boiler.o1On = false;
-      lights.o1On = true;
-      exhaust_fan.o1On = true;
-    }
+  if (motionSensor.motion && lights.o1Off) {
+    boiler.o1On = false;
+    lights.o1On = true;
+    exhaust_fan.o1On = true;
+  }
 }
 
 function exitBathroom() {
-     lights.o1On = {
-       value: false,
-       delay: params.lightsDelay
-     };
-     
-     boiler.o1On = {
-       value: true,
-       timeout: params.boilerDelay
-     };
-     
-     exhaust_fan.o1On = {
-       value: false,
-       delay: params.exhaustDelay
-     };
+  lights.o1On = {
+    value: false,
+    delay: params.lightsDelay
+  };
+  
+  boiler.o1On = {
+    value: true,
+    timeout: params.boilerDelay
+  };
+  
+  exhaust_fan.o1On = {
+    value: false,
+    delay: params.exhaustDelay
+  };
 }
 
 function checkHumAndExhaust() {
-    if (h_t_sensor.humidity > params.maxHum) {
-        exhaust_fan.o1On = {
-          value: false,
-          delay: params.exhaustDelay
-        };
-    }
+  if (h_t_sensor.humidity > params.maxHum) {
+    exhaust_fan.o1On = {
+      value: false,
+      delay: params.exhaustDelay
+    };
+  }
 }
 
 Shelly.setTriggerOnce(door, "open", enterBathroom);

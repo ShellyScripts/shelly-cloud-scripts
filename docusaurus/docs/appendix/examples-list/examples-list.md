@@ -15,6 +15,10 @@ sidebar_label: Examples list
 - **[Washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
 - **[Garage door control](https://docs.sp.infn.dev/appendix/examples-list/global-variables/garage-door-control)**
 - **[Peak consumption tracker](https://docs.sp.infn.dev/appendix/examples-list/global-variables/peak-consumption-tracker)**
+- **[Track door opens](https://docs.sp.infn.dev/appendix/examples-list/global-variables/door-open-history)**
+- **[Guest room arrival routine](https://docs.sp.infn.dev/appendix/examples-list/global-variables/guest-room-arrival-routine)**
+- **[Office kitchen usage tracking and automation](https://docs.sp.infn.dev/appendix/examples-list/global-variables/office-kitchen-usage-tracking)**
+- **[Shift-based energy consumption tracking](https://docs.sp.infn.dev/appendix/examples-list/global-variables/shift-based-energy-consumption-tracking)**
 
 ## Device Groups
 
@@ -25,6 +29,7 @@ sidebar_label: Examples list
 #### Power meter
 
 - **[High power usage shuts off boiler](https://docs.sp.infn.dev/appendix/examples-list/devices/emeter/high-power-usage-boiler)**
+- **[Consumption is over the limit](https://docs.sp.infn.dev/appendix/examples-list/devices/emeter/power-limit)**
 
 #### Button
 
@@ -58,6 +63,8 @@ sidebar_label: Examples list
 - **[Away from home AC off](https://docs.sp.infn.dev/appendix/examples-list/virtual-devices/homeaway-ac-off)**
 - **[Virtual conditions check](https://docs.sp.infn.dev/appendix/examples-list/virtual-devices/virtual-conditions-check)**
 - **[Automatically control AC](https://docs.sp.infn.dev/appendix/examples-list/virtual-devices/automatically-control-ac)**
+- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
+- **[Washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
 
 ## Combined automations
 
@@ -87,6 +94,9 @@ sidebar_label: Examples list
 - **[Door status notification](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/door-status-notification/)**
 - **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Full home daily automation](https://docs.sp.infn.dev/appendix/examples-list/multiple-triggers/full-home-daily-automation)**
+- **[Emergency monitoring and alerts](https://docs.sp.infn.dev/appendix/examples-list/notifications/emergency-monitoring-alerts)**
+- **[Smoke alert in the kitchen](https://docs.sp.infn.dev/appendix/examples-list/parameters/kitchen-smoke-alert)**
+- **[Shift-based energy consumption tracking](https://docs.sp.infn.dev/appendix/examples-list/global-variables/shift-based-energy-consumption-tracking)**
 
 ## Alarms
 
@@ -103,6 +113,9 @@ sidebar_label: Examples list
 - **[Washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Kitchen lights hourly on at evening](https://docs.sp.infn.dev/appendix/examples-list/active-time/kitchen-lights-hourly-on-evening)**
 - **[Automatically control AC](https://docs.sp.infn.dev/appendix/examples-list/virtual-devices/automatically-control-ac)**
+- **[Shift-based energy consumption tracking](https://docs.sp.infn.dev/appendix/examples-list/global-variables/shift-based-energy-consumption-tracking)**
+- **[Turn on lights when the door opens](https://docs.sp.infn.dev/appendix/examples-list/active-time/turn-on-light-door-open)**
+- **[Turn the light on when motion is detected](https://docs.sp.infn.dev/appendix/examples-list/active-time/turn-on-light-motion-detected)**
 
 ## Time conditions
 
@@ -114,6 +127,7 @@ sidebar_label: Examples list
 - **[Lights staggered on](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/lights-staggered-on)**
 - **[Full home daily automation](https://docs.sp.infn.dev/appendix/examples-list/multiple-triggers/full-home-daily-automation)**
 - **[Turn off devices on a specific day](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/turn-off-devices-specific-day)**
+- **[Sunset light routine](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/sunset-light-routine)**
 
 ## Parameters
 
@@ -123,6 +137,11 @@ sidebar_label: Examples list
 - **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/appendix/examples-list/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/lights-staggered-on)**
+- **[Track door opens](https://docs.sp.infn.dev/appendix/examples-list/global-variables/door-open-history)**
+- **[Dry-curring chamber](https://docs.sp.infn.dev/appendix/examples-list/parameters/dry-curring-chamber)**
+- **[Guest room arrival routine](https://docs.sp.infn.dev/appendix/examples-list/global-variables/guest-room-arrival-routine)**
+- **[Smoke alert in the kitchen](https://docs.sp.infn.dev/appendix/examples-list/parameters/kitchen-smoke-alert)**
+- **[Smart bathroom safety and automation](https://docs.sp.infn.dev/appendix/examples-list/parameters/smart-bathroom-safety)**
 
 ## Nested scenes
 

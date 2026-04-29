@@ -94,4 +94,4 @@
 - [-] мисля че информацията тук Script creation - Scene Script with a Template трябва да се смени с въведението тук UI and snippets - Scene script creation - Script templates
 - [] Всички файлове със скриптове да се добавят в секцията с примерите
 - [] Проверка дали всички файлове от папка scripts, са в Example list
-- [] Troubleshooting
+- [-] Troubleshooting
