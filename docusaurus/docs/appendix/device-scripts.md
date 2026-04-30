@@ -1,15 +1,15 @@
 ---
 sidebar_position: 4
 id: device-scripts
-title: Device Scripts vs Scene Scripts
-sidebar_label: Device and Scene Scripts
+title: Device Scripts vs Script
+sidebar_label: Device and Script
 ---
 
-Device Scripts run directly on a specific Shelly device. Unlike cloud-based Scene Scripts, they execute locally, providing fast response times and reliable operation even without an internet connection.
+Device Scripts run directly on a specific Shelly device. Unlike cloud-based Script, they execute locally, providing fast response times and reliable operation even without an internet connection.
 
 Because they operate on the device itself, they can access only that device’s inputs, outputs and sensors. This makes them ideal for precise, device-level logic that must react instantly to local events such as button presses, relay state changes, motion detection or sensor readings.
 
-| **Feature**              | **Device Scripts**          | **Scene Scripts**                      |
+| **Feature**              | **Device Scripts**          | **Script**                      |
 | ------------------------ | --------------------------- | -------------------------------------- |
 | **_Execution location_** | On the device               | In the cloud                           |
 | **_Access to devices_**  | Only the local device       | All active devices in the user profile |

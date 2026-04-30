@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 id: template-scene
-title: Scene Script with a Template
+title: Script with a Template
 sidebar_label: From Template
 ---
 

@@ -9,4 +9,4 @@ First, press the **JS button**. In the dialog select **Manual creation**. Then e
 
 <img src="/img/script-creation/open-template-scene-modal.png" alt="Open custom scene modal" width="600" />
 <img src="/img/script-creation/custom-scene-modal.png" alt="Custom scene modal" width="600" />
-<img src="/img/script-editor/editor-page.png" alt="Custom scene script editor" width="600" />
+<img src="/img/script-editor/editor-page.png" alt="Custom Script editor" width="600" />

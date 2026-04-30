@@ -13,6 +13,6 @@ Each script is presented with its name, an ON/OFF toggle and visual indicators t
 
 <img src="/img/introduction/scenes-interface.png" alt="Scenes interface" width="600" />
 
-The scene script panel shows all elements that define how a scene works. It displays the triggers that start the automation, the devices involved and the active time during which the scene is allowed to run. The panel also includes any parameters used by the script, global variables shared across scenes, nested scenes that can be executed as part of the logic and device groups controlled together. This view gives you a complete overview of the scene’s behavior.
+The Script panel shows all elements that define how a scene works. It displays the triggers that start the automation, the devices involved and the active time during which the scene is allowed to run. The panel also includes any parameters used by the script, global variables shared across scenes, nested scenes that can be executed as part of the logic and device groups controlled together. This view gives you a complete overview of the scene’s behavior.
 
 <img src="/img/introduction/scenes-panel.png" alt="Scenes panel" width="500" />
