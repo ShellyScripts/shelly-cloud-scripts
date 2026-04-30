@@ -36,33 +36,6 @@ The different Shelly devices could have multiple output and/or input channels.
   Each channel corresponds to a separate relay or logical output that can be controlled independently.
 - **i1**, **i2** - represent the input channels of Shelly devices.
 
-Each output channel has:
-
-**Control actions**
-
-- **device.oXOn = true** - turns channel X **ON**.
-- **device.oXOff = true** - turn channel X **OFF**.
-
-**State checks**
-
-- **device.oXPowerConsumption** - returns power consumption state of channel X.
-
-**Button‑related events**
-
-- **oXPressedOnce** - Fires on a quick single press;
-- **oXPressedTwice** - Fires on a double press;
-- **oXPressedThreeTimes** - Fires on a triple press;
-- **oXPressedLong** - Fires when the button is held for a configured duration;
-
-Each input channel has:
-
-**State checks**
-
-- **iXConnected** - Fires when the input channel becomes connected;
-- **iXNotConnected** - Fires when the input channel becomes disconnected;
-
-_Where **X = 1, 2, 3, 4**, representing the device channel._
-
 These channels appear in scripts as properties of the device object, allowing you to read states, control outputs and react to button event properties.
 
 :::warning
@@ -73,9 +46,7 @@ Channels are specifically and different for relays and buttons.
 
 Some of the energy‑monitoring Shelly devices support three‑phase electrical systems. The device exposes three separate measurement channels, typically labeled:
 
-- **a** -> Phase A.
-- **b** -> Phase B.
-- **c** -> Phase C.
+- **a**, **b**, **c** represent the phases of the device.
 
 ### Electrical measurements (per phase)
 

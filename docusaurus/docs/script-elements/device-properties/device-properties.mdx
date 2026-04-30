@@ -26,8 +26,8 @@ Because Shelly devices vary widely, the quickest way to see the exact properties
 Fired when the device (button or relay) is pressed a single time.
 
 ```javascript
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "o1PressedOnce", handler); 
+var button = Shelly.getDevice("x");
+Shelly.setTriggerOnce(button, "o1PressedOnce", handler); 
 ```
 
 #### Pressed Twice
@@ -35,8 +35,8 @@ Shelly.setTriggerOnce(device, "o1PressedOnce", handler);
 Fired when the device (button or relay) is pressed twice in quick succession.
 
 ```javascript
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "o1PressedTwice", handler); 
+var button = Shelly.getDevice("x");
+Shelly.setTriggerOnce(button, "o1PressedTwice", handler); 
 ```
 
 #### Pressed Three Times
@@ -44,8 +44,8 @@ Shelly.setTriggerOnce(device, "o1PressedTwice", handler);
 Fired when the device (button or relay) is pressed three times in quick succession.
 
 ```javascript
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "o1PressedThreeTimes", handler); 
+var button = Shelly.getDevice("x");
+Shelly.setTriggerOnce(button, "o1PressedThreeTimes", handler); 
 ```
 
 #### Long Pressed
@@ -53,8 +53,8 @@ Shelly.setTriggerOnce(device, "o1PressedThreeTimes", handler);
 Fired when the device (button or relay) is held down.
 
 ```javascript
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "o1PressedLong", handler);
+var button = Shelly.getDevice("x");
+Shelly.setTriggerOnce(button, "o1PressedLong", handler);
 ```
 
 #### Battery Level
@@ -62,11 +62,11 @@ Shelly.setTriggerOnce(device, "o1PressedLong", handler);
 Check whether battery of the device (button or sensor) is below a percentage threshold.
 
 ```javascript
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "battery < 30", handler);
+var button = Shelly.getDevice("x");
+Shelly.setTriggerOnce(button, "battery < 30", handler);
 ```
 
-### Power Meter
+### Emeter
 
 #### `Triggers/Conditions`
 
@@ -75,8 +75,8 @@ Shelly.setTriggerOnce(device, "battery < 30", handler);
 Fires when the device (emeter, relay or relayRoller) channel switches to оn.
 
 ```js
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "o1On", handler);
+var emeter = Shelly.getDevice("x");
+Shelly.setTriggerOnce(emeter, "o1On", handler);
 ```
 
 #### o1Off
@@ -84,8 +84,8 @@ Shelly.setTriggerOnce(device, "o1On", handler);
 Fires when the device (emeter, relay or relayRoller) channel switches to оff.
 
 ```js
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "o1Off", handler);
+var emeter = Shelly.getDevice("x");
+Shelly.setTriggerOnce(emeter, "o1Off", handler);
 ```
 
 #### Voltage
@@ -102,8 +102,8 @@ Shelly.setTriggerOnce(emeter, "aVoltage == 100", handler);
 Triggers when the device (emeter, relay or relayRoller) total power reaches the current number.
 
 ```js
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "powerConsumption == 100", handler);
+var emeter = Shelly.getDevice("x");
+Shelly.setTriggerOnce(emeter, "powerConsumption == 100", handler);
 ```
 
 #### Power
@@ -111,8 +111,8 @@ Shelly.setTriggerOnce(device, "powerConsumption == 100", handler);
 Starts when the device (emeter, relay or relayRoller) measured power goes below the given value.
 
 ```js
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "aPower < 300", handler);
+var emeter = Shelly.getDevice("x");
+Shelly.setTriggerOnce(emeter, "aPower < 300", handler);
 ```
 
 #### `Actions`
@@ -122,8 +122,8 @@ Shelly.setTriggerOnce(device, "aPower < 300", handler);
 Turns the device (emeter, relay or relayRoller) output channel on.
 
 ```js
-var device = Shelly.getDevice("x");
-device.o1On = true;
+var emeter = Shelly.getDevice("x");
+emeter.o1On = true;
 ```
 
 #### o1Off
@@ -131,8 +131,8 @@ device.o1On = true;
 Turns the device (emeter, relay or relayRoller) output channel off.
 
 ```js
-var device = Shelly.getDevice("x");
-device.o1Off = true;
+var emeter = Shelly.getDevice("x");
+emeter.o1Off = true;
 ```
 
 #### Toggle
@@ -140,13 +140,13 @@ device.o1Off = true;
 Switches the device (emeter, light, relay or relayRoller) output to the opposite of its current state.
 
 ```js
-var device = Shelly.getDevice("x");
-device.o1Off = !device.o1Off;   // emeter, relay or relayRoller
+var emeter = Shelly.getDevice("x");
+emeter.o1Off = !emeter.o1Off;   // emeter, relay or relayRoller
 ```
 
 ```js
-var device = Shelly.getDevice("x");
-device.off = !device.off;   // light
+var light = Shelly.getDevice("x");
+light.off = !light.off;   // light
 ```
 
 ### Light
@@ -236,8 +236,8 @@ light.white = 50;
 Fires when the device (relay or relayRoller) becomes connected.
 
 ```js
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "connected", handler);
+var relay = Shelly.getDevice("x");
+Shelly.setTriggerOnce(relay, "connected", handler);
 ```
 
 #### i1Connected
@@ -245,8 +245,8 @@ Shelly.setTriggerOnce(device, "connected", handler);
 Fires when the device's (relay or relayRoller) input channel becomes connected.
 
 ```js
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "i1Connected", handler);
+var relay = Shelly.getDevice("x");
+Shelly.setTriggerOnce(relay, "i1Connected", handler);
 ```
 
 #### i1NotConnected
@@ -254,8 +254,8 @@ Shelly.setTriggerOnce(device, "i1Connected", handler);
 Fires when the device's (relay or relayRoller) input channel becomes disconnected.
 
 ```js
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "i1NotConnected", handler);
+var relay = Shelly.getDevice("x");
+Shelly.setTriggerOnce(relay, "i1NotConnected", handler);
 ```
 
 ### Relay Roller
@@ -267,8 +267,8 @@ Shelly.setTriggerOnce(device, "i1NotConnected", handler);
 Fires when the device (relayRoller or door) opens.
 
 ```js
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "open", handler);
+var relayRoller = Shelly.getDevice("x");
+Shelly.setTriggerOnce(relayRoller, "open", handler);
 ```
 
 #### Closed
@@ -276,8 +276,8 @@ Shelly.setTriggerOnce(device, "open", handler);
 Fires when the device (relayRoller or door) reaches the fully closed position.
 
 ```js
-var device = Shelly.getDevice("x");
-Shelly.setTriggerOnce(device, "closed", handler);
+var relayRoller = Shelly.getDevice("x");
+Shelly.setTriggerOnce(relayRoller, "closed", handler);
 ```
 
 #### Stop
