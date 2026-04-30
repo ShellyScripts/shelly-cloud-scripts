@@ -45,7 +45,7 @@ import DoorClosedAlarm from "../appendix/examples-list/alarms/door-closed-alarm.
 
 ### Trigger with timer (hold off)
 
-`setTriggerWithHoldOff(device, condition, holdOff, handler)` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state
+`setTriggerWithHoldOff(device, condition, holdOff, handler)` - When it transitions to the desired state, a timer is started during which the condition must remain valid for the set duration without changing its state. Timers here can only be in minutes.
 
 This script turns on the ac only if the temperature stays above 25°C for 10 minutes without dropping.
 
