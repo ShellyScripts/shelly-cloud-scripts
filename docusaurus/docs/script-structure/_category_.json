@@ -1,9 +1,0 @@
-{
-  "label": "Script structure",
-  "position": 3,
-  "link": {
-    "type": "generated-index",
-    "title": "Understanding the Script structure",
-    "description": "Shelly automation scripts follow a clear and modular structure designed to keep logic predictable, maintainable and easy to extend. The process begins by defining the configuration, continues with initializing the environment, then moves on to evaluating the conditions and finally executes the required actions. This page provides an overview of how scripts are organized, the purpose of each function and how to design reliable automations that behave consistently."
-  }
-}

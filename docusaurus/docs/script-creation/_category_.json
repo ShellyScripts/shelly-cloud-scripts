@@ -1,9 +1,9 @@
 {
-  "label": "Script creation",
+  "label": "Script Structure & Creation",
   "position": 2,
   "link": {
     "type": "generated-index",
     "title": "Creating a Script",
-    "description": "Here you can find a complete reference of all the steps to create a Script, from the very beginning to the end. This is a more detailed version of the quick start guide and it will help you understand all the concepts and features of the Script creation process."
+    "description": "This section covers how scripts are structured and how to create them. It explains the purpose of each part of a script and walks through the available creation methods, from templates to fully custom implementations."
   }
 }

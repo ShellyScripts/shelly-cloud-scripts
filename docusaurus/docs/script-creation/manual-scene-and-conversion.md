@@ -1,8 +1,8 @@
 ---
-sidebar_position: 3
-id: manual-scene-and-conversion
-title: Converting to Script Scene
-sidebar_label: Scene Conversion
+sidebar_position: 5
+id: converting-a-scene
+title: Converting a Scene
+sidebar_label: Converting a Scene
 ---
 
 Scenes created through the UI can be converted into Scripts when more advanced logic is needed - such as variables, loops or additional conditional structures.

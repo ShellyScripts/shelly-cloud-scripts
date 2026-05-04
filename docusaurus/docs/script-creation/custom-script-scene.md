@@ -1,8 +1,8 @@
 ---
-sidebar_position: 2
-id: custom-script-scene
-title: Write your own Script
-sidebar_label: From Scratch
+sidebar_position: 4
+id: create-from-scratch
+title: Create from Scratch
+sidebar_label: Create from Scratch
 ---
 
 A **Custom Script Scene** is the most advanced and flexible way to create automation. It provides a blank script in the editor, allowing you to build fully custom logic. Unlike predefined templates or the UI Scene builder, it starts as pure JavaScript, allowing you to implement behavior that is fully customized, conditional or dynamic.

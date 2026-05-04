@@ -1,8 +1,8 @@
 ---
-sidebar_position: 1
-id: template-scene
-title: Script with a Template
-sidebar_label: From Template
+sidebar_position: 3
+id: create-from-template
+title: Create from Template
+sidebar_label: Create from Template
 ---
 
 Script templates are fully working, pre‑built automations designed to help you create reliable scripts with almost no effort. They are not simple examples or code samples - each template contains a complete, tested implementation that follows best practices and handles the scenario in an optimal way.
