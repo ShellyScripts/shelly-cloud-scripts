@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 5
 id: unsupported-functions
 title: Unsupported features
 sidebar_label: Unsupported features

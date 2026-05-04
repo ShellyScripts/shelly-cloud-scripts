@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 6
 id: troubleshooting
 title: Troubleshooting
 sidebar_label: Troubleshooting

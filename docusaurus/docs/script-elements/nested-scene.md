@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 id: nested-scene
 title: What are Nested Scenes?
 sidebar_label: Nested Scenes

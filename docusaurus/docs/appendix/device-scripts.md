@@ -1,8 +1,8 @@
 ---
-sidebar_position: 4
+sidebar_position: 3
 id: device-scripts
-title: Device Scripts vs Script
-sidebar_label: Device and Script
+title: Device vs Cloud Scripts
+sidebar_label: Device vs Cloud Scripts
 ---
 
 Device Scripts run directly on a specific Shelly device. Unlike cloud-based Script, they execute locally, providing fast response times and reliable operation even without an internet connection.
