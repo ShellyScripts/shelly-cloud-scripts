@@ -148,3 +148,7 @@ sidebar_label: Examples list
 ## Nested scenes
 
 - **[Automation for cooking](https://docs.sp.infn.dev/appendix/examples-list/active-time/automation-for-cooking)**
+
+## Others
+
+- **[Basement Lights](https://docs.sp.infn.dev/appendix/examples-list/others/basement-lights)**
