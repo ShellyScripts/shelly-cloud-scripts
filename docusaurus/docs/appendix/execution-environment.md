@@ -23,6 +23,8 @@ The execution process follows a strict and predictable sequence:
 
 Scripts never run on the devices themselves. They cannot request live data from devices while running and they cannot directly change any device state. All interactions with devices happen only after the script has completed and the platform has processed the resulting command file.
 
+<img src="/img/execution-environment/sandbox.drawio.png" alt="Input, script and output" width="1000" />
+
 ## Controlled execution environment
 
 The scripting engine is built to make sure every script runs in a predictable, isolated and secure environment. The Sandbox strictly controls what scripts are allowed to do, how long they can run and how many system resources they can use. These limitations ensure that user‑created scripts cannot disrupt system processes, affect device performance or compromise the stability of the platform.
@@ -64,8 +66,4 @@ The Sandbox constantly monitors scripts to keep the system stable. A script is s
 If a script fails or violates Sandbox rules, it may be automatically disabled and will not run again until the user enables it manually.
 :::
 
-## Input-Script-Output execution flow
 
-A visual example showing how Shelly provides input data to a script, how the script processes it inside the Sandbox and how the resulting output JSON defines the actions and triggers that the system will execute.
-
-<img src="/img/execution-environment/input-script-output.png" alt="Input, script and output" width="1000" />

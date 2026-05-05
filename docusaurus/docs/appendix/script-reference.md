@@ -1,8 +1,8 @@
 ---
 sidebar_position: 1
-id: script-reference
-title: Script API reference
-sidebar_label: Script reference
+id: api-reference
+title: API reference
+sidebar_label: API reference
 ---
 
 This page provides a reference to the Shelly Script API. It explains how to access devices, create triggers, send notifications, work with scenes, alarms, groups and manage global variables. The goal is to give you a quick and easy way to understand what each function does and how to use it in your automations.
