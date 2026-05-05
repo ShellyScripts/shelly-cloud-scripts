@@ -24,8 +24,6 @@ See the full list of available scene actions [here](https://docs.sp.infn.dev/act
 
 - **[Automation for cooking](https://docs.sp.infn.dev/appendix/examples-list/active-time/automation-for-cooking)**
 
-## Creation through the UI
-
-See this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#nested-scenes)**.
+For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#nested-scenes)**.
 
 <!-- <img src="/img/script-editor/script-page-add-nested-scene.png" alt="Script page add nested scene" width="600" /> -->

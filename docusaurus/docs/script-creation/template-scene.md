@@ -16,9 +16,7 @@ Templates are also a great starting point for building more advanced automations
 
 If you want to see how a template is represented in a script, take a look at this **[example](https://docs.sp.infn.dev/appendix/examples-list/parameters/bedroom-temp-ac-control)**.
 
-### Creation through the UI
-
-See this **[page](https://docs.sp.infn.dev/ui-and-snippets/scene-script-creation/script-templates)**.
+For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/scene-script-creation/script-templates)**.
 
 ## Create from Scratch
 
@@ -28,9 +26,7 @@ When creating a Custom Script Scene, an empty script is generated. This structur
 
 For more details about the scripting environment used to write and manage scene logic, see the **[Script Editor](https://docs.sp.infn.dev/ui-and-snippets/script-editor/overview)** section. It provides an overview of the editor interface, the structure of script-based scenes and the functions.
 
-### Creation through the UI
-
-See this **[page](https://docs.sp.infn.dev/ui-and-snippets/scene-script-creation/script-custom)**.
+For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/scene-script-creation/script-custom)**.
 
 ## Converting a Scene
 

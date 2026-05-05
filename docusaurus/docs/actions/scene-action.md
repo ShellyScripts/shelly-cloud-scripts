@@ -69,6 +69,4 @@ This is different from **trigger()**:
 - **runDo()** directly runs the action block.
 :::
 
-## Creation through the UI
-
-See this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#scene-action)**.
+For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#scene-action)**.

@@ -103,6 +103,4 @@ This example demonstrates how to trigger every available notification type. The 
 - **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Full home daily automation](https://docs.sp.infn.dev/appendix/examples-list/multiple-triggers/full-home-daily-automation)**
 
-## Creation through the UI
-
-See this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#notification-action)**.
+For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#notification-action)**.
