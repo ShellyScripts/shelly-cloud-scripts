@@ -9,75 +9,75 @@ This page provides a reference to the Shelly Script API. It explains how to acce
 
 ## Script API reference
 
-#### [Shelly](https://docs.sp.infn.dev/appendix/script-reference#shelly-1)
+#### [Shelly](https://docs.sp.infn.dev/appendix/api-reference#shelly-1)
 
-- **[Access methods](https://docs.sp.infn.dev/appendix/script-reference#access-methods)**
-  - **[`Shelly.getDevice(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetdeviceid)**
-  - **[`Shelly.getGroup(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetgroupid)**
-  - **[`Shelly.getAlarm(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetalarmid)**
-  - **[`Shelly.getScene(id)`](https://docs.sp.infn.dev/appendix/script-reference#shellygetsceneid)**
-- **[Device Triggers](https://docs.sp.infn.dev/appendix/script-reference#device-triggers)**
-  - **[`Shelly.setTriggerOnAnyChange(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggeronanychangeargs)**
-  - **[`Shelly.setTriggerOnce(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggeronceargs)**
-  - **[`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysettriggerwithholdoffargs)**
-  - **[`Shelly.setRepeatedTrigger(device, condition, handler)`](https://docs.sp.infn.dev/appendix/script-reference#shellysetrepeatedtriggerargs)**
-- **[Utility checks (Triggers)](https://docs.sp.infn.dev/appendix/script-reference#utility-checks-triggers)**
-  - **[`Shelly.checkDateTime(dateTime)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckdatetimedatetime)**
-  - **[`Shelly.checkSchedule(time, days)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckscheduletime-days)**
-  - **[`Shelly.checkTimer(minutes)`](https://docs.sp.infn.dev/appendix/script-reference#shellychecktimerminutes)**
-  - **[`Shelly.checkSolarCondition(event, direction, time)`](https://docs.sp.infn.dev/appendix/script-reference#shellychecksolarconditionargs)**
-  - **[`Shelly.checkActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/script-reference#shellycheckactivetimeargs)**
-- **[Utility commands (Actions)](https://docs.sp.infn.dev/appendix/script-reference#utility-commands-actions)**
-  - **[`Shelly.logActivity(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellylogactivitydelay)**
-  - **[`Shelly.sendAlexaNotification(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendalexanotificationdelay)**
-  - **[`Shelly.sendPhoneStandardNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendphonestandardnotificationmessage-delay)**
-  - **[`Shelly.sendPhoneAlertNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendphonealertnotificationmessage-delay)**
-  - **[`Shelly.sendEmailNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/script-reference#shellysendemailnotificationmessage-delay)**
+- **[Access methods](https://docs.sp.infn.dev/appendix/api-reference#access-methods)**
+  - **[`Shelly.getDevice(id)`](https://docs.sp.infn.dev/appendix/api-reference#shellygetdeviceid)**
+  - **[`Shelly.getGroup(id)`](https://docs.sp.infn.dev/appendix/api-reference#shellygetgroupid)**
+  - **[`Shelly.getAlarm(id)`](https://docs.sp.infn.dev/appendix/api-reference#shellygetalarmid)**
+  - **[`Shelly.getScene(id)`](https://docs.sp.infn.dev/appendix/api-reference#shellygetsceneid)**
+- **[Device Triggers](https://docs.sp.infn.dev/appendix/api-reference#device-triggers)**
+  - **[`Shelly.setTriggerOnAnyChange(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeronanychangeargs)**
+  - **[`Shelly.setTriggerOnce(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeronceargs)**
+  - **[`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggerwithholdoffargs)**
+  - **[`Shelly.setRepeatedTrigger(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysetrepeatedtriggerargs)**
+- **[Utility checks (Triggers)](https://docs.sp.infn.dev/appendix/api-reference#utility-checks-triggers)**
+  - **[`Shelly.checkDateTime(dateTime)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckdatetimedatetime)**
+  - **[`Shelly.checkSchedule(time, days)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckscheduletime-days)**
+  - **[`Shelly.checkTimer(minutes)`](https://docs.sp.infn.dev/appendix/api-reference#shellychecktimerminutes)**
+  - **[`Shelly.checkSolarCondition(event, direction, time)`](https://docs.sp.infn.dev/appendix/api-reference#shellychecksolarconditionargs)**
+  - **[`Shelly.checkActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckactivetimeargs)**
+- **[Utility commands (Actions)](https://docs.sp.infn.dev/appendix/api-reference#utility-commands-actions)**
+  - **[`Shelly.logActivity(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellylogactivitydelay)**
+  - **[`Shelly.sendAlexaNotification(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendalexanotificationdelay)**
+  - **[`Shelly.sendPhoneStandardNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendphonestandardnotificationmessage-delay)**
+  - **[`Shelly.sendPhoneAlertNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendphonealertnotificationmessage-delay)**
+  - **[`Shelly.sendEmailNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendemailnotificationmessage-delay)**
 
-#### [Scene](https://docs.sp.infn.dev/appendix/script-reference#scene-1)
+#### [Scene](https://docs.sp.infn.dev/appendix/api-reference#scene-1)
 
-- **[`Scene.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#sceneenabledelay)**
-- **[`Scene.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenedisabledelay)**
-- **[`Scene.runDo(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenerundodelay)**
-- **[`Scene.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetoggledelay)**
-- **[`Scene.trigger(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#scenetriggerdelay)**
-- **[`Scene.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#sceneisfulfilled)**
+- **[`Scene.enable(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#sceneenabledelay)**
+- **[`Scene.disable(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#scenedisabledelay)**
+- **[`Scene.runDo(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#scenerundodelay)**
+- **[`Scene.toggle(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#scenetoggledelay)**
+- **[`Scene.trigger(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#scenetriggerdelay)**
+- **[`Scene.isFulfilled()`](https://docs.sp.infn.dev/appendix/api-reference#sceneisfulfilled)**
 
-#### [Alarm](https://docs.sp.infn.dev/appendix/script-reference#alarm-1)
+#### [Alarm](https://docs.sp.infn.dev/appendix/api-reference#alarm-1)
 
-- **[`Alarm.enable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmenabledelay)**
-- **[`Alarm.disable(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmdisabledelay)**
-- **[`Alarm.toggle(delay?)`](https://docs.sp.infn.dev/appendix/script-reference#alarmtoggledelay)**
-- **[`Alarm.isFulfilled()`](https://docs.sp.infn.dev/appendix/script-reference#alarmisfulfilled)**
+- **[`Alarm.enable(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#alarmenabledelay)**
+- **[`Alarm.disable(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#alarmdisabledelay)**
+- **[`Alarm.toggle(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#alarmtoggledelay)**
+- **[`Alarm.isFulfilled()`](https://docs.sp.infn.dev/appendix/api-reference#alarmisfulfilled)**
 
-#### [Device Group](https://docs.sp.infn.dev/appendix/script-reference#device-group-1)
+#### [Device Group](https://docs.sp.infn.dev/appendix/api-reference#device-group-1)
 
-- **[`Group.turnOn()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnon)**
-- **[`Group.turnOff()`](https://docs.sp.infn.dev/appendix/script-reference#groupturnoff)**
-- **[`Group.openRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupopenroller)**
-- **[`Group.closeRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupcloseroller)**
-- **[`Group.stopRoller()`](https://docs.sp.infn.dev/appendix/script-reference#groupstoproller)**
-- **[`Group.setPositionRoller(position)`](https://docs.sp.infn.dev/appendix/script-reference#groupsetpositionrollerposition)**
+- **[`Group.turnOn()`](https://docs.sp.infn.dev/appendix/api-reference#groupturnon)**
+- **[`Group.turnOff()`](https://docs.sp.infn.dev/appendix/api-reference#groupturnoff)**
+- **[`Group.openRoller()`](https://docs.sp.infn.dev/appendix/api-reference#groupopenroller)**
+- **[`Group.closeRoller()`](https://docs.sp.infn.dev/appendix/api-reference#groupcloseroller)**
+- **[`Group.stopRoller()`](https://docs.sp.infn.dev/appendix/api-reference#groupstoproller)**
+- **[`Group.setPositionRoller(position)`](https://docs.sp.infn.dev/appendix/api-reference#groupsetpositionrollerposition)**
 
-#### [Time Triggers](https://docs.sp.infn.dev/appendix/script-reference#time-triggers-1)
+#### [Time Triggers](https://docs.sp.infn.dev/appendix/api-reference#time-triggers-1)
 
-- **[`setTimerTrigger(minutes, handler)`](https://docs.sp.infn.dev/appendix/script-reference#settimertriggerargs)**
-- **[`setScheduleTrigger(time, days, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setscheduletriggerargs)**
-- **[`setDateTimeTrigger(date, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setdatetimetriggerargs)**
-- **[`setSolarTrigger(event, direction, time, handler)`](https://docs.sp.infn.dev/appendix/script-reference#setsolartriggerargs)**
-- **[`setActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/script-reference#setactivetimeargs)**
+- **[`setTimerTrigger(minutes, handler)`](https://docs.sp.infn.dev/appendix/api-reference#settimertriggerargs)**
+- **[`setScheduleTrigger(time, days, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setscheduletriggerargs)**
+- **[`setDateTimeTrigger(date, time, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setdatetimetriggerargs)**
+- **[`setSolarTrigger(event, direction, time, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setsolartriggerargs)**
+- **[`setActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/api-reference#setactivetimeargs)**
 
-#### [Virtual devices](https://docs.sp.infn.dev/appendix/script-reference#virtual-devices-1)
+#### [Virtual devices](https://docs.sp.infn.dev/appendix/api-reference#virtual-devices-1)
 
-- **[`Virtual.getDevice(id)`](https://docs.sp.infn.dev/appendix/script-reference#virtualgetdeviceid)**
+- **[`Virtual.getDevice(id)`](https://docs.sp.infn.dev/appendix/api-reference#virtualgetdeviceid)**
 
-#### [Global variables](https://docs.sp.infn.dev/appendix/script-reference#global-variables-1)
+#### [Global variables](https://docs.sp.infn.dev/appendix/api-reference#global-variables-1)
 
-- **[`Global.Name`](https://docs.sp.infn.dev/appendix/script-reference#globalname)**
+- **[`Global.Name`](https://docs.sp.infn.dev/appendix/api-reference#globalname)**
 
-#### [Instance methods](https://docs.sp.infn.dev/appendix/script-reference#instance-methods-1)
+#### [Instance methods](https://docs.sp.infn.dev/appendix/api-reference#instance-methods-1)
 
-#### [Troubleshooting](https://docs.sp.infn.dev/appendix/script-reference#troubleshooting-1)
+#### [Troubleshooting](https://docs.sp.infn.dev/appendix/api-reference#troubleshooting-1)
 
 ---
 
@@ -354,7 +354,7 @@ Shelly.sendEmailNotification("My scene triggered!", "1m"); // 1 minute delay
 
 ## Instance methods
 
-Instance methods are functions that belong to a specific object. They can only be called after the object has been created. First, you use an object **([Scene](https://docs.sp.infn.dev/appendix/script-reference#scene-1), [Alarm](https://docs.sp.infn.dev/appendix/script-reference#alarm-1), or [Group](https://docs.sp.infn.dev/appendix/script-reference#group-1))** and then call its methods to perform actions.
+Instance methods are functions that belong to a specific object. They can only be called after the object has been created. First, you use an object **([Scene](https://docs.sp.infn.dev/appendix/api-reference#scene-1), [Alarm](https://docs.sp.infn.dev/appendix/api-reference#alarm-1), or [Group](https://docs.sp.infn.dev/appendix/api-reference#group-1))** and then call its methods to perform actions.
 
 Instance methods are used when the behavior depends on a particular object. For example, enabling a specific scene, toggling a specific alarm, or controlling a specific device group. Each object uses its own set of methods, and calling them affects only that object.
 
