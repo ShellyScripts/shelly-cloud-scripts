@@ -5,7 +5,9 @@ title: Blinds control
 sidebar_label: Blinds control
 ---
 
-This script controls the blinds in the room.
+This script controls the blinds based on temperature and light levels. When the temperature reaches 26°C or higher, it checks how bright it is in the hallway. If the light level is above 40, the blinds close automatically.
+
+This helps keep the room cooler by blocking sunlight only when it’s both hot and bright outside.
 
 
 ```js title="blinds-control.js" file=../../../scripts/blinds-control.js
