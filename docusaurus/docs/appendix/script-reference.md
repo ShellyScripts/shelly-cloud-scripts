@@ -167,7 +167,7 @@ When it transitions to the desired state, a timer is started during which the co
 
 - **device** - object, required. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
 - **device condition** - string, required;
-- **holdOffSeconds** - number, required. Number of seconds during which retriggering is blocked;
+- **holdOffMinutes** - number, required. Number of minutes during which the condition must remain valid for before triggering;
 - **handler** - function;
 
 ```js
