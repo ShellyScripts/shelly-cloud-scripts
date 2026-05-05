@@ -1,5 +1,5 @@
 var stairsLight = Shelly.getDevice("x");
-var stairsMotionSensor = Shelly.getDevice("x"); 
+var stairsMotionSensor = Shelly.getDevice("y"); 
 
 function turnLightsForThreeMins() {
   stairsLight.on = true;
