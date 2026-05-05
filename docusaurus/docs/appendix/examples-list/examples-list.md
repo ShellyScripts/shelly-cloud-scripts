@@ -152,3 +152,11 @@ sidebar_label: Examples list
 ## Others
 
 - **[Basement Lights](https://docs.sp.infn.dev/appendix/examples-list/others/basement-lights)**
+- **[Stairs Lights](https://docs.sp.infn.dev/appendix/examples-list/others/stairs-lights)**
+- **[Dimm Lights for sleep](https://docs.sp.infn.dev/appendix/examples-list/others/dimm-lights-for-sleep)**
+- **[EV charging](https://docs.sp.infn.dev/appendix/examples-list/others/ev-charging)**
+- **[Car charging safety](https://docs.sp.infn.dev/appendix/examples-list/others/car-charging-safety)**
+- **[Auto irrigation](https://docs.sp.infn.dev/appendix/examples-list/others/auto-irrigation)**
+- **[Humidity control](https://docs.sp.infn.dev/appendix/examples-list/others/humidity-control)**
+- **[Blinds control](https://docs.sp.infn.dev/appendix/examples-list/others/blinds-control)**
+- **[Children morning routine](https://docs.sp.infn.dev/appendix/examples-list/others/children-morning-routine)**
