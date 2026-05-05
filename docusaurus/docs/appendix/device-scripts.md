@@ -9,7 +9,7 @@ Device Scripts run directly on a specific Shelly device. Unlike cloud-based Scri
 
 Because they operate on the device itself, they can access only that device’s inputs, outputs and sensors. This makes them ideal for precise, device-level logic that must react instantly to local events such as button presses, relay state changes, motion detection or sensor readings.
 
-| **Feature**              | **Device Scripts**          | **Script**                      |
+| **Feature**              | **Device Scripts**          | **Cloud Script**                      |
 | ------------------------ | --------------------------- | -------------------------------------- |
 | **_Execution location_** | On the device               | In the cloud                           |
 | **_Access to devices_**  | Only the local device       | All active devices in the user profile |

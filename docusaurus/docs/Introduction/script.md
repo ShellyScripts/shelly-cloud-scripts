@@ -1,18 +1,18 @@
 ---
 sidebar_position: 3
-id: script
-title: What is a Script?
-sidebar_label: Script
+id: cloud-script
+title: What is a Cloud Script?
+sidebar_label: Cloud Script
 ---
 
-A **[Script](/Introduction/script#example)** is a custom automation program executing user-defined logic. Scripts enable advanced, stateful automations extending beyond standard configurations, allowing complex logic, internal state maintenance and event reactions.
+A **[Cloud Script](/Introduction/script#example)** is a custom automation program executing user-defined logic. Scripts enable advanced, stateful automations extending beyond standard configurations, allowing complex logic, internal state maintenance and event reactions.
 
-To understand the difference between Device Script and Script, check **[here](https://docs.sp.infn.dev/appendix/device-scripts)**.
+To understand the difference between Device Script and Cloud Script, check **[here](https://docs.sp.infn.dev/appendix/device-scripts)**.
 
-**Script** execute in the cloud, do not consume device resources and provide a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states and orchestrate complex workflows across multiple devices.
+**Cloud Script** executes in the cloud, does not consume device resources and provides a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states and orchestrate complex workflows across multiple devices.
 
 :::important
-Script can execute commands only on devices that are currently **online**.
+Cloud Script can execute commands only on devices that are currently **online**.
 :::
 
 ## Use cases and key features
