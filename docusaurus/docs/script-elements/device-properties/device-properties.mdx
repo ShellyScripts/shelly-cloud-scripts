@@ -17,6 +17,33 @@ Hover over any linked action or condition above to see the property you must use
 Because Shelly devices vary widely, the quickest way to see the exact properties of a specific device is to check its corresponding **Snippet**.
 :::
 
+### Action Options
+
+#### Delay
+
+Any action property on any device can be given a **delay** instead of a plain value. Pass an object with `value` and `delay` fields — the action will execute after the specified time. The delay is expressed in seconds (`s`) or minutes (`m`).
+
+```js
+var party = Shelly.getDevice("x");
+party.on = {
+  value: true,
+  delay: "5s"
+};
+```
+
+#### Timeout
+
+Actions on **relay** and **relayRoller** devices also support a **timeout** that automatically reverts the output to its previous state after the given time. Like delay, the value is expressed in seconds (`s`) or minutes (`m`).
+
+```js
+var toaster = Shelly.getDevice("x");
+toaster.o1On = {
+  value: true,
+  delay: "4m",
+  timeout: "6s"
+};
+```
+
 ### Button
 
 #### `Triggers/Conditions`
