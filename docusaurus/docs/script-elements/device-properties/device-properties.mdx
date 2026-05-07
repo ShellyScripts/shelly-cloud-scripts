@@ -24,8 +24,8 @@ Because Shelly devices vary widely, the quickest way to see the exact properties
 Any action property on any device can be given a **delay** instead of a plain value. Pass an object with `value` and `delay` fields — the action will execute after the specified time. The delay is expressed in seconds (`s`) or minutes (`m`).
 
 ```js
-var party = Shelly.getDevice("x");
-party.on = {
+var light = Shelly.getDevice("x");
+light.on = {
   value: true,
   delay: "5s"
 };
@@ -39,8 +39,8 @@ Actions on **relay** and **relayRoller** devices also support a **timeout** that
 var toaster = Shelly.getDevice("x");
 toaster.o1On = {
   value: true,
-  delay: "4m",
-  timeout: "6s"
+  delay: "30s",
+  timeout: "6m"
 };
 ```
 
