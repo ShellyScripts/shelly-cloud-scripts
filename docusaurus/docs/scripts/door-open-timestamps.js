@@ -6,50 +6,21 @@ const params = {
 
 var door = Shelly.getDevice("x");
 
-if (global.openTimestamps === undefined) {
-    global.openTimestamps = [];
+if (global.opens === undefined) global.opens = [];
+
+function notify() {
+    var msg = params.doorName + " opened " + global.opens.length + " time(s):\n" + global.opens.join("\n");
+    Shelly.sendPhoneStandardNotification(msg);
+    global.opens = [];
 }
 
-function reset() {
-    global.openTimestamps = [];
-}
+Shelly.setTriggerOnce(door, "open", function () {
+    var d = new Date(Date.now());
+    global.opens.push(d.toLocaleDateString() + " " + d.toLocaleTimeString());
+    if (global.opens.length >= params.maxOpens) notify();
+});
 
-function formatTimestamps() {
-    var result = "";
-    for (var i = 0; i < global.openTimestamps.length; i++) {
-        result = result + (i + 1) + ". " + global.openTimestamps[i] + "\n";
-    }
-    return result;
-}
-
-function onDoorOpened() {
-    var now = Date.now();
-
-    var date = new Date(now);
-    global.openTimestamps.push(date.toLocaleDateString() + " " + date.toLocaleTimeString());
-
-    if (global.openTimestamps.length >= params.maxOpens) {
-        Shelly.sendPhoneStandardNotification(
-            "Alert: " + params.doorName + " reached " + params.maxOpens + " opens before the " +
-            params.windowMinutes + "-minute window ended:\n" +
-            formatTimestamps()
-        );
-        reset();
-    }
-}
-
-function checkWindow() {
-    if (global.openTimestamps.length === 0) {
-        return;
-    }
-
-    Shelly.sendPhoneStandardNotification(
-        params.doorName + " was opened " + global.openTimestamps.length + " time(s) in the last " +
-        params.windowMinutes + " minutes:\n" +
-        formatTimestamps()
-    );
-    reset();
-}
-
-Shelly.setTriggerOnce(door, "open", onDoorOpened);
-Shelly.setTimerTrigger(params.windowMinutes, checkWindow);
+Shelly.setTimerTrigger(params.windowMinutes, function () {
+    if (global.opens.length === 0) return;
+    notify();
+});
