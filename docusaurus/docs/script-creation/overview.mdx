@@ -7,10 +7,9 @@ sidebar_label: Script structure
 
 Shelly scripts follow a clear and modular structure that keeps configuration, logic and triggers well separated. Scripts begin with the following elements, which define the behavior, logic and execution conditions:
 
-- **Parameters** - Limits that determine when certain actions or alerts should be triggered. Parameters are optional.
+- **Parameters** - Limits that determine when certain actions or alerts should be triggered.
 - **Devices** - The hardware or virtual components the script interacts with or monitors. 
-- **Custom variables** - User‑defined variables used to store states or track conditions. Custom variables are optional.
-- **Global variables** - Shared values accessible from all scripts for consistent configuration. Global variables are optional.
+- **Global variables** - Shared values accessible from all scripts for consistent configuration.
 - **Handlers** - JavaScript functions that run when a trigger activates.
 - **Triggers** - Events that initiate script execution.
 
@@ -44,24 +43,10 @@ A virtual device is a software‑based device that lives inside a physical Shell
 var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
 ```
 
-## Custom variables
-
-Custom variables store temporary state that exists only while the script is running. They are useful for tracking conditions, counters, timestamps or flags that do not need to persist across script restarts. They behave like normal JavaScript variables and can hold any value: 
-
-- numbers;
-- strings;
-- booleans;
-- objects;
-- arrays;
-
-```js
-var motionCounter = 0;
-var homeAway = false;
-```
 
 ## Global variables
 
-Global variables store state that must persist during script execution. They can be used as counters, timestamps or flags.
+Global variables store state that must persist during script execution. They can be boolean, numeric, string, object or array.
 
 ```js
 global.counter = 1;

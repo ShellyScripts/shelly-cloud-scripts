@@ -29,7 +29,7 @@ Scripts work with a snapshot of device states captured before execution begins. 
 
 Scripts never run on the devices themselves. They cannot communicate with devices during execution and cannot directly change any device state.
 
-<img src="/img/execution-environment/sandbox.drawio.png" alt="Input, script and output" width="1000" />
+<img src="/img/execution-environment/sandbox-new.drawio.png" alt="Input, script and output" width="1000" />
 
 ## Controlled execution environment
 

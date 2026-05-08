@@ -43,7 +43,7 @@ A script follows a predictable flow:
 4. **Action execution**  
    Commands are sent to devices, variables are updated and follow‑up actions are scheduled.
 
-## Why this matters
+## Good to know
 
 Understanding how scripts work helps you:
 

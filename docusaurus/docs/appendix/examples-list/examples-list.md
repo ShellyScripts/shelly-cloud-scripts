@@ -149,14 +149,14 @@ sidebar_label: Examples list
 
 - **[Automation for cooking](https://docs.sp.infn.dev/appendix/examples-list/active-time/automation-for-cooking)**
 
-## Others
+## Advanced examples
 
-- **[Basement Lights](https://docs.sp.infn.dev/appendix/examples-list/others/basement-lights)**
-- **[Stairs Lights](https://docs.sp.infn.dev/appendix/examples-list/others/stairs-lights)**
-- **[Dimm Lights for sleep](https://docs.sp.infn.dev/appendix/examples-list/others/dimm-lights-for-sleep)**
-- **[EV charging](https://docs.sp.infn.dev/appendix/examples-list/others/ev-charging)**
-- **[Car charging safety](https://docs.sp.infn.dev/appendix/examples-list/others/car-charging-safety)**
-- **[Auto irrigation](https://docs.sp.infn.dev/appendix/examples-list/others/auto-irrigation)**
-- **[Humidity control](https://docs.sp.infn.dev/appendix/examples-list/others/humidity-control)**
-- **[Blinds control](https://docs.sp.infn.dev/appendix/examples-list/others/blinds-control)**
-- **[Children morning routine](https://docs.sp.infn.dev/appendix/examples-list/others/children-morning-routine)**
+- **[Basement Lights](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/basement-lights)**
+- **[Stairs Lights](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/stairs-lights)**
+- **[Dimm Lights for sleep](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/dimm-lights-for-sleep)**
+- **[EV charging](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/ev-charging)**
+- **[Car charging safety](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/car-charging-safety)**
+- **[Auto irrigation](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/auto-irrigation)**
+- **[Humidity control](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/humidity-control)**
+- **[Blinds control](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/blinds-control)**
+- **[Children morning routine](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/children-morning-routine)**
