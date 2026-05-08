@@ -7,49 +7,46 @@ sidebar_label: How scripts work
 
 Scripts in Shelly are event‑driven automations. They run only when something happens - a device changes state, a value crosses a threshold, or a scheduled moment is reached. This page explains how scripts behave after a trigger fires, how events are processed, and how to keep automations stable and predictable.
 
-## Event‑driven execution
-
-A script does not run continuously. It executes only when a new event occurs. If nothing changes, the script remains inactive.
-
-Events can be:
-
-- Sensor reporting a new value; 
-- Device toggling ON or OFF; 
-- Numeric value crossing a limit;  
-- Scheduled time being reached;  
-
-Once an event arrives, the script evaluates its logic and decides whether to run.
-
 :::important
-Triggers are important for scripts. Without them, the script cannot be executed. 
+Triggers are required for scripts. Without them, the script cannot be executed. 
 
 Triggers cannot be used inside actions or handler functions.
 :::
 
-## Preventing repeated executions
-
-Scripts do **not** loop automatically. If a condition stays true, the script will **not** re-run until a new event happens. To create repeated behavior, use timers, repeated triggers or your own scheduling logic.
-
 ## Script lifecycle
 
-A script follows a predictable flow:
+Every script follows the same sequence every time it runs:
 
-1. **Initialization**  
-   The script loads, registers its triggers, and prepares internal state.
-2. **Event occurs**  
-   A device update, threshold crossing, or time event is received.
-3. **Condition evaluation**  
-   The script checks whether the event matches the logic you defined.
-4. **Action execution**  
-   Commands are sent to devices, variables are updated and follow‑up actions are scheduled.
+1. **Initialization** — The script loads, device variables are assigned, and all triggers are registered.
+2. **Event occurs** — A device reports a new value, a threshold is crossed, or a scheduled time is reached.
+3. **Trigger fires** — If the event matches the trigger's condition, the associated handler is called.
+4. **Condition evaluation** — The handler runs its internal logic and checks whether the action should proceed.
+5. **Action execution** — Commands are sent to devices, notifications are dispatched, or global variables are updated.
 
-## Good to know
+The initialization step runs once, every time the script starts. The remaining steps repeat each time a trigger fires.
 
-Understanding how scripts work helps you:
+## Triggers vs. conditions
 
-- Avoid unwanted repeated executions; 
-- Design stable automations;  
-- Use timers correctly; 
-- Build more advanced logic without unnecessary complexity; 
+Triggers and conditions are both ways to express "when should something happen", but they operate at different levels.
 
-This page focuses on **script behavior**, while the **[Triggers](https://docs.sp.infn.dev/triggers/overview)** page explains how scripts are started. Together, they give a complete picture of how Shelly automations work.
+A **trigger** is declared at the top level of the script. It watches a device property and decides when to call the handler. The script does nothing until the trigger fires.
+
+```js
+Shelly.setTriggerOnAnyChange(motionSensor, "motion", handleLowLight);
+```
+
+A **condition** is a regular JavaScript `if` check inside the handler. It runs after the trigger has already fired and lets you apply additional logic before executing the action.
+
+```js
+function handleLowLight() {
+    if (motionsensor.illuminance < 50) {
+        light.on = true;
+    }
+}
+```
+
+Together they let you say: "fire when motion is detected, but only turn the light on if the illuminance is below 50."
+
+Conditions can only be used inside handler functions. They cannot be placed at the top level of the script.
+
+This page focuses on **script behavior**, while the **[Triggers](https://docs.sp.infn.dev/script-elements/triggers/overview)** page explains how scripts are started. Together, they give a complete picture of how Shelly automations work.
