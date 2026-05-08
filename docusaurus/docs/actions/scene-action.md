@@ -14,17 +14,17 @@ They let you:
 
 Scene Actions turn your automation system into a flexible, programmable environment where Scenes can coordinate with each other.
 
-## Where Scene Actions are used
+## Usage
 
-When a scene reference is stored in a variable, it can be accessed and controled directly from other scripts. This allows to enable, disable or modify the scene.
+When a scene reference is stored in a variable, it can be accessed and controlled directly from other scripts. This allows to enable, disable or modify the scene.
 
 ```js
-var weekendCoffeeRoutine = Shelly.getScene("x");
+var lightsOff = Shelly.getScene("x");
 
-weekendCoffeeRoutine.enable();
+lightsOff.enable();
 ```
 
-In this case, **weekendCoffeeRoutine** becomes a direct reference to a scene.
+In this case, **lightsOff** becomes a direct reference to a scene.
 
 ## Available Scene Actions
 
@@ -33,40 +33,63 @@ Each action affects the Scene in a different way. Below is a complete explanatio
 ### Enable
 
 - **Purpose** - `enable()` allows the Scene to run normally when its triggers occur. If a trigger condition is met, the Scene will execute.
-- **Use case:**
+- **Use cases:**
   - Enabling security automations when leaving home.
+  - Activating a watering routine at the start of the season.
+  - Re-enabling a morning routine after vacation mode is turned off.
+
+```js
+var lightsOff = Shelly.getScene("x");
+
+lightsOff.enable();
+```
 
 ### Disable
 
 - **Purpose** - `disable()` prevents the Scene from running, even if its triggers occur. It will not execute until re-enabled.
-- **Use case:**
+- **Use cases:**
   - Disabling heating/cooling routines when windows are open.
+  - Pausing a morning alarm scene during weekends or holidays.
+  - Disabling a motion-triggered light scene during a movie to avoid interruptions.
 
 ### Toggle
 
 - **Purpose** - `toggle()` switches the Scene between enabled and disabled states.
-    - If the Scene is **enabled** -> it becomes **disabled**.
-    - If the Scene is **disabled** -> it becomes **enabled**.
-- **Use case:**
+    - If the Scene is **enabled** → it becomes **disabled**.
+    - If the Scene is **disabled** → it becomes **enabled**.
+- **Use cases:**
   - Toggle a device group of scenes.
-
-### Trigger
-
-- **Purpose** - `trigger()` fires the Scene as if its trigger conditions were met. It executes the Scene exactly as if the trigger happened naturally.
-- **Use case:**
-  - Triggering a Scene from a script.
+  - Switching night mode on or off with a single button press.
+  - Switching between a home and away automation profile.
 
 ### Run Do
 
-- **Purpose** - `runDo()` ignores triggers entirely. 
+- **Purpose** - `runDo()` ignores triggers entirely and directly runs the action block.
 - **Use case:**
   - Reusing the same action logic from multiple Scenes.
 
 :::note
 This is different from **trigger()**:
 
-- **trigger()** simulates the trigger event.
 - **runDo()** directly runs the action block.
+- **trigger()** simulates the trigger event.
 :::
+
+### Trigger
+
+- **Purpose** - `trigger()` fires the Scene as if its trigger conditions were met. It executes the Scene exactly as if the trigger happened naturally.
+- **Use case:**
+  - Triggering a Scene manually from a button press or another script.
+
+```js
+var lightsOff = Shelly.getScene("x");
+var bluetoothButton = Shelly.getDevice("y");
+
+function triggerLightsOff() {
+    lightsOff.trigger();
+}
+
+Shelly.setTriggerOnce(bluetoothButton, "o1PressedLong", triggerLightsOff);
+```
 
 For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#scene-action)**.

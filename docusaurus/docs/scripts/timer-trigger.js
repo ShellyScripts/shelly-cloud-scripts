@@ -1,3 +1,3 @@
-var kitchenLight = Shelly.getDevice("x");
+var bedroomBlind = Shelly.getDevice("x");
 
-Shelly.setTimerTrigger(60, () => kitchenLight.on = false); // turn off after 60 minutes
+Shelly.setTimerTrigger(30, () => bedroomBlind.open = false);

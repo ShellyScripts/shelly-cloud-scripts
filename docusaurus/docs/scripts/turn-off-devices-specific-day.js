@@ -1,15 +1,8 @@
-const params = {
-  date: "2026-04-08",
-  time: "23:55",
-};
+var bedroomBlind = Shelly.getDevice("x");
 
-var tv = Shelly.getDevice("x");
-var computer = Shelly.getDevice("y");
-
-function turnOffDevices() {
-  tv.on = false;
-  computer.on = false;
-  Shelly.sendPhoneStandardNotification("Devices are off");
+function closeBlindBeforeTrip() {
+    bedroomBlind.open = false;
+    Shelly.sendPhoneStandardNotification("Bedroom blind closed");
 }
 
-Shelly.setDateTimeTrigger(params.date, params.time, turnOffDevices);
+Shelly.setDateTimeTrigger("2026-06-01", "20:00", closeBlindBeforeTrip);

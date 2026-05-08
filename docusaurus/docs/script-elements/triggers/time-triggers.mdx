@@ -5,13 +5,13 @@ title: Time Triggers
 sidebar_label: Time Triggers
 ---
 
-Time‑based triggers allow scenes to run automatically at specific moments or intervals. They make it possible to schedule actions, create repeating timers, execute one‑time events or react to sunrise and sunset conditions. This section explains the different types of time triggers and shows simple examples of how to use them in your automation scripts.
+Time-based triggers let scenes run automatically at specific moments or intervals. There are four types: **Timer**, **Schedule**, **DateTime** and **Solar**. The examples below all use a `bedroomBlind` device to show how each trigger type fits a different timing need.
 
-### Timer Trigger
+## Timer Trigger
 
 `setTimerTrigger(minutes, handler)` - Repeats the action every N minutes.
 
-This script sets a repeating timer that runs every 60 minutes. Each time the timer triggers, it turns the kitchen light off by setting its power state to false.
+Closes the bedroom blind 30 minutes after the timer starts — useful as a safety reset after manual control.
 
 {/* prettier-ignore-start */}
 
@@ -21,11 +21,11 @@ This script sets a repeating timer that runs every 60 minutes. Each time the tim
 
 {/* prettier-ignore-end */}
 
-### Schedule Trigger
+## Schedule Trigger
 
 `setScheduleTrigger(time, days, handler)` - Weekly schedule based on time and selected weekdays.
 
-Turns on the coffee machine at 7 AM. The script is active from Monday to Friday.
+Opens the bedroom blind at 7 AM every weekday morning.
 
 {/* prettier-ignore-start */}
 
@@ -35,19 +35,19 @@ Turns on the coffee machine at 7 AM. The script is active from Monday to Friday.
 
 {/* prettier-ignore-end */}
 
-### DateTime Trigger
+## DateTime Trigger
 
-`setDateTimeTrigger(date, time, handler)` - One‑time trigger at a specific date and time. Where date is in format: "YYYY-MM-DD".
+`setDateTimeTrigger(date, time, handler)` - One-time trigger at a specific date and time. Date format: `"YYYY-MM-DD"`.
 
 import TurnOffDevices from "../../appendix/examples-list/time-conditions/turn-off-devices-specific-day.mdx";
 
 <TurnOffDevices />
 
-### Solar Trigger
+## Solar Trigger
 
-`setSolarTrigger(event, direction, time, handler)` - Triggers based on sunrise or sunset conditions. Where the event is **sunrise** or **sunset** and the direction is **before** or **after**.
+`setSolarTrigger(event, direction, time, handler)` - Triggers based on sunrise or sunset. The event is **sunrise** or **sunset**, the direction is **before** or **after**.
 
-The handler activates 1 hour and 30 minutes after sunrise and opens the blind by setting its state to **open = true**.
+Opens the bedroom blind 30 minutes before sunrise — lets natural light in gradually as the day starts.
 
 {/* prettier-ignore-start */}
 
@@ -56,5 +56,13 @@ The handler activates 1 hour and 30 minutes after sunrise and opens the blind by
 ```
 
 {/* prettier-ignore-end */}
+
+## More examples
+
+- **[Scheduled light activation](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/scheduled-light-activation)**
+- **[Sunset light routine](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/sunset-light-routine)**
+- **[Close blind on a specific date](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/turn-off-devices-specific-day)**
+- **[Lights staggered on](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/lights-staggered-on)**
+- **[Blinds staggered close](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/blinds-staggered-close)**
 
 For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#time-triggers)**.

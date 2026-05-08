@@ -1,3 +1,3 @@
-var blind = Shelly.getDevice("x");
+var bedroomBlind = Shelly.getDevice("x");
 
-Shelly.setSolarTrigger({ event: "sunrise", direction: "after", time: "01:30" }, () => blind.open = true);
+Shelly.setSolarTrigger({ event: "sunrise", direction: "before", time: "00:30" }, () => bedroomBlind.open = true);
