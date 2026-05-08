@@ -15,7 +15,6 @@ sidebar_label: Examples list
 - **[Washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/washing-machine-monitor)**
 - **[Garage door control](https://docs.sp.infn.dev/appendix/examples-list/global-variables/garage-door-control)**
 - **[Peak consumption tracker](https://docs.sp.infn.dev/appendix/examples-list/global-variables/peak-consumption-tracker)**
-- **[Track door opens](https://docs.sp.infn.dev/appendix/examples-list/global-variables/door-open-history)**
 - **[Guest room arrival routine](https://docs.sp.infn.dev/appendix/examples-list/global-variables/guest-room-arrival-routine)**
 - **[Office kitchen usage tracking and automation](https://docs.sp.infn.dev/appendix/examples-list/global-variables/office-kitchen-usage-tracking)**
 - **[Shift-based energy consumption tracking](https://docs.sp.infn.dev/appendix/examples-list/global-variables/shift-based-energy-consumption-tracking)**
@@ -138,7 +137,6 @@ sidebar_label: Examples list
 - **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
 - **[Blinds staggered close](https://docs.sp.infn.dev/appendix/examples-list/parameters/blinds-staggered-close)**
 - **[Lights staggered on](https://docs.sp.infn.dev/appendix/examples-list/time-conditions/lights-staggered-on)**
-- **[Track door opens](https://docs.sp.infn.dev/appendix/examples-list/global-variables/door-open-history)**
 - **[Dry-curring chamber](https://docs.sp.infn.dev/appendix/examples-list/parameters/dry-curring-chamber)**
 - **[Guest room arrival routine](https://docs.sp.infn.dev/appendix/examples-list/global-variables/guest-room-arrival-routine)**
 - **[Smoke alert in the kitchen](https://docs.sp.infn.dev/appendix/examples-list/parameters/kitchen-smoke-alert)**
