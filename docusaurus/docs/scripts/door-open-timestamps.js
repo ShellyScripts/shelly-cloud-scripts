@@ -14,13 +14,13 @@ function notify() {
     global.opens = [];
 }
 
-Shelly.setTriggerOnce(door, "open", function () {
+Shelly.setTriggerOnce(door, "open", () => {
     var d = new Date(Date.now());
     global.opens.push(d.toLocaleDateString() + " " + d.toLocaleTimeString());
     if (global.opens.length >= params.maxOpens) notify();
 });
 
-Shelly.setTimerTrigger(params.windowMinutes, function () {
+Shelly.setTimerTrigger(params.windowMinutes, () => {
     if (global.opens.length === 0) return;
     notify();
 });
