@@ -5,13 +5,13 @@ title: Trigger Hints
 sidebar_label: Trigger Hints
 ---
 
-## Hints and common mistakes
+## What to avoid
 
 ### Avoid using illuminance as a trigger
 
-The illuminance is a value that is updated if the other state of the sensor (motion sensor - motion / door sensor - open) changes. With other amounts, no change in illuminance will be counted if no motion has been detected or the door has not been opened. Using illuminance directly as a trigger means that your manipulator is only triggered if the state of the device has been changed (motion or door opening) and a change in illuminance has been counted along with it.
+Illuminance on a motion sensor only updates when motion is also detected — it is not an independent event. Using it as a trigger couples your logic to both motion and an illuminance change at the same time, which is rarely what you want.
 
-The right approach is to use **motion as the trigger** and check illuminance as a condition inside the handler. Motion is a discrete event — it happens, and the handler runs once. Inside that handler, you can check whether the room is dark enough to actually need the lights.
+Use **motion as the trigger** and check illuminance as a condition inside the handler. Motion is a discrete event. Inside the handler you can then decide whether the room is dark enough to act.
 
 ```js
 // Fires constantly — every illuminance update
@@ -35,10 +35,16 @@ Trigger conditions with `=` on numeric sensor values are unreliable. A sensor re
 
 Use range operators instead — `>`, `<`, `>=`, `<=`.
 
+**Instead of:**
+
 ```js
 // May never fire — sensor might skip exactly 25
 Shelly.setTriggerOnce(tempSensor, "temperature = 25", handler);
+```
 
+**Use this:**
+
+```js
 // Fires as soon as temperature crosses the threshold
 Shelly.setTriggerOnce(tempSensor, "temperature > 25", handler);
 ```
@@ -49,7 +55,9 @@ Equality (`==`) is reliable for discrete states — like `"motion"`, `"open"`, `
 
 ### Do not re-check the trigger condition inside the handler
 
-When a trigger fires, you already know the condition that caused it was true at that moment. Repeating that same check inside an `if` statement is redundant — and can create confusion when the logic gets more complex.
+A trigger fires only when its condition is true. Repeating that same check inside the handler is redundant — it adds code without adding logic.
+
+**Instead of:**
 
 ```js
 // The trigger already confirmed motion is true — checking again adds nothing
@@ -60,7 +68,11 @@ function turnOnLights() {
 }
 
 Shelly.setTriggerOnce(motionSensor, "motion", turnOnLights);
+```
 
+**Use this:**
+
+```js
 // Trust the trigger — run the action directly
 function turnOnLights() {
   light.on = true;
@@ -69,25 +81,54 @@ function turnOnLights() {
 Shelly.setTriggerOnce(motionSensor, "motion", turnOnLights);
 ```
 
-The `if` block inside a handler is for **additional conditions** that are not part of the trigger — things like checking a second device, validating a time window, or reading a global variable. It is not for re-confirming what the trigger already checked.
+Use `if` inside a handler for **additional conditions** that are not part of the trigger — checking a second device, validating a time window, or reading a global variable. Not for repeating what the trigger already confirmed.
 
 ---
 
-### When to use a condition instead of a trigger
+### Do not use `setTriggerOnAnyChange` on fast-updating numeric properties
 
-Not every piece of logic belongs in a trigger condition. If a value needs to be checked **alongside** a trigger — not as the reason for firing — it belongs in the handler as a condition.
+`setTriggerOnAnyChange` fires every time the watched property reports a new value. For a door sensor's `open` state or a relay's output, that is a few times per day. For a property like EMeter power or temperature from a live sensor, that can be tens of times per minute — and your handler runs every single time.
 
-A good rule of thumb: the trigger answers *when does the script run*, and the condition answers *should the action actually happen right now*.
-
-In this example, motion is the reason the script runs. Illuminance is a gate — it determines whether the lights should actually turn on.
+**Instead of:**
 
 ```js
-// motion = trigger (why we run)
-// illuminance = condition (whether we act)
+// Fires constantly — every power reading triggers the handler
+Shelly.setTriggerOnAnyChange(emeter, "power > 200", function() {
+  notifications.send("High power draw detected");
+});
+```
 
+**Use this:**
+
+```js
+// Door state changes rarely; reacting to every change is exactly what you want
+Shelly.setTriggerOnAnyChange(doorSensor, "open", function() {
+  alarm.on = true;
+});
+```
+
+Use `setTriggerOnAnyChange` for properties that change slowly and discretely: door open/closed, relay output, button state, presence.
+
+---
+
+## Good practices
+
+### When to use a condition instead of a trigger
+
+Not every check belongs in the trigger condition. If a value determines *what to do* rather than *when to run*, it belongs in the handler as a condition.
+
+The trigger answers **when** the script runs. The condition inside the handler answers **what happens** when it does.
+
+The same trigger can also produce different behaviors depending on what the handler finds. One motion event, for example, can set different brightness levels based on current illuminance — two distinct outcomes from a single trigger.
+
+```js
 function turnOnLights() {
-  if (motionSensor.illuminance < 50) {
+  if (motionSensor.illuminance < 30) {
     lights.turnOn();
+    lights.brightness = 100;
+  } else if (motionSensor.illuminance < 60) {
+    lights.turnOn();
+    lights.brightness = 50;
   }
 }
 
@@ -103,14 +144,20 @@ Use a condition inside the handler when:
 
 ### Use hold-off to filter out sensor noise before acting
 
-Physical sensors often oscillate around a threshold. A temperature sensor near 25°C might report `24.9`, `25.1`, `24.8`, `25.2` in quick succession — each crossing fires a new trigger. `setTriggerWithHoldOff` requires the condition to remain continuously true for a minimum duration before the handler runs.
+Physical sensors often oscillate around a threshold. A temperature sensor near 25°C might report `24.9`, `25.1`, `24.8`, `25.2` in quick succession — each crossing fires a new trigger. `setTriggerWithHoldOff` requires the condition to stay continuously true for a set duration before the handler runs.
+
+**Instead of:**
 
 ```js
 // Fires on every threshold crossing, including brief fluctuations
 Shelly.setTriggerOnce(tempSensor, "temperature > 25", function() {
   notifications.send("Temperature threshold crossed");
 });
+```
 
+**Use this:**
+
+```js
 // Fires only after temperature has stayed above 25°C for 10 uninterrupted minutes
 Shelly.setTriggerWithHoldOff(tempSensor, "temperature > 25", 10, function() {
   notifications.send("Temperature has been elevated for 10 minutes");
@@ -123,11 +170,12 @@ Use `setTriggerWithHoldOff` when false positives are a problem: sensor jitter, d
 
 ### Use schedule triggers instead of polling for clock-based actions
 
-If an action must happen at a specific time of day, use `setScheduleTrigger` — not `setTimerTrigger` with a time check inside the handler. A timer-based workaround fires on every interval, computes the current time, and does nothing the vast majority of the time. Schedule triggers fire exactly when needed and express the intent clearly.
+For time-of-day actions, use `setScheduleTrigger`. Using `setTimerTrigger` with a manual time check inside the handler is a workaround — it fires on every interval just to check if it's the right moment, then does nothing. Schedule triggers exist exactly for this.
+
+**Instead of:**
 
 ```js
-// Wrong — runs every 5 minutes, checks if it is 07:00,
-// and wastes 287 out of 288 daily firings doing nothing
+// Runs every 5 minutes and does nothing 287 out of 288 times
 Shelly.setTimerTrigger(5, function() {
   var t = Shelly.getTime();
   if (t.hours === 7 && t.minutes === 0) {
@@ -135,14 +183,18 @@ Shelly.setTimerTrigger(5, function() {
     coffeemaker.on = true;
   }
 });
+```
 
-// Right — fires at exactly 07:00 on weekdays
+**Use this:**
+
+```js
+// Fires at exactly 07:00 on weekdays
 Shelly.setScheduleTrigger("07:00", [1,2,3,4,5], function() {
   lights.on = true;
   coffeemaker.on = true;
 });
 
-// Right — fires once on a specific date and time (e.g. end of a vacation)
+// Fires once on a specific date and time
 Shelly.setDateTimeTrigger("2026-07-20", "22:00", function() {
   lights.off = true;
 });
@@ -162,44 +214,30 @@ Shelly.setDateTimeTrigger("2026-07-20", "22:00", function() {
 | 60 min | 24 | Safe, standard |
 | 120 min | 12 | Light background task |
 
+**Instead of:**
+
 ```js
-// Wrong — polling the door every minute when the device already
+// Polling the door every minute when the device already
 // fires an event the moment the state changes
 Shelly.setTimerTrigger(1, function() {
   if (doorSensor.open) {
     alarm.on = true;
   }
 });
+```
 
-// Right — react to the door event directly; no polling needed
+**Use this:**
+
+```js
+// React to the door event directly — no polling needed
 Shelly.setTriggerOnce(doorSensor, "open", function() {
   alarm.on = true;
 });
 
-// Right use of setTimerTrigger — battery drains gradually; no event fires for it
+// Correct use of setTimerTrigger — battery drains gradually; no event fires for it
 Shelly.setTimerTrigger(60, function() {
   if (motionSensor.battery < 20) {
     notifications.send("Battery low on motion sensor");
   }
 });
 ```
-
----
-
-### Do not use `setTriggerOnAnyChange` on fast-updating numeric properties
-
-`setTriggerOnAnyChange` fires every time the watched property reports a new value. For a door sensor's `open` state or a relay's output, that is a few times per day. For a property like EMeter power, temperature from a live sensor, that can be tens of times per minute — and your handler runs every single time.
-
-```js
-// Fires constantly — every power reading triggers the handler
-Shelly.setTriggerOnAnyChange(emeter, "power > 200", function() {
-  notifications.send("High power draw detected");
-});
-
-// Right — door state changes rarely; reacting to every change is exactly what you want
-Shelly.setTriggerOnAnyChange(doorSensor, "open", function() {
-  alarm.on = true;
-});
-```
-
-Use `setTriggerOnAnyChange` for properties that change slowly and discretely: door open/closed, relay output, button state, presence.
