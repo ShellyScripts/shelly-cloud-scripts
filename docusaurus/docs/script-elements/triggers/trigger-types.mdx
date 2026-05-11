@@ -78,3 +78,34 @@ This script checks the power consumption and sends an alert whenever it goes abo
 - Continuously adjusting lighting based on illuminance.
 - Monitoring temperature for active regulation.
 - Running logic repeatedly while a sensor value stays above or below a threshold.
+
+### Unified trigger (`setTrigger`)
+
+`setTrigger(options)` - A unified, options-based form for registering any trigger type. The `type` field selects the behavior (`"anyChange"`, `"once"`, `"holdOff"`, `"repeated"`, `"schedule"`, `"timer"`, `"datetime"`, `"solar"`, `"manual"`) and the remaining fields supply the parameters that behavior expects.
+
+Use it when you want to build the trigger options dynamically (for example, from script parameters) or when you need to attach a per-trigger `activeTime` window that overrides the scene-wide active time.
+
+{/* prettier-ignore-start */}
+
+```js
+var motion = Shelly.getDevice("x");
+var light = Shelly.getDevice("y");
+
+Shelly.setTrigger({
+  type: "once",
+  device: motion,
+  property: "motion",
+  activeTime: { start: "18:00", duration: "360", days: [1, 2, 3, 4, 5, 6, 7] },
+  handler: function () { light.on = true; }
+});
+```
+
+{/* prettier-ignore-end */}
+
+**Typical use cases:**
+
+- Selecting the trigger type dynamically from script parameters.
+- Restricting a single trigger to its own active-time window without affecting the rest of the scene.
+- Keeping a consistent options-object style across mixed device, time and solar triggers.
+
+For the full options reference, see **[`Shelly.setTrigger(options)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeroptions)**.

@@ -11,6 +11,7 @@ A Time Condition is a built-in check that becomes true only when the current dat
 | **[Check DateTime (dateTime)](#check-datetime)**                  | Returns true when the current moment matches a date/time rule                                                      |
 | **[Check Schedule (time, days)](#check-schedule)**                | Returns true when the current time matches the given HH:MM and today is in the selected days list (e.g., weekdays) |
 | **[Check ActiveTime (start, duration, days)](#check-activetime)** | Returns true if the current time matches the specified time                                                        |
+| **[Get Time ()](#get-time)**                                      | Returns the current date and time in the user's timezone as an object you can compare against in a handler          |
 
 ### Check DateTime
 
@@ -40,10 +41,26 @@ var condition = Shelly.checkActiveTime({ start: "22:00", duration: "400", days: 
 
 {/* prettier-ignore-end */}
 
-:::warning
-`checkDateTime`, `checkSchedule`, `checkActiveTime` are always used inside handlers.
+### Get Time
 
-They do not trigger the script by themselves - they only return **true** or **false** when evaluated.
+Use `Shelly.getTime()` when the built-in `checkSchedule`, `checkDateTime` or `checkActiveTime` do not cover the comparison you need - for example, branching on the current hour, day of month or day of week against a script parameter. It returns the current date and time in the user's configured timezone as an object with the fields `hour` (0 - 23), `minute`, `second`, `year`, `month`, `day` and `weekday` (1 = Monday, ..., 7 = Sunday).
+
+```js
+var door = Shelly.getDevice("x");
+var hallwayLight = Shelly.getDevice("y");
+
+Shelly.setTriggerOnce(door, "open", function () {
+  var time = Shelly.getTime();
+  if (time.hour >= 18 || time.hour < 8) {
+    hallwayLight.on = true;
+  }
+});
+```
+
+:::warning
+`checkDateTime`, `checkSchedule`, `checkActiveTime` and `getTime` are always used inside handlers.
+
+They do not trigger the script by themselves - they only return **true** or **false** (or, for `getTime`, the current time object) when evaluated.
 :::
 
 ## Example

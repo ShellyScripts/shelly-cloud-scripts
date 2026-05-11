@@ -21,12 +21,14 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Shelly.setTriggerOnce(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeronceargs)**
   - **[`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggerwithholdoffargs)**
   - **[`Shelly.setRepeatedTrigger(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysetrepeatedtriggerargs)**
+  - **[`Shelly.setTrigger(options)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeroptions)**
 - **[Utility checks (Triggers)](https://docs.sp.infn.dev/appendix/api-reference#utility-checks-triggers)**
   - **[`Shelly.checkDateTime(dateTime)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckdatetimedatetime)**
   - **[`Shelly.checkSchedule(time, days)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckscheduletime-days)**
   - **[`Shelly.checkTimer(minutes)`](https://docs.sp.infn.dev/appendix/api-reference#shellychecktimerminutes)**
   - **[`Shelly.checkSolarCondition(event, direction, time)`](https://docs.sp.infn.dev/appendix/api-reference#shellychecksolarconditionargs)**
   - **[`Shelly.checkActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckactivetimeargs)**
+  - **[`Shelly.getTime()`](https://docs.sp.infn.dev/appendix/api-reference#shellygettime)**
 - **[Utility commands (Actions)](https://docs.sp.infn.dev/appendix/api-reference#utility-commands-actions)**
   - **[`Shelly.logActivity(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellylogactivitydelay)**
   - **[`Shelly.sendAlexaNotification(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendalexanotificationdelay)**
@@ -188,6 +190,64 @@ Shelly.setRepeatedTrigger(device, "humidity < 40", handler);
 Shelly.setRepeatedTrigger(tempSensor, "temperature < 20", handler);`
 ```
 
+### `Shelly.setTrigger(options)`
+
+Unified, options-based form for registering any trigger. The `type` field selects the trigger behavior and the remaining fields supply the parameters that behavior expects. It is functionally equivalent to the dedicated `set*Trigger` helpers above (and the time triggers below) but lets you build the options object dynamically and attach a per-trigger active-time window.
+
+- **options** - object, required. It contains:
+  - **type** - string, required. One of:
+    - `"anyChange"` - same as `setTriggerOnAnyChange`;
+    - `"once"` - same as `setTriggerOnce`;
+    - `"holdOff"` - same as `setTriggerWithHoldOff`;
+    - `"repeated"` - same as `setRepeatedTrigger`;
+    - `"schedule"` - same as `setScheduleTrigger`;
+    - `"timer"` - same as `setTimerTrigger`;
+    - `"datetime"` - same as `setDateTimeTrigger`;
+    - `"solar"` - same as `setSolarTrigger`;
+    - `"manual"` - manual trigger fired by a named label;
+  - **device** - object. Required for `anyChange`, `once`, `holdOff`, `repeated`. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
+  - **property** - string. Required for device-based types. Property name or comparison expression (e.g. `"motion"`, `"temperature > 25"`);
+  - **holdOff** - number. Required for `holdOff`. Number of minutes the condition must remain valid before triggering;
+  - **time** - string. Required for `schedule` (`"HH:mm"`) and `datetime` (`"HH:mm"`);
+  - **days** - array of numbers, optional. Weekday numbers (1 - 7), used with `schedule`;
+  - **date** - string. Required for `datetime`. Date in `"YYYY-MM-DD"` format;
+  - **interval** - number. Required for `timer`. Repeat interval in minutes;
+  - **event** - string. Required for `solar`. `"sunrise"` or `"sunset"`;
+  - **direction** - string. Required for `solar`. `"before"` or `"after"`;
+  - **label** - string. Required for `manual`. The manual trigger name;
+  - **activeTime** - object, optional. Per-trigger active-time window. When set, the handler runs only if the current time falls inside this window and the per-trigger window overrides any scene-wide active time;
+    - **start** - string, required. Time of day in `"HH:mm"` format;
+    - **duration** - string, required. How long the window stays active in minutes;
+    - **days** - array of numbers, optional. Weekday numbers (1 - 7);
+  - **handler** - function, required. Runs when the trigger fires;
+- Returns: void;
+
+<!-- prettier-ignore-start -->
+
+```js
+var motion = Shelly.getDevice("x");
+var light = Shelly.getDevice("y");
+
+// Same as Shelly.setTriggerOnce(motion, "motion", handler)
+Shelly.setTrigger({
+  type: "once",
+  device: motion,
+  property: "motion",
+  handler: function () { light.on = true; }
+});
+
+// Schedule trigger restricted to a per-trigger active-time window
+Shelly.setTrigger({
+  type: "schedule",
+  time: "07:00",
+  days: [1, 2, 3, 4, 5],
+  activeTime: { start: "06:00", duration: "180", days: [1, 2, 3, 4, 5] },
+  handler: function () { light.on = true; }
+});
+```
+
+<!-- prettier-ignore-end -->
+
 ### Utility checks (Triggers)
 
 These functions evaluate conditions and return true or false. They are used inside conditional logic.
@@ -274,6 +334,35 @@ var condition = Shelly.checkActiveTime({
 ```
 
 <!-- prettier-ignore-end -->
+
+### `Shelly.getTime()`
+
+Returns the current date and time in the user's configured timezone. Use it inside a handler when you need numeric date/time fields for custom comparisons that `checkSchedule`, `checkDateTime` or `checkActiveTime` do not cover (for example, comparing the current hour against a parameter or branching on the day of week).
+
+- Returns: object with the following fields:
+  - **hour** - number, 0 - 23;
+  - **minute** - number, 0 - 59;
+  - **second** - number, 0 - 59;
+  - **year** - number, four-digit year;
+  - **month** - number, 1 - 12;
+  - **day** - number, day of month 1 - 31;
+  - **weekday** - number, 1 - 7 (1 = Monday, ..., 7 = Sunday);
+
+```js
+var door = Shelly.getDevice("x");
+var hallwayLight = Shelly.getDevice("y");
+
+Shelly.setTriggerOnce(door, "open", function () {
+  var time = Shelly.getTime();
+  if (time.hour >= 18 || time.hour < 8) {
+    hallwayLight.on = true;
+  }
+});
+```
+
+:::warning
+`Shelly.getTime()` returns the time at the moment the handler runs - it does not trigger the script. Use it together with a trigger (device, schedule, timer, etc.) to drive the automation.
+:::
 
 ### Utility commands (Actions)
 
