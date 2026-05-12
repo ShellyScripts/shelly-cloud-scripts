@@ -21,7 +21,7 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Shelly.setTriggerOnce(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeronceargs)**
   - **[`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggerwithholdoffargs)**
   - **[`Shelly.setRepeatedTrigger(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysetrepeatedtriggerargs)**
-  - **[`Shelly.setTrigger(options)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeroptions)**
+  - **[`Shelly.setTrigger(options, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeroptions-handler)**
 - **[Utility checks (Triggers)](https://docs.sp.infn.dev/appendix/api-reference#utility-checks-triggers)**
   - **[`Shelly.checkDateTime(dateTime)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckdatetimedatetime)**
   - **[`Shelly.checkSchedule(time, days)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckscheduletime-days)**
@@ -190,7 +190,7 @@ Shelly.setRepeatedTrigger(device, "humidity < 40", handler);
 Shelly.setRepeatedTrigger(tempSensor, "temperature < 20", handler);`
 ```
 
-### `Shelly.setTrigger(options)`
+### `Shelly.setTrigger(options, handler)`
 
 Unified, options-based form for registering any trigger. The `type` field selects the trigger behavior and the remaining fields supply the parameters that behavior expects. It is functionally equivalent to the dedicated `set*Trigger` helpers above (and the time triggers below) but lets you build the options object dynamically and attach a per-trigger active-time window.
 
@@ -219,7 +219,7 @@ Unified, options-based form for registering any trigger. The `type` field select
     - **start** - string, required. Time of day in `"HH:mm"` format;
     - **duration** - string, required. How long the window stays active in minutes;
     - **days** - array of numbers, optional. Weekday numbers (1 - 7);
-  - **handler** - function, required. Runs when the trigger fires;
+- **handler** - function, required. Runs when the trigger fires;
 - Returns: void;
 
 <!-- prettier-ignore-start -->
@@ -232,18 +232,16 @@ var light = Shelly.getDevice("y");
 Shelly.setTrigger({
   type: "once",
   device: motion,
-  property: "motion",
-  handler: function () { light.on = true; }
-});
+  property: "motion"
+}, function () { light.on = true; });
 
 // Schedule trigger restricted to a per-trigger active-time window
 Shelly.setTrigger({
   type: "schedule",
   time: "07:00",
   days: [1, 2, 3, 4, 5],
-  activeTime: { start: "06:00", duration: "180", days: [1, 2, 3, 4, 5] },
-  handler: function () { light.on = true; }
-});
+  activeTime: { start: "06:00", duration: "180", days: [1, 2, 3, 4, 5] }
+}, function () { light.on = true; });
 ```
 
 <!-- prettier-ignore-end -->
