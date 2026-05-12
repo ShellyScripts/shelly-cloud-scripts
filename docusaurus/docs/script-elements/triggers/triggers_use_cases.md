@@ -142,6 +142,42 @@ Use a condition inside the handler when:
 
 ---
 
+### When multiple conditions must be true, trigger on the least frequent event
+
+If an action requires two or more conditions to be true at the same time, choose the one that changes least often as the trigger. Check the remaining conditions inside the handler.
+
+The handler runs every time the trigger fires. Triggering on the most active event means the handler runs constantly — only to find the other conditions are not met. Triggering on the rarest event keeps handler invocations low, and the check only runs when there is a realistic chance everything else is also satisfied.
+
+**Instead of:**
+
+```js
+// emeter.power > 200 fires dozens of times per day
+// The temperature check runs every single time, even when the room is cool
+Shelly.setTriggerOnce(emeter, "power > 200", function() {
+  if (tempSensor.temperature > 30) {
+    fan.on = true;
+    notifications.send("High load and high temperature — fan activated");
+  }
+});
+```
+
+**Use this:**
+
+```js
+// temperature > 30 fires a few times per day at most
+// Power is checked only when the temperature has actually crossed the threshold
+Shelly.setTriggerOnce(tempSensor, "temperature > 30", function() {
+  if (emeter.power > 200) {
+    fan.on = true;
+    notifications.send("High load and high temperature — fan activated");
+  }
+});
+```
+
+To identify the least frequent event, ask: how often does each sensor update, and how often does each threshold get crossed under typical conditions? The answer is your trigger source.
+
+---
+
 ### Use hold-off to filter out sensor noise before acting
 
 Physical sensors often oscillate around a threshold. A temperature sensor near 25°C might report `24.9`, `25.1`, `24.8`, `25.2` in quick succession — each crossing fires a new trigger. `setTriggerWithHoldOff` requires the condition to stay continuously true for a set duration before the handler runs.
