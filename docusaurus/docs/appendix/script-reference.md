@@ -196,15 +196,15 @@ Unified, options-based form for registering any trigger. The `type` field select
 
 - **options** - object, required. It contains:
   - **type** - string, required. One of:
-    - `"anyChange"` - same as `setTriggerOnAnyChange`;
-    - `"once"` - same as `setTriggerOnce`;
-    - `"holdOff"` - same as `setTriggerWithHoldOff`;
-    - `"repeated"` - same as `setRepeatedTrigger`;
-    - `"schedule"` - same as `setScheduleTrigger`;
-    - `"timer"` - same as `setTimerTrigger`;
-    - `"datetime"` - same as `setDateTimeTrigger`;
-    - `"solar"` - same as `setSolarTrigger`;
-    - `"manual"` - manual trigger fired by a named label;
+    - `"anyChange"`;
+    - `"once"`;
+    - `"holdOff"`;
+    - `"repeated"`;
+    - `"schedule"`;
+    - `"timer"`;
+    - `"datetime"`;
+    - `"solar"`;
+    - `"manual"`;
   - **device** - object. Required for `anyChange`, `once`, `holdOff`, `repeated`. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
   - **property** - string. Required for device-based types. Property name or comparison expression (e.g. `"motion"`, `"temperature > 25"`);
   - **holdOff** - number. Required for `holdOff`. Number of minutes the condition must remain valid before triggering;
