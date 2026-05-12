@@ -96,7 +96,7 @@ Shelly.setTrigger({
   device: motion,
   property: "motion",
   activeTime: { start: "18:00", duration: "360", days: [1, 2, 3, 4, 5, 6, 7] }
-}, function () { light.on = true; });
+}, () => { light.on = true; });
 ```
 
 {/* prettier-ignore-end */}

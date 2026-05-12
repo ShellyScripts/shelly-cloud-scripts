@@ -233,7 +233,7 @@ Shelly.setTrigger({
   type: "once",
   device: motion,
   property: "motion"
-}, function () { light.on = true; });
+}, () => { light.on = true; });
 
 // Schedule trigger restricted to a per-trigger active-time window
 Shelly.setTrigger({
@@ -241,7 +241,7 @@ Shelly.setTrigger({
   time: "07:00",
   days: [1, 2, 3, 4, 5],
   activeTime: { start: "06:00", duration: "180", days: [1, 2, 3, 4, 5] }
-}, function () { light.on = true; });
+}, () => { light.on = true; });
 ```
 
 <!-- prettier-ignore-end -->
