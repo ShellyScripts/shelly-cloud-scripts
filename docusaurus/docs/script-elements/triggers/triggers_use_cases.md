@@ -109,6 +109,42 @@ Shelly.setTriggerOnAnyChange(doorSensor, "open", function() {
 
 Use `setTriggerOnAnyChange` for properties that change slowly and discretely: door open/closed, relay output, button state, presence.
 
+### Do not use `setRepeatedTrigger` if it is not really necessary
+
+`setRepeatedTrigger` fires the moment a condition becomes true and then **re-fires every minute** for as long as the condition stays true.
+
+**Use it when:**
+- You need to keep taking action while a condition persists — not just once.
+- You are regulating something continuously, like temperature control or power monitoring.
+- You want the script to "stay aware" that a condition is ongoing.
+
+**Instead of:**
+
+```js
+//Fires every minute 
+var emeter = Shelly.getDevice("x");
+
+Shelly.setRepeatedTrigger(emeter, "powerConsumption > 3000", () => {
+    Shelly.sendPhoneAlertNotification("Power overload detected");
+});
+```
+The alert fires immediately when consumption crosses 3000W, and then again every minute until consumption drops below the threshold.
+
+**Use this:**
+
+```js
+//Fires the first time the conditions become true
+var emeter = Shelly.getDevice("x");
+
+Shelly.setTriggerOnce(emeter, "powerConsumption > 3000", () => {
+    Shelly.sendPhoneAlertNotification("Power overload detected");
+});
+```
+
+**Do not use it when:**
+- A single reaction is enough (use `setTriggerOnce`).
+- You need a cooldown before the next fire (use `setTriggerWithHoldOff`).
+
 ---
 
 ## Good practices
