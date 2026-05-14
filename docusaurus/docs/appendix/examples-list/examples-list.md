@@ -149,7 +149,7 @@ sidebar_label: Examples list
 
 ## Advanced examples
 
-- **[Basement Lights](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/basement-lights)**
+- **[Basement Lights](https://docs.sp.infn.dev/appendix/examples-list/others/basement-lights)**
 - **[Stairs Lights](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/stairs-lights)**
 - **[Dimm Lights for sleep](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/dimm-lights-for-sleep)**
 - **[EV charging](https://docs.sp.infn.dev/appendix/examples-list/advanced-examples/ev-charging)**

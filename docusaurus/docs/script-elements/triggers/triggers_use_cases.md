@@ -7,7 +7,7 @@ sidebar_label: Trigger Hints
 
 ## What to avoid
 
-### Avoid using illuminance as a trigger
+### Illuminance as a trigger
 
 Illuminance on a motion sensor only updates when motion is also detected — it is not an independent event. Using it as a trigger couples your logic to both motion and an illuminance change at the same time, which is rarely what you want.
 
@@ -29,7 +29,7 @@ Shelly.setTriggerOnce(motionSensor, "motion", turnOnLights);
 
 ---
 
-### Avoid equality checks in trigger conditions
+### Equality checks in triggers
 
 Trigger conditions with `=` on numeric sensor values are unreliable. A sensor reporting temperature will send values like `24.8`, `25.1`, `25.3` — it will almost never land on exactly `25.0`. If your trigger waits for `"temperature = 25"`, it may never fire.
 
@@ -53,7 +53,7 @@ Equality (`==`) is reliable for discrete states — like `"motion"`, `"open"`, `
 
 ---
 
-### Do not re-check the trigger condition inside the handler
+### Re-checking the triggers
 
 A trigger fires only when its condition is true. Repeating that same check inside the handler is redundant — it adds code without adding logic.
 
@@ -85,7 +85,7 @@ Use `if` inside a handler for **additional conditions** that are not part of the
 
 ---
 
-### Do not use `setTriggerOnAnyChange` on fast-updating numeric properties
+### `setTriggerOnAnyChange` on fast-updating properties
 
 `setTriggerOnAnyChange` fires every time the watched property reports a new value. For a door sensor's `open` state or a relay's output, that is a few times per day. For a property like EMeter power or temperature from a live sensor, that can be tens of times per minute — and your handler runs every single time.
 
@@ -109,7 +109,7 @@ Shelly.setTriggerOnAnyChange(doorSensor, "open", function() {
 
 Use `setTriggerOnAnyChange` for properties that change slowly and discretely: door open/closed, relay output, button state, presence.
 
-### Do not use `setRepeatedTrigger` if it is not really necessary
+### Overusing `setRepeatedTrigger`
 
 `setRepeatedTrigger` fires the moment a condition becomes true and then **re-fires every minute** for as long as the condition stays true.
 
