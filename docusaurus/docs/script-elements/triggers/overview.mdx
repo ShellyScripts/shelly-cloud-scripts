@@ -38,12 +38,12 @@ import TurnOnLight from "../../appendix/examples-list/devices/sensor/turn-on-lig
 
 All four trigger types watch a device property, but they differ in when and how often they call the handler.
 
-| Trigger                | Fires when                              | Re-fires?                                                                                   |
+| Type                   | Fires when                              | Re-fires?                                                                                   |
 | ---------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `setTriggerOnce`       | Condition becomes true                  | Yes — but only after the condition becomes false and true again                             |
-| `setTriggerOnAnyChange`| Property changes and condition is valid | Yes — every time the value updates and the condition is still valid                         |
-| `setTriggerWithHoldOff`| Condition stays true for N minutes      | Yes — but only after the condition becomes false and then true again for the desired period |
-| `setRepeatedTrigger`   | Condition is true                       | Yes — immediately and every minute while it stays true                                      |
+| `Once`                 | Condition becomes true                  | Yes — but only after the condition becomes false and true again                             |
+| `AnyChange`            | Property changes and condition is valid | Yes — every time the value updates and the condition is still valid                         |
+| `HoldOff`              | Condition stays true for N minutes      | Yes — but only after the condition becomes false and then true again for the desired period |
+| `Repeated`             | Condition is true                       | Yes — immediately and every minute while it stays true                                      |
 
 Triggers are evaluated independently. If a scene contains multiple triggers, the scene will run when any one of them activates unless additional conditions are configured.
 
