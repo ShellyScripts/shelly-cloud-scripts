@@ -195,7 +195,7 @@ Shelly.setRepeatedTrigger(tempSensor, "temperature < 20", handler);`
 Unified, options-based form for registering any trigger. The `type` field selects the trigger behavior and the remaining fields supply the parameters that behavior expects. It is functionally equivalent to the dedicated `set*Trigger` helpers above (and the time triggers below) but lets you build the options object dynamically and attach a per-trigger active-time window.
 
 - **options** - object, required. It contains:
-  - **type** - string, required. One of: `anyChange`,`once`,`holdOff`,`repeated`,`schedule`,`timer`,`datetime`,`solar``manual`.
+  - **type** - string, required. One of: `anyChange`,`once`,`holdOff`,`repeated`,`schedule`,`timer`,`datetime`,`solar`,`manual`.
   - **device** - object. Required for `anyChange`, `once`, `holdOff`, `repeated`. Device object returned by `Shelly.getDevice()` or `Virtual.getDevice()`;
   - **property** - string. Required for device-based types. Property name or comparison expression (e.g. `"motion"`, `"temperature > 25"`);
   - **holdOff** - number. Required for `holdOff`. Number of minutes the condition must remain valid before triggering;
