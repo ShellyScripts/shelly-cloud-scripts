@@ -16,7 +16,7 @@ if (global.state === undefined) {
 }
 
 function recordDoorOpen() {
-    const now = Date.now();
+    const now = Shelly.getTime();
     const WINDOW_MS = params.windowMinutes * 60 * 1000;
     const BURST_GAP_MS = params.burstGapMinutes * 60 * 1000;
 
