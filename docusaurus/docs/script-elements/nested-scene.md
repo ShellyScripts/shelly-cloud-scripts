@@ -16,8 +16,12 @@ This allows you to use scenes in the code. A variable for the scene is created.
 var bedtimeLightsOff = Shelly.getScene("x");
 ```
 
+:::note
+Only **cloud scenes** can be referenced as nested scenes. Script scenes cannot be used here.
+:::
+
 :::info
-See the full list of available scene actions [here](https://docs.sp.infn.dev/actions/scene-action/)
+See the full list of available scene actions on the **[Scene Action](https://docs.sp.infn.dev/actions/scene-action/)** page.
 :::
 
 ## More examples
