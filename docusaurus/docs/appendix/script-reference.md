@@ -35,6 +35,7 @@ This page provides a reference to the Shelly Script API. It explains how to acce
   - **[`Shelly.sendPhoneStandardNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendphonestandardnotificationmessage-delay)**
   - **[`Shelly.sendPhoneAlertNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendphonealertnotificationmessage-delay)**
   - **[`Shelly.sendEmailNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendemailnotificationmessage-delay)**
+  - **[`Shelly.setMode(name)`](https://docs.sp.infn.dev/appendix/api-reference#shellysetmodename)**
 
 #### [Scene](https://docs.sp.infn.dev/appendix/api-reference#scene-1)
 
@@ -210,6 +211,7 @@ Unified, options-based form for registering any trigger. The `type` field select
     - **start** - string, required. Time of day in `"HH:mm"` format;
     - **duration** - string, required. How long the window stays active in minutes;
     - **days** - array of numbers, optional. Weekday numbers (1 - 7);
+  - **mode** - string, optional. Available on every trigger type. When set, the trigger fires only if this name equals the user's current mode at the moment the trigger evaluates. The mode must already exist for the user — referencing an unknown mode fails script validation. See **[Modes](https://docs.sp.infn.dev/script-elements/modes)**;
 - **handler** - function, required. Runs when the trigger fires;
 - Returns: void;
 
@@ -232,6 +234,14 @@ Shelly.setTrigger({
   time: "07:00",
   days: [1, 2, 3, 4, 5],
   activeTime: { start: "06:00", duration: "180", days: [1, 2, 3, 4, 5] }
+}, () => { light.on = true; });
+
+// Trigger gated by the current mode — fires only when "Home" is active
+Shelly.setTrigger({
+  type: "once",
+  device: motion,
+  property: "motion",
+  mode: "Home"
 }, () => { light.on = true; });
 ```
 
@@ -429,6 +439,23 @@ Shelly.sendEmailNotification("My scene triggered!"); // no delay
 Shelly.sendEmailNotification("My scene triggered!", "20s"); // 20 seconds delay
 Shelly.sendEmailNotification("My scene triggered!", "1m"); // 1 minute delay
 ```
+
+### `Shelly.setMode(name)`
+
+Changes the user's current mode when the script's actions run. Use it to switch automation context (for example, from `"Home"` to `"Away"` or `"Night"`) from inside a handler. Other scenes that gate their triggers with `mode` will see the new value the next time they evaluate. See **[Modes](https://docs.sp.infn.dev/script-elements/modes)** for the wider concept.
+
+- **name** - string, required. The name of the mode to activate. The mode must already exist for the user — script validation rejects unknown names;
+- Returns: void;
+
+```js
+var motion = Shelly.getDevice("x");
+
+Shelly.setTriggerOnce(motion, "motion", () => Shelly.setMode("Home"));
+```
+
+:::note
+Modes themselves (create, rename, delete) are managed outside the script — they exist per user and are referenced by name from scripts.
+:::
 
 ## Instance methods
 

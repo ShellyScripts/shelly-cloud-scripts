@@ -83,7 +83,7 @@ This script checks the power consumption and sends an alert whenever it goes abo
 
 `setTrigger(options, handler)` - A unified, options-based form for registering any trigger type. The `type` field selects the behavior (`"anyChange"`, `"once"`, `"holdOff"`, `"repeated"`, `"schedule"`, `"timer"`, `"datetime"`, `"solar"`, `"manual"`) and the remaining fields supply the parameters that behavior expects. The handler is passed as a separate second argument.
 
-Use it when you want to build the trigger options dynamically (for example, from script parameters) or when you need to attach a per-trigger `activeTime` window that overrides the scene-wide active time.
+Use it when you want to build the trigger options dynamically (for example, from script parameters), attach a per-trigger `activeTime` window that overrides the scene-wide active time, or gate the trigger on the current **[mode](https://docs.sp.infn.dev/script-elements/modes)**.
 
 {/* prettier-ignore-start */}
 
@@ -95,7 +95,8 @@ Shelly.setTrigger({
   type: "once",
   device: motion,
   property: "motion",
-  activeTime: { start: "18:00", duration: "360", days: [1, 2, 3, 4, 5, 6, 7] }
+  activeTime: { start: "18:00", duration: "360", days: [1, 2, 3, 4, 5, 6, 7] },
+  mode: "Home"
 }, () => { light.on = true; });
 ```
 
@@ -105,6 +106,7 @@ Shelly.setTrigger({
 
 - Selecting the trigger type dynamically from script parameters.
 - Restricting a single trigger to its own active-time window without affecting the rest of the scene.
+- Gating a trigger on the user's current mode so it only fires in, for example, `"Away"` or `"Night"`.
 - Keeping a consistent options-object style across mixed device, time and solar triggers.
 
 For the full options reference, see **[`Shelly.setTrigger(options, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeroptions-handler)**.
