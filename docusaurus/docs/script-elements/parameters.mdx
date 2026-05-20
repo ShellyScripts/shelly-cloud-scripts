@@ -42,12 +42,22 @@ Each parameter defines a specific behavior or limit that the script relies on. A
   width="500"
 />
 
-## Best practices
+## When to use parameters
 
-- Group related parameters to make the configuration intuitive.
-- Use clear, descriptive names.
-- Avoid hard‑coded values - Always reference params where appropriate.
-- Document your parameters via comments.
+Use a parameter when a value is likely to need adjustment over time, appears in more than one place in the script, or controls something a user might want to personalize.
+such as thresholds, delays or notification text.
+
+**Good candidates for parameters:**
+
+- **Numeric thresholds used in trigger conditions** - for example, `"temperature > " + params.maxTemp`. This allows you to easily adjust the threshold using only the UI, without needing to edit the script.
+- **Values used in more than one place** - if the same threshold or delay appears in multiple triggers or actions, a parameter ensures that changing it once applies everywhere.
+- **Notification messages** - if your script sends notifications, using parameters for the message text allows you to customize the content without modifying the code.
+- **Values that change frequently** - if you find yourself needing to update a value regularly, it’s a good candidate for a parameter to avoid repeated code edits.
+
+**When parameters are not needed:**
+
+- A value is used only once and its meaning is obvious from context - for example, hold-off periods.
+- Values that are unlikely to change or be customized by the user.
 
 ## More examples
 
