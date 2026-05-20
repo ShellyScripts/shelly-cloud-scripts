@@ -4,6 +4,7 @@ id: full-home-daily-automation
 title: Full home daily automation
 sidebar_label: Full home daily automation
 ---
+One script runs your entire home - from the morning coffee to the lights going off at night.
 
 This script handles several things around the house throughout the day. At night (10 PM to 6 AM), any motion triggers the lights - handy for getting up in the dark without searching for a switch. If a window is opened during that same period, you receive an alert on your phone. The AC maintains the temperature between 20°C and 27°C automatically at any time of day. On weekday mornings at 7 AM, the coffee machine starts and the AC shuts off to help you ease into the day. Then every night at 10 PM, the lights, TV and AC all turn off together, helping you prepare for bed.
 
@@ -14,3 +15,15 @@ This script handles several things around the house throughout the day. At night
 ```
 
 {/* prettier-ignore-end */}
+
+### Trigger types used in this script
+
+Each trigger was chosen based on how and when the automation needs to react:
+
+- `setTriggerOnce` is used for motion and temperature thresholds because the handler should run only when the value crosses the condition. After firing, it waits until the value returns below the threshold and crosses it again.
+
+- `setTriggerWithHoldOff(window, "open", 5, windowStatus)` is used for the window sensor because the condition must remain true for 5 continuous minutes before the handler runs. This prevents alerts from short or accidental openings.
+
+- `setTriggerOnAnyChange` and `setRepeatedTrigger` are not used because the script does not need continuous updates or repeated actions while a condition remains true. The actions only need to run once per state change.
+
+- `setScheduleTrigger` is used for fixed-time automations. The handler runs automatically at the configured time and days without requiring additional conditions.
