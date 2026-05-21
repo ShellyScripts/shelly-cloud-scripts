@@ -844,7 +844,7 @@ Shelly.setSolarTrigger({ event: "sunrise", direction: "before", time: "06:35" },
 
 One-shot timer that runs the handler once after the given delay in milliseconds. Unlike `setTimerTrigger`, which takes whole minutes and repeats, `setTimer` fires a single time and is then discarded. Useful for short follow-up actions, safety cut-offs after a device turns on, or any case where you want to act "N milliseconds from now" with millisecond precision.
 
-- **delayMs** - number, required. Delay in milliseconds before the handler runs. Must be positive. Minimum granularity is 100 ms;
+- **delayMs** - number, required. Delay in milliseconds before the handler runs. Must be positive.
 - **handler** - function, required. Runs once when the delay elapses;
 - Returns: void;
 
