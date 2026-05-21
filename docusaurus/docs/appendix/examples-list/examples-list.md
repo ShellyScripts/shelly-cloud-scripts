@@ -97,6 +97,8 @@ sidebar_label: Examples list
 - **[Emergency monitoring and alerts](https://docs.sp.infn.dev/appendix/examples-list/notifications/emergency-monitoring-alerts)**
 - **[Smoke alert in the kitchen](https://docs.sp.infn.dev/appendix/examples-list/parameters/kitchen-smoke-alert)**
 - **[Shift-based energy consumption tracking](https://docs.sp.infn.dev/appendix/examples-list/global-variables/shift-based-energy-consumption-tracking)**
+- **[Sauna safety cutoff](https://docs.sp.infn.dev/appendix/examples-list/others/sauna-safety-cutoff)**
+- **[Power draw watchdog](https://docs.sp.infn.dev/appendix/examples-list/others/power-draw-watchdog)**
 
 ## Alarms
 
@@ -158,3 +160,5 @@ sidebar_label: Examples list
 - **[Humidity control](https://docs.sp.infn.dev/appendix/examples-list/others/humidity-control)**
 - **[Blinds control](https://docs.sp.infn.dev/appendix/examples-list/others/blinds-control)**
 - **[Children morning routine](https://docs.sp.infn.dev/appendix/examples-list/others/children-morning-routine)**
+- **[Sauna safety cutoff](https://docs.sp.infn.dev/appendix/examples-list/others/sauna-safety-cutoff)**
+- **[Power draw watchdog](https://docs.sp.infn.dev/appendix/examples-list/others/power-draw-watchdog)**

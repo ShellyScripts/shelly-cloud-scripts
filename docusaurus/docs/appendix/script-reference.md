@@ -68,6 +68,8 @@ This page provides a reference to the Shelly Script API. It explains how to acce
 - **[`setScheduleTrigger(time, days, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setscheduletriggerargs)**
 - **[`setDateTimeTrigger(date, time, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setdatetimetriggerargs)**
 - **[`setSolarTrigger(event, direction, time, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setsolartriggerargs)**
+- **[`setTimer(delayMs, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettimerdelayms-handler)**
+- **[`setInterval(intervalMs, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysetintervalintervalms-handler)**
 - **[`setActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/api-reference#setactivetimeargs)**
 
 #### [Virtual devices](https://docs.sp.infn.dev/appendix/api-reference#virtual-devices-1)
@@ -837,6 +839,54 @@ Shelly.setSolarTrigger({ event: "sunrise", direction: "before", time: "06:35" },
 ```
 
 <!-- prettier-ignore-end -->
+
+### `Shelly.setTimer(delayMs, handler)`
+
+One-shot timer that runs the handler once after the given delay in milliseconds. Unlike `setTimerTrigger`, which takes whole minutes and repeats, `setTimer` fires a single time and is then discarded. Useful for short follow-up actions, safety cut-offs after a device turns on, or any case where you want to act "N milliseconds from now" with millisecond precision.
+
+- **delayMs** - number, required. Delay in milliseconds before the handler runs. Must be positive. Minimum granularity is 100 ms;
+- **handler** - function, required. Runs once when the delay elapses;
+- Returns: void;
+
+<!-- prettier-ignore-start -->
+
+```js
+var bathroomLight = Shelly.getDevice("x");
+var bathroomFan = Shelly.getDevice("y");
+
+Shelly.setTriggerOnce(bathroomLight, "on", () => {
+  bathroomFan.on = true;
+  Shelly.setTimer(600000, () => bathroomFan.on = false); // fan off 10 minutes later
+});
+```
+
+<!-- prettier-ignore-end -->
+
+### `Shelly.setInterval(intervalMs, handler)`
+
+Repeating timer that runs the handler every `intervalMs` milliseconds while the scene is enabled. Use it for background checks (power draw, temperature, battery) that need to run on a steady cadence regardless of any device event. The interval is honoured independently of polling cadence — each fire schedules the next at `now + intervalMs`.
+
+- **intervalMs** - number, required. Interval in milliseconds between handler runs. Must be positive;
+- **handler** - function, required. Runs every time the interval elapses;
+- Returns: void;
+
+<!-- prettier-ignore-start -->
+
+```js
+var freezer = Shelly.getDevice("x");
+
+Shelly.setInterval(1800000, () => { // every 30 minutes
+  if (freezer.temperature > -15) {
+    Shelly.sendPhoneAlertNotification("Freezer warming up: " + freezer.temperature + "°C");
+  }
+});
+```
+
+<!-- prettier-ignore-end -->
+
+:::note
+`Shelly.setTimer` and `Shelly.setInterval` take milliseconds, while `setTimerTrigger` takes minutes. Pick `setTimer` for one-shot delays, `setInterval` for repeating background work, and `setTimerTrigger` when you want a minute-resolution repeating trigger.
+:::
 
 ### `setActiveTime(args)`
 

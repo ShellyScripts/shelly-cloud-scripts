@@ -1,0 +1,14 @@
+---
+sidebar_position: 10
+id: sauna-safety-cutoff
+title: Sauna safety cutoff
+sidebar_label: Sauna safety cutoff
+---
+
+This script arms a 60-minute safety cutoff whenever the sauna heater turns on, no matter how it was started — app, button, or manually at the wall. After the hour elapses, the heater is switched off automatically and a phone alert confirms the auto-off.
+
+It protects against the heater being left on if you fall asleep, get distracted or forget — without requiring you to remember to set a timer each time. Uses `Shelly.setTimer` to schedule a one-shot cutoff in milliseconds.
+
+```js title="sauna-safety-cutoff.js" file=../../../scripts/sauna-safety-cutoff.js
+
+```

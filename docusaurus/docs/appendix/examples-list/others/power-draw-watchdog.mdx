@@ -1,0 +1,14 @@
+---
+sidebar_position: 11
+id: power-draw-watchdog
+title: Power draw watchdog
+sidebar_label: Power draw watchdog
+---
+
+This script runs a background watchdog that checks whole-home power consumption every 15 minutes. If the total draw is still above 5 kW when the check fires — for example, a forgotten oven or EV charging during peak hours — a push notification is sent to your phone.
+
+Unlike a device-event trigger, the check fires on a steady cadence regardless of whether the meter value changed, so sustained high draw is caught even when there is no transition to react to. Uses `Shelly.setInterval` to schedule the repeating check in milliseconds.
+
+```js title="power-draw-watchdog.js" file=../../../scripts/power-draw-watchdog.js
+
+```
