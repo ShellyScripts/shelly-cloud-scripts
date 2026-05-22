@@ -3,7 +3,11 @@ title: Triggers
 sidebar_position: 1
 ---
 
+These tables summarize when each trigger type fires and how it behaves over time - use them as a quick reference when choosing the right trigger for your automation.
+
 ## Quick reference
+
+A table that maps common automation intentions to the trigger type that fits them. If you know what you want the script to do, find the matching description in the left column to identify the right trigger.
 
 | I want the script to run when...                                                     | Type                        |
 | ------------------------------------------------------------------------------------ | -------------------------   |
@@ -19,7 +23,7 @@ sidebar_position: 1
 
 ## Trigger behavior
 
-All four trigger types watch a device property, but they differ in when and how often they call the handler.
+All four trigger types watch a device property, but they differ in when and how often they call the handler. The table shows the exact condition that causes a trigger to fire and whether it will fire again if the condition remains true.
 
 | Type                   | Fires when                              | Re-fires?                                                                                   |
 | ---------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------- |
