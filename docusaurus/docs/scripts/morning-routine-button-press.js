@@ -2,7 +2,9 @@ var button = Shelly.getDevice("x");
 var coffee = Shelly.getDevice("y");
 var light = Shelly.getDevice("z");
 
-global.buttonSinglePresses = 0;
+if (global.buttonSinglePresses === undefined) { 
+    global.buttonSinglePresses = 0;
+}
 
 function turnOnDevices() {
   global.buttonSinglePresses++;

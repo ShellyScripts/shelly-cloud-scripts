@@ -1,7 +1,9 @@
 var doorSensor = Shelly.getDevice("x");
 var light = Shelly.getDevice("y");
 
-global.activityDetected = false;
+if (global.activityDetected === undefined) { 
+    global.activityDetected = false;
+}
 
 var eveningWindow = { start: "19:00", duration: "60", days: [1, 2, 3, 4, 5] };
 

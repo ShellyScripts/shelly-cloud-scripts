@@ -1,6 +1,8 @@
 var humidifier = Shelly.getDevice("x");
 
-global.everyOtherWednesday = 0;
+if (global.everyOtherWednesday === undefined) { 
+    global.everyOtherWednesday = 0;
+}
 
 function turnOnHumidifier() {
     if (Shelly.checkSchedule("13:40", [3])) {
