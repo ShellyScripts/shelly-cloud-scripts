@@ -24,7 +24,7 @@ Set the `mode` option on `Shelly.setTrigger` to restrict a trigger to a specific
 var motion = Shelly.getDevice("x");
 var alarm = Shelly.getAlarm("y");
 
-// Motion detection only raises the alarm when the user is in "Away" mode.
+// Motion detection only raises the alarm when the user is in "Home" mode.
 Shelly.setTrigger({
   type: "once",
   device: motion,
