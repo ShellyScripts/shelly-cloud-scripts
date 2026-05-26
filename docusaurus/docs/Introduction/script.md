@@ -32,7 +32,9 @@ After logging into <a href="https://control.shelly.cloud/" target="_blank"><stro
 
 You can start from either a predefined **template** or a fully **custom** configuration.
 
-- **_Template_** - Provides a list with predefined automation logic covering common use cases. The templates include preconfigured triggers and actions, making them suitable for quick setup or as a starting point for further customization.
+- **_Template_** - Provides a list with predefined automation logic covering common use cases. The templates include preconfigured triggers and actions, making them suitable for quick setup or as a starting point for further customization. Templates are divided into two types:
+  - **Cloud scripts** — run in the cloud and require an internet connection.
+  - **Offline scripts** — run directly on the device and do not require an internet connection. See **[How offline scripts work](/script-creation/description#how-offline-scripts-work)**.
 
 - **_Custom_** - Opens a blank script page in the editor where you manually define all triggers and actions. This option gives the user the freedom to create the automation they want without having predefined templates.
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 id: creating-a-script
 title: Creating a Script
 sidebar_label: Creating a Script
