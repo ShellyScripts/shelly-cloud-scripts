@@ -50,6 +50,7 @@ const config = {
         hashed: true,
         indexBlog: false,
         docsRouteBasePath: '/',
+        searchBarShortcut: false,
       }),
     ],
   ],
