@@ -13,6 +13,27 @@ The parameter used in trigger creation functions can be either a property name o
 - If you provide a comparison expression, the trigger activates only when the condition becomes true.
 - Only basic comparison operators are supported: `==`, `!=`, `<`, `>`, `<=`, `>=`.
 
+:::warning
+**`mode` cannot be used inside a condition**. `mode` is only a `setTrigger` option, not a device property you can compare against. To gate a trigger on the current mode, use the `mode` field of the **[unified `setTrigger`](#unified-trigger-settrigger)**, not the condition string:
+
+```js
+// ❌ Wrong — `mode` is not valid inside a condition (rejected with MODE_IN_CONDITION)
+Shelly.setTriggerOnAnyChange(sensor, "temperature < 20 && mode === 'cool'", () => { ... });
+
+// ✅ Correct — compare the property in the condition, gate on mode via setTrigger
+Shelly.setTrigger({
+  type: "anyChange",
+  device: sensor,
+  property: "temperature",
+  operator: "<",
+  value: 20,
+  mode: "cool"
+}, () => { ... });
+```
+
+A user-defined variable or global named `mode` is still fine as a *value* (e.g. `"temperature < mode"`) — only `mode` used as a comparison operand is rejected.
+:::
+
 ### Trigger on any change
 
 `setTriggerOnAnyChange(device, condition, handler)` - Every time the value of the selected property changes and the condition remains valid, the script is re-run.
@@ -108,5 +129,5 @@ Shelly.setTrigger({
 - Restricting a single trigger to its own active-time window without affecting the rest of the scene.
 - Gating a trigger on the user's current mode so it only fires in, for example, `"Away"` or `"Night"`.
 - Keeping a consistent options-object style across mixed device, time and solar triggers.
-
+c
 For the full options reference, see **[`Shelly.setTrigger(options, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeroptions-handler)**.

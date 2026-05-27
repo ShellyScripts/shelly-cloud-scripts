@@ -69,7 +69,6 @@ This page provides a reference to the Shelly Script API. It explains how to acce
 - **[`setDateTimeTrigger(date, time, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setdatetimetriggerargs)**
 - **[`setSolarTrigger(event, direction, time, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setsolartriggerargs)**
 - **[`setTimer(delayMs, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettimerdelayms-handler)**
-- **[`setInterval(intervalMs, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysetintervalintervalms-handler)**
 - **[`setActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/api-reference#setactivetimeargs)**
 
 #### [Virtual devices](https://docs.sp.infn.dev/appendix/api-reference#virtual-devices-1)
@@ -862,30 +861,8 @@ Shelly.setTriggerOnce(bathroomLight, "on", () => {
 
 <!-- prettier-ignore-end -->
 
-### `Shelly.setInterval(intervalMs, handler)`
-
-Repeating timer that runs the handler every `intervalMs` milliseconds while the scene is enabled. Use it for background checks (power draw, temperature, battery) that need to run on a steady cadence regardless of any device event. The interval is honoured independently of polling cadence — each fire schedules the next at `now + intervalMs`.
-
-- **intervalMs** - number, required. Interval in milliseconds between handler runs. Must be positive;
-- **handler** - function, required. Runs every time the interval elapses;
-- Returns: void;
-
-<!-- prettier-ignore-start -->
-
-```js
-var freezer = Shelly.getDevice("x");
-
-Shelly.setInterval(1800000, () => { // every 30 minutes
-  if (freezer.temperature > -15) {
-    Shelly.sendPhoneAlertNotification("Freezer warming up: " + freezer.temperature + "°C");
-  }
-});
-```
-
-<!-- prettier-ignore-end -->
-
 :::note
-`Shelly.setTimer` and `Shelly.setInterval` take milliseconds, while `setTimerTrigger` takes minutes. Pick `setTimer` for one-shot delays, `setInterval` for repeating background work, and `setTimerTrigger` when you want a minute-resolution repeating trigger.
+`Shelly.setTimer` takes milliseconds, while `setTimerTrigger` takes minutes. Pick `setTimer` for one-shot delays and `setTimerTrigger` when you want a minute-resolution repeating trigger.
 :::
 
 ### `setActiveTime(args)`

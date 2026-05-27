@@ -626,6 +626,25 @@ Shelly.setTriggerOnce(light19, "nonExistent == 1", () => {
 });
 ```
 
+### MODE_IN_CONDITION
+**Why it fails:**
+A trigger condition is a single `property <operator> value` comparison,
+not a general expression. `mode` is reserved as a `setTrigger` option and
+cannot be used as a comparison operand inside a condition string. Here the
+`&& mode === 'cool'` part would otherwise be silently swallowed into the
+value side, so it is rejected instead. To gate a trigger on the current
+mode, use the `mode` field of `Shelly.setTrigger({ ... })`. (A variable or
+global named `mode` used as a *value*, e.g. `"temperature < mode"`, is
+allowed.)
+
+```js
+const heater = Shelly.getDevice("x");
+const sensor = Shelly.getDevice("x");
+Shelly.setTriggerOnAnyChange(sensor, "temperature < 20 && mode === 'cool'", () => {
+    heater.on = false;
+});
+```
+
 ### INVALID_UTILITY_COMMAND 
 **Why it fails:**
 `Shelly.doSomethingCustom` is not in the registered utility-method
