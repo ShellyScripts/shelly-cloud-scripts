@@ -66,6 +66,18 @@ Problems caused by duplicated handlers, infinite loops or overly frequent trigge
 
 When a runtime error occurs, the script is automatically marked as inactive and stops running until it is manually fixed and re‑enabled.
 
+## Failure notifications
+
+When an **active** scene fails at runtime — for example its script throws while executing, or it exceeds the device‑command limit — the system disables the scene and sends you a **push notification** in the Shelly app describing the error. This way you find out an automation has stopped working even when you are not watching the editor.
+
+The notification is sent **once per failure**: it is delivered only when the scene first transitions from active to failed. While the scene stays inactive it will not keep notifying you about the same failure, so a repeatedly‑triggered broken scene cannot spam your device.
+
+Editing and re‑saving the scene resets it to a valid state and re‑arms the notification, so if it fails again afterwards you will be notified about that new failure.
+
+:::note
+Failure notifications cover scenes that break **after** they were activated. Errors caught when you first save a scene are shown directly in the editor instead — see **[Preprocessing errors](#preprocessing-errors)**.
+:::
+
 ## How to prevent script errors
 
 - **Validate device IDs**.
