@@ -14,9 +14,7 @@ The parameter used in trigger creation functions can be either a property name o
 - Only basic comparison operators are supported: `==`, `!=`, `<`, `>`, `<=`, `>=`.
 
 :::warning
-A condition is a **single comparison** of the form `property <operator> value` — it is **not** a general JavaScript expression. You cannot combine clauses with `&&` / `||` or chain comparisons. Anything written after the first comparison is silently treated as part of the value, so a compound condition will not behave the way it reads.
-
-In particular, **`mode` cannot be used inside a condition**. `mode` is only a `setTrigger` option, not a device property you can compare against. To gate a trigger on the current mode, use the `mode` field of the **[unified `setTrigger`](#unified-trigger-settrigger)**, not the condition string:
+**`mode` cannot be used inside a condition**. `mode` is only a `setTrigger` option, not a device property you can compare against. To gate a trigger on the current mode, use the `mode` field of the **[unified `setTrigger`](#unified-trigger-settrigger)**, not the condition string:
 
 ```js
 // ❌ Wrong — `mode` is not valid inside a condition (rejected with MODE_IN_CONDITION)
