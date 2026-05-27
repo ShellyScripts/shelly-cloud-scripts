@@ -1,0 +1,11 @@
+{
+  "label": "Offline scripts",
+  "position": 15,
+  "link": {
+    "type": "generated-index",
+    "title": "Offline script examples",
+    "description": "Examples of scripts that run directly on the device without cloud or internet dependency."
+  },
+  "className": "hidden"
+}
+
