@@ -149,6 +149,10 @@ sidebar_label: Examples list
 
 - **[Automation for cooking](https://docs.sp.infn.dev/appendix/examples-list/active-time/automation-for-cooking)**
 
+## Offline scripts
+
+- **[BLE button — close gate](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-button-close-gate)**
+
 ## Advanced examples
 
 - **[Basement Lights](https://docs.sp.infn.dev/appendix/examples-list/others/basement-lights)**
