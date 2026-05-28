@@ -5,7 +5,7 @@ title: Auto irrigation
 sidebar_label: Auto irrigation
 ---
 
-This script ensures the irrigation operates automatically.
+This script automates garden irrigation based on recent rainfall. Every morning at 5:15 AM, it checks whether it has rained recently. If no flood sensor activity has been detected for 3 consecutive days, the pump runs for 45 minutes and a notification is sent. When rain is detected, the dry day counter resets automatically.
 
 ```js title="auto-irrigation.js" file=../../../scripts/auto-irrigation.js
 
