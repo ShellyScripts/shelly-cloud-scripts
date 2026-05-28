@@ -5,13 +5,27 @@ title: BLE button — close gate
 sidebar_label: BLE button — close gate
 ---
 
-Triple-press a BLE button to close a gate or roller shutter — but only if it was last moving in the open direction. This prevents sending a redundant close command when the cover is already closed or moving the wrong way.
+# BLE Button Gate Closer (Triple Press)
 
-The script runs entirely on the relay device. No Wi-Fi or internet is needed.
+## Description
+
+This scenario closes a gate or garage door using a BLE button with a triple press.
+
+The triple press is intentional — it is a deliberate gesture that reduces the risk of accidentally closing the gate. A single press could easily be triggered unintentionally, so the triple press requirement adds safety.
+
+When the button is pressed three times, the system checks the current state of the cover:
+- If the gate was last moving in the **open** direction (or is open), it sends a **Close** command.
+- If the gate is already closing or closed, no action is taken — preventing duplicate commands.
+
+A status handler continuously tracks the last movement direction from the Shelly roller device, so the script always has an up-to-date picture of the gate's state without polling.
+
+The automation runs entirely locally on the Shelly roller device receiving the BLE signal, with no internet or cloud dependency.
+
+## Embedded JavaScript
 
 ```js
 let switchId = 0;
-let buttonMacAddr = "xx:xx:xx:xx:xx:xx"; // replace with your BLE button MAC address
+let buttonMacAddr = "xx:xx:xx:xx:xx:xx"; // replace with your button MAC address
 
 let lastDirection = null;
 
@@ -59,3 +73,19 @@ Shelly.addStatusHandler(onCoverStatus);
 BLE.Scanner.Subscribe(bleScanCallback);
 ```
 
+## Shelly Cloud Scripting
+
+This alternative uses the Shelly Cloud scripting environment to express the same logic in a simplified declarative form.
+
+```js
+var gate = Shelly.getDevice("x");
+var gateButton = Shelly.getDevice("y");
+
+function closeGate() {
+  if (gate.open) {
+    gate.open = false;
+  }
+}
+
+Shelly.setTriggerOnce(gateButton, "o1PressedThreeTimes", closeGate);
+```
