@@ -159,6 +159,7 @@ sidebar_label: Examples list
 - **[Motion-based light automation via BLE sensor](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-motion-sensor-light)**
 - **[Watering pump automation via Bluetooth button](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-button-watering-pump)**
 - **[Thermostat — BLE H&T sensor + relay](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-thermostat)**
+- **[Thermostat — H&T sensor + relay](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/thermostat-ht-relay)**
 
 ## Advanced examples
 
