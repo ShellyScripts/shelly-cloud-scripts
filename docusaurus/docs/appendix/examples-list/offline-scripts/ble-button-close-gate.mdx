@@ -1,8 +1,8 @@
 ---
 sidebar_position: 2
-id: ble-button-close-cover
-title: BLE button — close cover
-sidebar_label: BLE button — close cover
+id: ble-button-close-gate
+title: BLE button — close gate
+sidebar_label: BLE button — close gate
 ---
 
 Triple-press a BLE button to close a gate or roller shutter — but only if it was last moving in the open direction. This prevents sending a redundant close command when the cover is already closed or moving the wrong way.
@@ -11,7 +11,7 @@ The script runs entirely on the relay device. No Wi-Fi or internet is needed.
 
 ```js
 let switchId = 0;
-let buttonMacAddr = ${gateButton};
+let buttonMacAddr = "xx:xx:xx:xx:xx:xx"; // replace with your BLE button MAC address
 
 let lastDirection = null;
 
