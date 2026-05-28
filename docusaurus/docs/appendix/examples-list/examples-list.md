@@ -151,7 +151,14 @@ sidebar_label: Examples list
 
 ## Offline scripts
 
+- **[BLE button — open gate](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-button-open-gate)**
 - **[BLE button — close gate](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-button-close-gate)**
+- **[Motion-based light with illuminance guard](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/motion-light-illuminance-guard)**
+- **[Motion-based light auto-off with hold-off delay](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/motion-light-auto-off)**
+- **[Light automation via Bluetooth door sensor](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-door-sensor-light)**
+- **[Motion-based light automation via BLE sensor](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-motion-sensor-light)**
+- **[Watering pump automation via Bluetooth button](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-button-watering-pump)**
+- **[Thermostat — BLE H&T sensor + relay](https://docs.sp.infn.dev/appendix/examples-list/offline-scripts/ble-thermostat)**
 
 ## Advanced examples
 

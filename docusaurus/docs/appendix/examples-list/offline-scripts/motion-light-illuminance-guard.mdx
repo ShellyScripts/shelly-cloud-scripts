@@ -1,0 +1,109 @@
+---
+sidebar_position: 3
+id: motion-light-illuminance-guard
+title: Motion-based light with illuminance guard
+sidebar_label: Motion-based light with illuminance guard
+---
+
+# Motion-Based Light Automation with Illuminance Guard
+
+## Description
+
+This scenario controls a light using a BLE motion sensor with built-in ambient light awareness.
+
+When motion is detected, the system reads the illuminance value from the BLE sensor payload:
+- If the room is dark (illuminance below the configured threshold), the light is turned ON
+- If enough ambient light is already present, no action is taken — avoiding unnecessary switching during the day
+
+This prevents the lights from turning on when natural light is sufficient, making the automation both smart and energy-aware.
+
+Turning the lights off is handled by a separate companion script (no-motion trigger with hold-off delay) — keeping each script focused on a single responsibility.
+
+The automation runs entirely locally on the Shelly relay device receiving the BLE signal, with no internet or cloud dependency.
+
+# Embedded JavaScript
+
+```js
+let switchId = 0;
+let motionSensorMac = "xx:xx:xx:xx:xx:xx"; // replace with your motion sensor MAC address
+let MAX_ILLUMINANCE = 100; // replace with your illuminance threshold
+
+function parsePayload(payload) {
+  if (typeof payload !== "string" || payload.length < 2)
+    return null;
+
+  const skip = {0x00: 1, 0x01: 1, 0x3f: 2};
+  const state = {motion: null, illuminance: null};
+
+  for (let i = 1, len = payload.length; i < len; ) {
+    const id = payload.charCodeAt(i++);
+    if (id === 0x21) {
+      state.motion = payload.charCodeAt(i) === 0x01 ? "motion" : "no_motion";
+      i += 1;
+      continue;
+    }
+
+    if (id === 0x05) {
+      const b0 = payload.charCodeAt(i);
+      const b1 = payload.charCodeAt(i + 1);
+      const b2 = payload.charCodeAt(i + 2);
+      state.illuminance = (b0 | (b1 << 8) | (b2 << 16)) / 100.0;
+      i += 3;
+      continue;
+    }
+
+    const step = skip[id];
+    if (step === undefined)
+      break;
+
+    i += step;
+  }
+
+  return state;
+}
+
+function bleScanCallback(event, result) {
+  if (event !== BLE.Scanner.SCAN_RESULT)
+    return;
+
+  if (!result.addr || result.addr !== motionSensorMac)
+    return;
+
+  if (!result.service_data || !result.service_data.fcd2)
+    return;
+
+  let parsed = parsePayload(result.service_data.fcd2);
+  if (!parsed)
+    return;
+
+  if (
+    parsed.motion === "motion" &&
+    parsed.illuminance !== null &&
+    parsed.illuminance < MAX_ILLUMINANCE
+  ) {
+    Shelly.call("Switch.Set", { id: switchId, on: true });
+  }
+}
+
+BLE.Scanner.Start({ duration_ms: BLE.Scanner.INFINITE_SCAN, active: true });
+BLE.Scanner.Subscribe(bleScanCallback);
+```
+
+# Shelly Cloud Scripting
+
+This alternative approach uses the Shelly Cloud scripting environment to create the same logic in a simplified declarative form.
+
+```js
+const params = {minLux: 100};
+var kidsBathroomLights = Shelly.getDevice("x");
+var kidsBathroomMotion = Shelly.getDevice("y");
+
+function kidsBathroomLightsOn() {
+  if (kidsBathroomMotion.illuminance < params.minLux) {
+    kidsBathroomLights.on = true;
+  }
+}
+
+Shelly.setTriggerOnce(kidsBathroomMotion, "motion", kidsBathroomLightsOn);
+```
+

@@ -1,0 +1,99 @@
+---
+sidebar_position: 1
+id: ble-button-open-gate
+title: BLE button — open gate
+sidebar_label: BLE button — open gate
+---
+
+# BLE Button Gate Opener
+
+## Description
+
+This scenario opens a gate or garage door using a BLE button with a single press.
+
+When the button is pressed once, the system checks the current state of the cover:
+- If the gate was last moving in the **close** direction (or is closed), it sends an **Open** command
+- If the gate is already opening, no action is taken — preventing duplicate commands
+
+This avoids redundant calls when the gate is already in motion, ensuring reliable and clean control.
+
+A status handler continuously tracks the cover state and last direction from the Shelly roller device, so the script always has an up-to-date picture of the gate's position without polling.
+
+The automation runs entirely locally on the Shelly roller device receiving the BLE signal, with no internet or cloud dependency.
+
+# Embedded JavaScript
+
+```js
+let switchId = 0;
+let buttonMacAddr = "xx:xx:xx:xx:xx:xx"; // replace with your BLE button MAC address
+
+let lastDirection = null;
+let coverState = null;
+
+function getEvent(payload) {
+  if (!payload || !payload.length)
+    return null;
+
+  const events = [null, "single", "double", "triple", "long"];
+  return events[payload.charCodeAt(payload.length - 1) & 0xff] || null;
+}
+
+function openCover() {
+  Shelly.call("Cover.Open", { id: switchId });
+}
+
+function onCoverStatus(e) {
+  if (e.component !== "cover:0")
+    return;
+
+  if (e.delta.state !== undefined)
+    coverState = e.delta.state;
+
+  if (e.delta.last_direction !== undefined)
+    lastDirection = e.delta.last_direction;
+}
+
+function bleScanCallback(event, result) {
+  if (event !== BLE.Scanner.SCAN_RESULT)
+    return;
+
+  if (!result.addr || result.addr !== buttonMacAddr)
+    return;
+
+  if (!result.service_data || !result.service_data.fcd2)
+    return;
+
+  let press = getEvent(result.service_data.fcd2);
+
+  if (press !== "single")
+    return;
+
+  if (coverState === "opening")
+    return;
+
+  if (lastDirection === "close")
+    openCover();
+}
+
+BLE.Scanner.Start({ duration_ms: BLE.Scanner.INFINITE_SCAN, active: true });
+Shelly.addStatusHandler(onCoverStatus);
+BLE.Scanner.Subscribe(bleScanCallback);
+```
+
+# Shelly Cloud Scripting
+
+This alternative approach uses the Shelly Cloud scripting environment to create the same logic in a simplified declarative form.
+
+```js
+var gate = Shelly.getDevice("x");
+var gateButton = Shelly.getDevice("y");
+
+function openGate() {
+  if (gate.closed) {
+    gate.open = true;
+  }
+}
+
+Shelly.setTriggerOnce(gateButton, "o1PressedOnce", openGate);
+```
+

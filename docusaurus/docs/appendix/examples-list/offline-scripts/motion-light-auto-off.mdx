@@ -1,0 +1,93 @@
+---
+sidebar_position: 4
+id: motion-light-auto-off
+title: Motion-based light auto-off with hold-off delay
+sidebar_label: Motion-based light auto-off with hold-off delay
+---
+
+# Motion-Based Light Auto-Off with Hold-Off Delay
+
+## Description
+
+This scenario is the companion to the motion-based light turn-on script. It handles the **turn-off** side of the automation.
+
+When the motion sensor stops detecting movement, a configurable hold-off timer starts:
+- If no motion is detected for the full hold-off duration, the light is turned **OFF**
+- If motion is detected again before the timer expires, the timer resets — keeping the light ON as long as someone is present
+
+This prevents the lights from flickering off during brief pauses in movement (e.g. someone standing still).
+
+A watchdog mechanism provides an additional safety net: if BLE advertisements from the sensor stop arriving entirely (e.g. sensor out of range or battery dead), the automation will still turn the lights off after the configured timeout.
+
+The automation runs entirely locally on the Shelly relay device receiving the BLE signal, with no internet or cloud dependency.
+
+# Embedded JavaScript
+
+```js
+let motionSensorMac = "xx:xx:xx:xx:xx:xx"; // replace with your motion sensor MAC address
+let NO_MOTION_MS = 10 * 60 * 1000; // replace 10 with your hold-off duration in minutes
+let WATCHDOG_MS = 5000;
+let switchId = 0;
+
+let lastSeen = 0;
+let offTimer = null;
+
+function turnOff() {
+  Shelly.call("Switch.Set", { id: switchId, on: false });
+}
+
+function onOffTimer() {
+  offTimer = null;
+  turnOff();
+}
+
+function resetTimer() {
+  if (offTimer !== null) {
+    Timer.clear(offTimer);
+    offTimer = null;
+  }
+
+  offTimer = Timer.set(NO_MOTION_MS, false, onOffTimer);
+}
+
+function bleCallback(event, result) {
+  if (event !== BLE.Scanner.SCAN_RESULT)
+    return;
+
+  if (!result.addr || result.addr !== motionSensorMac)
+    return;
+
+  lastSeen = Date.now();
+  resetTimer();
+}
+
+function onWatchdog() {
+  if (lastSeen === 0)
+    return;
+
+  if (Date.now() - lastSeen > NO_MOTION_MS)
+    turnOff();
+}
+
+BLE.Scanner.Start({ duration_ms: BLE.Scanner.INFINITE_SCAN, active: true });
+BLE.Scanner.Subscribe(bleCallback);
+Timer.set(WATCHDOG_MS, true, onWatchdog);
+```
+
+# Shelly Cloud Scripting
+
+This alternative approach uses the Shelly Cloud scripting environment to create the same logic in a simplified declarative form.
+
+```js
+var kidsBathroomLights = Shelly.getDevice("x");
+var kidsBathroomMotion = Shelly.getDevice("y");
+
+function kidsBathroomLightsOff() {
+  if (kidsBathroomLights.o1On) {
+    kidsBathroomLights.o1On = false;
+  }
+}
+
+Shelly.setTriggerWithHoldOff(kidsBathroomMotion, "noMotion", 10, kidsBathroomLightsOff);
+```
+

@@ -1,0 +1,192 @@
+---
+sidebar_position: 8
+id: ble-thermostat
+title: Thermostat — BLE H&T sensor + relay
+sidebar_label: Thermostat — BLE H&T sensor + relay
+---
+
+# Thermostat — BLE H&T Sensor + Relay
+
+## Description
+
+This scenario automatically keeps a room at a desired temperature by controlling a heater or air conditioner relay based on readings from a nearby Shelly H&T BLE temperature and humidity sensor.
+
+When the temperature drops below the target, the relay turns on. When it rises above the target, the relay turns off. A safety ceiling forces the relay off if the temperature exceeds the configured maximum.
+
+The script runs entirely on the relay device. It listens continuously for BLE advertisements from the H&T sensor and reacts immediately on every temperature report. No Wi-Fi, no cloud connectivity, and no internet connection is required.
+
+If no temperature data has been received for more than 1 hour, a configurable failsafe state is applied to the relay.
+
+# Embedded JavaScript
+
+```js
+let switchId = 0;
+let STALE_MS = 3600000;
+let WATCHDOG_INTERVAL_MS = 60000;
+
+let TARGET_TEMP = 23;       // desired temperature in Celsius
+let TEMP_MIN = 5;           // safety minimum — relay not controlled below this value
+let TEMP_MAX = 35;          // safety maximum — relay forced OFF above this value
+let MODE = "heat";          // "heat" or "cool"
+let FAILSAFE_ON = false;    // relay state when sensor data is missing or stale
+
+let SENSOR_MAC = "xx:xx:xx:xx:xx:xx"; // replace with your H&T sensor MAC address
+
+let lastReportMs = 0;
+
+function toBytes(str) {
+  let out = [];
+
+  for (let i = 0; i < str.length; i++) {
+    out.push(str.charCodeAt(i) & 0xff);
+  }
+
+  return out;
+}
+
+function decodeTemp(lo, hi) {
+  switch (hi) {
+    case 0:
+      return lo / 10.0;
+
+    case 1:
+      return (lo + 255) / 10.0;
+
+    case 255:
+      return -(256 - lo) / 10.0;
+
+    default:
+      return null;
+  }
+}
+
+function decode(b) {
+  return {
+    battery: b[4],
+    humidity: b[6],
+    temperature: decodeTemp(b[b.length - 2], b[b.length - 1])
+  };
+}
+
+function setRelay(on) {
+  Shelly.call("Switch.Set", { id: switchId, on: on });
+}
+
+function evaluateTemp(tC) {
+  if (tC < TEMP_MIN || tC > TEMP_MAX) {
+    setRelay(FAILSAFE_ON);
+    return;
+  }
+
+  switch (MODE) {
+    case "heat":
+      if (tC < TARGET_TEMP) {
+        setRelay(true);
+        return;
+      }
+
+      if (tC > TARGET_TEMP) {
+        setRelay(false);
+        return;
+      }
+
+      break;
+
+    case "cool":
+      if (tC > TARGET_TEMP) {
+        setRelay(true);
+        return;
+      }
+
+      if (tC < TARGET_TEMP) {
+        setRelay(false);
+        return;
+      }
+
+      break;
+  }
+}
+
+function onWatchdog() {
+  if (lastReportMs === 0)
+    return;
+
+  if (Date.now() - lastReportMs > STALE_MS)
+    setRelay(FAILSAFE_ON);
+}
+
+function bleScanCallback(event, result) {
+  if (event !== BLE.Scanner.SCAN_RESULT)
+    return;
+
+  if (!result.addr || result.addr !== SENSOR_MAC)
+    return;
+
+  if (!result.service_data || !result.service_data.fcd2)
+    return;
+
+  let b = toBytes(result.service_data.fcd2);
+
+  if (!b || b.length < 10) {
+    print("BLE ERROR - payload too short:", b ? b.length : 0, "bytes");
+    return;
+  }
+
+  let data = decode(b);
+
+  if (data.temperature === null) {
+    print("BLE ERROR - could not decode temperature from bytes:", b[b.length - 2], b[b.length - 1]);
+    return;
+  }
+
+  lastReportMs = Date.now();
+  evaluateTemp(data.temperature);
+}
+
+BLE.Scanner.Start({ duration_ms: BLE.Scanner.INFINITE_SCAN, active: true });
+BLE.Scanner.Subscribe(bleScanCallback);
+Timer.set(WATCHDOG_INTERVAL_MS, true, onWatchdog);
+```
+
+# Shelly Cloud Scripting
+
+This alternative approach uses the Shelly Cloud scripting environment to define the same automation in a simplified, declarative form.
+
+```js
+const params = {
+  targetTemp: 23,
+  tempMin: 5,
+  tempMax: 35,
+  mode: "heat",      // "heat" or "cool"
+  failsafeOn: false
+};
+
+var heater = Shelly.getDevice("x");
+var tempSensor = Shelly.getDevice("y");
+
+function applyFailsafe() {
+  heater.o1On = params.failsafeOn;
+}
+
+function onTempBelowTarget() {
+  if (params.mode === "heat") {
+    heater.o1On = true;
+  } else if (params.mode === "cool") {
+    heater.o1On = false;
+  }
+}
+
+function onTempAboveTarget() {
+  if (params.mode === "heat") {
+    heater.o1On = false;
+  } else if (params.mode === "cool") {
+    heater.o1On = true;
+  }
+}
+
+Shelly.setTriggerOnAnyChange(tempSensor, "temperature < " + params.tempMin, applyFailsafe);
+Shelly.setTriggerOnAnyChange(tempSensor, "temperature > " + params.tempMax, applyFailsafe);
+Shelly.setTriggerOnAnyChange(tempSensor, "temperature < " + params.targetTemp, onTempBelowTarget);
+Shelly.setTriggerOnAnyChange(tempSensor, "temperature > " + params.targetTemp, onTempAboveTarget);
+```
+

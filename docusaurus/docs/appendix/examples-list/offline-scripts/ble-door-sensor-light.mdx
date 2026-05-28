@@ -1,0 +1,169 @@
+---
+sidebar_position: 5
+id: ble-door-sensor-light
+title: Light automation via Bluetooth door sensor
+sidebar_label: Light automation via Bluetooth door sensor
+---
+
+# Light Automation via Bluetooth Door Sensor
+
+## Description
+
+This scenario controls lights using a Bluetooth door sensor and an optional Bluetooth button.
+
+Each time the door is opened, the lights are turned on automatically and remain active for 3 minutes. If additional door activity is detected during this period, the timer is reset, extending the light on time.
+
+Optionally, a long press on a Bluetooth button immediately turns the lights off, even if the door is open.
+
+The automation logic runs directly on the device controlling the lights. Communication between the Bluetooth door sensor and the device is handled entirely through BLE radio signals — no internet or Wi-Fi required.
+
+# Embedded JavaScript
+
+```js
+let OFF_DELAY_MS = 3 * 60 * 1000; // replace 3 with your timeout in minutes
+let WATCHDOG_INTERVAL_MS = 5000;
+let switchId = 0;
+let doorSensorMac = "xx:xx:xx:xx:xx:xx";   // replace with your door sensor MAC address
+let buttonMacAddr = "yy:yy:yy:yy:yy:yy";  // replace with your button MAC address
+let lastSeenMs = 0;
+let offTimer = null;
+
+function parseDoorState(payload) {
+  if (typeof payload !== "string" || payload.length < 3)
+    return null;
+
+  const skip = {0x00: 1, 0x01: 1, 0x3f: 2, 0x05: 3};
+
+  for (let i = 1, len = payload.length; i < len; ) {
+    const id = payload.charCodeAt(i++);
+
+    if (id === 0x2d)
+      return payload.charCodeAt(i) === 1 ? "OPEN" : "CLOSED";
+
+    const step = skip[id];
+
+    if (step === undefined)
+      break;
+
+    i += step;
+  }
+
+  return null;
+}
+
+function getEvent(payload) {
+  if (!payload || !payload.length)
+    return null;
+
+  const events = [null, "single", "double", "triple", "long"];
+
+  return events[payload.charCodeAt(payload.length - 1) & 0xff] || null;
+}
+
+function turnOn() {
+  Shelly.call("Switch.Set", { id: switchId, on: true });
+}
+
+function turnOff() {
+  Shelly.call("Switch.Set", { id: switchId, on: false });
+}
+
+function cancelOffTimer() {
+  if (offTimer !== null) {
+    Timer.clear(offTimer);
+    offTimer = null;
+  }
+}
+
+function onOffTimer() {
+  offTimer = null;
+  if (Date.now() - lastSeenMs < OFF_DELAY_MS)
+    return;
+
+  turnOff();
+}
+
+function resetOffTimer() {
+  cancelOffTimer();
+
+  offTimer = Timer.set(OFF_DELAY_MS, false, onOffTimer);
+}
+
+function bleScanCallback(event, result) {
+  if (event !== BLE.Scanner.SCAN_RESULT)
+    return;
+
+  if (!result.addr)
+    return;
+
+  if (result.addr === doorSensorMac) {
+    lastSeenMs = Date.now();
+
+    if (!result.service_data || !result.service_data.fcd2)
+      return;
+
+    let door = parseDoorState(result.service_data.fcd2);
+
+    if (door === null)
+      return;
+
+    if (door !== "OPEN")
+      return;
+
+    turnOn();
+    resetOffTimer();
+    return;
+  }
+
+  if (result.addr === buttonMacAddr) {
+    if (!result.service_data || !result.service_data.fcd2)
+      return;
+
+    let btn = getEvent(result.service_data.fcd2);
+    if (btn === null)
+      return;
+
+    if (btn === "long") {
+      cancelOffTimer();
+      turnOff();
+    }
+
+    return;
+  }
+}
+
+function onWatchdog() {
+  if (lastSeenMs === 0)
+    return;
+
+  if (Date.now() - lastSeenMs > OFF_DELAY_MS)
+    turnOff();
+}
+
+BLE.Scanner.Start({ duration_ms: BLE.Scanner.INFINITE_SCAN, active: true });
+BLE.Scanner.Subscribe(bleScanCallback);
+Timer.set(WATCHDOG_INTERVAL_MS, true, onWatchdog);
+```
+
+# Shelly Cloud Scripting
+
+This alternative approach uses the Shelly Cloud scripting environment to create the same logic in a simplified declarative form.
+
+```js
+const params = {timeout: "3m"};
+var door = Shelly.getDevice("x");
+var bluetoothButton = Shelly.getDevice("y");
+var L1 = Shelly.getDevice("z");
+
+function turnOnLights() {
+  L1.o1On = {value: true, timeout: params.timeout};
+}
+
+function turnOffLights() {
+  L1.o1On = false;
+}
+
+Shelly.setTriggerOnAnyChange(door, "open", turnOnLights);
+Shelly.setTriggerOnce(bluetoothButton, "o1PressedLong", turnOffLights);
+```
+

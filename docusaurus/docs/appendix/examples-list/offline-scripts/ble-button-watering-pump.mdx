@@ -1,0 +1,108 @@
+---
+sidebar_position: 7
+id: ble-button-watering-pump
+title: Watering pump automation via Bluetooth button
+sidebar_label: Watering pump automation via Bluetooth button
+---
+
+# Watering Pump Automation via Bluetooth Button
+
+## Description
+
+This scenario controls a watering pump using a Bluetooth button.
+
+When the button is pressed once, the watering pump starts and runs for 15 minutes. After the timeout expires, the pump automatically stops without requiring any additional interaction.
+
+The automation logic is executed directly on the device controlling the watering pump. Communication between the Bluetooth button and the device is handled entirely through BLE — no internet or Wi-Fi is required.
+
+# Embedded JavaScript
+
+```js
+let DEBOUNCE_MS = 1500;
+let AUTO_OFF_DELAY_MS = 15 * 60 * 1000; // replace 15 with your timeout in minutes
+let lastTriggerMs = 0;
+let autoOffTimer = null;
+let switchId = 0;
+let buttonMacAddr = "xx:xx:xx:xx:xx:xx"; // replace with your BLE button MAC address
+
+function getEvent(payload) {
+  if (!payload || !payload.length)
+    return null;
+
+  const events = [null, "single", "double", "triple", "long"];
+  return events[payload.charCodeAt(payload.length - 1) & 0xff] || null;
+}
+
+function switchErrorHandler(res, errCode, errMsg) {
+  if (errCode !== 0) {
+    print("SWITCH ERROR:", errMsg);
+    return;
+  }
+
+  resetAutoOffTimer();
+}
+
+function autoOffErrorHandler(res, errCode, errMsg) {
+  if (errCode !== 0) {
+    print("AUTO OFF ERROR:", errMsg);
+  }
+}
+
+function onAutoOffTimer() {
+  autoOffTimer = null;
+  Shelly.call("Switch.Set", { id: switchId, on: false }, autoOffErrorHandler);
+}
+
+function resetAutoOffTimer() {
+  if (autoOffTimer !== null) {
+    Timer.clear(autoOffTimer);
+    autoOffTimer = null;
+  }
+
+  autoOffTimer = Timer.set(AUTO_OFF_DELAY_MS, false, onAutoOffTimer);
+}
+
+function bleScanCallback(event, result) {
+  if (event !== BLE.Scanner.SCAN_RESULT)
+    return;
+
+  if (!result.addr || result.addr !== buttonMacAddr)
+    return;
+
+  if (!result.service_data || !result.service_data.fcd2)
+    return;
+
+  let btn = getEvent(result.service_data.fcd2);
+
+  if (btn !== "single")
+    return;
+
+  let now = Date.now();
+
+  if (now - lastTriggerMs < DEBOUNCE_MS)
+    return;
+
+  lastTriggerMs = now;
+  Shelly.call("Switch.Set", { id: switchId, on: true }, switchErrorHandler);
+}
+
+BLE.Scanner.Start({ duration_ms: BLE.Scanner.INFINITE_SCAN, active: true });
+BLE.Scanner.Subscribe(bleScanCallback);
+```
+
+# Shelly Cloud Scripting
+
+This alternative approach uses the Shelly Cloud scripting environment to create the same logic in a simplified declarative form.
+
+```js
+const params = {timeout: "15m"};
+var waterPump = Shelly.getDevice("x");
+var waterBTButton = Shelly.getDevice("y");
+
+function startPump() {
+  waterPump.o1On = {value: true, timeout: params.timeout};
+}
+
+Shelly.setTriggerOnce(waterBTButton, "o1PressedOnce", startPump);
+```
+
