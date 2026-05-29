@@ -33,7 +33,7 @@ let TARGET_TEMP = 23;       // desired temperature in Celsius
 let TEMP_MIN = 5;           // safety minimum — relay not controlled below this value
 let TEMP_MAX = 35;          // safety maximum — relay forced OFF above this value
 let MODE = "heat";          // "heat" or "cool"
-let FAILSAFE_ON = false;    // relay state when sensor data is missing or stale
+let FAILSAFE_ON = "${failsafeOn}" === "on";    // relay state when sensor data is missing or stale
 
 let HT_IP = "192.168.1.x";     // replace with your H&T sensor IP address
 let RELAY_IP = "192.168.1.y";  // replace with your relay IP address
@@ -160,32 +160,30 @@ const params = {
   failsafeOn: false
 };
 
-var heater = Shelly.getDevice("x");
-var tempSensor = Shelly.getDevice("y");
+var heater = Shelly.getDevice("${heater}"); // ${heaterName}
+var humidityAndTemperatureSensor = Shelly.getDevice("${humidityAndTemperatureSensor}"); // ${humidityAndTemperatureSensorName}
+var failsafe = "${failsafeOn}" === "on";
 
-function applyFailsafe() {
-  heater.o1On = params.failsafeOn;
-}
+Shelly.setTriggerOnAnyChange(humidityAndTemperatureSensor, "temperature < " + ${tempMin}, () => {
+    heater.o1On = failsafe;
+});
 
-function onTempBelowTarget() {
-  if (params.mode === "heat") {
-    heater.o1On = true;
-  } else if (params.mode === "cool") {
-    heater.o1On = false;
-  }
-}
+Shelly.setTriggerOnAnyChange(humidityAndTemperatureSensor, "temperature > " + ${tempMax}, () => {
+    heater.o1On = failsafe;
+});
 
-function onTempAboveTarget() {
-  if (params.mode === "heat") {
-    heater.o1On = false;
-  } else if (params.mode === "cool") {
-    heater.o1On = true;
-  }
-}
+Shelly.setTriggerOnAnyChange(humidityAndTemperatureSensor, "temperature < " + ${targetTemp}, () => {
+    if ("${mode}" === "heat")
+        heater.o1On = true;
+    else if ("${mode}" === "cool")
+        heater.o1On = false;
+});
 
-Shelly.setTriggerOnAnyChange(tempSensor, "temperature < " + params.tempMin, applyFailsafe);
-Shelly.setTriggerOnAnyChange(tempSensor, "temperature > " + params.tempMax, applyFailsafe);
-Shelly.setTriggerOnAnyChange(tempSensor, "temperature < " + params.targetTemp, onTempBelowTarget);
-Shelly.setTriggerOnAnyChange(tempSensor, "temperature > " + params.targetTemp, onTempAboveTarget);
+Shelly.setTriggerOnAnyChange(humidityAndTemperatureSensor, "temperature > " + ${targetTemp}, () => {
+    if ("${mode}" === "heat")
+        heater.o1On = false;
+    else if ("${mode}" === "cool")
+        heater.o1On = true;
+});
 ```
 
