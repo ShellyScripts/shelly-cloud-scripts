@@ -92,15 +92,15 @@ This example demonstrates how to trigger every available notification type. The 
 
 ## More examples
 
-- **[Motion detection alert](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/motion-detection-alert)**
-- **[Low brightness alert](https://docs.sp.infn.dev/appendix/examples-list/devices/light/low-brightness-alert)**
-- **[Check battery status](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/check-battery-status)**
-- **[Low light alert](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/low-light-alert)**
-- **[Daily morning coffee](https://docs.sp.infn.dev/appendix/examples-list/devices/relay/daily-morning-coffee)**
-- **[Car charge status](https://docs.sp.infn.dev/appendix/examples-list/notifications/car-charge-status)**
-- **[Button help alert](https://docs.sp.infn.dev/appendix/examples-list/notifications/button-help-alert)**
-- **[Door status notification](https://docs.sp.infn.dev/appendix/examples-list/devices/sensor/door-status-notification/)**
-- **[Weekend washing machine monitor](https://docs.sp.infn.dev/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
-- **[Full home daily automation](https://docs.sp.infn.dev/appendix/examples-list/multiple-triggers/full-home-daily-automation)**
+- **[Motion detection alert](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/devices/sensor/motion-detection-alert)**
+- **[Low brightness alert](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/devices/light/low-brightness-alert)**
+- **[Check battery status](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/devices/sensor/check-battery-status)**
+- **[Low light alert](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/devices/sensor/low-light-alert)**
+- **[Daily morning coffee](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/devices/relay/daily-morning-coffee)**
+- **[Car charge status](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/notifications/car-charge-status)**
+- **[Button help alert](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/notifications/button-help-alert)**
+- **[Door status notification](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/devices/sensor/door-status-notification/)**
+- **[Weekend washing machine monitor](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/global-variables/weekend-washing-machine-monitor)**
+- **[Full home daily automation](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/multiple-triggers/full-home-daily-automation)**
 
-For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#notification-action)**.
+For creation through the UI, see this **[page](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/script-editor/snippets/#notification-action)**.

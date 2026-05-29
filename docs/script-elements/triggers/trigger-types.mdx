@@ -104,7 +104,7 @@ This script checks the power consumption and sends an alert whenever it goes abo
 
 `setTrigger(options, handler)` - A unified, options-based form for registering any trigger type. The `type` field selects the behavior (`"anyChange"`, `"once"`, `"holdOff"`, `"repeated"`, `"schedule"`, `"timer"`, `"datetime"`, `"solar"`, `"manual"`) and the remaining fields supply the parameters that behavior expects. The handler is passed as a separate second argument.
 
-Use it when you want to build the trigger options dynamically (for example, from script parameters), attach a per-trigger `activeTime` window that overrides the scene-wide active time, or gate the trigger on the current **[mode](https://docs.sp.infn.dev/script-elements/modes)**.
+Use it when you want to build the trigger options dynamically (for example, from script parameters), attach a per-trigger `activeTime` window that overrides the scene-wide active time, or gate the trigger on the current **[mode](https://shellyscripts.github.io/shelly-cloud-scripts/script-elements/modes)**.
 
 {/* prettier-ignore-start */}
 
@@ -130,4 +130,4 @@ Shelly.setTrigger({
 - Gating a trigger on the user's current mode so it only fires in, for example, `"Away"` or `"Night"`.
 - Keeping a consistent options-object style across mixed device, time and solar triggers.
 c
-For the full options reference, see **[`Shelly.setTrigger(options, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeroptions-handler)**.
+For the full options reference, see **[`Shelly.setTrigger(options, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysettriggeroptions-handler)**.

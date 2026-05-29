@@ -22,7 +22,7 @@ Templates are also a great starting point for building more advanced automations
 
 ## Suggested templates
 
-This section includes templates for the most common automation scenarios. They allow you to quickly create a working script without writing code. See the **[suggested templates](https://docs.sp.infn.dev/appendix/templates)**.
+This section includes templates for the most common automation scenarios. They allow you to quickly create a working script without writing code. See the **[suggested templates](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/templates)**.
 
 ## Creation through the UI
 

@@ -21,13 +21,13 @@ Only **cloud scenes** can be referenced as nested scenes. Script scenes cannot b
 :::
 
 :::info
-See the full list of available scene actions on the **[Scene Action](https://docs.sp.infn.dev/actions/scene-action/)** page.
+See the full list of available scene actions on the **[Scene Action](https://shellyscripts.github.io/shelly-cloud-scripts/actions/scene-action/)** page.
 :::
 
 ## More examples
 
-- **[Automation for cooking](https://docs.sp.infn.dev/appendix/examples-list/active-time/automation-for-cooking)**
+- **[Automation for cooking](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/active-time/automation-for-cooking)**
 
-For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#nested-scenes)**.
+For creation through the UI, see this **[page](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/script-editor/snippets/#nested-scenes)**.
 
 <!-- <img src="/img/script-editor/script-page-add-nested-scene.png" alt="Script page add nested scene" width="600" /> -->

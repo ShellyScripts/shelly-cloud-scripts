@@ -21,7 +21,7 @@ Scenes are created in Shelly Cloud or the Shelly Smart Control App using these m
 
 **Scene with AI (AI):** Describes desired automation in natural language to generate the scene structure.
 
-**[Scripting (JS):](https://docs.sp.infn.dev/Introduction/script)** A code-based editor for developers requiring full control over logic. Includes [**templates**](https://docs.sp.infn.dev/script-creation/template-scene) and [**snippets**](https://docs.sp.infn.dev/category/script-elements).
+**[Scripting (JS):](https://shellyscripts.github.io/shelly-cloud-scripts/Introduction/script)** A code-based editor for developers requiring full control over logic. Includes [**templates**](https://shellyscripts.github.io/shelly-cloud-scripts/script-creation/template-scene) and [**snippets**](https://shellyscripts.github.io/shelly-cloud-scripts/category/script-elements).
 
 ## Scene components
 

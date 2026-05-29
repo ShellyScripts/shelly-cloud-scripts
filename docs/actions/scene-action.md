@@ -92,4 +92,4 @@ function triggerLightsOff() {
 Shelly.setTriggerOnce(bluetoothButton, "o1PressedLong", triggerLightsOff);
 ```
 
-For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#scene-action)**.
+For creation through the UI, see this **[page](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/script-editor/snippets/#scene-action)**.

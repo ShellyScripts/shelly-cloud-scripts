@@ -28,7 +28,7 @@ const params = {
 
 ## Devices
 
-Under the parameters are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights and other components. To access a device, its ID must be written as an argument to the `getDevice()`. See how to **[retrieve IDs](https://docs.sp.infn.dev/ui-and-snippets/retrieve-ids-manually/retrieve-ids)**.
+Under the parameters are defined references for the devices that will be used. These declarations allow the script to interact with relays, sensors, lights and other components. To access a device, its ID must be written as an argument to the `getDevice()`. See how to **[retrieve IDs](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/retrieve-ids-manually/retrieve-ids)**.
 
 ```js
 var light = Shelly.getDevice("x"); // Light
@@ -37,7 +37,7 @@ var tempSensor = Shelly.getDevice("y"); // Temperature sensor
 
 ### Virtual devices
 
-A virtual device is a software‑based device that lives inside a physical Shelly device. It behaves like a normal device, but all of its states and controls exist only in software. Its definition differs from that of physical devices by using **Virtual** instead of **Shelly**. Read more about **[virtual devices](https://docs.sp.infn.dev/script-elements/devices/virtual-devices/virtual-devices-editor)**.
+A virtual device is a software‑based device that lives inside a physical Shelly device. It behaves like a normal device, but all of its states and controls exist only in software. Its definition differs from that of physical devices by using **Virtual** instead of **Shelly**. Read more about **[virtual devices](https://shellyscripts.github.io/shelly-cloud-scripts/script-elements/devices/virtual-devices/virtual-devices-editor)**.
 
 ```js
 var homeaway = Virtual.getDevice("x_200"); // Home Away - virtual device
@@ -54,7 +54,7 @@ global.isEnabled = true;
 ```
 
 :::note
-**Parameters** and **global variables** can also be changed via the UI. See this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/parameters/#edit-parameters)** for more information.
+**Parameters** and **global variables** can also be changed via the UI. See this **[page](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/script-editor/parameters/#edit-parameters)** for more information.
 :::
 
 ## Event handlers

@@ -30,7 +30,7 @@ alarm.toggle();
 
 ## More examples
 
-- **[Motion alarm in darkness](https://docs.sp.infn.dev/appendix/examples-list/alarms/motion-alarm-in-darkness)**
-- **[Enable alarm when door is closed](https://docs.sp.infn.dev/appendix/examples-list/alarms/door-closed-alarm)**
+- **[Motion alarm in darkness](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/alarms/motion-alarm-in-darkness)**
+- **[Enable alarm when door is closed](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/alarms/door-closed-alarm)**
 
-For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#alarm-action)**.
+For creation through the UI, see this **[page](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/script-editor/snippets/#alarm-action)**.

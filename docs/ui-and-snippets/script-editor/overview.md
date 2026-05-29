@@ -15,11 +15,11 @@ Snippets are not static templates - each snippet dynamically generates code base
 
 From the Snippets panel, you can access all base script elements and insert a new object into the current Script, allowing you to reference the selected device as a variable within your Script logic. It does not create a new Script entry on the device itself.
 
-Read more about all snippets **[here](https://docs.sp.infn.dev/category/script-elements)**.
+Read more about all snippets **[here](https://shellyscripts.github.io/shelly-cloud-scripts/category/script-elements)**.
 
 <img src="/img/script-editor/editor-page.png" alt="Script editor and snippets" width="700"/>
 
-> When you are ready, press the **Save** button and your Script will be automatically validated for both syntax and logic **[errors](https://docs.sp.infn.dev/appendix/errors)**.
+> When you are ready, press the **Save** button and your Script will be automatically validated for both syntax and logic **[errors](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/errors)**.
 >
 > If no issues are detected, the updated version will be saved successfully.
 >

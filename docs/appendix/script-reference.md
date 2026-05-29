@@ -9,79 +9,79 @@ This page provides a reference to the Shelly Script API. It explains how to acce
 
 ## Script API reference
 
-#### [Shelly](https://docs.sp.infn.dev/appendix/api-reference#shelly-1)
+#### [Shelly](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shelly-1)
 
-- **[Access methods](https://docs.sp.infn.dev/appendix/api-reference#access-methods)**
-  - **[`Shelly.getDevice(id)`](https://docs.sp.infn.dev/appendix/api-reference#shellygetdeviceid)**
-  - **[`Shelly.getGroup(id)`](https://docs.sp.infn.dev/appendix/api-reference#shellygetgroupid)**
-  - **[`Shelly.getAlarm(id)`](https://docs.sp.infn.dev/appendix/api-reference#shellygetalarmid)**
-  - **[`Shelly.getScene(id)`](https://docs.sp.infn.dev/appendix/api-reference#shellygetsceneid)**
-- **[Device Triggers](https://docs.sp.infn.dev/appendix/api-reference#device-triggers)**
-  - **[`Shelly.setTriggerOnAnyChange(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeronanychangeargs)**
-  - **[`Shelly.setTriggerOnce(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeronceargs)**
-  - **[`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggerwithholdoffargs)**
-  - **[`Shelly.setRepeatedTrigger(device, condition, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysetrepeatedtriggerargs)**
-  - **[`Shelly.setTrigger(options, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeroptions-handler)**
-- **[Utility checks (Triggers)](https://docs.sp.infn.dev/appendix/api-reference#utility-checks-triggers)**
-  - **[`Shelly.checkDateTime(dateTime)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckdatetimedatetime)**
-  - **[`Shelly.checkSchedule(time, days)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckscheduletime-days)**
-  - **[`Shelly.checkTimer(minutes)`](https://docs.sp.infn.dev/appendix/api-reference#shellychecktimerminutes)**
-  - **[`Shelly.checkSolarCondition(event, direction, time)`](https://docs.sp.infn.dev/appendix/api-reference#shellychecksolarconditionargs)**
-  - **[`Shelly.checkActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/api-reference#shellycheckactivetimeargs)**
-  - **[`Shelly.getTime()`](https://docs.sp.infn.dev/appendix/api-reference#shellygettime)**
-- **[Utility commands (Actions)](https://docs.sp.infn.dev/appendix/api-reference#utility-commands-actions)**
-  - **[`Shelly.logActivity(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellylogactivitydelay)**
-  - **[`Shelly.sendAlexaNotification(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendalexanotificationdelay)**
-  - **[`Shelly.sendPhoneStandardNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendphonestandardnotificationmessage-delay)**
-  - **[`Shelly.sendPhoneAlertNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendphonealertnotificationmessage-delay)**
-  - **[`Shelly.sendEmailNotification(message, delay?)`](https://docs.sp.infn.dev/appendix/api-reference#shellysendemailnotificationmessage-delay)**
-  - **[`Shelly.setMode(name)`](https://docs.sp.infn.dev/appendix/api-reference#shellysetmodename)**
+- **[Access methods](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#access-methods)**
+  - **[`Shelly.getDevice(id)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellygetdeviceid)**
+  - **[`Shelly.getGroup(id)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellygetgroupid)**
+  - **[`Shelly.getAlarm(id)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellygetalarmid)**
+  - **[`Shelly.getScene(id)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellygetsceneid)**
+- **[Device Triggers](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#device-triggers)**
+  - **[`Shelly.setTriggerOnAnyChange(device, condition, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysettriggeronanychangeargs)**
+  - **[`Shelly.setTriggerOnce(device, condition, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysettriggeronceargs)**
+  - **[`Shelly.setTriggerWithHoldOff(device, condition, holdOff, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysettriggerwithholdoffargs)**
+  - **[`Shelly.setRepeatedTrigger(device, condition, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysetrepeatedtriggerargs)**
+  - **[`Shelly.setTrigger(options, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysettriggeroptions-handler)**
+- **[Utility checks (Triggers)](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#utility-checks-triggers)**
+  - **[`Shelly.checkDateTime(dateTime)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellycheckdatetimedatetime)**
+  - **[`Shelly.checkSchedule(time, days)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellycheckscheduletime-days)**
+  - **[`Shelly.checkTimer(minutes)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellychecktimerminutes)**
+  - **[`Shelly.checkSolarCondition(event, direction, time)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellychecksolarconditionargs)**
+  - **[`Shelly.checkActiveTime(start, duration, days)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellycheckactivetimeargs)**
+  - **[`Shelly.getTime()`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellygettime)**
+- **[Utility commands (Actions)](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#utility-commands-actions)**
+  - **[`Shelly.logActivity(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellylogactivitydelay)**
+  - **[`Shelly.sendAlexaNotification(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysendalexanotificationdelay)**
+  - **[`Shelly.sendPhoneStandardNotification(message, delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysendphonestandardnotificationmessage-delay)**
+  - **[`Shelly.sendPhoneAlertNotification(message, delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysendphonealertnotificationmessage-delay)**
+  - **[`Shelly.sendEmailNotification(message, delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysendemailnotificationmessage-delay)**
+  - **[`Shelly.setMode(name)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysetmodename)**
 
-#### [Scene](https://docs.sp.infn.dev/appendix/api-reference#scene-1)
+#### [Scene](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#scene-1)
 
-- **[`Scene.enable(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#sceneenabledelay)**
-- **[`Scene.disable(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#scenedisabledelay)**
-- **[`Scene.runDo(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#scenerundodelay)**
-- **[`Scene.toggle(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#scenetoggledelay)**
-- **[`Scene.trigger(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#scenetriggerdelay)**
-- **[`Scene.isFulfilled()`](https://docs.sp.infn.dev/appendix/api-reference#sceneisfulfilled)**
+- **[`Scene.enable(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#sceneenabledelay)**
+- **[`Scene.disable(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#scenedisabledelay)**
+- **[`Scene.runDo(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#scenerundodelay)**
+- **[`Scene.toggle(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#scenetoggledelay)**
+- **[`Scene.trigger(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#scenetriggerdelay)**
+- **[`Scene.isFulfilled()`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#sceneisfulfilled)**
 
-#### [Alarm](https://docs.sp.infn.dev/appendix/api-reference#alarm-1)
+#### [Alarm](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#alarm-1)
 
-- **[`Alarm.enable(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#alarmenabledelay)**
-- **[`Alarm.disable(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#alarmdisabledelay)**
-- **[`Alarm.toggle(delay?)`](https://docs.sp.infn.dev/appendix/api-reference#alarmtoggledelay)**
-- **[`Alarm.isFulfilled()`](https://docs.sp.infn.dev/appendix/api-reference#alarmisfulfilled)**
+- **[`Alarm.enable(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#alarmenabledelay)**
+- **[`Alarm.disable(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#alarmdisabledelay)**
+- **[`Alarm.toggle(delay?)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#alarmtoggledelay)**
+- **[`Alarm.isFulfilled()`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#alarmisfulfilled)**
 
-#### [Device Group](https://docs.sp.infn.dev/appendix/api-reference#device-group-1)
+#### [Device Group](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#device-group-1)
 
-- **[`Group.turnOn()`](https://docs.sp.infn.dev/appendix/api-reference#groupturnon)**
-- **[`Group.turnOff()`](https://docs.sp.infn.dev/appendix/api-reference#groupturnoff)**
-- **[`Group.openRoller()`](https://docs.sp.infn.dev/appendix/api-reference#groupopenroller)**
-- **[`Group.closeRoller()`](https://docs.sp.infn.dev/appendix/api-reference#groupcloseroller)**
-- **[`Group.stopRoller()`](https://docs.sp.infn.dev/appendix/api-reference#groupstoproller)**
-- **[`Group.setPositionRoller(position)`](https://docs.sp.infn.dev/appendix/api-reference#groupsetpositionrollerposition)**
+- **[`Group.turnOn()`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#groupturnon)**
+- **[`Group.turnOff()`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#groupturnoff)**
+- **[`Group.openRoller()`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#groupopenroller)**
+- **[`Group.closeRoller()`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#groupcloseroller)**
+- **[`Group.stopRoller()`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#groupstoproller)**
+- **[`Group.setPositionRoller(position)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#groupsetpositionrollerposition)**
 
-#### [Time Triggers](https://docs.sp.infn.dev/appendix/api-reference#time-triggers-1)
+#### [Time Triggers](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#time-triggers-1)
 
-- **[`setTimerTrigger(minutes, handler)`](https://docs.sp.infn.dev/appendix/api-reference#settimertriggerargs)**
-- **[`setScheduleTrigger(time, days, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setscheduletriggerargs)**
-- **[`setDateTimeTrigger(date, time, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setdatetimetriggerargs)**
-- **[`setSolarTrigger(event, direction, time, handler)`](https://docs.sp.infn.dev/appendix/api-reference#setsolartriggerargs)**
-- **[`setTimer(delayMs, handler)`](https://docs.sp.infn.dev/appendix/api-reference#shellysettimerdelayms-handler)**
-- **[`setActiveTime(start, duration, days)`](https://docs.sp.infn.dev/appendix/api-reference#setactivetimeargs)**
+- **[`setTimerTrigger(minutes, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#settimertriggerargs)**
+- **[`setScheduleTrigger(time, days, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#setscheduletriggerargs)**
+- **[`setDateTimeTrigger(date, time, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#setdatetimetriggerargs)**
+- **[`setSolarTrigger(event, direction, time, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#setsolartriggerargs)**
+- **[`setTimer(delayMs, handler)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysettimerdelayms-handler)**
+- **[`setActiveTime(start, duration, days)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#setactivetimeargs)**
 
-#### [Virtual devices](https://docs.sp.infn.dev/appendix/api-reference#virtual-devices-1)
+#### [Virtual devices](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#virtual-devices-1)
 
-- **[`Virtual.getDevice(id)`](https://docs.sp.infn.dev/appendix/api-reference#virtualgetdeviceid)**
+- **[`Virtual.getDevice(id)`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#virtualgetdeviceid)**
 
-#### [Global variables](https://docs.sp.infn.dev/appendix/api-reference#global-variables-1)
+#### [Global variables](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#global-variables-1)
 
-- **[`Global.Name`](https://docs.sp.infn.dev/appendix/api-reference#globalname)**
+- **[`Global.Name`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#globalname)**
 
-#### [Instance methods](https://docs.sp.infn.dev/appendix/api-reference#instance-methods-1)
+#### [Instance methods](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#instance-methods-1)
 
-#### [Troubleshooting](https://docs.sp.infn.dev/appendix/api-reference#troubleshooting-1)
+#### [Troubleshooting](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#troubleshooting-1)
 
 ---
 
@@ -212,7 +212,7 @@ Unified, options-based form for registering any trigger. The `type` field select
     - **start** - string, required. Time of day in `"HH:mm"` format;
     - **duration** - string, required. How long the window stays active in minutes;
     - **days** - array of numbers, optional. Weekday numbers (1 - 7);
-  - **mode** - string, optional. Available on every trigger type. When set, the trigger fires only if this name equals the user's current mode at the moment the trigger evaluates. The mode must already exist for the user — referencing an unknown mode fails script validation. See **[Modes](https://docs.sp.infn.dev/script-elements/modes)**;
+  - **mode** - string, optional. Available on every trigger type. When set, the trigger fires only if this name equals the user's current mode at the moment the trigger evaluates. The mode must already exist for the user — referencing an unknown mode fails script validation. See **[Modes](https://shellyscripts.github.io/shelly-cloud-scripts/script-elements/modes)**;
 - **handler** - function, required. Runs when the trigger fires;
 - Returns: void;
 
@@ -443,7 +443,7 @@ Shelly.sendEmailNotification("My scene triggered!", "1m"); // 1 minute delay
 
 ### `Shelly.setMode(name)`
 
-Changes the user's current mode when the script's actions run. Use it to switch automation context (for example, from `"Home"` to `"Away"` or `"Night"`) from inside a handler. Other scenes that gate their triggers with `mode` will see the new value the next time they evaluate. See **[Modes](https://docs.sp.infn.dev/script-elements/modes)** for the wider concept.
+Changes the user's current mode when the script's actions run. Use it to switch automation context (for example, from `"Home"` to `"Away"` or `"Night"`) from inside a handler. Other scenes that gate their triggers with `mode` will see the new value the next time they evaluate. See **[Modes](https://shellyscripts.github.io/shelly-cloud-scripts/script-elements/modes)** for the wider concept.
 
 - **name** - string, required. The name of the mode to activate. The mode must already exist for the user — script validation rejects unknown names;
 - Returns: void;
@@ -460,7 +460,7 @@ Modes themselves (create, rename, delete) are managed outside the script — the
 
 ## Instance methods
 
-Instance methods are functions that belong to a specific object. They can only be called after the object has been created. First, you use an object **([Scene](https://docs.sp.infn.dev/appendix/api-reference#scene-1), [Alarm](https://docs.sp.infn.dev/appendix/api-reference#alarm-1), or [Group](https://docs.sp.infn.dev/appendix/api-reference#group-1))** and then call its methods to perform actions.
+Instance methods are functions that belong to a specific object. They can only be called after the object has been created. First, you use an object **([Scene](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#scene-1), [Alarm](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#alarm-1), or [Group](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#group-1))** and then call its methods to perform actions.
 
 Instance methods are used when the behavior depends on a particular object. For example, enabling a specific scene, toggling a specific alarm, or controlling a specific device group. Each object uses its own set of methods, and calling them affects only that object.
 
@@ -944,4 +944,4 @@ Global variables are shared across all scenes. Values can be numbers, strings or
 
 ## Troubleshooting
 
-This **[page](https://docs.sp.infn.dev/appendix/troubleshooting)** provides information about possible errors that a function can return.
+This **[page](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/troubleshooting)** provides information about possible errors that a function can return.

@@ -14,9 +14,9 @@ When creating a script from a template, you only need to select your devices and
 
 Templates are also a great starting point for building more advanced automations. They show how common scenarios are implemented correctly and provide a solid foundation that you can expand on.
 
-If you want to see how a template is represented in a script, take a look at this **[example](https://docs.sp.infn.dev/appendix/examples-list/parameters/bedroom-temp-ac-control)**.
+If you want to see how a template is represented in a script, take a look at this **[example](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/examples-list/parameters/bedroom-temp-ac-control)**.
 
-For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/scene-script-creation/script-templates)**.
+For creation through the UI, see this **[page](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/scene-script-creation/script-templates)**.
 
 ## Create from Scratch
 
@@ -24,9 +24,9 @@ A **Custom Script Scene** is the most advanced and flexible way to create automa
 
 When creating a Custom Script Scene, an empty script is generated. This structure gives you full control over how and when your automation runs, making it ideal for scenarios where built-in scenes or templates are not sufficient.
 
-For more details about the scripting environment used to write and manage scene logic, see the **[Script Editor](https://docs.sp.infn.dev/ui-and-snippets/script-editor/overview)** section. It provides an overview of the editor interface, the structure of script-based scenes and the functions.
+For more details about the scripting environment used to write and manage scene logic, see the **[Script Editor](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/script-editor/overview)** section. It provides an overview of the editor interface, the structure of script-based scenes and the functions.
 
-For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/scene-script-creation/script-custom)**.
+For creation through the UI, see this **[page](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/scene-script-creation/script-custom)**.
 
 ## Converting a Scene
 

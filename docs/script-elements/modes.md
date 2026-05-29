@@ -86,4 +86,4 @@ Shelly.setTriggerOnce(button, "pressed", () => Shelly.setMode("Night"));
 - **Time‑of‑day routines that you also want to override manually** — a `"Night"` mode that you can switch on early with a button press, instead of waiting for a schedule.
 - **Coordinating multiple scenes** — one scene flips the mode and several other scenes adjust their behavior accordingly without each one needing its own button or schedule.
 
-See the full reference for **[`Shelly.setTrigger`](https://docs.sp.infn.dev/appendix/api-reference#shellysettriggeroptions-handler)** and **[`Shelly.setMode`](https://docs.sp.infn.dev/appendix/api-reference#shellysetmodename)**.
+See the full reference for **[`Shelly.setTrigger`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysettriggeroptions-handler)** and **[`Shelly.setMode`](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/api-reference#shellysetmodename)**.

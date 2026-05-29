@@ -7,7 +7,7 @@ sidebar_label: Cloud Script
 
 A **[Cloud Script](/Introduction/script#example)** is a custom automation program executing user-defined logic. Scripts enable advanced, stateful automations extending beyond standard configurations, allowing complex logic, internal state maintenance and event reactions.
 
-To understand the difference between Device Script and Cloud Script, check **[here](https://docs.sp.infn.dev/appendix/device-scripts)**.
+To understand the difference between Device Script and Cloud Script, check **[here](https://shellyscripts.github.io/shelly-cloud-scripts/appendix/device-scripts)**.
 
 **Cloud Script** executes in the cloud, does not consume device resources and provides a global automation layer across the entire user profile. It extends the Scene capabilities and allows you to define dynamic behaviors, evaluate runtime conditions, manage device states and orchestrate complex workflows across multiple devices.
 
@@ -39,7 +39,7 @@ You can start from either a predefined **template** or a fully **custom** config
 - **_Custom_** - Opens a blank script page in the editor where you manually define all triggers and actions. This option gives the user the freedom to create the automation they want without having predefined templates.
 
 :::note
-When scripting a scene with the **_JS Editor_**, whether starting from a **[Template](https://docs.sp.infn.dev/script-creation/template-scene/)** or a **[Custom Scene](https://docs.sp.infn.dev/script-creation/custom-script-scene)**, you can use **[Script elements](https://docs.sp.infn.dev/category/script-elements)** to quickly add ready-to-use components to your script.
+When scripting a scene with the **_JS Editor_**, whether starting from a **[Template](https://shellyscripts.github.io/shelly-cloud-scripts/script-creation/template-scene/)** or a **[Custom Scene](https://shellyscripts.github.io/shelly-cloud-scripts/script-creation/custom-script-scene)**, you can use **[Script elements](https://shellyscripts.github.io/shelly-cloud-scripts/category/script-elements)** to quickly add ready-to-use components to your script.
 :::
 
 ---
@@ -52,4 +52,4 @@ This script will automatically turn the living room light OFF when the bedroom l
 
 ```
 
-View another example **[here](https://docs.sp.infn.dev/script-structure/overview#example)**.
+View another example **[here](https://shellyscripts.github.io/shelly-cloud-scripts/script-structure/overview#example)**.

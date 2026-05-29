@@ -81,4 +81,4 @@ relays.turnOff();
 - Rollers adjust individually but end aligned.
 - Ideal for precise control.
 
-For creation through the UI, see this **[page](https://docs.sp.infn.dev/ui-and-snippets/script-editor/snippets/#device-group-action)**.
+For creation through the UI, see this **[page](https://shellyscripts.github.io/shelly-cloud-scripts/ui-and-snippets/script-editor/snippets/#device-group-action)**.

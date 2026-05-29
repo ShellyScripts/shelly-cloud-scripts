@@ -86,8 +86,8 @@ Shelly.setTriggerOnce(motionSensor, "illuminance == 60", increaseBrightness);
 
 ## Device properties
 
-Read more about device properties **[here](https://docs.sp.infn.dev/script-elements/device#device-properties)**.
+Read more about device properties **[here](https://shellyscripts.github.io/shelly-cloud-scripts/script-elements/device#device-properties)**.
 
 ## Property as a Trigger
 
-See this **[page](https://docs.sp.infn.dev/triggers/trigger-types)**.
+See this **[page](https://shellyscripts.github.io/shelly-cloud-scripts/triggers/trigger-types)**.
