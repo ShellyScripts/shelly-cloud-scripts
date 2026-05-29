@@ -13,8 +13,8 @@ const config = {
     v4: true,
   },
 
-  url: 'https://docs.sp.infn.dev',
-  baseUrl: '/',
+  url: 'https://shellyscripts.github.io',
+  baseUrl: '/shelly-cloud-scripts/',
 
   onBrokenLinks: 'warn',
 
